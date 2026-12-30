@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T16:49:23+00:00",
+  "updated_at": "2026-12-30T17:01:20+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -34,7 +34,7 @@
       "label": "File",
       "props": {
         "path": "README.md",
-        "size_kb": 1.4
+        "size_kb": 7.1
       }
     },
     "file:scripts/colab_task.py": {
@@ -1642,6 +1642,624 @@
         "status": "PASS",
         "summary": "Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB",
         "ran_at": "2026-12-30T16:49:22+00:00"
+      }
+    },
+    "test:colab_model_media_qa": {
+      "id": "test:colab_model_media_qa",
+      "label": "Test",
+      "props": {
+        "status": "PASS",
+        "summary": "Khronos glTF-Validator 0 err/0 warn, 18/18 spec +/-2mm (max 1.7mm), 28.5k tris, 0.528MB Draco GLB, 2x H264 yuv420p MP4, 4x 1080p PNG",
+        "ran_at": "2026-12-30T17:01:02+00:00"
+      }
+    },
+    "file:app.js": {
+      "id": "file:app.js",
+      "label": "File",
+      "props": {
+        "path": "app.js",
+        "size_kb": 86.0
+      }
+    },
+    "module:app.js": {
+      "id": "module:app.js",
+      "label": "Module",
+      "props": {
+        "path": "app.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:app.js:syncSidebarUi": {
+      "id": "fn:app.js:syncSidebarUi",
+      "label": "Function",
+      "props": {
+        "name": "syncSidebarUi",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:showWebGLError": {
+      "id": "fn:app.js:showWebGLError",
+      "label": "Function",
+      "props": {
+        "name": "showWebGLError",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:easeOutCubic": {
+      "id": "fn:app.js:easeOutCubic",
+      "label": "Function",
+      "props": {
+        "name": "easeOutCubic",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:adjustPresetForViewport": {
+      "id": "fn:app.js:adjustPresetForViewport",
+      "label": "Function",
+      "props": {
+        "name": "adjustPresetForViewport",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:tweenCamera": {
+      "id": "fn:app.js:tweenCamera",
+      "label": "Function",
+      "props": {
+        "name": "tweenCamera",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:getWorldBox": {
+      "id": "fn:app.js:getWorldBox",
+      "label": "Function",
+      "props": {
+        "name": "getWorldBox",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:getPartWorldCenter": {
+      "id": "fn:app.js:getPartWorldCenter",
+      "label": "Function",
+      "props": {
+        "name": "getPartWorldCenter",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:makePlaqueTexture": {
+      "id": "fn:app.js:makePlaqueTexture",
+      "label": "Function",
+      "props": {
+        "name": "makePlaqueTexture",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:drawVmScreenCanvas": {
+      "id": "fn:app.js:drawVmScreenCanvas",
+      "label": "Function",
+      "props": {
+        "name": "drawVmScreenCanvas",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:buildProxmox3DLayer": {
+      "id": "fn:app.js:buildProxmox3DLayer",
+      "label": "Function",
+      "props": {
+        "name": "buildProxmox3DLayer",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:rebuildMigrationCurve": {
+      "id": "fn:app.js:rebuildMigrationCurve",
+      "label": "Function",
+      "props": {
+        "name": "rebuildMigrationCurve",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:refreshVmScreenTexture": {
+      "id": "fn:app.js:refreshVmScreenTexture",
+      "label": "Function",
+      "props": {
+        "name": "refreshVmScreenTexture",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:updateProxmox3DLayer": {
+      "id": "fn:app.js:updateProxmox3DLayer",
+      "label": "Function",
+      "props": {
+        "name": "updateProxmox3DLayer",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:getCameraPreset": {
+      "id": "fn:app.js:getCameraPreset",
+      "label": "Function",
+      "props": {
+        "name": "getCameraPreset",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setCameraPreset": {
+      "id": "fn:app.js:setCameraPreset",
+      "label": "Function",
+      "props": {
+        "name": "setCameraPreset",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:applyExplode": {
+      "id": "fn:app.js:applyExplode",
+      "label": "Function",
+      "props": {
+        "name": "applyExplode",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setTargetExplode": {
+      "id": "fn:app.js:setTargetExplode",
+      "label": "Function",
+      "props": {
+        "name": "setTargetExplode",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:updateContextPill": {
+      "id": "fn:app.js:updateContextPill",
+      "label": "Function",
+      "props": {
+        "name": "updateContextPill",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:slideOutPve1Hero": {
+      "id": "fn:app.js:slideOutPve1Hero",
+      "label": "Function",
+      "props": {
+        "name": "slideOutPve1Hero",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:applyMeshEmissive": {
+      "id": "fn:app.js:applyMeshEmissive",
+      "label": "Function",
+      "props": {
+        "name": "applyMeshEmissive",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:updateAllPartHighlights": {
+      "id": "fn:app.js:updateAllPartHighlights",
+      "label": "Function",
+      "props": {
+        "name": "updateAllPartHighlights",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:focusPart": {
+      "id": "fn:app.js:focusPart",
+      "label": "Function",
+      "props": {
+        "name": "focusPart",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:selectPart": {
+      "id": "fn:app.js:selectPart",
+      "label": "Function",
+      "props": {
+        "name": "selectPart",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setPartVisibility": {
+      "id": "fn:app.js:setPartVisibility",
+      "label": "Function",
+      "props": {
+        "name": "setPartVisibility",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:togglePartVisibility": {
+      "id": "fn:app.js:togglePartVisibility",
+      "label": "Function",
+      "props": {
+        "name": "togglePartVisibility",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:showAllParts": {
+      "id": "fn:app.js:showAllParts",
+      "label": "Function",
+      "props": {
+        "name": "showAllParts",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:buildPartsUI": {
+      "id": "fn:app.js:buildPartsUI",
+      "label": "Function",
+      "props": {
+        "name": "buildPartsUI",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:renderProxmoxUI": {
+      "id": "fn:app.js:renderProxmoxUI",
+      "label": "Function",
+      "props": {
+        "name": "renderProxmoxUI",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:updateTelemetry": {
+      "id": "fn:app.js:updateTelemetry",
+      "label": "Function",
+      "props": {
+        "name": "updateTelemetry",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:toggleVm": {
+      "id": "fn:app.js:toggleVm",
+      "label": "Function",
+      "props": {
+        "name": "toggleVm",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:triggerLiveMigration": {
+      "id": "fn:app.js:triggerLiveMigration",
+      "label": "Function",
+      "props": {
+        "name": "triggerLiveMigration",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:finishLiveMigration": {
+      "id": "fn:app.js:finishLiveMigration",
+      "label": "Function",
+      "props": {
+        "name": "finishLiveMigration",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:buildSchematicSVG": {
+      "id": "fn:app.js:buildSchematicSVG",
+      "label": "Function",
+      "props": {
+        "name": "buildSchematicSVG",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:syncSchematicActiveHighlight": {
+      "id": "fn:app.js:syncSchematicActiveHighlight",
+      "label": "Function",
+      "props": {
+        "name": "syncSchematicActiveHighlight",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:buildGalleryUI": {
+      "id": "fn:app.js:buildGalleryUI",
+      "label": "Function",
+      "props": {
+        "name": "buildGalleryUI",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:showRender": {
+      "id": "fn:app.js:showRender",
+      "label": "Function",
+      "props": {
+        "name": "showRender",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setSidebarTab": {
+      "id": "fn:app.js:setSidebarTab",
+      "label": "Function",
+      "props": {
+        "name": "setSidebarTab",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setMode": {
+      "id": "fn:app.js:setMode",
+      "label": "Function",
+      "props": {
+        "name": "setMode",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:openSchematicModal": {
+      "id": "fn:app.js:openSchematicModal",
+      "label": "Function",
+      "props": {
+        "name": "openSchematicModal",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:closeSchematicModal": {
+      "id": "fn:app.js:closeSchematicModal",
+      "label": "Function",
+      "props": {
+        "name": "closeSchematicModal",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:openGalleryModal": {
+      "id": "fn:app.js:openGalleryModal",
+      "label": "Function",
+      "props": {
+        "name": "openGalleryModal",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:closeGalleryModal": {
+      "id": "fn:app.js:closeGalleryModal",
+      "label": "Function",
+      "props": {
+        "name": "closeGalleryModal",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setGalleryTab": {
+      "id": "fn:app.js:setGalleryTab",
+      "label": "Function",
+      "props": {
+        "name": "setGalleryTab",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:resetScene": {
+      "id": "fn:app.js:resetScene",
+      "label": "Function",
+      "props": {
+        "name": "resetScene",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:updateHotspots": {
+      "id": "fn:app.js:updateHotspots",
+      "label": "Function",
+      "props": {
+        "name": "updateHotspots",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:collectOwnMeshes": {
+      "id": "fn:app.js:collectOwnMeshes",
+      "label": "Function",
+      "props": {
+        "name": "collectOwnMeshes",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:loadRackGLB": {
+      "id": "fn:app.js:loadRackGLB",
+      "label": "Function",
+      "props": {
+        "name": "loadRackGLB",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:animate": {
+      "id": "fn:app.js:animate",
+      "label": "Function",
+      "props": {
+        "name": "animate",
+        "file": "app.js"
+      }
+    },
+    "file:hardware_data.js": {
+      "id": "file:hardware_data.js",
+      "label": "File",
+      "props": {
+        "path": "hardware_data.js",
+        "size_kb": 34.7
+      }
+    },
+    "module:hardware_data.js": {
+      "id": "module:hardware_data.js",
+      "label": "Module",
+      "props": {
+        "path": "hardware_data.js",
+        "lang": "javascript"
+      }
+    },
+    "file:index.html": {
+      "id": "file:index.html",
+      "label": "File",
+      "props": {
+        "path": "index.html",
+        "size_kb": 23.5
+      }
+    },
+    "file:scripts/colab_model_qa.py": {
+      "id": "file:scripts/colab_model_qa.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/colab_model_qa.py",
+        "size_kb": 52.1
+      }
+    },
+    "module:scripts.colab_model_qa": {
+      "id": "module:scripts.colab_model_qa",
+      "label": "Module",
+      "props": {
+        "path": "scripts/colab_model_qa.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_sha256": {
+      "id": "fn:scripts/colab_model_qa.py:_sha256",
+      "label": "Function",
+      "props": {
+        "name": "_sha256",
+        "line": 59,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_ensure_pil": {
+      "id": "fn:scripts/colab_model_qa.py:_ensure_pil",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_pil",
+        "line": 67,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_parse_glb": {
+      "id": "fn:scripts/colab_model_qa.py:_parse_glb",
+      "label": "Function",
+      "props": {
+        "name": "_parse_glb",
+        "line": 95,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_ensure_gltf_validator": {
+      "id": "fn:scripts/colab_model_qa.py:_ensure_gltf_validator",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_gltf_validator",
+        "line": 132,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_run_gltf_validator": {
+      "id": "fn:scripts/colab_model_qa.py:_run_gltf_validator",
+      "label": "Function",
+      "props": {
+        "name": "_run_gltf_validator",
+        "line": 194,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_read_glb_animation_times": {
+      "id": "fn:scripts/colab_model_qa.py:_read_glb_animation_times",
+      "label": "Function",
+      "props": {
+        "name": "_read_glb_animation_times",
+        "line": 306,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_inspect_glb_textures": {
+      "id": "fn:scripts/colab_model_qa.py:_inspect_glb_textures",
+      "label": "Function",
+      "props": {
+        "name": "_inspect_glb_textures",
+        "line": 351,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_collect_action_frames": {
+      "id": "fn:scripts/colab_model_qa.py:_collect_action_frames",
+      "label": "Function",
+      "props": {
+        "name": "_collect_action_frames",
+        "line": 400,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_mesh_verts_bbox_mm": {
+      "id": "fn:scripts/colab_model_qa.py:_mesh_verts_bbox_mm",
+      "label": "Function",
+      "props": {
+        "name": "_mesh_verts_bbox_mm",
+        "line": 436,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_cluster_material_polygons_mm": {
+      "id": "fn:scripts/colab_model_qa.py:_cluster_material_polygons_mm",
+      "label": "Function",
+      "props": {
+        "name": "_cluster_material_polygons_mm",
+        "line": 459,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_check_bom_counts": {
+      "id": "fn:scripts/colab_model_qa.py:_check_bom_counts",
+      "label": "Function",
+      "props": {
+        "name": "_check_bom_counts",
+        "line": 564,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_check_mp4_faststart": {
+      "id": "fn:scripts/colab_model_qa.py:_check_mp4_faststart",
+      "label": "Function",
+      "props": {
+        "name": "_check_mp4_faststart",
+        "line": 683,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_locate_media_file": {
+      "id": "fn:scripts/colab_model_qa.py:_locate_media_file",
+      "label": "Function",
+      "props": {
+        "name": "_locate_media_file",
+        "line": 723,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_validate_media": {
+      "id": "fn:scripts/colab_model_qa.py:_validate_media",
+      "label": "Function",
+      "props": {
+        "name": "_validate_media",
+        "line": 740,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:main": {
+      "id": "fn:scripts/colab_model_qa.py:main",
+      "label": "Function",
+      "props": {
+        "name": "main",
+        "line": 883,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "file:styles.css": {
+      "id": "file:styles.css",
+      "label": "File",
+      "props": {
+        "path": "styles.css",
+        "size_kb": 39.2
+      }
+    },
+    "file:tests/model_test_results.json": {
+      "id": "file:tests/model_test_results.json",
+      "label": "File",
+      "props": {
+        "path": "tests/model_test_results.json",
+        "size_kb": 19.2
+      }
+    },
+    "commit:e31884a": {
+      "id": "commit:e31884a",
+      "label": "Commit",
+      "props": {
+        "sha": "e31884a",
+        "date": "2026-12-30",
+        "message": "M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s"
+      }
+    },
+    "commit:1467542": {
+      "id": "commit:1467542",
+      "label": "Commit",
+      "props": {
+        "sha": "1467542",
+        "date": "2026-12-30",
+        "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
       }
     }
   },
@@ -3348,6 +3966,666 @@
       "src": "test:m3_assets_qa",
       "label": "VALIDATES",
       "dst": "asset:assets/proxmox_supermicro_showcase.mp4",
+      "props": {}
+    },
+    {
+      "src": "test:colab_model_media_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/supermicro_rack_as1115cs.glb",
+      "props": {}
+    },
+    {
+      "src": "test:colab_model_media_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/turntable_360.mp4",
+      "props": {}
+    },
+    {
+      "src": "test:colab_model_media_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/proxmox_supermicro_showcase.mp4",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "DEFINES",
+      "dst": "module:app.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:syncSidebarUi",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:showWebGLError",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:easeOutCubic",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:adjustPresetForViewport",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:tweenCamera",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:getWorldBox",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:getPartWorldCenter",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:makePlaqueTexture",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:drawVmScreenCanvas",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:buildProxmox3DLayer",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:rebuildMigrationCurve",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:refreshVmScreenTexture",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:updateProxmox3DLayer",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:getCameraPreset",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setCameraPreset",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:applyExplode",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setTargetExplode",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:updateContextPill",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:slideOutPve1Hero",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:applyMeshEmissive",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:updateAllPartHighlights",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:focusPart",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:selectPart",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setPartVisibility",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:togglePartVisibility",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:showAllParts",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:buildPartsUI",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:renderProxmoxUI",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:updateTelemetry",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:toggleVm",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:triggerLiveMigration",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:finishLiveMigration",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:buildSchematicSVG",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:syncSchematicActiveHighlight",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:buildGalleryUI",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:showRender",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setSidebarTab",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setMode",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:openSchematicModal",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:closeSchematicModal",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:openGalleryModal",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:closeGalleryModal",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setGalleryTab",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:resetScene",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:updateHotspots",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:collectOwnMeshes",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:loadRackGLB",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:animate",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:three",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/controls/OrbitControls.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/loaders/GLTFLoader.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/loaders/DRACOLoader.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/environments/RoomEnvironment.js",
+      "props": {}
+    },
+    {
+      "src": "file:hardware_data.js",
+      "label": "DEFINES",
+      "dst": "module:hardware_data.js",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_model_qa.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.colab_model_qa",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:hashlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:io",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:struct",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:tarfile",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:urllib.request",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:typing",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_sha256",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_ensure_pil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_parse_glb",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_ensure_gltf_validator",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_run_gltf_validator",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_read_glb_animation_times",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_inspect_glb_textures",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_collect_action_frames",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_mesh_verts_bbox_mm",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_cluster_material_polygons_mm",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_check_bom_counts",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_check_mp4_faststart",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_locate_media_file",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_validate_media",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:main",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/proxmox_supermicro_showcase.mp4",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_rack_overview.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_assembled.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/supermicro_rack_as1115cs.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/turntable_360.mp4",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/export_glb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/m3_studio_fx.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_showcase_mp4.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_turntable.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/sm_materials.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:1467542",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:1467542",
+      "props": {}
+    },
+    {
+      "src": "file:hardware_data.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:1467542",
+      "props": {}
+    },
+    {
+      "src": "file:index.html",
+      "label": "CHANGED_IN",
+      "dst": "commit:1467542",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_model_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:1467542",
+      "props": {}
+    },
+    {
+      "src": "file:styles.css",
+      "label": "CHANGED_IN",
+      "dst": "commit:1467542",
+      "props": {}
+    },
+    {
+      "src": "file:tests/model_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:1467542",
       "props": {}
     }
   ]

@@ -1,0 +1,910 @@
+{
+  "suite": "colab_model_media_qa",
+  "status": "PASS",
+  "pass": true,
+  "duration_sec": 1.33,
+  "blender_version": "4.5.18 LTS",
+  "glb_identity": {
+    "path": "/content/sm_qa/supermicro_rack_as1115cs.glb",
+    "sha256": "d2c4cb5fcafc175c828894e7a0038adac3cb512c7efb1cac2fc952a4096d53c9",
+    "expected_sha256": "d2c4cb5fcafc175c828894e7a0038adac3cb512c7efb1cac2fc952a4096d53c9",
+    "sha256_match": true,
+    "colab_sm_build_sha256_match": true
+  },
+  "gltf_validator": {
+    "validator": "KhronosGroup/glTF-Validator",
+    "binary_source": "cached",
+    "validator_version": "2.0.0-dev.3.10",
+    "returncode": 0,
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 270,
+    "numHints": 0,
+    "errors": [],
+    "warnings_sample": [],
+    "generator": "Khronos glTF Blender I/O v4.5.51",
+    "gltf_version": "2.0",
+    "extensionsUsed": [
+      "KHR_draco_mesh_compression",
+      "KHR_materials_clearcoat",
+      "KHR_materials_emissive_strength"
+    ],
+    "extensionsRequired": [
+      "KHR_draco_mesh_compression"
+    ],
+    "pass": true
+  },
+  "spec_compliance": {
+    "pass": true,
+    "tolerance_mm": 2.0,
+    "max_dim_deviation_mm": 1.7,
+    "max_pos_deviation_mm": 0.85,
+    "max_deviation_mm": 1.7,
+    "components_checked": 18,
+    "components_passed": 18,
+    "per_component": {
+      "Rack_Cabinet_18U": {
+        "spec_dim_mm": [
+          600.0,
+          950.0,
+          1000.0
+        ],
+        "actual_dim_mm": [
+          600.0,
+          950.02,
+          1000.0
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.02,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.01,
+          0.0
+        ],
+        "max_err_mm": 0.02,
+        "pass": true
+      },
+      "Rack_ToR_Switch_1U": {
+        "spec_dim_mm": [
+          482.6,
+          400.0,
+          43.5
+        ],
+        "actual_dim_mm": [
+          482.6,
+          401.25,
+          43.51
+        ],
+        "dim_err_mm": [
+          0.0,
+          1.25,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.37,
+          0.0
+        ],
+        "max_err_mm": 1.25,
+        "pass": true
+      },
+      "Rack_Cluster_Nodes": {
+        "spec_dim_mm": [
+          517.3,
+          807.0,
+          780.0
+        ],
+        "actual_dim_mm": [
+          517.3,
+          807.0,
+          780.01
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.01,
+        "pass": true
+      },
+      "SM_Chassis_Base": {
+        "spec_dim_mm": [
+          437.0,
+          600.0,
+          41.5
+        ],
+        "actual_dim_mm": [
+          437.0,
+          600.0,
+          41.49
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.01,
+        "pass": true
+      },
+      "SM_Top_Cover": {
+        "spec_dim_mm": [
+          437.0,
+          560.0,
+          3.0
+        ],
+        "actual_dim_mm": [
+          437.01,
+          560.0,
+          3.01
+        ],
+        "dim_err_mm": [
+          0.01,
+          0.0,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.01,
+        "pass": true
+      },
+      "SM_Front_Control_Ears": {
+        "spec_dim_mm": [
+          482.6,
+          40.0,
+          43.0
+        ],
+        "actual_dim_mm": [
+          482.6,
+          40.01,
+          43.01
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.01,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.01,
+          0.0
+        ],
+        "max_err_mm": 0.01,
+        "pass": true
+      },
+      "SM_NVMe_Caddies_10x": {
+        "spec_dim_mm": [
+          395.0,
+          125.0,
+          36.0
+        ],
+        "actual_dim_mm": [
+          394.0,
+          125.3,
+          36.0
+        ],
+        "dim_err_mm": [
+          1.0,
+          0.3,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.15,
+          0.0
+        ],
+        "max_err_mm": 1.0,
+        "pass": true
+      },
+      "SM_NVMe_Backplane": {
+        "spec_dim_mm": [
+          396.0,
+          38.0,
+          36.0
+        ],
+        "actual_dim_mm": [
+          396.0,
+          38.01,
+          35.99
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.01,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.01,
+        "pass": true
+      },
+      "SM_Fan_Wall_6x": {
+        "spec_dim_mm": [
+          306.0,
+          56.0,
+          40.0
+        ],
+        "actual_dim_mm": [
+          306.0,
+          56.19,
+          40.01
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.19,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.09,
+          0.0
+        ],
+        "max_err_mm": 0.19,
+        "pass": true
+      },
+      "SM_Air_Shroud": {
+        "spec_dim_mm": [
+          262.0,
+          220.0,
+          32.0
+        ],
+        "actual_dim_mm": [
+          262.0,
+          220.0,
+          32.0
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.0,
+        "pass": true
+      },
+      "SM_Motherboard_H13SSW": {
+        "spec_dim_mm": [
+          312.16,
+          340.36,
+          16.0
+        ],
+        "actual_dim_mm": [
+          312.17,
+          340.36,
+          16.0
+        ],
+        "dim_err_mm": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.01,
+        "pass": true
+      },
+      "SM_CPU_EPYC_SP5": {
+        "spec_dim_mm": [
+          108.0,
+          86.0,
+          10.0
+        ],
+        "actual_dim_mm": [
+          108.0,
+          86.0,
+          10.0
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.0,
+        "pass": true
+      },
+      "SM_Heatsink_1U": {
+        "spec_dim_mm": [
+          118.0,
+          92.0,
+          21.8
+        ],
+        "actual_dim_mm": [
+          118.0,
+          92.0,
+          21.8
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.0,
+        "pass": true
+      },
+      "SM_DDR5_DIMMs_12x": {
+        "spec_dim_mm": [
+          224.0,
+          142.0,
+          31.3
+        ],
+        "actual_dim_mm": [
+          224.0,
+          142.0,
+          31.3
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.0,
+        "pass": true
+      },
+      "SM_M2_Boot_SSDs_2x": {
+        "spec_dim_mm": [
+          95.0,
+          265.0,
+          6.0
+        ],
+        "actual_dim_mm": [
+          95.0,
+          266.7,
+          6.0
+        ],
+        "dim_err_mm": [
+          0.0,
+          1.7,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.85,
+          0.0
+        ],
+        "max_err_mm": 1.7,
+        "pass": true
+      },
+      "SM_PCIe_AIOM_Networking": {
+        "spec_dim_mm": [
+          308.0,
+          160.0,
+          32.5
+        ],
+        "actual_dim_mm": [
+          308.0,
+          160.11,
+          32.51
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.11,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.05,
+          0.0
+        ],
+        "max_err_mm": 0.11,
+        "pass": true
+      },
+      "SM_BMC_AST2600_IO": {
+        "spec_dim_mm": [
+          84.0,
+          120.0,
+          25.8
+        ],
+        "actual_dim_mm": [
+          84.0,
+          120.0,
+          25.8
+        ],
+        "dim_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_err_mm": 0.0,
+        "pass": true
+      },
+      "SM_PSU_Redundant_2x": {
+        "spec_dim_mm": [
+          112.0,
+          348.0,
+          40.25
+        ],
+        "actual_dim_mm": [
+          110.5,
+          348.25,
+          40.26
+        ],
+        "dim_err_mm": [
+          1.5,
+          0.25,
+          0.01
+        ],
+        "pos_err_mm": [
+          0.0,
+          0.13,
+          0.0
+        ],
+        "max_err_mm": 1.5,
+        "pass": true
+      }
+    },
+    "bom_counts": {
+      "pass": true,
+      "items": {
+        "nvme_bays_10x": {
+          "expected": 10,
+          "actual": 10,
+          "secondary_check": {
+            "nvme_ssd_labels": 10
+          },
+          "pass": true
+        },
+        "fans_6x": {
+          "expected": 6,
+          "actual": 6,
+          "secondary_check": {
+            "pwm_leads": 6
+          },
+          "pass": true
+        },
+        "ddr5_dimms_12x": {
+          "expected": 12,
+          "actual": 12,
+          "secondary_check": {
+            "rdimm_bodies": 12,
+            "left_bank_AF": 6,
+            "right_bank_GL": 6
+          },
+          "pass": true
+        },
+        "m2_boot_ssds_2x": {
+          "expected": 2,
+          "actual": 2,
+          "secondary_check": {
+            "retaining_pins": 2
+          },
+          "pass": true
+        },
+        "psu_2x": {
+          "expected": 2,
+          "actual": 2,
+          "secondary_check": {
+            "psu_labels": 2
+          },
+          "pass": true
+        },
+        "pcie_risers_2x": {
+          "expected": 2,
+          "actual": 2,
+          "secondary_check": {
+            "riser_pull_tabs": 2
+          },
+          "pass": true
+        },
+        "aiom_ocp3_2x": {
+          "expected": 2,
+          "actual": 2,
+          "secondary_check": {
+            "aiom_sfp28_led_groups": 2
+          },
+          "pass": true
+        },
+        "cpu_sp5_1x": {
+          "expected": 1,
+          "actual": 1,
+          "secondary_check": {
+            "substrate_count": 1
+          },
+          "pass": true
+        },
+        "bmc_ast2600_1x": {
+          "expected": 1,
+          "actual": 1,
+          "secondary_check": {
+            "vga_port": 1,
+            "uid_led": 1
+          },
+          "pass": true
+        }
+      }
+    },
+    "animation": {
+      "glb_binary": {
+        "animations_count": 15,
+        "total_channels": 15,
+        "t_min_sec": 0.0417,
+        "t_max_sec": 2.5,
+        "animations": [
+          {
+            "name": "PVE1_SlideRoot",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_Air_Shroud",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_BMC_AST2600_IO",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_CPU_EPYC_SP5",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_DDR5_DIMMs_12x",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_Fan_Wall_6x",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_Front_Control_Ears",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_Heatsink_1U",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_M2_Boot_SSDs_2x",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_Motherboard_H13SSW",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_NVMe_Backplane",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_NVMe_Caddies_10x",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_PCIe_AIOM_Networking",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_PSU_Redundant_2x",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          },
+          {
+            "name": "SM_Top_Cover",
+            "channels": 1,
+            "samplers": 1,
+            "t_min_sec": 0.0417,
+            "t_max_sec": 2.5
+          }
+        ]
+      },
+      "activated_nla_tracks": 14,
+      "playback_note": "GLB exports 15 separate per-node animation clips (PVE1_SlideRoot + 14 SM_*); Blender/Three.js must play all clips simultaneously for full slide-out + explode.",
+      "imported_frame_range": [
+        1,
+        60
+      ],
+      "evaluated_frames": {
+        "assembled": 1,
+        "slide_out": 20,
+        "exploded": 60
+      },
+      "frame20_slide_out": {
+        "expected_mm": 630.0,
+        "actual_y_mm": 630.0,
+        "delta_xyz_mm": [
+          0.0,
+          -630.0,
+          0.0
+        ],
+        "error_mm": 0.0,
+        "top_cover_local_z_delta_mm": 0.0,
+        "pass": true
+      },
+      "frame60_exploded": {
+        "max_explode_delta_err_mm": 0.85,
+        "explode_delta_errors": {},
+        "overlaps_count": 0,
+        "overlaps": [],
+        "pass": true
+      }
+    }
+  },
+  "mobile_limits": {
+    "total_tris": 28516,
+    "max_tris_limit": 300000,
+    "tris_pass": true,
+    "glb_bytes": 553588,
+    "glb_size_mb": 0.528,
+    "max_glb_mb_limit": 8.0,
+    "glb_size_pass": true,
+    "has_draco": true,
+    "draco_required": true,
+    "draco_compressed_primitives": 138,
+    "total_primitives": 138,
+    "draco_pass": true,
+    "max_texture_px": 1024,
+    "max_texture_dims": [
+      1024,
+      1024
+    ],
+    "texture_formats": [
+      "PNG"
+    ],
+    "texture_count": 7,
+    "max_texture_limit": 2048,
+    "texture_pass": true,
+    "textures": [
+      {
+        "name": "epyc_sp5_ihs",
+        "width": 512,
+        "height": 512,
+        "format": "PNG",
+        "mime": "image/png",
+        "kb": 18.22
+      },
+      {
+        "name": "h13ssw_pcb_silk",
+        "width": 1024,
+        "height": 1024,
+        "format": "PNG",
+        "mime": "image/png",
+        "kb": 44.26
+      },
+      {
+        "name": "nvme_ssd_label",
+        "width": 512,
+        "height": 256,
+        "format": "PNG",
+        "mime": "image/png",
+        "kb": 20.25
+      },
+      {
+        "name": "psu_861a_label",
+        "width": 512,
+        "height": 1024,
+        "format": "PNG",
+        "mime": "image/png",
+        "kb": 70.76
+      },
+      {
+        "name": "top_cover_decal",
+        "width": 1024,
+        "height": 1024,
+        "format": "PNG",
+        "mime": "image/png",
+        "kb": 48.97
+      },
+      {
+        "name": "tor_switch_fascia",
+        "width": 1024,
+        "height": 256,
+        "format": "PNG",
+        "mime": "image/png",
+        "kb": 17.91
+      },
+      {
+        "name": "ups_lcd",
+        "width": 512,
+        "height": 256,
+        "format": "PNG",
+        "mime": "image/png",
+        "kb": 20.74
+      }
+    ],
+    "khr_materials_transmission_count": 0,
+    "blender_transmission_materials": [],
+    "transmission_pass": true,
+    "expected_interactive_nodes": 18,
+    "gltf_nodes_count": 19,
+    "missing_interactive_nodes_gltf": [],
+    "duplicate_nodes_gltf": [],
+    "missing_interactive_nodes_blender": [],
+    "duplicate_nodes_blender": [],
+    "nodes_unique_pass": true,
+    "pass": true
+  },
+  "media_validation": {
+    "pass": true,
+    "ffprobe_available": true,
+    "pillow_available": true,
+    "mp4": {
+      "turntable_360.mp4": {
+        "path": "/content/sm_build/turntable_360.mp4",
+        "sha256": "4c76302929403ff05a4f1575252c8ab6aeca0776ed97e21bcb32e188c84c2e62",
+        "sha256_match": true,
+        "size_mb": 1.136,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "resolution": [
+          1280,
+          720
+        ],
+        "fps": "24/1",
+        "duration_sec": 3.0,
+        "faststart": true,
+        "top_level_atoms": [
+          "ftyp",
+          "moov",
+          "free",
+          "mdat"
+        ],
+        "pass": true
+      },
+      "proxmox_supermicro_showcase.mp4": {
+        "path": "/content/sm_build/proxmox_supermicro_showcase.mp4",
+        "sha256": "53f9b9831163892b756e8ec1bec8af3a8ea00be3f646abe4bb06a0004a1bf20a",
+        "sha256_match": true,
+        "size_mb": 4.552,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "resolution": [
+          1280,
+          720
+        ],
+        "fps": "30/1",
+        "duration_sec": 20.0,
+        "faststart": true,
+        "top_level_atoms": [
+          "ftyp",
+          "moov",
+          "free",
+          "mdat"
+        ],
+        "pass": true
+      }
+    },
+    "png": {
+      "render_rack_overview.png": {
+        "path": "/content/sm_build/renders/render_rack_overview.png",
+        "sha256": "db5aa9c2abc8a22375bb070f8bad8e298619550e55f6ddd5d864080330c9a1a6",
+        "sha256_match": true,
+        "format": "PNG",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "size_kb": 1967.3,
+        "decode_ok": true,
+        "pass": true
+      },
+      "render_server_assembled.png": {
+        "path": "/content/sm_build/renders/render_server_assembled.png",
+        "sha256": "d3d7ac472a80d35f66e4702f4ab60d52a84294da52e5c08afe5dc065db49baca",
+        "sha256_match": true,
+        "format": "PNG",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "size_kb": 1987.8,
+        "decode_ok": true,
+        "pass": true
+      },
+      "render_server_exploded.png": {
+        "path": "/content/sm_build/renders/render_server_exploded.png",
+        "sha256": "06ec62f0a826c3ed7089b41ee5a0dfad9afe752db88636e56580523b9dfc9aea",
+        "sha256_match": true,
+        "format": "PNG",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "size_kb": 2172.3,
+        "decode_ok": true,
+        "pass": true
+      },
+      "render_proxmox_vms.png": {
+        "path": "/content/sm_build/renders/render_proxmox_vms.png",
+        "sha256": "a5a02f5ae8e3ed3e04a97784ad6a6d92041e64d7fd536687f090c1c92df1c159",
+        "sha256_match": true,
+        "format": "PNG",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "size_kb": 2169.9,
+        "decode_ok": true,
+        "pass": true
+      }
+    },
+    "failures": []
+  },
+  "failures": []
+}

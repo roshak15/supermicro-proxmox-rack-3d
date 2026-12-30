@@ -1,14 +1,18 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T16:49:23+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 170 | Edges: 278_
+_Updated: 2026-12-30T17:01:20+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 245 | Edges: 388_
 
 ## 1. Repository Files & Modules
 - `.gitignore` (0.1 KB)
-- `README.md` (1.4 KB)
+- `README.md` (7.1 KB)
+- `app.js` (86.0 KB)
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
 - `docs/spec.json` (41.0 KB)
+- `hardware_data.js` (34.7 KB)
+- `index.html` (23.5 KB)
 - `scripts/build_master_scene.py` (8.8 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
+- `scripts/colab_model_qa.py` (52.1 KB)
 - `scripts/colab_task.py` (6.0 KB)
 - `scripts/export_glb.py` (6.2 KB)
 - `scripts/m3_studio_fx.py` (21.2 KB)
@@ -21,6 +25,8 @@ _Updated: 2026-12-30T16:49:23+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/render_stills.py` (5.1 KB)
 - `scripts/render_turntable.py` (4.6 KB)
 - `scripts/sm_materials.py` (37.0 KB)
+- `styles.css` (39.2 KB)
+- `tests/model_test_results.json` (19.2 KB)
 
 ## 2. 3D Assets, Renders & Videos
 - `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
@@ -58,6 +64,7 @@ _Updated: 2026-12-30T16:49:23+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `SM_Top_Cover` (Tool-less 1U Chassis Top Cover) → `CSE-LB16TS-R860AWP-A (Top Cover)` [437.0, 560.0, 3.0] [built]
 
 ## 4. Automated Tests (Colab)
+- `test:colab_model_media_qa`: **PASS** — Khronos glTF-Validator 0 err/0 warn, 18/18 spec +/-2mm (max 1.7mm), 28.5k tris, 0.528MB Draco GLB, 2x H264 yuv420p MP4, 4x 1080p PNG
 - `test:m2_geometry_qa`: **PASS** — 18/18 unique nodes built in Colab L4 OPTIX, 28,516 tris, max dev 1.7mm <= 2.0mm, 0 overlaps at Frame 60, blend 0.616 MB
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
@@ -66,3 +73,5 @@ _Updated: 2026-12-30T16:49:23+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `76742ad` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner
 - `232dcb0` (2026-12-30): M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json
 - `4985e1c` (2026-12-30): M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json
+- `e31884a` (2026-12-30): M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s
+- `1467542` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
