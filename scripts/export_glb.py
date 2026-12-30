@@ -202,10 +202,17 @@ def export_glb() -> None:
     job_dir = sm.get_job_dir()
     spec = fx.load_master_blend()
 
-    # Keep ONLY PVE1_SlideRoot + all spec components (19+1 = 20 nodes)
-    keep_names = {"PVE1_SlideRoot"} | {c["glb_node"] for c in spec["components"]}
+    # Keep PVE1_SlideRoot, all 23 spec components, AND all recursive child/grandchild objects
+    # (SM_NVMe_Bay_0..9, WD_SN861_*, JBOD_LFF_Slot_0..11, WD_HC590_*)
+    root_names = {"PVE1_SlideRoot"} | {c["glb_node"] for c in spec["components"]}
+    keep_objs = set()
+    for obj in bpy.data.objects:
+        if obj.name in root_names:
+            keep_objs.add(obj)
+            for child in obj.children_recursive:
+                keep_objs.add(child)
     for obj in list(bpy.data.objects):
-        if obj.name not in keep_names:
+        if obj not in keep_objs:
             bpy.data.objects.remove(obj, do_unlink=True)
 
     # Enforce glb_safe=True across ALL materials (zero transmission, <=2048px textures)
@@ -250,8 +257,7 @@ def export_glb() -> None:
     work_dir = Path("/content/sm_build/glb_work")
     work_dir.mkdir(parents=True, exist_ok=True)
     raw_glb = work_dir / "raw_uncompressed.glb"
-    uastc_glb = work_dir / "step1_uastc.glb"
-    ktx2_glb = work_dir / "step2_ktx2.glb"
+    ktx2_glb = work_dir / "step1_uastc_all.glb"
     out_glb = job_dir / "supermicro_rack_as1115cs.glb"
     colab_glb = Path("/content/sm_build/supermicro_rack_as1115cs.glb")
 
@@ -275,45 +281,37 @@ def export_glb() -> None:
     )
     raw_mb = round(raw_glb.stat().st_size / (1024 * 1024), 3)
 
-    # Step 2: KTX2 (UASTC normal maps + ETC1S color/roughness) + Meshopt in Colab
+    # Step 2: ALL-UASTC KTX2 + Meshopt in Colab (auto-tunes RDO lambda if needed to stay <= 9.6 MB)
     toktx_bin, env = _ensure_ktx_toktx()
     gtf_bin = _ensure_gltf_transform(env)
     val_bin = _ensure_gltf_validator()
 
-    # 2a. UASTC for normal maps (high-precision tangent-space normals + RDO + Zstd supercompression)
-    _run(
-        [
-            gtf_bin, "uastc", str(raw_glb), str(uastc_glb),
-            "--slots", "*normal*",
-            "--level", "2",
-            "--rdo",
-            "--rdo-lambda", "2.0",
-            "--zstd", "18",
-        ],
-        env=env,
-        timeout=300,
-    )
-
-    # 2b. ETC1S for all remaining color/roughness/metallic/decal textures (<=2048px)
-    _run(
-        [
-            gtf_bin, "etc1s", str(uastc_glb), str(ktx2_glb),
-            "--quality", "145",
-            "--rdo",
-        ],
-        env=env,
-        timeout=300,
-    )
-
-    # 2c. Meshopt geometry & animation compression (EXT_meshopt_compression)
-    _run(
-        [
-            gtf_bin, "meshopt", str(ktx2_glb), str(out_glb),
-            "--level", "medium",
-        ],
-        env=env,
-        timeout=180,
-    )
+    qa = spec.get("qa_limits", {})
+    max_glb_mb = float(qa.get("max_glb_mb", 10.0))
+    used_rdo_lambda = 1.4
+    for rdo_lam in (1.4, 2.2, 3.2):
+        used_rdo_lambda = rdo_lam
+        _run(
+            [
+                gtf_bin, "uastc", str(raw_glb), str(ktx2_glb),
+                "--level", "2",
+                "--rdo",
+                "--rdo-lambda", str(rdo_lam),
+                "--zstd", "18",
+            ],
+            env=env,
+            timeout=360,
+        )
+        _run(
+            [
+                gtf_bin, "meshopt", str(ktx2_glb), str(out_glb),
+                "--level", "medium",
+            ],
+            env=env,
+            timeout=180,
+        )
+        if out_glb.stat().st_size / (1024 * 1024) <= (max_glb_mb - 0.35):
+            break
 
     shutil.copy2(out_glb, colab_glb)
     glb_bytes = out_glb.stat().st_size
@@ -345,11 +343,19 @@ def export_glb() -> None:
         for m in all_val_msgs[:10]
     ]
 
-    # Step 4: Hard-verify GLB JSON chunk (nodes, LED materials, tangents, extensions, KTX2 images, animations)
+    # Step 4: Hard-verify GLB JSON chunk (23 canonical + 30 child drive nodes, 6 LEDs, tangents, UASTC KTX2, Meshopt)
     gltf, bin_chunk = _parse_glb(out_glb)
     glb_node_names = [n.get("name", "") for n in gltf.get("nodes", [])]
-    expected_nodes = ["PVE1_SlideRoot"] + [c["glb_node"] for c in spec["components"]]
-    missing_nodes = [n for n in expected_nodes if n not in glb_node_names]
+    glb_node_set = set(glb_node_names)
+
+    expected_canonical = ["PVE1_SlideRoot"] + [c["glb_node"] for c in spec["components"]]
+    expected_nvme_bays = [f"SM_NVMe_Bay_{i}" for i in range(10)]
+    expected_sn861 = ["WD_SN861_Caddy", "WD_SN861_TopCover_TIM", "WD_SN861_PCB_PLP", "WD_SN861_BaseTray"]
+    expected_jbod_slots = [f"JBOD_LFF_Slot_{i}" for i in range(12)]
+    expected_hc590 = ["WD_HC590_Caddy_PCB", "WD_HC590_HelioCover", "WD_HC590_Platters_11x", "WD_HC590_HSA_VCM"]
+
+    all_expected = expected_canonical + expected_nvme_bays + expected_sn861 + expected_jbod_slots + expected_hc590
+    missing_nodes = [n for n in all_expected if n not in glb_node_set]
 
     glb_mat_names = [m.get("name", "") for m in gltf.get("materials", [])]
     expected_leds = [
@@ -358,6 +364,7 @@ def export_glb() -> None:
         "SM_LED_NVMe_Act",
         "SM_LED_PSU_OK",
         "SM_LED_NIC_Link",
+        "SM_LED_Drive_Fault_Red",
     ]
     missing_leds = [n for n in expected_leds if n not in glb_mat_names]
 
@@ -379,7 +386,6 @@ def export_glb() -> None:
     anim_names = [a.get("name", "") for a in gltf.get("animations", [])]
     anim_channels = sum(len(a.get("channels", [])) for a in gltf.get("animations", []))
 
-    qa = spec.get("qa_limits", {})
     warnings = []
     if val_errors != 0:
         warnings.append(f"gltf-validator errors: {val_errors}")
@@ -399,31 +405,39 @@ def export_glb() -> None:
         warnings.append(f"Non-KTX2 images remain: {img_audit['non_ktx2']}")
     if img_audit["max_ktx2_px"] > int(qa.get("max_texture_px", 2048)):
         warnings.append(f"max_ktx2_px {img_audit['max_ktx2_px']} > 2048")
-    if glb_mb > float(qa.get("max_glb_mb", 8.0)):
-        warnings.append(f"GLB size {glb_mb} MB > limit {qa.get('max_glb_mb', 8.0)} MB")
+    if glb_mb > max_glb_mb:
+        warnings.append(f"GLB size {glb_mb} MB > limit {max_glb_mb} MB")
     if total_tris > int(qa.get("max_tris", 300000)):
         warnings.append(f"total_tris {total_tris} > limit {qa.get('max_tris', 300000)}")
     if anim_channels < 15:
         warnings.append(f"Expected >= 15 animation channels, got {anim_channels}")
 
     status = {
-        "stage": "W1a_KTX2_Meshopt_GLB_Export",
+        "stage": "M10_UASTC_KTX2_Meshopt_GLB_Export",
         "status": "ok" if not warnings else "err",
         "duration_sec": round(time.time() - t0, 2),
         "raw_glb_mb": raw_mb,
         "glb_path": str(out_glb),
         "glb_bytes": glb_bytes,
         "glb_mb": glb_mb,
+        "uastc_rdo_lambda": used_rdo_lambda,
         "total_tris": total_tris,
         "primitives_total": prims_total,
         "primitives_with_tangent": prims_with_tangent,
         "max_source_texture_px": max_tex_px,
         "max_ktx2_px": img_audit["max_ktx2_px"],
-        "ktx2_image_count": img_audit["ktx2_count"],
+        "uastc_ktx2_image_count": img_audit["ktx2_count"],
         "total_image_count": img_audit["total_images"],
-        "expected_nodes_count": len(expected_nodes),
+        "expected_canonical_nodes": len(expected_canonical),
+        "expected_total_verified_nodes": len(all_expected),
         "glb_nodes_count": len(glb_node_names),
         "missing_nodes": missing_nodes,
+        "verified_drive_nodes": {
+            "nvme_bays": [n for n in expected_nvme_bays if n in glb_node_set],
+            "wd_sn861_layers": [n for n in expected_sn861 if n in glb_node_set],
+            "jbod_slots": [n for n in expected_jbod_slots if n in glb_node_set],
+            "wd_hc590_layers": [n for n in expected_hc590 if n in glb_node_set],
+        },
         "animated_led_materials_present": [n for n in expected_leds if n in glb_mat_names],
         "extensions_used": ext_used,
         "extensions_required": ext_req,

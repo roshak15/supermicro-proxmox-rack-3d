@@ -352,8 +352,62 @@ def build_materials(glb_safe: bool = True) -> dict:
     )
     m["ups_lcd"] = _make_pbr(
         "Mat_UPS_LCD", (0.12, 0.45, 0.72, 1.0), metallic=0.0, roughness=0.18,
-        emission_strength=1.5, image_path=tex.get("ups_lcd", ""),
+        emission_strength=1.6, image_path=tex.get("ups_lcd", ""),
     )
+    m["pdu_meter_a"] = _make_pbr(
+        "Mat_PDU_Meter_A", (0.85, 0.14, 0.12, 1.0), metallic=0.0, roughness=0.22,
+        emission_strength=1.8, image_path=tex.get("pdu_meter_a", ""),
+    )
+    m["pdu_meter_b"] = _make_pbr(
+        "Mat_PDU_Meter_B", (0.12, 0.56, 0.92, 1.0), metallic=0.0, roughness=0.22,
+        emission_strength=1.8, image_path=tex.get("pdu_meter_b", ""),
+    )
+    m["pdu_red_accent"] = _make_pbr("Mat_PDU_Red_Accent", (0.68, 0.055, 0.065, 1.0), metallic=0.05, roughness=0.34, coat_weight=0.12)
+    m["pdu_blue_accent"] = _make_pbr("Mat_PDU_Blue_Accent", (0.035, 0.30, 0.78, 1.0), metallic=0.05, roughness=0.34, coat_weight=0.12)
+    m["psu_920p_label"] = _make_pbr(
+        "Mat_PSU_920P_Label", (0.64, 0.67, 0.71, 1.0), metallic=0.28, roughness=0.36,
+        image_path=tex.get("psu_920p_label", ""),
+    )
+
+    # Western Digital Ultrastar DC SN861 (16TB NVMe) & DC HC590 (26TB HelioSeal) + JBOD LFF materials
+    m["wd_sn861_label"] = _make_pbr(
+        "Mat_WD_SN861_Label", (0.84, 0.87, 0.90, 1.0), metallic=0.08, roughness=0.36,
+        image_path=tex.get("wd_sn861_label", ""),
+    )
+    m["wd_sn861_pcb"] = _make_pbr(
+        "Mat_WD_SN861_PCB", (0.024, 0.16, 0.10, 1.0), metallic=0.12, roughness=0.36,
+        coat_weight=0.24,
+        image_path=tex.get("wd_sn861_pcb", ""),
+        normal_path=tex.get("wd_sn861_pcb_normal", ""),
+        normal_strength=0.60,
+    )
+    m["wd_hc590_label"] = _make_pbr(
+        "Mat_WD_HC590_Label", (0.76, 0.79, 0.83, 1.0), metallic=0.32, roughness=0.30,
+        coat_weight=0.12,
+        image_path=tex.get("wd_hc590_label", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.16,
+    )
+    m["wd_hc590_pcb"] = _make_pbr(
+        "Mat_WD_HC590_PCB", (0.022, 0.17, 0.14, 1.0), metallic=0.12, roughness=0.36,
+        coat_weight=0.24,
+        image_path=tex.get("wd_hc590_pcb", ""),
+        normal_path=tex.get("wd_hc590_pcb_normal", ""),
+        normal_strength=0.60,
+    )
+    m["jbod_lff_front"] = _make_pbr(
+        "Mat_JBOD_LFF_Front", (0.14, 0.16, 0.19, 1.0), metallic=0.22, roughness=0.42,
+        image_path=tex.get("jbod_lff_front", ""),
+        normal_path=tex.get("jbod_lff_front_normal", ""),
+        normal_strength=0.68,
+    )
+    m["mirror_platter"] = _make_pbr(
+        "Mat_Mirror_Platter", (0.94, 0.96, 0.99, 1.0), metallic=1.0, roughness=0.04, coat_weight=0.28,
+    )
+    m["tim_pad_pink"] = _make_pbr("Mat_TIM_Pad_Pink", (0.88, 0.40, 0.56, 1.0), metallic=0.0, roughness=0.68)
+    m["tim_pad_blue"] = _make_pbr("Mat_TIM_Pad_Blue", (0.20, 0.56, 0.86, 1.0), metallic=0.0, roughness=0.68)
+    m["plp_cap_yellow"] = _make_pbr("Mat_PLP_Cap_Yellow", (0.94, 0.72, 0.06, 1.0), metallic=0.06, roughness=0.34, coat_weight=0.15)
+    m["ramp_orange"] = _make_pbr("Mat_HSA_Ramp_Orange", (0.96, 0.34, 0.02, 1.0), metallic=0.0, roughness=0.32)
 
     # Ports & structured rack cables
     m["vga_blue"] = _make_pbr("Mat_VGA_Blue", (0.04, 0.22, 0.68, 1.0), metallic=0.04, roughness=0.36)
@@ -361,11 +415,12 @@ def build_materials(glb_safe: bool = True) -> dict:
     m["cable_mcio"] = _make_pbr("Mat_Cable_MCIO", (0.045, 0.08, 0.13, 1.0), metallic=0.04, roughness=0.46)
     m["cable_dac"] = _make_pbr("Mat_Cable_DAC_Cyan", (0.02, 0.56, 0.86, 1.0), metallic=0.06, roughness=0.36, coat_weight=0.15)
     m["cable_dac_amber"] = _make_pbr("Mat_Cable_DAC_Amber", (0.90, 0.38, 0.02, 1.0), metallic=0.06, roughness=0.36, coat_weight=0.15)
+    m["cable_sas_violet"] = _make_pbr("Mat_Cable_SAS4_Violet", (0.36, 0.12, 0.72, 1.0), metallic=0.08, roughness=0.40, coat_weight=0.12)
     m["cable_ipmi_yellow"] = _make_pbr("Mat_Cable_IPMI_Yellow", (0.92, 0.72, 0.04, 1.0), metallic=0.02, roughness=0.42)
     m["cable_power"] = _make_pbr("Mat_Cable_Power_Black", (0.022, 0.024, 0.028, 1.0), metallic=0.02, roughness=0.58)
     m["cable_power_blue"] = _make_pbr("Mat_Cable_Power_Blue", (0.03, 0.20, 0.56, 1.0), metallic=0.02, roughness=0.52)
 
-    # 5 Dedicated Emissive Status LED Materials (exact names for Three.js runtime animation!)
+    # 6 Dedicated Emissive Status LED Materials (exact names for Three.js runtime animation!)
     m["led_power_green"] = _make_pbr(
         "SM_LED_Power_Green", (0.08, 0.94, 0.28, 1.0), roughness=0.18,
         emission_color=(0.10, 1.0, 0.32, 1.0), emission_strength=4.8,
@@ -385,6 +440,10 @@ def build_materials(glb_safe: bool = True) -> dict:
     m["led_nic_link"] = _make_pbr(
         "SM_LED_NIC_Link", (0.04, 0.86, 0.96, 1.0), roughness=0.18,
         emission_color=(0.06, 0.92, 1.0, 1.0), emission_strength=4.6,
+    )
+    m["led_drive_fault_red"] = _make_pbr(
+        "SM_LED_Drive_Fault_Red", (0.28, 0.02, 0.02, 1.0), roughness=0.22,
+        emission_color=(1.0, 0.06, 0.04, 1.0), emission_strength=0.45,
     )
     m["led_amber"] = _make_pbr(
         "Mat_LED_Amber", (1.0, 0.52, 0.04, 1.0), roughness=0.20,
@@ -808,6 +867,17 @@ def setup_studio_world_and_lights(focus_center: Vector, radius: float) -> None:
         scene.collection.objects.link(lobj)
 
 
+def _collect_mesh_descendants(obj) -> list:
+    """Return obj (if MESH) plus all recursive child MESH descendants."""
+    out = []
+    if obj.type == "MESH":
+        out.append(obj)
+    for child in obj.children_recursive:
+        if child.type == "MESH":
+            out.append(child)
+    return out
+
+
 def render_batch_preview(
     focus_objs: list,
     out_jpg: Path,
@@ -818,15 +888,14 @@ def render_batch_preview(
     lens_mm: float = 42.0,
     dist_mult: float = 2.45,
 ) -> dict:
-    """Render a single <=512px Cycles JPEG framing focus_objs tightly."""
+    """Render a single <=512px Cycles JPEG framing focus_objs (and all child meshes) tightly."""
     bpy.context.view_layer.update()
     pts = []
-    for obj in focus_objs:
-        if obj.type != "MESH":
-            continue
-        mw = obj.matrix_world
-        for corner in obj.bound_box:
-            pts.append(mw @ Vector(corner))
+    for root in focus_objs:
+        for obj in _collect_mesh_descendants(root):
+            mw = obj.matrix_world
+            for corner in obj.bound_box:
+                pts.append(mw @ Vector(corner))
 
     if not pts:
         center = Vector((0.0, 0.0, 0.0))
@@ -865,7 +934,7 @@ def render_batch_preview(
 
 
 def compute_batch_qa(built_objs: list, spec: dict, batch_name: str, t0: float, extra: dict = None) -> dict:
-    """Compute tris, per-component bbox vs spec.json (in mm), and max deviation."""
+    """Compute tris and per-component union bbox (including recursive child meshes) vs spec.json (in mm)."""
     bpy.context.view_layer.update()
     spec_by_node = {c["glb_node"]: c for c in spec.get("components", [])}
     tol = float(spec.get("qa_limits", {}).get("tolerance_mm", 2.0))
@@ -876,16 +945,23 @@ def compute_batch_qa(built_objs: list, spec: dict, batch_name: str, t0: float, e
     warnings = []
 
     for obj in built_objs:
-        if obj.type != "MESH":
+        desc_meshes = _collect_mesh_descendants(obj)
+        if not desc_meshes:
             continue
-        mesh = obj.data
-        mesh.calc_loop_triangles()
-        tris = len(mesh.loop_triangles)
+        tris = 0
+        for dm in desc_meshes:
+            dm.data.calc_loop_triangles()
+            tris += len(dm.data.loop_triangles)
         total_tris += tris
 
-        # Compute local bbox relative to parent frame (in mm)
-        ml = obj.matrix_local
-        corners_local = [ml @ Vector(c) for c in obj.bound_box]
+        # Compute union bbox in obj.parent's local frame (or world frame if unparented)
+        parent_inv = obj.parent.matrix_world.inverted() if obj.parent is not None else Matrix.Identity(4)
+        corners_local = []
+        for dm in desc_meshes:
+            rel_m = parent_inv @ dm.matrix_world
+            for c in dm.bound_box:
+                corners_local.append(rel_m @ Vector(c))
+
         mn = Vector((min(p.x for p in corners_local), min(p.y for p in corners_local), min(p.z for p in corners_local))) * 1000.0
         mx = Vector((max(p.x for p in corners_local), max(p.y for p in corners_local), max(p.z for p in corners_local))) * 1000.0
         actual_dim = [round(mx.x - mn.x, 2), round(mx.y - mn.y, 2), round(mx.z - mn.z, 2)]
@@ -893,6 +969,7 @@ def compute_batch_qa(built_objs: list, spec: dict, batch_name: str, t0: float, e
 
         entry = {
             "tris": tris,
+            "child_mesh_count": len(desc_meshes),
             "actual_dim_mm": actual_dim,
             "actual_pos_mm": actual_pos,
         }

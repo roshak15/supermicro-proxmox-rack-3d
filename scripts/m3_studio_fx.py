@@ -102,7 +102,7 @@ def configure_cycles_optix(width: int, height: int, samples: int, fmt: str = "PN
         if hasattr(scene.cycles, "denoising_use_gpu"):
             scene.cycles.denoising_use_gpu = True
         if hasattr(scene.cycles, "denoising_prefilter"):
-            scene.cycles.denoising_prefilter = "FAST"
+            scene.cycles.denoising_prefilter = "ACCURATE"
     except Exception:
         pass
     return backend

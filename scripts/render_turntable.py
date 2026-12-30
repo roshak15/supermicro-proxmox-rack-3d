@@ -99,7 +99,7 @@ def run_turntable_chunk(
             "-i", str(FRAMES_DIR / "frame_%04d.jpg"),
             "-c:v", "libx264",
             "-pix_fmt", "yuv420p",
-            "-crf", "21",
+            "-crf", "18",
             "-preset", "medium",
             "-movflags", "+faststart",
             str(mp4_out),

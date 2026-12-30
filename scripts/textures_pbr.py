@@ -623,7 +623,7 @@ def _gen_decals(tex_dir: Path, Image, ImageDraw, ImageFont) -> dict[str, str]:
     dc.text((26, 48), "NVMe", fill=(18, 18, 20), font=_get_font(ImageFont, 24))
     dc.rectangle([18, 124, 102, 234], fill=(18, 24, 32), outline=(68, 78, 92), width=2)
     dc.text((24, 142), "U.3", fill=(130, 210, 250), font=_get_font(ImageFont, 24))
-    dc.text((22, 182), "3.84TB", fill=(210, 220, 232), font=_get_font(ImageFont, 18))
+    dc.text((24, 182), "16TB", fill=(224, 236, 248), font=_get_font(ImageFont, 22))
     # Metallic silver handle hinge bar across center
     dc.rectangle([118, 92, 704, 164], fill=(42, 48, 56), outline=(88, 98, 112), width=3)
     dc.text((152, 114), "SUPERMICRO  PCIe 5.0 NVMe  HOT-SWAP", fill=(175, 186, 200), font=_get_font(ImageFont, 22))
@@ -734,18 +734,22 @@ def _gen_decals(tex_dir: Path, Image, ImageDraw, ImageFont) -> dict[str, str]:
     img_t.save(p_tor, optimize=True)
     paths["tor_fascia"] = str(p_tor)
 
-    # 5g. 2U Online UPS Backlit LCD (512x256)
-    img_u = Image.new("RGB", (512, 256), (8, 28, 52))
+    # 5g. 2U Online UPS Backlit LCD (1024x512 ultra-crisp UASTC readout)
+    img_u = Image.new("RGB", (1024, 512), (6, 24, 46))
     du = ImageDraw.Draw(img_u)
-    du.rectangle([6, 6, 506, 250], outline=(48, 188, 248), width=5)
-    du.rectangle([16, 16, 496, 64], fill=(14, 54, 96))
-    du.text((26, 24), "ONLINE UPS 3000VA  [OK]", fill=(98, 236, 255), font=_get_font(ImageFont, 28))
-    du.text((26, 80), "OUT: 230.2V   50.0Hz", fill=(214, 246, 255), font=_get_font(ImageFont, 28))
-    du.text((26, 128), "LOAD: 38% (1.14 kW)", fill=(116, 248, 168), font=_get_font(ImageFont, 26))
-    # Load bar graph
-    du.rectangle([26, 166, 486, 190], outline=(76, 162, 212), width=2)
-    du.rectangle([30, 170, 206, 186], fill=(92, 238, 152))
-    du.text((26, 202), "BATT: 100%   RUNTIME: 28 min", fill=(142, 224, 255), font=_get_font(ImageFont, 24))
+    du.rectangle([10, 10, 1014, 502], outline=(52, 196, 255), width=8)
+    du.rectangle([26, 26, 998, 114], fill=(12, 52, 98), outline=(42, 152, 222), width=3)
+    du.text((48, 44), "ONLINE  •  230V IN/OUT  •  BATT 100%  •  3000VA", fill=(116, 242, 255), font=_get_font(ImageFont, 34))
+    du.text((48, 142), "UPS-3000VA-2U  DOUBLE-CONVERSION   [FEED A]", fill=(236, 248, 255), font=_get_font(ImageFont, 32))
+    du.text((48, 196), "OUTPUT: 230.2V  50.0Hz   |   LOAD: 38% (1.14 kW)", fill=(104, 248, 168), font=_get_font(ImageFont, 34))
+    # High-contrast segmented load bar graph
+    du.rectangle([48, 258, 976, 316], outline=(82, 174, 228), width=4)
+    for seg in range(20):
+        sx0 = 58 + seg * 45
+        col = (88, 242, 148) if seg < 8 else (22, 42, 66)
+        du.rectangle([sx0, 268, sx0 + 36, 306], fill=col)
+    du.text((48, 346), "BATTERY: 100%  (72V DC)   |   RUNTIME: 28 min", fill=(150, 228, 255), font=_get_font(ImageFont, 32))
+    du.text((48, 412), "SNMP / USB NUT: PROXMOX CLUSTER PROTECTED  [OK]", fill=(250, 162, 56), font=_get_font(ImageFont, 28))
     p_ups = tex_dir / "ups_lcd.png"
     img_u.save(p_ups, optimize=True)
     paths["ups_lcd"] = str(p_ups)
@@ -802,6 +806,205 @@ def _gen_decals(tex_dir: Path, Image, ImageDraw, ImageFont) -> dict[str, str]:
     Image.fromarray(n_rail, mode="RGB").save(p_rail_n, optimize=True)
     paths["rack_eia_rail"] = str(p_rail)
     paths["rack_eia_rail_normal"] = str(p_rail_n)
+
+    # 5j. WD Ultrastar DC SN861 16TB Enterprise Label (1024x512 rotated for 69.85 x 100.45mm tray)
+    img_sn = Image.new("RGB", (1024, 512), (242, 246, 250))
+    dsn = ImageDraw.Draw(img_sn)
+    dsn.rectangle([16, 16, 1008, 496], outline=(24, 34, 48), width=5)
+    dsn.rectangle([16, 16, 1008, 134], fill=(12, 34, 72))
+    dsn.rectangle([16, 126, 1008, 140], fill=(0, 146, 224))
+    dsn.text((44, 34), "Western Digital", fill=(255, 255, 255), font=_get_font(ImageFont, 42))
+    dsn.text((44, 84), "Ultrastar  DC SN861", fill=(116, 212, 255), font=_get_font(ImageFont, 32))
+    dsn.rectangle([756, 30, 984, 114], fill=(0, 118, 206), outline=(146, 222, 255), width=3)
+    dsn.text((792, 48), "16 TB", fill=(255, 255, 255), font=_get_font(ImageFont, 46))
+    dsn.text((44, 160), "U.3 PCIe Gen5 x4 NVMe 2.0 Enterprise SSD  |  2.5\" 15mm", fill=(18, 26, 38), font=_get_font(ImageFont, 28))
+    dsn.text((44, 204), "MODEL: WUS5EA1A1ESP7E3   |   P/N: 0TS2412   |   TCG Opal 2.01", fill=(36, 46, 60), font=_get_font(ImageFont, 23, mono=True))
+    dsn.text((44, 242), "POWER-LOSS PROTECTED (PLP)   |   DWPD 1.0   |   +12V === 2.1A MAX", fill=(16, 94, 56), font=_get_font(ImageFont, 22))
+    dsn.text((44, 278), "SFF-8201 / SFF-8639   |   BiCS 3D TLC NAND   |   PROXMOX CEPH OSD", fill=(54, 64, 78), font=_get_font(ImageFont, 20))
+    _draw_barcode(dsn, 44, 318, 540, 396, seed=108)
+    _draw_barcode(dsn, 580, 318, 846, 396, seed=109)
+    # 2D DataMatrix
+    rng_sn = np.random.default_rng(110)
+    for r in range(10):
+        for c in range(10):
+            if r == 0 or c == 0 or rng_sn.random() > 0.45:
+                dsn.rectangle([886 + c * 9, 316 + r * 9, 894 + c * 9, 324 + r * 9], fill=(18, 22, 28))
+    dsn.rectangle([44, 420, 980, 474], fill=(22, 30, 42))
+    dsn.text((68, 434), "S/N: WDSN86125120001A   |   WWN: 5000CCA29B4F10A0   |   CE  UL  FCC  RoHS", fill=(216, 228, 242), font=_get_font(ImageFont, 20, mono=True))
+    img_sn = img_sn.transpose(Image.ROTATE_90)
+    p_sn_lbl = tex_dir / "wd_sn861_label.png"
+    img_sn.save(p_sn_lbl, optimize=True)
+    paths["wd_sn861_label"] = str(p_sn_lbl)
+
+    # 5k. WD Ultrastar DC SN861 Internal NVMe PCB + Normal (1024x1024)
+    PW, PH = 1024, 1024
+    img_sp = Image.new("RGB", (PW, PH), (10, 52, 36))
+    h_sp = Image.new("L", (PW, PH), 96)
+    dsp = ImageDraw.Draw(img_sp)
+    dhsp = ImageDraw.Draw(h_sp)
+    # High-speed PCIe Gen5 copper differential traces
+    for i in range(28):
+        xt = 120 + i * 28
+        dsp.line([(xt, 60), (xt, 960)], fill=(18, 88, 56), width=3)
+        dhsp.line([(xt, 60), (xt, 960)], fill=142, width=3)
+    for j in range(22):
+        yt = 140 + j * 34
+        dsp.line([(80, yt), (940, yt)], fill=(16, 82, 52), width=2)
+        dhsp.line([(80, yt), (940, yt)], fill=136, width=2)
+    # Gold SFF-8639 U.3 connector fingers along top edge (rear +Y)
+    for gx in range(260, 760, 14):
+        dsp.rectangle([gx, 14, gx + 8, 76], fill=(224, 182, 72))
+        dhsp.rectangle([gx, 14, gx + 8, 76], fill=190)
+    # Silkscreen zones: Controller, 8x BiCS NAND, DRAM, PLP Cap Bank
+    silk = (232, 240, 238)
+    dsp.rectangle([340, 260, 684, 540], outline=silk, width=4)
+    dsp.text((370, 224), "WD PCIe Gen5 NVMe SoC", fill=silk, font=_get_font(ImageFont, 24))
+    dsp.rectangle([90, 580, 934, 820], outline=silk, width=3)
+    dsp.text((290, 548), "8x BiCS 3D TLC NAND FLASH (16 TB)", fill=silk, font=_get_font(ImageFont, 24))
+    dsp.rectangle([86, 842, 938, 974], outline=(248, 212, 68), width=4)
+    dsp.text((246, 892), "POWER-LOSS PROTECTION (PLP) CAP BANK", fill=(252, 220, 86), font=_get_font(ImageFont, 26))
+    dsp.text((92, 118), "WD ULTRASTAR DC SN861  •  PCB REV 3.1  •  U.3 PCIe 5.0 x4", fill=silk, font=_get_font(ImageFont, 22, mono=True))
+    p_sp = tex_dir / "wd_sn861_pcb.png"
+    p_sp_n = tex_dir / "wd_sn861_pcb_normal.png"
+    img_sp.save(p_sp, optimize=True)
+    Image.fromarray(_height_to_normal_rgb(np.asarray(h_sp, dtype=np.float32) / 255.0, strength=2.2), mode="RGB").save(p_sp_n, optimize=True)
+    paths["wd_sn861_pcb"] = str(p_sp)
+    paths["wd_sn861_pcb_normal"] = str(p_sp_n)
+
+    # 5l. WD Ultrastar DC HC590 26TB HelioSeal Top Lid Label (1024x1024)
+    HW, HH = 1024, 1024
+    # Brushed laser-welded silver HelioSeal lid backdrop
+    st = _tileable_fbm(HH, HW, seed=610, octaves=[(16, 128, 0.5), (48, 256, 0.5)])
+    lid_v = np.clip(188.0 + (st - 0.5) * 26.0, 165, 220)
+    lid_arr = np.stack([lid_v * 0.98, lid_v * 0.99, lid_v * 1.01], axis=-1).astype(np.uint8)
+    img_hc = Image.fromarray(lid_arr, mode="RGB")
+    dhc2 = ImageDraw.Draw(img_hc)
+    # Laser-welded hermetic HelioSeal perimeter bead + corner mounting screw bosses
+    dhc2.rectangle([18, 18, HW - 18, HH - 18], outline=(82, 90, 100), width=10)
+    dhc2.rectangle([34, 34, HW - 34, HH - 34], outline=(146, 154, 164), width=3)
+    # Crisp Western Digital Enterprise white/blue sticker in upper/mid lid
+    dhc2.rectangle([76, 104, 948, 916], fill=(246, 248, 252), outline=(34, 42, 54), width=5)
+    dhc2.rectangle([76, 104, 948, 232], fill=(10, 34, 74))
+    dhc2.rectangle([76, 222, 948, 238], fill=(0, 146, 224))
+    dhc2.text((112, 124), "Western Digital", fill=(255, 255, 255), font=_get_font(ImageFont, 48))
+    dhc2.text((112, 182), "Ultrastar  DC HC590   •   HelioSeal", fill=(116, 214, 255), font=_get_font(ImageFont, 28))
+    dhc2.rectangle([684, 120, 918, 208], fill=(0, 118, 206), outline=(156, 226, 255), width=3)
+    dhc2.text((714, 138), "26 TB", fill=(255, 255, 255), font=_get_font(ImageFont, 50))
+    dhc2.text((112, 266), "3.5\" Enterprise Hard Drive  •  11-Platter HelioSeal ePMR", fill=(18, 26, 38), font=_get_font(ImageFont, 29))
+    dhc2.text((112, 318), "INTERFACE: SAS 12Gb/s (SFF-8482)   |   7200 RPM   |   512MB", fill=(28, 38, 52), font=_get_font(ImageFont, 25))
+    dhc2.text((112, 366), "MODEL: WUH722626AL5204   |   P/N: 0F62815   |   512e / 4Kn", fill=(36, 46, 62), font=_get_font(ImageFont, 24, mono=True))
+    dhc2.text((112, 412), "RATING: +5V 0.52A  +12V 0.62A   |   MTBF: 2.5M HRS", fill=(54, 64, 78), font=_get_font(ImageFont, 22))
+    _draw_barcode(dhc2, 112, 466, 620, 562, seed=201)
+    _draw_barcode(dhc2, 112, 594, 620, 684, seed=202)
+    rng_hc = np.random.default_rng(203)
+    for r in range(12):
+        for c in range(12):
+            if r == 0 or c == 0 or rng_hc.random() > 0.45:
+                dhc2.rectangle([710 + c * 14, 476 + r * 14, 722 + c * 14, 488 + r * 14], fill=(18, 22, 28))
+    dhc2.rectangle([112, 722, 912, 786], fill=(238, 198, 42), outline=(48, 42, 18), width=3)
+    dhc2.text((138, 740), "HERMETICALLY SEALED HELIUM ENCLOSURE - DO NOT PUNCTURE", fill=(20, 20, 20), font=_get_font(ImageFont, 23))
+    dhc2.rectangle([112, 814, 912, 882], fill=(22, 30, 42))
+    dhc2.text((136, 834), "S/N: WDHC59026TB0001  |  PROXMOX CEPH/ZFS JBOD  |  CE UL RoHS", fill=(214, 228, 242), font=_get_font(ImageFont, 21, mono=True))
+    p_hc_lbl = tex_dir / "wd_hc590_label.png"
+    img_hc.save(p_hc_lbl, optimize=True)
+    paths["wd_hc590_label"] = str(p_hc_lbl)
+
+    # 5m. WD Ultrastar DC HC590 Bottom Controller PCB + Normal (1024x1024)
+    img_hp = Image.new("RGB", (1024, 1024), (10, 54, 46))
+    h_hp = Image.new("L", (1024, 1024), 96)
+    dhp = ImageDraw.Draw(img_hp)
+    dhhp = ImageDraw.Draw(h_hp)
+    for k in range(30):
+        yt = 80 + k * 28
+        dhp.line([(90, yt), (934, yt)], fill=(18, 92, 76), width=3)
+        dhhp.line([(90, yt), (934, yt)], fill=140, width=3)
+    for gx in range(280, 740, 16):
+        dhp.rectangle([gx, 16, gx + 10, 84], fill=(224, 182, 72))
+        dhhp.rectangle([gx, 16, gx + 10, 84], fill=190)
+    dhp.rectangle([280, 260, 740, 620], outline=(232, 244, 240), width=4)
+    dhp.text((322, 220), "WD SAS 12Gb/s CONTROLLER SoC", fill=(232, 244, 240), font=_get_font(ImageFont, 24))
+    dhp.rectangle([120, 680, 480, 900], outline=(232, 244, 240), width=3)
+    dhp.text((150, 770), "FDB SPINDLE & VCM DRIVER", fill=(232, 244, 240), font=_get_font(ImageFont, 22))
+    dhp.rectangle([540, 680, 900, 900], outline=(232, 244, 240), width=3)
+    dhp.text((590, 770), "512 MB DDR4 CACHE", fill=(232, 244, 240), font=_get_font(ImageFont, 22))
+    p_hp = tex_dir / "wd_hc590_pcb.png"
+    p_hp_n = tex_dir / "wd_hc590_pcb_normal.png"
+    img_hp.save(p_hp, optimize=True)
+    Image.fromarray(_height_to_normal_rgb(np.asarray(h_hp, dtype=np.float32) / 255.0, strength=2.2), mode="RGB").save(p_hp_n, optimize=True)
+    paths["wd_hc590_pcb"] = str(p_hp)
+    paths["wd_hc590_pcb_normal"] = str(p_hp_n)
+
+    # 5n. Supermicro CSE-826 3.5" LFF JBOD Drive Caddy Front Bezel + Normal (1024x256)
+    img_j = Image.new("RGB", (1024, 256), (24, 28, 34))
+    h_j = Image.new("L", (1024, 256), 120)
+    dj = ImageDraw.Draw(img_j)
+    dhj = ImageDraw.Draw(h_j)
+    dj.rectangle([4, 4, 1019, 251], outline=(62, 70, 82), width=6)
+    dhj.rectangle([4, 4, 1019, 251], outline=175, width=6)
+    for ry in range(28, 232, 28):
+        off = 15 if ((ry // 28) % 2) else 0
+        for rx in range(130 + off, 700, 30):
+            dj.ellipse([rx - 10, ry - 10, rx + 10, ry + 10], fill=(6, 8, 12), outline=(48, 54, 64), width=2)
+            dhj.ellipse([rx - 10, ry - 10, rx + 10, ry + 10], fill=24)
+    dj.rectangle([18, 20, 114, 112], fill=(0, 118, 204), outline=(112, 206, 255), width=3)
+    dj.text((28, 48), "SAS4", fill=(255, 255, 255), font=_get_font(ImageFont, 26))
+    dj.rectangle([18, 126, 114, 236], fill=(16, 22, 30), outline=(66, 76, 92), width=2)
+    dj.text((26, 142), "HC590", fill=(122, 212, 255), font=_get_font(ImageFont, 22))
+    dj.text((26, 184), "26TB", fill=(232, 240, 248), font=_get_font(ImageFont, 24))
+    dj.rectangle([128, 92, 712, 164], fill=(40, 46, 56), outline=(92, 102, 116), width=3)
+    dj.text((158, 114), "SUPERMICRO  3.5\" LFF  HELIOSEAL 26TB", fill=(192, 202, 216), font=_get_font(ImageFont, 23))
+    dhj.rectangle([128, 92, 712, 164], fill=200)
+    dj.rectangle([736, 30, 898, 226], fill=(168, 22, 30), outline=(218, 58, 66), width=4)
+    dhj.rectangle([736, 30, 898, 226], fill=228)
+    for gx in range(756, 886, 18):
+        dj.line([(gx, 50), (gx, 206)], fill=(110, 12, 18), width=5)
+        dhj.line([(gx, 50), (gx, 206)], fill=148, width=5)
+    dj.rectangle([916, 24, 1004, 232], fill=(14, 18, 24), outline=(58, 66, 78), width=3)
+    dj.ellipse([938, 48, 984, 94], fill=(24, 152, 255), outline=(120, 212, 255), width=2)
+    dj.ellipse([938, 162, 984, 208], fill=(210, 32, 36), outline=(255, 110, 110), width=2)
+    p_jf = tex_dir / "jbod_lff_front.png"
+    p_jf_n = tex_dir / "jbod_lff_front_normal.png"
+    img_j.save(p_jf, optimize=True)
+    Image.fromarray(_height_to_normal_rgb(np.asarray(h_j, dtype=np.float32) / 255.0, strength=2.6), mode="RGB").save(p_jf_n, optimize=True)
+    paths["jbod_lff_front"] = str(p_jf)
+    paths["jbod_lff_front_normal"] = str(p_jf_n)
+
+    # 5o. 0U PDU Digital Ammeters (Feed A Red/UPS & Feed B Blue/Utility, 256x512)
+    for key, title, sub, amps, kw, accent, bg in [
+        ("pdu_meter_a", "FEED A", "UPS BACKED", "05.4 A", "1.24 kW", (255, 76, 62), (26, 8, 10)),
+        ("pdu_meter_b", "FEED B", "AUX UTILITY", "05.2 A", "1.19 kW", (64, 188, 255), (8, 18, 32)),
+    ]:
+        im_m = Image.new("RGB", (256, 512), bg)
+        dm = ImageDraw.Draw(im_m)
+        dm.rectangle([8, 8, 248, 504], outline=accent, width=6)
+        dm.rectangle([18, 22, 238, 104], fill=accent)
+        dm.text((48, 42), title, fill=(14, 16, 20), font=_get_font(ImageFont, 40))
+        dm.text((34, 128), sub, fill=(224, 234, 246), font=_get_font(ImageFont, 26))
+        dm.rectangle([20, 188, 236, 312], fill=(6, 8, 12), outline=accent, width=3)
+        dm.text((34, 220), amps, fill=accent, font=_get_font(ImageFont, 50, mono=True))
+        dm.text((42, 342), "230.2 V", fill=(224, 238, 248), font=_get_font(ImageFont, 34, mono=True))
+        dm.text((44, 402), kw, fill=(116, 246, 168), font=_get_font(ImageFont, 34, mono=True))
+        dm.text((42, 460), "TRUE 2N [OK]", fill=(210, 220, 232), font=_get_font(ImageFont, 22))
+        p_m = tex_dir / f"{key}.png"
+        im_m.save(p_m, optimize=True)
+        paths[key] = str(p_m)
+
+    # 5p. JBOD PSU PWS-920P-SQ 920W Platinum Label (1024x512 rotated)
+    img_p9 = Image.new("RGB", (1024, 512), (184, 190, 198))
+    dp9 = ImageDraw.Draw(img_p9)
+    dp9.rectangle([38, 38, 986, 474], fill=(244, 246, 250), outline=(36, 44, 56), width=4)
+    dp9.rectangle([38, 38, 986, 124], fill=(16, 54, 108))
+    dp9.text((66, 62), "SUPERMICRO   SUPER-QUIET JBOD PSU", fill=(255, 255, 255), font=f_lg)
+    dp9.text((66, 142), "MODEL: PWS-920P-SQ   |   920W 80 PLUS PLATINUM", fill=(16, 22, 30), font=f_lg)
+    dp9.text((66, 192), "CSE-826 2U 12-BAY REDUNDANT POWER MODULE", fill=(42, 52, 66), font=f_md)
+    dp9.text((66, 242), "AC INPUT: 100-240Vac 11-4.5A 50-60Hz   |   DC +12V === 75.0A MAX", fill=(26, 34, 44), font=f_sm)
+    _draw_barcode(dp9, 66, 304, 520, 368, seed=92)
+    dp9.rectangle([66, 392, 956, 448], fill=(238, 198, 42), outline=(40, 36, 18), width=2)
+    dp9.text((92, 408), "CAUTION: HIGH ENERGY HAZARD  -  PULL GREEN LATCH TO REMOVE", fill=(20, 20, 20), font=f_md)
+    img_p9 = img_p9.transpose(Image.ROTATE_90)
+    p_p9 = tex_dir / "psu_920p_label.png"
+    img_p9.save(p_p9, optimize=True)
+    paths["psu_920p_label"] = str(p_p9)
 
     return paths
 

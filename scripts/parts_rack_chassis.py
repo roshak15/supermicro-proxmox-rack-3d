@@ -21,6 +21,7 @@ if "__file__" in globals():
         sys.path.insert(0, _here)
 
 import sm_materials as sm
+import parts_jbod_drives as jd
 
 
 def _add_server_1u_peer(mb: sm.MeshBuilder, z_bottom: float, y_front_rail: float) -> None:
@@ -56,8 +57,8 @@ def _add_server_1u_peer(mb: sm.MeshBuilder, z_bottom: float, y_front_rail: float
     mb.add_cylinder([192.0, y_front_rail - 6.0, zc + 2.0], 3.2, 2.0, "aluminum", axis="Y", segments=14)
     mb.add_box([198.5, y_front_rail - 5.6, zc - 10.0], [14.0, 1.8, 12.0], "chassis_dark")
 
-    # Rear detail (Y = y_front_rail + 600): 2x PSUs on +X right, AIOM & I/O on -X/center
-    yr = y_front_rail + 599.0
+    # Rear detail (Y <= y_front_rail + 600): 2x PSUs on +X right, AIOM & I/O on -X/center
+    yr = y_front_rail + 596.4
     for px in (130.0, 186.0):
         mb.add_box([px, yr, zc], [52.0, 4.0, 38.0], "chassis_dark", rear_mat="hex_perf")
         mb.add_box([px - 10.0, yr + 2.2, zc], [22.0, 2.0, 16.0], "plastic_black")
@@ -155,15 +156,13 @@ def build_rack_cabinet_18u(spec: dict, mats: dict):
             # Side return web
             mb.add_box([sx * 243.0, ry + (14.0 if ry < 0 else -14.0), rail_zc], [3.5, 28.0, rail_h], "rack_rail", bevel_mm=0.5)
 
-    # 8. Supermicro Outer Telescopic Rack Rails MCP-290-00063-0N (at U11 pve1, U9 pve2, U7 pve3)
+    # 8. Supermicro Outer Telescopic Rack Rails MCP-290-00063-0N (at U11 pve1, U9 pve2, U7 pve3, U4 JBOD, U1 UPS)
     rail_depth = y_rr - y_fr  # 700 mm
     rail_yc = (y_fr + y_rr) * 0.5
-    for u_slot in (11, 9, 7):
+    for u_slot in (11, 9, 7, 4, 1):
         uz_mid = u1_z + (u_slot - 1) * u_pitch + 21.5
         for sx in (-1.0, 1.0):
-            # Outer C-channel rail bolted between front and rear EIA posts
             mb.add_box([sx * 222.5, rail_yc, uz_mid], [5.0, rail_depth, 36.0], "rack_rail", bevel_mm=0.6)
-            # Mid telescoping bearing track for pve1 (U11)
             if u_slot == 11:
                 mb.add_box([sx * 220.0, rail_yc - 60.0, uz_mid], [3.0, rail_depth - 40.0, 24.0], "aluminum", bevel_mm=0.4)
 
@@ -233,118 +232,220 @@ def build_rack_tor_switch_1u(spec: dict, mats: dict):
 
 
 def build_rack_cluster_nodes(spec: dict, mats: dict):
+    """Build ONLY Proxmox cluster peer servers pve2 (U9) & pve3 (U7)."""
     cs = sm.get_comp_spec(spec, "Rack_Cluster_Nodes")
     rack = spec["rack"]
     y_fr = rack["front_rail_y_mm"]  # -380.0
     u1_z = rack["u1_bottom_z_mm"]   # 100.0
     u_pitch = rack["u_pitch_mm"]    # 44.45
-    origin = cs["local_pos_mm"]     # [17.35, 7.5, 490.0]
+    origin = cs["local_pos_mm"]     # [0.0, -88.0, 432.65]
 
     mb = sm.MeshBuilder("Rack_Cluster_Nodes", origin, mats)
-
-    # 1. Peer Node pve2 (U9) & Peer Node pve3 (U7)
     for u_slot in (9, 7):
         z_bot = u1_z + (u_slot - 1) * u_pitch
         _add_server_1u_peer(mb, z_bottom=z_bot, y_front_rail=y_fr)
 
-    # 2. 2U Online Double-Conversion Rack UPS (U1-U2: Z = 100.0 .. 187.5)
-    ups = cs["sub_elements"]["ups_2u_u1_u2"]
-    ux, uy, uz = ups["local_pos_mm"]
-    uw, ud, uh = ups["dimensions_mm"]  # 482.6, 580.0, 87.5
-    uy_front = uy - ud * 0.5  # -380.0
-    mb.add_box([ux, uy, uz], [438.0, ud, uh], "chassis_dark", bevel_mm=1.2)
-    # 19" 2U mounting ears (482.6 mm span)
+    return mb.finalize()
+
+
+def build_rack_ups_2u(spec: dict, mats: dict):
+    """Build standalone Rack_UPS_2U (U1-U2, 3000 VA / 2700 W Online Double-Conversion)
+    with crisp 1024px front LCD + detailed rear panel (IEC C20 16A in, 2x C19 + 8x C13 out, EPO, SNMP/USB NUT).
+    """
+    cs = sm.get_comp_spec(spec, "Rack_UPS_2U")
+    uw, ud, uh = cs["dimensions_mm"]  # [482.6, 580.0, 87.5]
+    ux, uy, uz = cs["local_pos_mm"]   # [0.0, -90.0, 143.75]
+    uy_front = uy - ud * 0.5          # -380.0
+    uy_rear = uy + ud * 0.5           # +200.0
+
+    mb = sm.MeshBuilder("Rack_UPS_2U", [ux, uy, uz], mats)
+
+    # 1. Main 2U powder-coated black steel enclosure (438 x 576 x 87.5 mm, recessed 2mm at front/rear for flush controls)
+    mb.add_box([ux, uy, uz], [438.0, ud - 4.0, uh], "chassis_dark", bevel_mm=1.2)
+    # 19" 2U mounting ears spanning exact 482.6 mm, flush at Y = uy_front = -380.0
     for sx in (-1.0, 1.0):
         mb.add_box([sx * (uw * 0.5 - 11.15), uy_front + 8.0, uz], [22.3, 16.0, uh], "rack_frame", bevel_mm=0.9)
-    # Front UPS honeycomb intake panels left & right
+        for sz in (uz + 22.0, uz - 22.0):
+            mb.add_cylinder([sx * 232.5, uy_front + 1.2, sz], 3.2, 2.0, "aluminum", axis="Y", segments=12)
+
+    # 2. Front Panel (flush within Y >= uy_front): Hex honeycomb intakes, backlit 1024px LCD, Feed A badge, power controls
     for sx in (-145.0, 145.0):
-        mb.add_box([sx, uy_front - 0.5, uz], [118.0, 2.0, 66.0], "hex_perf", bevel_mm=0.5)
-    # Recessed LCD display bezel + glowing LCD texture
-    mb.add_box([-18.0, uy_front + 0.5, uz + 2.0], [108.0, 4.0, 56.0], "plastic_black", bevel_mm=1.0)
-    mb.add_box([-18.0, uy_front - 1.0, uz + 2.0], [96.0, 2.0, 46.0], "chassis_dark", front_mat="ups_lcd")
-    # UPS Control buttons & status LEDs to right of LCD
-    mb.add_box([54.0, uy_front - 0.8, uz + 14.0], [16.0, 2.0, 10.0], "led_power_green")
-    mb.add_cylinder([54.0, uy_front - 1.0, uz - 10.0], 7.0, 3.0, "aluminum", axis="Y", segments=18)
+        mb.add_box([sx, uy_front + 1.6, uz], [118.0, 1.8, 66.0], "hex_perf", bevel_mm=0.5)
+    mb.add_box([-18.0, uy_front + 2.4, uz + 2.0], [110.0, 3.6, 58.0], "plastic_black", bevel_mm=1.0)
+    mb.add_box([-18.0, uy_front + 1.0, uz + 2.0], [98.0, 1.6, 48.0], "chassis_dark", front_mat="ups_lcd")
+    mb.add_box([54.0, uy_front + 1.0, uz + 18.0], [18.0, 1.6, 8.0], "pdu_red_accent", bevel_mm=0.3)
+    mb.add_box([54.0, uy_front + 1.0, uz + 6.0], [12.0, 1.6, 8.0], "led_power_green")
+    mb.add_cylinder([54.0, uy_front + 1.2, uz - 14.0], 7.0, 2.4, "aluminum", axis="Y", segments=18)
 
-    # 3. 0U Vertical Metered Rack PDU (rear-right post: X in [220, 276], Y in [359, 411], Z in [120, 880])
-    pdu = cs["sub_elements"]["pdu_0u_vertical_rear_right"]
-    px, py, pz = pdu["local_pos_mm"]  # [248.0, 385.0, 500.0]
-    pw, pd, ph = pdu["dimensions_mm"] # [56.0, 52.0, 760.0]
-    mb.add_box([px, py, pz], [pw, pd, ph], "chassis_dark", bevel_mm=1.5)
-    # Digital current meter near top of PDU
-    mb.add_box([px - pw * 0.5 + 1.0, py, 810.0], [3.0, 26.0, 48.0], "led_nic_link")
-    # 12x IEC C13 outlets facing inward (-X)
-    for k in range(12):
-        oz = 175.0 + k * 50.0
-        mb.add_box([px - pw * 0.5 + 1.5, py, oz], [4.0, 28.0, 22.0], "plastic_black")
-        mb.add_box([px - pw * 0.5 + 0.2, py, oz], [1.5, 18.0, 12.0], "rack_frame")
-
-    # Neat IEC C13/C14 black power cords from 0U PDU to pve2 (U9), pve3 (U7), and 2U UPS (U1-U2)
-    cord_routes = [
-        [[186.0, 220.0, 477.1], [186.0, 315.0, 477.1], [216.0, 360.0, 475.0], [222.0, 385.0, 475.0]],
-        [[130.0, 220.0, 477.1], [130.0, 335.0, 477.1], [216.0, 372.0, 525.0], [222.0, 385.0, 525.0]],
-        [[186.0, 220.0, 388.2], [186.0, 315.0, 388.2], [216.0, 360.0, 375.0], [222.0, 385.0, 375.0]],
-        [[130.0, 220.0, 388.2], [130.0, 335.0, 388.2], [216.0, 372.0, 425.0], [222.0, 385.0, 425.0]],
-        [[140.0, 200.0, 145.0], [140.0, 310.0, 145.0], [216.0, 360.0, 175.0], [222.0, 385.0, 175.0]],
-    ]
-    for pts in cord_routes:
-        mb.add_smooth_cable(pts, radius_mm=4.2, mat_key="cable_power", subdivs_per_seg=4, segments=10)
+    # 3. Detailed Rear Panel (flush within Y <= uy_rear = +200.0):
+    for fx in (-178.0, -118.0):
+        mb.add_box([fx, uy_rear - 1.5, uz], [48.0, 2.0, 62.0], "hex_perf", bevel_mm=0.4)
+    mb.add_box([-46.0, uy_rear - 1.8, uz + 12.0], [66.0, 2.4, 34.0], "chassis_steel", bevel_mm=0.4)
+    mb.add_box([-62.0, uy_rear - 1.0, uz + 12.0], [14.0, 1.6, 12.0], "plastic_black")  # SNMP RJ45
+    mb.add_box([-62.0, uy_rear - 0.8, uz + 20.0], [3.0, 1.0, 2.2], "led_nic_link")
+    mb.add_box([-42.0, uy_rear - 1.0, uz + 12.0], [10.0, 1.6, 10.0], "usb3_blue")      # USB NUT
+    mb.add_box([-22.0, uy_rear - 1.0, uz + 12.0], [12.0, 1.8, 12.0], "caddy_red", bevel_mm=0.3)  # Red EPO block
+    mb.add_box([46.0, uy_rear - 1.8, uz], [102.0, 2.4, 66.0], "plastic_black", bevel_mm=0.4)
+    for col in range(4):
+        ox_c13 = 10.0 + col * 24.0
+        for row_z in (uz + 15.0, uz - 15.0):
+            mb.add_box([ox_c13, uy_rear - 1.0, row_z], [18.0, 1.6, 22.0], "rack_frame")
+            mb.add_box([ox_c13, uy_rear - 0.5, row_z], [12.0, 1.0, 14.0], "plastic_black")
+    for oz_c19 in (uz + 16.0, uz - 16.0):
+        mb.add_box([126.0, uy_rear - 1.8, oz_c19], [28.0, 2.4, 22.0], "pdu_red_accent", bevel_mm=0.4)
+        mb.add_box([126.0, uy_rear - 0.8, oz_c19], [20.0, 1.4, 14.0], "plastic_black")
+    mb.add_box([176.0, uy_rear - 1.8, uz + 10.0], [32.0, 2.4, 24.0], "plastic_black", bevel_mm=0.4)
+    for px in (-8.0, 0.0, 8.0):
+        mb.add_box([176.0 + px, uy_rear - 1.0, uz + 10.0], [2.4, 2.0, 6.0], "gold")
+    mb.add_cylinder([176.0, uy_rear - 1.2, uz - 18.0], 7.0, 2.4, "caddy_red", axis="Y", segments=12)  # 16A breaker
 
     return mb.finalize()
 
 
+def _build_pdu_0u(spec: dict, mats: dict, node_name: str, inward_sign: float, accent_mat: str, meter_mat: str):
+    cs = sm.get_comp_spec(spec, node_name)
+    px, py, pz = cs["local_pos_mm"]   # [+-248.0, 385.0, 500.0]
+    pw, pd, ph = cs["dimensions_mm"]  # [56.0, 52.0, 760.0]
+
+    mb = sm.MeshBuilder(node_name, [px, py, pz], mats)
+    # Main vertical 0U powder-coated aluminum/steel bar
+    mb.add_box([px, py, pz], [pw, pd, ph], "chassis_dark", bevel_mm=1.4)
+    # Full-height color-coded Feed A (Red) or Feed B (Blue) identification rail along rear edge
+    mb.add_box([px, py + pd * 0.5 - 1.5, pz], [pw - 8.0, 3.0, ph - 12.0], accent_mat, bevel_mm=0.4)
+    # Glowing Digital Ammeter Display mounted visibly on rear (+Y) AND inward face near top (Z = 805)
+    mb.add_box([px, py + pd * 0.5 - 0.8, 805.0], [34.0, 2.0, 68.0], "plastic_black", bevel_mm=0.5, rear_mat=meter_mat)
+    mb.add_box([px + inward_sign * (pw * 0.5 - 1.2), py, 805.0], [2.4, 28.0, 54.0], accent_mat)
+    # 2x IEC C19 high-current outlets near bottom (Z = 155, 200)
+    in_x = px + inward_sign * (pw * 0.5 - 1.6)
+    for oz in (155.0, 200.0):
+        mb.add_box([in_x, py, oz], [3.2, 32.0, 28.0], accent_mat, bevel_mm=0.3)
+        mb.add_box([in_x + inward_sign * 0.8, py, oz], [1.6, 22.0, 18.0], "plastic_black")
+    # 12x IEC C13 outlets running up the PDU bar (Z = 250 .. 745)
+    for k in range(12):
+        oz = 250.0 + k * 45.0
+        mb.add_box([in_x, py, oz], [3.2, 28.0, 22.0], accent_mat, bevel_mm=0.2)
+        mb.add_box([in_x + inward_sign * 0.8, py, oz], [1.6, 18.0, 13.0], "plastic_black")
+    return mb.finalize()
+
+
+def build_rack_pdu_a_0u(spec: dict, mats: dict):
+    """Build Rack_PDU_A_0U (Feed A — UPS-backed, Rear Right +X, inward face -X)."""
+    return _build_pdu_0u(spec, mats, "Rack_PDU_A_0U", inward_sign=-1.0, accent_mat="pdu_red_accent", meter_mat="pdu_meter_a")
+
+
+def build_rack_pdu_b_0u(spec: dict, mats: dict):
+    """Build Rack_PDU_B_0U (Feed B — Utility/ATS, Rear Left -X, inward face +X)."""
+    return _build_pdu_0u(spec, mats, "Rack_PDU_B_0U", inward_sign=+1.0, accent_mat="pdu_blue_accent", meter_mat="pdu_meter_b")
+
+
 def build_rack_cabling(spec: dict, mats: dict):
-    """Build interactive Rack_Cabling node for hero server pve1 (U11):
-    - 2x C13/C14 redundant power cords (Black A-feed PSU1 + Blue B-feed PSU2 -> 0U PDU) with molded plugs
-    - 2x 25GbE SFP28 DAC twinax cables (Cyan AIOM1 + Amber AIOM2 -> U16 ToR Switch) with SFP28 transceivers
-    - 1x Yellow CAT6A IPMI cable (AST2600 Rear IPMI LAN -> U16 ToR Switch Mgmt RJ45) with molded boots
+    """Build interactive Rack_Cabling node for True 2N A+B Power, Dual SAS4 Multipath, 25GbE DAC & IPMI:
+    - True 2N Power: PSU1 (Black) -> Rack_PDU_A_0U (+X), PSU2 (Blue) -> Rack_PDU_B_0U (-X)
+      for pve1 (U11), pve2 (U9), pve3 (U7), Rack_JBOD_2U_12Bay (U4-U5), and Rack_ToR_Switch_1U (U16)
+    - Heavy IEC C19/C20 feeder from Rack_UPS_2U (U1-U2) -> Rack_PDU_A_0U (+X)
+    - 2x External Mini-SAS HD / SAS4 (SFF-8644) braided violet multipath cables JBOD -> pve1 RWIO HBA
+    - 2x 25GbE SFP28 DAC (Cyan AIOM1 + Amber AIOM2) + 1x Yellow CAT6A IPMI (pve1 -> U16 ToR Switch)
     """
     cs = sm.get_comp_spec(spec, "Rack_Cabling")
     origin = cs["local_pos_mm"]
     mb = sm.MeshBuilder("Rack_Cabling", origin, mats)
 
-    # Hero pve1 seated at U11: origin = [0, -380, 544.5], rear face Y = +220.0 mm
-    # 1. Two C13/C14 Redundant Power Cords (PSU1 Black A-feed + PSU2 Blue B-feed -> 0U PDU at X=220, Y=385)
-    psu_cords = [
-        # (psu_inlet_x, pdu_outlet_z, cable_mat, boot_mat)
-        (140.0, 625.0, "cable_power", "plastic_black"),
-        (196.0, 575.0, "cable_power_blue", "sm_blue"),
+    # 1. TRUE 2N POWER CORDS: Feed A (Black -> PDU-A at X=+220, Y=385) & Feed B (Blue -> PDU-B at X=-220, Y=385)
+    # Devices: (name, psu1_xyz, psu2_xyz, pdu_a_z, pdu_b_z, cross_y)
+    power_devices = [
+        # ToR Switch (U16, rear Y=+20)
+        ([165.0, 20.0, 788.5],  [-165.0, 20.0, 788.5],  745.0, 745.0, 320.0),
+        # pve1 Hero Server (U11, rear Y=+220)
+        ([140.0, 220.0, 565.1], [196.0, 220.0, 565.1],  565.0, 565.0, 326.0),
+        # pve2 Peer Server (U9, rear Y=+220)
+        ([130.0, 220.0, 477.1], [186.0, 220.0, 477.1],  475.0, 475.0, 330.0),
+        # pve3 Peer Server (U7, rear Y=+220)
+        ([130.0, 220.0, 388.2], [186.0, 220.0, 388.2],  385.0, 385.0, 334.0),
+        # 2U JBOD Shelf (U4-U5, rear Y=+256)
+        ([124.0, 256.0, 263.35], [182.0, 256.0, 263.35], 295.0, 295.0, 338.0),
     ]
-    for inlet_x, pdu_z, cmat, bmat in psu_cords:
-        z_in = 565.1
-        # Molded IEC C13 female plug seated at PSU rear AC inlet (Y = 220..248)
-        mb.add_box([inlet_x, 234.0, z_in], [20.0, 28.0, 14.5], "plastic_black", bevel_mm=1.0)
-        mb.add_box([inlet_x, 252.0, z_in], [11.0, 10.0, 10.0], bmat, bevel_mm=0.8)
-        # Molded IEC C14 male plug seated at 0U PDU inward face (X = 200..220, Y = 385)
-        mb.add_box([210.0, 385.0, pdu_z], [20.0, 15.0, 14.5], "plastic_black", bevel_mm=1.0)
-        mb.add_box([196.0, 385.0, pdu_z], [10.0, 10.0, 10.0], bmat, bevel_mm=0.8)
-        # Smooth organic Catmull-Rom power cord curve
-        mid_y = 318.0 if inlet_x < 160.0 else 296.0
-        pts = [
-            [inlet_x, 255.0, z_in],
-            [inlet_x + 8.0, mid_y, z_in + (pdu_z - z_in) * 0.25],
-            [176.0, 362.0, z_in + (pdu_z - z_in) * 0.72],
-            [193.0, 385.0, pdu_z],
-        ]
-        mb.add_smooth_cable(pts, radius_mm=4.4, mat_key=cmat, subdivs_per_seg=6, segments=10)
+    for p1, p2, za, zb, cross_y in power_devices:
+        # Feed A (Black C13/C14 -> PDU-A on +X right)
+        mb.add_box([p1[0], p1[1] + 13.0, p1[2]], [19.0, 26.0, 14.0], "plastic_black", bevel_mm=0.9)
+        mb.add_box([210.0, 385.0, za], [20.0, 15.0, 14.0], "plastic_black", bevel_mm=0.9)
+        if p1[1] < 100.0:
+            # ToR Switch right-side run back to PDU-A
+            pts_a = [
+                [p1[0], p1[1] + 26.0, p1[2]],
+                [202.0, 95.0, p1[2]],
+                [204.0, 335.0, (p1[2] + za) * 0.5],
+                [198.0, 385.0, za],
+            ]
+        else:
+            pts_a = [
+                [p1[0], p1[1] + 26.0, p1[2]],
+                [p1[0] + 18.0, 310.0, p1[2]],
+                [182.0, 362.0, (p1[2] + za) * 0.5],
+                [198.0, 385.0, za],
+            ]
+        mb.add_smooth_cable(pts_a, radius_mm=4.2, mat_key="cable_power", subdivs_per_seg=4, segments=8)
 
-    # 2. Two 25GbE SFP28 DAC Twinax Cables (AIOM1 Cyan + AIOM2 Amber -> ToR Switch U16 front ports)
-    # AIOM1 port 1: (-190, 215.5, 558.8) -> ToR Port 1: (-108.0, -380.0, 797.5)
-    # AIOM2 port 1: (+29, 215.5, 558.8)  -> ToR Port 2: (-87.5,  -380.0, 779.5)
+        # Feed B (Blue C13/C14 -> PDU-B on -X left!)
+        mb.add_box([p2[0], p2[1] + 13.0, p2[2]], [19.0, 26.0, 14.0], "sm_blue", bevel_mm=0.9)
+        mb.add_box([-210.0, 385.0, zb], [20.0, 15.0, 14.0], "sm_blue", bevel_mm=0.9)
+        if p2[1] < 100.0:
+            # ToR Switch left-side run back to PDU-B
+            pts_b = [
+                [p2[0], p2[1] + 26.0, p2[2]],
+                [-202.0, 95.0, p2[2]],
+                [-204.0, 335.0, (p2[2] + zb) * 0.5],
+                [-198.0, 385.0, zb],
+            ]
+        else:
+            # Route neatly back to rear horizontal power bar (Y = cross_y) then straight across to PDU-B (-X)!
+            pts_b = [
+                [p2[0], p2[1] + 26.0, p2[2]],
+                [p2[0] - 8.0, cross_y, p2[2]],
+                [0.0, cross_y + 4.0, (p2[2] + zb) * 0.5],
+                [-176.0, cross_y + 8.0, zb],
+                [-198.0, 385.0, zb],
+            ]
+        mb.add_smooth_cable(pts_b, radius_mm=4.2, mat_key="cable_power_blue", subdivs_per_seg=4, segments=8)
+
+    # 2. Heavy IEC C19/C20 UPS Feeder Cable: Rack_UPS_2U rear C19 (+126, +200, 159.75) -> Rack_PDU_A_0U C19 (+220, +385, 155)
+    mb.add_box([126.0, 214.0, 159.75], [24.0, 28.0, 18.0], "pdu_red_accent", bevel_mm=1.0)
+    mb.add_box([208.0, 385.0, 155.0], [24.0, 18.0, 18.0], "pdu_red_accent", bevel_mm=1.0)
+    mb.add_smooth_cable(
+        [[126.0, 228.0, 159.75], [136.0, 305.0, 158.0], [182.0, 365.0, 156.0], [196.0, 385.0, 155.0]],
+        radius_mm=6.2, mat_key="cable_power", subdivs_per_seg=5, segments=10,
+    )
+
+    # 3. Two External Mini-SAS HD / SAS4 (SFF-8644) Braided Violet Multipath Cables:
+    #    Rack_JBOD_2U_12Bay rear Expander A/B (-126, -86, Y=256, Z=289.35) -> pve1 RWIO Slot 2 HBA (+25, +59, Y=216, Z=574.5)
+    sas_routes = [
+        (-126.0, 25.0, 282.0),
+        (-86.0,  59.0, 294.0),
+    ]
+    for src_x, dst_x, lane_y in sas_routes:
+        # Molded metallic SFF-8644 pull-tab plugs on JBOD & pve1 RWIO HBA
+        mb.add_box([src_x, 267.0, 289.35], [15.5, 22.0, 10.0], "aluminum", bevel_mm=0.5)
+        mb.add_box([dst_x, 227.0, 574.5], [15.5, 22.0, 10.0], "aluminum", bevel_mm=0.5)
+        pts_sas = [
+            [src_x, 278.0, 289.35],
+            [src_x, lane_y, 315.0],
+            [(src_x + dst_x) * 0.5, lane_y + 4.0, 445.0],
+            [dst_x, lane_y, 558.0],
+            [dst_x, 238.0, 574.5],
+        ]
+        mb.add_smooth_cable(pts_sas, radius_mm=4.4, mat_key="cable_sas_violet", subdivs_per_seg=5, segments=10)
+
+    # 4. Two 25GbE SFP28 DAC Twinax Cables (Cyan AIOM1 + Amber AIOM2 -> ToR Switch U16 front ports)
+    #    Cleanly routed at X = -258..-266, Y <= 268 so ZERO overlap with Rack_PDU_B_0U (Y = 359..411)!
     dac_specs = [
-        # (src_x, dst_x, dst_z, duct_x, rear_y, cmat)
-        (-190.0, -108.0, 797.5, -258.0, 252.0, "cable_dac"),
-        (29.0, -87.5, 779.5, -266.0, 268.0, "cable_dac_amber"),
+        (-190.0, -108.0, 797.5, -258.0, 250.0, "cable_dac"),
+        (29.0,   -87.5,  779.5, -266.0, 266.0, "cable_dac_amber"),
     ]
     for src_x, dst_x, dst_z, duct_x, rear_y, cmat in dac_specs:
         z_aiom = 558.8
-        # Rear AIOM SFP28 metal transceiver shell + colored strain-relief boot (Y = 216..242)
         mb.add_box([src_x, 226.0, z_aiom], [13.2, 20.0, 8.6], "aluminum", bevel_mm=0.5)
         mb.add_box([src_x, 239.0, z_aiom], [9.5, 10.0, 7.6], cmat, bevel_mm=0.5)
-        # Front ToR Switch SFP28 metal transceiver shell + pull-tab boot (Y = -380..-394)
         mb.add_box([dst_x, -385.5, dst_z], [13.0, 11.0, 8.2], "aluminum", bevel_mm=0.4)
         mb.add_box([dst_x, -392.5, dst_z], [9.0, 6.0, 7.0], cmat, bevel_mm=0.4)
-        # Smooth structured Catmull-Rom cable path: rear AIOM -> rear tray -> left duct -> rise to U16 -> ToR front
         pts = [
             [src_x, 242.0, z_aiom],
             [src_x, rear_y, z_aiom],
@@ -357,27 +458,26 @@ def build_rack_cabling(spec: dict, mats: dict):
             [dst_x - 16.0, -393.0, dst_z],
             [dst_x, -393.0, dst_z],
         ]
-        mb.add_smooth_cable(pts, radius_mm=3.2, mat_key=cmat, subdivs_per_seg=4, segments=10)
+        mb.add_smooth_cable(pts, radius_mm=3.2, mat_key=cmat, subdivs_per_seg=4, segments=8)
 
-    # 3. One Yellow CAT6A IPMI Management Cable (AST2600 IPMI LAN -> ToR Switch U16 Mgmt RJ45)
-    # Rear IPMI RJ45: (-56.0, 216.0, 572.2) -> ToR Mgmt RJ45: (-198.0, -380.0, 781.5)
+    # 5. One Yellow CAT6A IPMI Management Cable (AST2600 IPMI LAN -> ToR Switch U16 Mgmt RJ45)
     mb.add_box([-56.0, 224.0, 572.2], [11.5, 16.0, 9.0], "cable_ipmi_yellow", bevel_mm=0.6)
     mb.add_box([-198.0, -387.0, 781.5], [11.5, 14.0, 9.0], "cable_ipmi_yellow", bevel_mm=0.6)
     ipmi_pts = [
         [-56.0, 232.0, 572.2],
-        [-56.0, 260.0, 572.2],
-        [-242.0, 260.0, 572.2],
-        [-262.0, 246.0, 594.0],
-        [-262.0, 238.0, 774.0],
+        [-56.0, 258.0, 572.2],
+        [-242.0, 258.0, 572.2],
+        [-262.0, 244.0, 594.0],
+        [-262.0, 236.0, 774.0],
         [-262.0, 40.0, 781.5],
         [-262.0, -335.0, 781.5],
         [-252.0, -391.0, 781.5],
         [-214.0, -391.0, 781.5],
         [-198.0, -391.0, 781.5],
     ]
-    mb.add_smooth_cable(ipmi_pts, radius_mm=2.9, mat_key="cable_ipmi_yellow", subdivs_per_seg=4, segments=10)
+    mb.add_smooth_cable(ipmi_pts, radius_mm=2.9, mat_key="cable_ipmi_yellow", subdivs_per_seg=4, segments=8)
 
-    # 4. Crisp black Velcro cable management ties bundling the left duct & rear tray
+    # 6. Velcro cable management straps bundling the left data duct
     for tz in (620.0, 700.0, 760.0):
         mb.add_box([-262.0, 242.0, tz], [18.0, 22.0, 8.0], "plastic_black", bevel_mm=0.5)
     for ty in (-240.0, -60.0, 120.0):
@@ -511,6 +611,10 @@ def build_batch1(spec: dict, mats: dict, pve1_root=None) -> list:
         build_rack_cabinet_18u(spec, mats),
         build_rack_tor_switch_1u(spec, mats),
         build_rack_cluster_nodes(spec, mats),
+        jd.build_rack_jbod_2u_12bay(spec, mats),
+        build_rack_ups_2u(spec, mats),
+        build_rack_pdu_a_0u(spec, mats),
+        build_rack_pdu_b_0u(spec, mats),
         build_rack_cabling(spec, mats),
         build_sm_chassis_base(spec, mats, parent=pve1_root),
         build_sm_top_cover(spec, mats, parent=pve1_root),

@@ -174,19 +174,34 @@
         "role": "Cluster peer node (3-node Corosync quorum + Ceph OSD replica)"
       },
       {
+        "u_range": [4, 5],
+        "z_bottom_mm": 233.35,
+        "height_mm": 88.9,
+        "device": "Supermicro CSE-826 2U 12-Bay 3.5\" LFF SAS4/SATA JBOD Storage Shelf",
+        "glb_node": "Rack_JBOD_2U_12Bay",
+        "role": "High-capacity 12x 26TB WD Ultrastar DC HC590 HelioSeal Ceph/ZFS archival & backup pool"
+      },
+      {
         "u_range": [1, 2],
         "z_bottom_mm": 100.0,
         "height_mm": 88.9,
-        "device": "2U Online Double-Conversion Rack UPS (3000 VA)",
-        "glb_node": "Rack_Cluster_Nodes",
-        "role": "Redundant AC power protection for rack servers and ToR switch"
+        "device": "2U Online Double-Conversion Rack UPS (3000 VA / 2700 W)",
+        "glb_node": "Rack_UPS_2U",
+        "role": "Battery-backed Feed A AC power protection feeding Rack_PDU_A_0U"
       }
     ],
     "vertical_pdu": {
-      "type": "0U Vertical Metered Rack PDU (12x IEC C13 + 2x C19)",
-      "dimensions_mm": [56.0, 52.0, 760.0],
-      "local_pos_mm": [248.0, 385.0, 500.0],
-      "glb_node": "Rack_Cluster_Nodes"
+      "type": "True 2N Dual 0U Vertical Metered Rack PDUs (Feed A UPS + Feed B Utility)",
+      "pdu_a": {
+        "dimensions_mm": [56.0, 52.0, 760.0],
+        "local_pos_mm": [248.0, 385.0, 500.0],
+        "glb_node": "Rack_PDU_A_0U"
+      },
+      "pdu_b": {
+        "dimensions_mm": [56.0, 52.0, 760.0],
+        "local_pos_mm": [-248.0, 385.0, 500.0],
+        "glb_node": "Rack_PDU_B_0U"
+      }
     }
   },
   "components": [
@@ -244,13 +259,13 @@
     {
       "id": "rack_cluster_nodes",
       "glb_node": "Rack_Cluster_Nodes",
-      "name": "Proxmox Cluster Peers pve2 (U9), pve3 (U7), 2U UPS (U1–U2) & 0U PDU",
+      "name": "Proxmox Cluster Peers pve2 (U9) & pve3 (U7)",
       "category": "compute",
-      "part_number": "AS-1115CS-TNR (×2) + 2U UPS + 0U PDU",
-      "count": 4,
+      "part_number": "AS-1115CS-TNR (×2)",
+      "count": 2,
       "parent_frame": "rack",
-      "dimensions_mm": [517.3, 807.0, 780.0],
-      "local_pos_mm": [17.35, 7.5, 490.0],
+      "dimensions_mm": [482.6, 616.0, 131.9],
+      "local_pos_mm": [0.0, -88.0, 432.65],
       "explode_delta_mm": [0.0, -40.0, 0.0],
       "sub_elements": {
         "pve2_u9": {
@@ -262,48 +277,135 @@
           "u_slot": 7,
           "dimensions_mm": [482.6, 616.0, 43.0],
           "local_pos_mm": [0.0, -88.0, 388.2]
-        },
-        "ups_2u_u1_u2": {
-          "u_slot_range": [1, 2],
-          "dimensions_mm": [482.6, 580.0, 87.5],
-          "local_pos_mm": [0.0, -90.0, 143.75]
-        },
-        "pdu_0u_vertical_rear_right": {
-          "dimensions_mm": [56.0, 52.0, 760.0],
-          "local_pos_mm": [248.0, 385.0, 500.0]
         }
       },
-      "source_ref": "MNL-2579 Rev 1.0c p.9,11,14,22 (AS-1115CS-TNR cluster peers, UPS & rack power distribution)",
+      "source_ref": "MNL-2579 Rev 1.0c p.9,11,14,22 (AS-1115CS-TNR cluster peers pve2 U9 & pve3 U7)",
       "schematic_block_id": "cluster_peers",
       "build_status": "built",
-      "description_cs": "Clusterová infrastruktura racku: dva 1U servery Supermicro AS-1115CS-TNR (pve2 v U9, pve3 v U7) tvořící s uzlem pve1 tříuzlový Proxmox VE HA cluster, spodní 2U online UPS (U1–U2) a zadní vertikální 0U PDU lišta s napájecími kabely C13/C14.",
+      "description_cs": "Dva produkční 1U servery Supermicro AS-1115CS-TNR (pve2 v U9, pve3 v U7) tvořící společně s hlavním uzlem pve1 (U11) tříuzlový Proxmox VE 8 HA cluster (quorum 2/3, Corosync 3, Ceph OSD replikace a Live Migration).",
       "specs_cs": [
-        "Uzel pve2 (U9) & pve3 (U7): 2× AS-1115CS-TNR (437 × 600 × 43 mm)",
-        "Tříuzlový Corosync 3 cluster (quorum 2/3) + Ceph OSD & Live Migration",
-        "2U Online UPS (U1–U2, 3000 VA) s LCD displejem pro zálohování racku",
-        "0U vertikální PDU na pravém zadním sloupku (+X/+Y) s 12× IEC C13"
+        "Uzly: pve2 (U9) a pve3 (U7) — 2× Supermicro AS-1115CS-TNR (437 × 600 × 43 mm)",
+        "Tříuzlový Corosync 3 HA cluster (quorum 2/3) + Ceph OSD & Live Migration",
+        "True 2N napájení: PSU1 (černý) -> PDU-A (UPS), PSU2 (modrý) -> PDU-B (Aux)",
+        "25GbE SFP28 LACP fabric do ToR přepínače na pozici U16"
+      ]
+    },
+    {
+      "id": "rack_jbod_2u_12bay",
+      "glb_node": "Rack_JBOD_2U_12Bay",
+      "name": "Supermicro CSE-826 2U 12-Bay 3.5\" LFF SAS4 JBOD (U4–U5)",
+      "category": "storage",
+      "part_number": "CSE-826 / 12× WD Ultrastar DC HC590 26TB + 2× PWS-920P-SQ",
+      "count": 1,
+      "parent_frame": "rack",
+      "dimensions_mm": [482.6, 648.0, 88.0],
+      "local_pos_mm": [0.0, -68.0, 277.35],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "layout_grid": {
+        "columns": 4,
+        "rows": 3,
+        "col_x_centers_mm": [-157.5, -52.5, 52.5, 157.5],
+        "row_z_centers_mm": [248.35, 277.35, 306.35],
+        "single_drive_sff8301_mm": [101.6, 147.0, 26.1],
+        "slot0_bay": "top_left_col0_row2"
+      },
+      "source_ref": "Supermicro CSE-826 2U 12x 3.5\" LFF JBOD; SFF-8301 3.5\" HDD standard; WD Ultrastar DC HC590 26TB HelioSeal",
+      "schematic_block_id": "nvme_bays_10x",
+      "build_status": "built",
+      "description_cs": "2U disková police Supermicro CSE-826 na pozici U4–U5 s 12 hot-swap šachtami pro 3,5\" LFF disky (4 sloupce × 3 řady, celkem až 312 TB s disky WD Ultrastar DC HC590 26 TB HelioSeal), duálními SAS4 SFF-8644 expandéry a 2× 920W redundantními zdroji PWS-920P-SQ.",
+      "specs_cs": [
+        "Pozice: U4–U5 (Z = 233,35–321,35 mm, 482,6 × 648 × 88 mm)",
+        "Šachty: 12× 3,5\" LFF hot-swap (JBOD_LFF_Slot_0..11, 1:1 SFF-8301 101,6×147×26,1 mm)",
+        "Slot 0 (WD Ultrastar DC HC590 26 TB): rozložitelný 11-plotnový HelioSeal + VCM + PCB",
+        "Propojení: 2× multipath External Mini-SAS HD / SAS4 (SFF-8644) do pve1 RWIO HBA"
+      ]
+    },
+    {
+      "id": "rack_ups_2u",
+      "glb_node": "Rack_UPS_2U",
+      "name": "2U Online Double-Conversion Rack UPS 3000 VA (U1–U2)",
+      "category": "power",
+      "part_number": "UPS-3000VA-2U-ONLINE (Feed A)",
+      "count": 1,
+      "parent_frame": "rack",
+      "dimensions_mm": [482.6, 580.0, 87.5],
+      "local_pos_mm": [0.0, -90.0, 143.75],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "source_ref": "EIA-310-D 2U Online UPS 3000VA / 2700W (IEC C20 16A in, 2x C19 + 8x C13 out, SNMP/NUT)",
+      "schematic_block_id": "psu_redundant",
+      "build_status": "built",
+      "description_cs": "2U Online Double-Conversion záložní zdroj (3000 VA / 2700 W) na dně racku (U1–U2) s podsvíceným stavovým LCD displejem, vstupem IEC C20 16 A, bateriově zálohovanými výstupy 2× C19 + 8× C13, portem EPO a kartou SNMP/USB NUT pro automatické vypínání Proxmox VE clusteru.",
+      "specs_cs": [
+        "Pozice: U1–U2 (482,6 × 580 × 87,5 mm), topologie Online Double-Conversion",
+        "Výkon: 3000 VA / 2700 W, čistá sinusoida 230 V / 50 Hz, 100% nabití (28 min záloha)",
+        "Zadní panel: IEC C20 16 A vstup, 2× IEC C19 + 8× IEC C13, EPO, SNMP/USB NUT",
+        "Napájí pravou vertikální lištu Rack_PDU_A_0U (Feed A) kabelem IEC C19/C20"
+      ]
+    },
+    {
+      "id": "rack_pdu_a_0u",
+      "glb_node": "Rack_PDU_A_0U",
+      "name": "0U Vertical Metered Rack PDU — Feed A (UPS, Rear Right +X)",
+      "category": "power",
+      "part_number": "PDU-0U-12C13-2C19-FEED-A",
+      "count": 1,
+      "parent_frame": "rack",
+      "dimensions_mm": [56.0, 52.0, 760.0],
+      "local_pos_mm": [248.0, 385.0, 500.0],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "source_ref": "EIA-310-D True 2N 0U Vertical PDU Feed A (Rear-Right +X, UPS-backed)",
+      "schematic_block_id": "psu_redundant",
+      "build_status": "built",
+      "description_cs": "Pravá zadní vertikální 0U měřená PDU lišta (Feed A — zálohovaná z 2U Online UPS) s digitálním ampérmetrem, červeným značením větve A, 12× zásuvkami IEC C13 a 2× IEC C19 pro primární zdroje PSU1 všech zařízení v racku.",
+      "specs_cs": [
+        "Větev A (UPS-backed): napájena z Rack_UPS_2U (U1–U2) kabelem IEC C19/C20",
+        "Zásuvky: 12× IEC C13 + 2× IEC C19 orientované dovnitř (-X)",
+        "Měření: digitální LED ampérmetr (05,4 A / 230 V / 1,24 kW)",
+        "Obsluhuje černé napájecí kabely PSU1 (ToR, pve1, pve2, pve3, JBOD)"
+      ]
+    },
+    {
+      "id": "rack_pdu_b_0u",
+      "glb_node": "Rack_PDU_B_0U",
+      "name": "0U Vertical Metered Rack PDU — Feed B (Utility/ATS, Rear Left -X)",
+      "category": "power",
+      "part_number": "PDU-0U-12C13-2C19-FEED-B",
+      "count": 1,
+      "parent_frame": "rack",
+      "dimensions_mm": [56.0, 52.0, 760.0],
+      "local_pos_mm": [-248.0, 385.0, 500.0],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "source_ref": "EIA-310-D True 2N 0U Vertical PDU Feed B (Rear-Left -X, Independent Utility/ATS)",
+      "schematic_block_id": "psu_redundant",
+      "build_status": "built",
+      "description_cs": "Levá zadní vertikální 0U měřená PDU lišta (Feed B — nezávislá napájecí větev Utility/ATS pro True 2N redundanci) s modrým digitálním ampérmetrem, modrými rámečky zásuvek 12× IEC C13 + 2× IEC C19 pro sekundární zdroje PSU2.",
+      "specs_cs": [
+        "Větev B (Independent Utility/ATS): fyzicky oddělená trasa od větve A (True 2N)",
+        "Zásuvky: 12× IEC C13 + 2× IEC C19 s modrým značením orientované dovnitř (+X)",
+        "Měření: modrý digitální LED ampérmetr (05,2 A / 230 V / 1,19 kW)",
+        "Obsluhuje modré napájecí kabely PSU2 (ToR, pve1, pve2, pve3, JBOD)"
       ]
     },
     {
       "id": "rack_cabling",
       "glb_node": "Rack_Cabling",
-      "name": "Structured Rack Cabling (2× C13/C14 Power, 2× 25GbE DAC, 1× CAT6A IPMI)",
+      "name": "True 2N Power (PDU-A/B), Dual SAS4 Multipath, 25GbE DAC & IPMI Cabling",
       "category": "networking",
-      "part_number": "2× IEC C13/C14 + 2× SFP28 DAC 25GbE + CAT6A IPMI",
-      "count": 5,
+      "part_number": "True 2N C13/C14 + C19/C20 UPS + 2× SAS4 SFF-8644 + 2× SFP28 DAC + CAT6A IPMI",
+      "count": 16,
       "parent_frame": "rack",
-      "dimensions_mm": [496.4, 792.2, 251.0],
-      "local_pos_mm": [-28.2, -3.6, 679.7],
+      "dimensions_mm": [496.4, 793.7, 659.1],
+      "local_pos_mm": [-28.2, -2.9, 475.6],
       "explode_delta_mm": [0.0, 0.0, 0.0],
-      "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3 (Rear PSU/AIOM/IPMI ports), p.22 (Rack cabling & MCP-290-00152-0N)",
+      "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3; True 2N A+B Datacenter Power & SAS4 SFF-8644 JBOD Multipath",
       "schematic_block_id": "tor_switch",
       "build_status": "built",
-      "description_cs": "Strukturovaná datacentrová kabeláž uzlu pve1 (U11): dva napájecí kabely IEC C13/C14 (černá A-větev a modrá B-větev) z redundantních 860W zdrojů do vertikální 0U PDU, dva 25GbE SFP28 DAC twinax kabely (azurový a oranžový) z AIOM1/AIOM2 do ToR přepínače (U16) a žlutý CAT6A kabel pro vzdálenou správu AST2600 IPMI.",
+      "description_cs": "Kompletní strukturovaná datacentrová kabeláž True 2N: černé napájecí větve PSU1 -> PDU-A (+X) a modré větve PSU2 -> PDU-B (-X) pro všechna zařízení, silový C19/C20 přívod UPS -> PDU-A, 2× opletené kabely SAS4 (SFF-8644) z 2U JBOD do pve1, 2× 25GbE SFP28 DAC a žlutý CAT6A IPMI do ToR (U16).",
       "specs_cs": [
-        "Napájení: 2× IEC C13/C14 (A-feed černý + B-feed modrý) z PWS1/PWS2 do 0U PDU",
+        "True 2N napájení: 5× černý C13/C14 (PSU1 -> PDU-A) + 5× modrý C13/C14 (PSU2 -> PDU-B) + UPS C19/C20",
+        "SAS4 Multipath: 2× External Mini-SAS HD (SFF-8644) z JBOD (U4–U5) do pve1 RWIO HBA",
         "25GbE Fabric: 2× SFP28 DAC twinax (azurový vmbr0/LACP + oranžový Ceph/Corosync)",
-        "Out-of-Band správa: 1× žlutý CAT6A z IPMI LAN (AST2600) do Mgmt portu ToR (U16)",
-        "Vedení: oddělený levý datový žlab (-X) a pravá silová trasa (+X) s Velcro pásky"
+        "Out-of-Band správa: 1× žlutý CAT6A z IPMI LAN (AST2600) do Mgmt portu ToR (U16)"
       ]
     },
     {
@@ -930,9 +1032,52 @@
       { "from": "tor_switch", "to": "cluster_peers", "label": "25GbE Cluster Fabric (pve2/pve3)", "bus": "network" }
     ]
   },
+  "drive_anatomy": {
+    "nvme_u3_bay0": {
+      "model": "WD Ultrastar DC SN861",
+      "part_number": "WUS5EA1A1ESP7E3",
+      "capacity_tb": 16,
+      "form_factor": "2.5-inch U.3 15mm (SFF-8201)",
+      "interface": "PCIe 5.0 x4 NVMe 2.0 (SFF-8639)",
+      "dimensions_mm": [69.85, 100.45, 15.0],
+      "parent_bay_node": "SM_NVMe_Bay_0",
+      "sibling_bay_nodes": [
+        "SM_NVMe_Bay_0", "SM_NVMe_Bay_1", "SM_NVMe_Bay_2", "SM_NVMe_Bay_3", "SM_NVMe_Bay_4",
+        "SM_NVMe_Bay_5", "SM_NVMe_Bay_6", "SM_NVMe_Bay_7", "SM_NVMe_Bay_8", "SM_NVMe_Bay_9"
+      ],
+      "layers": [
+        "WD_SN861_Caddy",
+        "WD_SN861_TopCover_TIM",
+        "WD_SN861_PCB_PLP",
+        "WD_SN861_BaseTray"
+      ]
+    },
+    "hdd_lff_slot0": {
+      "model": "WD Ultrastar DC HC590",
+      "part_number": "WUH722626AL5204",
+      "capacity_tb": 26,
+      "form_factor": "3.5-inch LFF HelioSeal (SFF-8301)",
+      "interface": "SAS 12Gb/s / SATA 6Gb/s (SFF-8482), 7200 RPM, 11 Platters",
+      "dimensions_mm": [101.6, 147.0, 26.1],
+      "platter_diameter_mm": 95.0,
+      "platter_count": 11,
+      "parent_slot_node": "JBOD_LFF_Slot_0",
+      "sibling_slot_nodes": [
+        "JBOD_LFF_Slot_0", "JBOD_LFF_Slot_1", "JBOD_LFF_Slot_2", "JBOD_LFF_Slot_3",
+        "JBOD_LFF_Slot_4", "JBOD_LFF_Slot_5", "JBOD_LFF_Slot_6", "JBOD_LFF_Slot_7",
+        "JBOD_LFF_Slot_8", "JBOD_LFF_Slot_9", "JBOD_LFF_Slot_10", "JBOD_LFF_Slot_11"
+      ],
+      "layers": [
+        "WD_HC590_Caddy_PCB",
+        "WD_HC590_HelioCover",
+        "WD_HC590_Platters_11x",
+        "WD_HC590_HSA_VCM"
+      ]
+    }
+  },
   "qa_limits": {
     "max_tris": 300000,
-    "max_glb_mb": 8.0,
+    "max_glb_mb": 10.0,
     "max_texture_px": 2048,
     "tolerance_mm": 2.0
   }

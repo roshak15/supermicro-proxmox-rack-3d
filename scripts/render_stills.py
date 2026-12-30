@@ -79,7 +79,7 @@ STILL_SPECS = {
 }
 
 
-def render_single_still(still_id: str, width: int = 1920, height: int = 1080, samples: int = 128) -> dict:
+def render_single_still(still_id: str, width: int = 1920, height: int = 1080, samples: int = 192) -> dict:
     t0 = time.time()
     job_dir = sm.get_job_dir()
     RENDERS_CACHE.mkdir(parents=True, exist_ok=True)
@@ -122,7 +122,7 @@ def render_single_still(still_id: str, width: int = 1920, height: int = 1080, sa
     webp_bytes = 0
     if Image is not None:
         im = Image.open(out_png).convert("RGB")
-        im.save(out_webp, format="WEBP", quality=82, method=6)
+        im.save(out_webp, format="WEBP", quality=90, method=6)
         webp_bytes = out_webp.stat().st_size
 
     # Persist in Colab cache so final still stitches the 2x2 contact sheet across all 4 stills

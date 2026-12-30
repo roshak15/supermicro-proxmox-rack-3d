@@ -22,51 +22,11 @@ if "__file__" in globals():
         sys.path.insert(0, _here)
 
 import sm_materials as sm
+import parts_jbod_drives as jd
 
 
 def build_sm_nvme_caddies_10x(spec: dict, mats: dict, parent=None):
-    cs = sm.get_comp_spec(spec, "SM_NVMe_Caddies_10x")
-    origin = cs["local_pos_mm"]  # [-18.0, 62.5, 21.0]
-    grid = cs["layout_grid"]
-    col_xs = grid["col_x_centers_mm"]  # [-176, -97, -18, 61, 140]
-    row_zs = grid["row_z_centers_mm"]  # [11.75, 30.25]
-    cw, cd, ch = grid["single_carrier_mm"]  # [76.0, 125.0, 17.5]
-
-    mb = sm.MeshBuilder("SM_NVMe_Caddies_10x", origin, mats)
-
-    # Outer envelope exact: X in [-215.5, +179.5] (395.0), Y in [0.0, 125.0], Z in [3.0, 39.0] (36.0)
-    # Note: col_xs[0] - 38 = -214.0, col_xs[4] + 38 = 178.0 -> slightly widen carrier bezel lip to 79.0 - 0.0 -> 78.0
-    # Actually let outer carrier frames be 77.5 mm wide (col_xs[0]-38.75=-214.75, +38.75=178.75 -> within 0.75mm of 395mm!)
-    # Let's make bezel width 79.0 - 0.5 = 78.5mm? Wait: pitch is 79.0mm, chassis dividers are 1.4mm thick!
-    # So carrier width = 76.8mm, with left/right retention clip tabs spanning 77.5mm -> W=393.5mm (err 1.5mm <= 2.0mm)!
-    # Even better: outer bay bezel width 78.0mm -> -176 - 39 = -215.0, 140 + 39 = 179.0 -> W=394.0mm (err 1.0mm!),
-    # and height 17.5mm -> row_zs[0]-8.75=3.0, row_zs[1]+8.75=39.0 -> H=36.0mm (err 0.0mm!), Y in [0.0, 125.0] (err 0.0mm!).
-    bezel_w = 78.0
-    for c_idx, cx in enumerate(col_xs):
-        for r_idx, rz in enumerate(row_zs):
-            # 1. Front perforated carrier bezel (Y = 0.0 .. 14.0) with photorealistic caddy decal & normal map
-            mb.add_box([cx, 7.0, rz], [bezel_w, 14.0, ch], "plastic_black", bevel_mm=0.7, front_mat="nvme_caddy_front")
-            # Sculpted 3D pivoting metal handle rail across bezel face
-            mb.add_box([cx - 6.0, 0.7, rz], [46.0, 1.5, 4.8], "chassis_dark", bevel_mm=0.4)
-            # Signature Supermicro 3D maroon/red release latch button on right side
-            mb.add_box([cx + 25.5, 0.8, rz], [11.5, 2.2, 11.2], "caddy_red", bevel_mm=0.5)
-            # Dual drive LEDs: upper SM_LED_NVMe_Act (animated blue/cyan), lower SM_LED_Power_Green
-            mb.add_box([cx + 35.0, 0.5, rz + 3.8], [2.4, 1.4, 2.4], "led_nvme_act")
-            mb.add_box([cx + 35.0, 0.5, rz - 3.8], [2.4, 1.4, 2.4], "led_power_green")
-
-            # 2. Tool-less stainless steel carrier side rails (Y = 14.0 .. 124.5)
-            for sx in (-1.0, 1.0):
-                mb.add_box([cx + sx * 36.2, 69.2, rz], [1.8, 110.5, 14.5], "chassis_steel", bevel_mm=0.3)
-                mb.add_box([cx + sx * 37.2, 48.0, rz], [1.2, 12.0, 7.0], "aluminum", bevel_mm=0.2)
-                mb.add_box([cx + sx * 37.2, 96.0, rz], [1.2, 12.0, 7.0], "aluminum", bevel_mm=0.2)
-
-            # 3. Internal 2.5" 15mm Enterprise U.3 NVMe Gen5 SSD (70 x 100 x 14.2 mm)
-            mb.add_box([cx, 69.0, rz], [69.8, 100.0, 14.2], "aluminum", bevel_mm=0.7, top_mat="nvme_label")
-            # Rear SFF-8639 U.2/U.3 NVMe connector block & gold contact edge at Y = 122..125
-            mb.add_box([cx, 122.0, rz - 3.0], [38.0, 6.0, 5.0], "plastic_black")
-            mb.add_box([cx, 124.2, rz - 3.0], [34.0, 1.6, 2.6], "gold")
-
-    return mb.finalize(parent=parent)
+    return jd.build_sm_nvme_caddies_10x(spec, mats, parent=parent)
 
 
 def build_sm_nvme_backplane(spec: dict, mats: dict, parent=None):

@@ -59,8 +59,14 @@ def _set_bezier_smooth(obj) -> None:
 
 
 def _world_aabb_mm(obj):
-    mw = obj.matrix_world
-    pts = [(mw @ Vector(c)) * 1000.0 for c in obj.bound_box]
+    pts = []
+    for dm in sm._collect_mesh_descendants(obj):
+        mw = dm.matrix_world
+        for c in dm.bound_box:
+            pts.append((mw @ Vector(c)) * 1000.0)
+    if not pts:
+        loc = obj.matrix_world.translation * 1000.0
+        return (loc.x, loc.x, loc.y, loc.y, loc.z, loc.z)
     return (
         min(p.x for p in pts), max(p.x for p in pts),
         min(p.y for p in pts), max(p.y for p in pts),
@@ -161,7 +167,18 @@ def build_master_scene() -> None:
 
     spec_by_node = {c["glb_node"]: c for c in spec["components"]}
     sm_objs = [o for o in all_built if o.parent == pve1_root]
-    rack_neighbors = [o for o in all_built if o.name in ("Rack_ToR_Switch_1U", "Rack_Cluster_Nodes", "Rack_Cabling")]
+    rack_neighbors = [
+        o for o in all_built
+        if o.name in (
+            "Rack_ToR_Switch_1U",
+            "Rack_Cluster_Nodes",
+            "Rack_JBOD_2U_12Bay",
+            "Rack_UPS_2U",
+            "Rack_PDU_A_0U",
+            "Rack_PDU_B_0U",
+            "Rack_Cabling",
+        )
+    ]
 
     for obj in sm_objs:
         sp = spec_by_node[obj.name]
@@ -193,7 +210,7 @@ def build_master_scene() -> None:
         dist_mult=2.20,
     )
 
-    # Reset scene to Frame 1 (assembled) before saving canonical master .blend for M3!
+    # Reset scene to Frame 1 (assembled) before saving canonical master .blend for M3/M10!
     scene.frame_set(1)
     bpy.context.view_layer.update()
 
@@ -209,11 +226,21 @@ def build_master_scene() -> None:
     shutil.copy2(master_blend, job_blend)
     blend_bytes = job_blend.stat().st_size
 
+    all_scene_names = sorted(o.name for o in bpy.data.objects if o.type in ("MESH", "EMPTY"))
+    child_audit = {
+        "nvme_bays": [n for n in all_scene_names if n.startswith("SM_NVMe_Bay_")],
+        "wd_sn861_layers": [n for n in all_scene_names if n.startswith("WD_SN861_")],
+        "jbod_slots": [n for n in all_scene_names if n.startswith("JBOD_LFF_Slot_")],
+        "wd_hc590_layers": [n for n in all_scene_names if n.startswith("WD_HC590_")],
+    }
+
     qa.update({
         "status": "ok" if (not qa["warnings"] and not missing_nodes and not duplicate_nodes and not overlaps) else "warn",
         "duration_sec": round(time.time() - t0, 2),
         "expected_node_count": len(expected_nodes),
         "unique_nodes_verified": len(actual_names) == len(expected_nodes) and not missing_nodes and not duplicate_nodes,
+        "total_scene_hierarchy_nodes": len(all_scene_names),
+        "child_drive_nodes": child_audit,
         "animation_frames": {"start": 1, "slide_out_end": 20, "explode_end": 60, "fps": 24, "slide_out_mm": slide_out_mm},
         "exploded_overlaps_frame60": overlaps,
         "master_blend_colab": str(master_blend),
