@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T17:34:09+00:00",
+  "updated_at": "2026-12-30T18:24:35+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -2525,6 +2525,23 @@
       "label": "Commit",
       "props": {
         "sha": "4f66b48",
+        "date": "2026-12-30",
+        "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
+      }
+    },
+    "file:.github/workflows/pages.yml": {
+      "id": "file:.github/workflows/pages.yml",
+      "label": "File",
+      "props": {
+        "path": ".github/workflows/pages.yml",
+        "size_kb": 0.7
+      }
+    },
+    "commit:decf922": {
+      "id": "commit:decf922",
+      "label": "Commit",
+      "props": {
+        "sha": "decf922",
         "date": "2026-12-30",
         "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
       }
@@ -5187,6 +5204,54 @@
       "src": "file:tests/playwright_test_results.json",
       "label": "CHANGED_IN",
       "dst": "commit:4f66b48",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/iphone13_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/pixel7_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_playwright_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "file:tests/playwright_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
       "props": {}
     }
   ]

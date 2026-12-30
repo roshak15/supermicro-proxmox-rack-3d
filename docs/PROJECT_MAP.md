@@ -1,7 +1,8 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T17:34:09+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 275 | Edges: 437_
+_Updated: 2026-12-30T18:24:35+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 277 | Edges: 445_
 
 ## 1. Repository Files & Modules
+- `.github/workflows/pages.yml` (0.7 KB)
 - `.gitignore` (0.1 KB)
 - `README.md` (7.2 KB)
 - `app.js` (86.0 KB)
@@ -86,3 +87,4 @@ _Updated: 2026-12-30T17:34:09+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `5eba323` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
 - `8c6ce70` (2026-12-30): M4.1: polish exploded board camera framing below raised SM_Top_Cover
 - `4f66b48` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
+- `decf922` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
