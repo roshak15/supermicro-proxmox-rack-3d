@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T17:26:10+00:00",
+  "updated_at": "2026-12-30T17:34:09+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -34,7 +34,7 @@
       "label": "File",
       "props": {
         "path": "README.md",
-        "size_kb": 7.1
+        "size_kb": 7.2
       }
     },
     "file:scripts/colab_task.py": {
@@ -2268,7 +2268,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_exploded.png",
         "ext": "png",
-        "size_kb": 520.0
+        "size_kb": 495.4
       }
     },
     "asset:docs/qa_screenshots/desktop_proxmox_vm.png": {
@@ -2277,7 +2277,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_proxmox_vm.png",
         "ext": "png",
-        "size_kb": 511.7
+        "size_kb": 509.8
       }
     },
     "asset:docs/qa_screenshots/desktop_schematic.png": {
@@ -2286,7 +2286,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_schematic.png",
         "ext": "png",
-        "size_kb": 269.8
+        "size_kb": 269.7
       }
     },
     "asset:docs/qa_screenshots/iphone13_view.png": {
@@ -2295,7 +2295,7 @@
       "props": {
         "path": "docs/qa_screenshots/iphone13_view.png",
         "ext": "png",
-        "size_kb": 717.7
+        "size_kb": 543.6
       }
     },
     "asset:docs/qa_screenshots/pixel7_view.png": {
@@ -2304,7 +2304,7 @@
       "props": {
         "path": "docs/qa_screenshots/pixel7_view.png",
         "ext": "png",
-        "size_kb": 695.9
+        "size_kb": 696.8
       }
     },
     "file:scripts/colab_playwright_qa.py": {
@@ -2312,7 +2312,7 @@
       "label": "File",
       "props": {
         "path": "scripts/colab_playwright_qa.py",
-        "size_kb": 44.1
+        "size_kb": 45.6
       }
     },
     "module:scripts.colab_playwright_qa": {
@@ -2472,7 +2472,7 @@
       "label": "Function",
       "props": {
         "name": "_start_git_mirror_server",
-        "line": 1063,
+        "line": 1091,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2481,7 +2481,7 @@
       "label": "Function",
       "props": {
         "name": "main",
-        "line": 1089,
+        "line": 1120,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2490,7 +2490,7 @@
       "label": "File",
       "props": {
         "path": "tests/playwright_test_results.json",
-        "size_kb": 11.1
+        "size_kb": 11.2
       }
     },
     "commit:5eba323": {
@@ -2500,6 +2500,33 @@
         "sha": "5eba323",
         "date": "2026-12-30",
         "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
+      }
+    },
+    "test:colab_playwright_e2e": {
+      "id": "test:colab_playwright_e2e",
+      "label": "Test",
+      "props": {
+        "status": "PASS",
+        "summary": "Colab Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844, Pixel 7 412x915): 0 errors, 0 overflow, diff 64-73%, H13SSW+VM+LiveMigration+SVG+MP4 PASS",
+        "ran_at": "2026-12-30T17:34:08+00:00"
+      }
+    },
+    "commit:8c6ce70": {
+      "id": "commit:8c6ce70",
+      "label": "Commit",
+      "props": {
+        "sha": "8c6ce70",
+        "date": "2026-12-30",
+        "message": "M4.1: polish exploded board camera framing below raised SM_Top_Cover"
+      }
+    },
+    "commit:4f66b48": {
+      "id": "commit:4f66b48",
+      "label": "Commit",
+      "props": {
+        "sha": "4f66b48",
+        "date": "2026-12-30",
+        "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
       }
     }
   },
@@ -5082,6 +5109,84 @@
       "src": "file:tests/model_test_results.json",
       "label": "CHANGED_IN",
       "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "test:colab_playwright_e2e",
+      "label": "VALIDATES",
+      "dst": "file:index.html",
+      "props": {}
+    },
+    {
+      "src": "test:colab_playwright_e2e",
+      "label": "VALIDATES",
+      "dst": "file:app.js",
+      "props": {}
+    },
+    {
+      "src": "test:colab_playwright_e2e",
+      "label": "VALIDATES",
+      "dst": "file:styles.css",
+      "props": {}
+    },
+    {
+      "src": "test:colab_playwright_e2e",
+      "label": "VALIDATES",
+      "dst": "file:hardware_data.js",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:8c6ce70",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:4f66b48",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:4f66b48",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:4f66b48",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:4f66b48",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/iphone13_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:4f66b48",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/pixel7_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:4f66b48",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_playwright_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4f66b48",
+      "props": {}
+    },
+    {
+      "src": "file:tests/playwright_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:4f66b48",
       "props": {}
     }
   ]

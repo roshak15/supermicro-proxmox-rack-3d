@@ -72,4 +72,4 @@ python3 -m http.server 8080
 - [x] **M2:** Iterativní generování 18U racku a všech 15 podsestav `AS-1115CS-TNR` v Colabu z `spec.json` (0 kolizí na snímku 60, max odchylka 1,7 mm)
 - [x] **M3:** Export Draco L6 `.glb` (541 KB, 19 uzlů), 4× 1080p Cycles OPTIX PNG renderů, `turntable_360.mp4` + 20s výukového `proxmox_supermicro_showcase.mp4`
 - [x] **M4:** Interaktivní Three.js WebGL aplikace (`index.html`, `styles.css`, `app.js`, `hardware_data.js`), mobilní Bottom Sheet UI, interaktivní SVG schéma `H13SSW` a Proxmox VE 8.3 simulátor včetně Live Migration & PSU Failover testu
-- [ ] **M5:** Playwright E2E testy v Colabu (Desktop, iPhone 13, Pixel 7) a publikace na GitHub Pages
+- [x] **M5:** Playwright E2E testy v Colabu (Desktop `1440×900`, iPhone 13 `390×844`, Pixel 7 `412×915` — 3/3 PASS, 0 chyb, 0 přetečení, screenshot diffy + QA snímky) a aktivace GitHub Pages (`main /`)

@@ -1,9 +1,9 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T17:26:10+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 272 | Edges: 424_
+_Updated: 2026-12-30T17:34:09+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 275 | Edges: 437_
 
 ## 1. Repository Files & Modules
 - `.gitignore` (0.1 KB)
-- `README.md` (7.1 KB)
+- `README.md` (7.2 KB)
 - `app.js` (86.0 KB)
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
@@ -13,7 +13,7 @@ _Updated: 2026-12-30T17:26:10+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/build_master_scene.py` (8.8 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
 - `scripts/colab_model_qa.py` (52.1 KB)
-- `scripts/colab_playwright_qa.py` (44.1 KB)
+- `scripts/colab_playwright_qa.py` (45.6 KB)
 - `scripts/colab_task.py` (6.0 KB)
 - `scripts/export_glb.py` (6.2 KB)
 - `scripts/m3_studio_fx.py` (21.2 KB)
@@ -28,7 +28,7 @@ _Updated: 2026-12-30T17:26:10+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/sm_materials.py` (37.0 KB)
 - `styles.css` (39.2 KB)
 - `tests/model_test_results.json` (19.2 KB)
-- `tests/playwright_test_results.json` (11.1 KB)
+- `tests/playwright_test_results.json` (11.2 KB)
 
 ## 2. 3D Assets, Renders & Videos
 - `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
@@ -39,11 +39,11 @@ _Updated: 2026-12-30T17:26:10+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/supermicro_rack_as1115cs.glb` [glb] (540.6 KB)
 - `assets/turntable_360.mp4` [mp4] (1163.2 KB)
 - `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (631.0 KB)
-- `docs/qa_screenshots/desktop_exploded.png` [png] (520.0 KB)
-- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (511.7 KB)
-- `docs/qa_screenshots/desktop_schematic.png` [png] (269.8 KB)
-- `docs/qa_screenshots/iphone13_view.png` [png] (717.7 KB)
-- `docs/qa_screenshots/pixel7_view.png` [png] (695.9 KB)
+- `docs/qa_screenshots/desktop_exploded.png` [png] (495.4 KB)
+- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (509.8 KB)
+- `docs/qa_screenshots/desktop_schematic.png` [png] (269.7 KB)
+- `docs/qa_screenshots/iphone13_view.png` [png] (543.6 KB)
+- `docs/qa_screenshots/pixel7_view.png` [png] (696.8 KB)
 - `docs/references/ref_block_diagram.png` [png] (104.1 KB)
 - `docs/references/ref_front_view.png` [png] (199.8 KB)
 - `docs/references/ref_h13ssw_layout.png` [png] (269.1 KB)
@@ -72,6 +72,7 @@ _Updated: 2026-12-30T17:26:10+00:00 | Backend: `local_json_fallback` (`docs/proj
 
 ## 4. Automated Tests (Colab)
 - `test:colab_model_media_qa`: **PASS** — Khronos glTF-Validator 0 err/0 warn, 18/18 spec +/-2mm (max 1.7mm), 28.5k tris, 0.528MB Draco GLB, 2x H264 yuv420p MP4, 4x 1080p PNG
+- `test:colab_playwright_e2e`: **PASS** — Colab Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844, Pixel 7 412x915): 0 errors, 0 overflow, diff 64-73%, H13SSW+VM+LiveMigration+SVG+MP4 PASS
 - `test:m2_geometry_qa`: **PASS** — 18/18 unique nodes built in Colab L4 OPTIX, 28,516 tris, max dev 1.7mm <= 2.0mm, 0 overlaps at Frame 60, blend 0.616 MB
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
@@ -83,3 +84,5 @@ _Updated: 2026-12-30T17:26:10+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `e31884a` (2026-12-30): M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s
 - `1467542` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
 - `5eba323` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
+- `8c6ce70` (2026-12-30): M4.1: polish exploded board camera framing below raised SM_Top_Cover
+- `4f66b48` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
