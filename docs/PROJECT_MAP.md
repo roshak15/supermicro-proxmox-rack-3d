@@ -1,11 +1,11 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T21:54:53+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 542 | Edges: 796_
+_Updated: 2026-12-30T22:21:51+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 545 | Edges: 800_
 
 ## 1. Repository Files & Modules
 - `.github/workflows/ci.yml` (2.8 KB)
 - `.github/workflows/pages.yml` (0.7 KB)
 - `.gitignore` (0.1 KB)
-- `README.md` (7.2 KB)
+- `README.md` (7.0 KB)
 - `app.js` (76.9 KB)
 - `assets/app-icon.svg` (1.3 KB)
 - `assets/render_proxmox_vms.webp` (97.8 KB)
@@ -20,8 +20,8 @@ _Updated: 2026-12-30T21:54:53+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `manifest.webmanifest` (0.5 KB)
 - `scripts/build_master_scene.py` (9.8 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
-- `scripts/colab_model_qa.py` (64.8 KB)
-- `scripts/colab_playwright_qa.py` (67.8 KB)
+- `scripts/colab_model_qa.py` (70.6 KB)
+- `scripts/colab_playwright_qa.py` (97.3 KB)
 - `scripts/colab_task.py` (6.0 KB)
 - `scripts/export_glb.py` (18.6 KB)
 - `scripts/m3_studio_fx.py` (21.7 KB)
@@ -45,15 +45,15 @@ _Updated: 2026-12-30T21:54:53+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/supermicro_rack_as1115cs.glb` [glb] (7955.0 KB)
 - `assets/turntable_360.mp4` [mp4] (1994.8 KB)
 - `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (9182.2 KB)
-- `docs/qa_screenshots/desktop_exploded.png` [png] (588.6 KB)
-- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (557.1 KB)
-- `docs/qa_screenshots/desktop_schematic.png` [png] (286.1 KB)
-- `docs/qa_screenshots/iphone13_view.png` [png] (255.0 KB)
-- `docs/qa_screenshots/pixel7_view.png` [png] (300.5 KB)
+- `docs/qa_screenshots/desktop_almalinux_cockpit.png` [png] (404.6 KB)
+- `docs/qa_screenshots/desktop_exploded.png` [png] (614.3 KB)
+- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (545.7 KB)
+- `docs/qa_screenshots/desktop_schematic.png` [png] (277.5 KB)
+- `docs/qa_screenshots/desktop_wd_anatomy.png` [png] (583.0 KB)
+- `docs/qa_screenshots/iphone13_view.png` [png] (294.0 KB)
+- `docs/qa_screenshots/pixel7_view.png` [png] (286.8 KB)
 - `docs/references/ref_block_diagram.png` [png] (104.1 KB)
 - `docs/references/ref_front_view.png` [png] (199.8 KB)
-- `docs/references/ref_h13ssw_layout.png` [png] (269.1 KB)
-- `docs/references/ref_rear_view.png` [png] (281.7 KB)
 
 ## 3. Server & Rack Components ↔ SpecItem ↔ GLB Nodes
 - `Rack_Cabinet_18U` (18U 19" Server Rack Cabinet (+ EIA-310-D Rails)) → `EIA-310-D-18U / MCP-290-00063-0N` [600.0, 950.0, 1000.0] [built]
@@ -81,12 +81,13 @@ _Updated: 2026-12-30T21:54:53+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `SM_Top_Cover` (Tool-less 1U Chassis Top Cover) → `CSE-LB16TS-R860AWP-A (Top Cover)` [437.0, 560.0, 3.0] [built]
 
 ## 4. Automated Tests (Colab)
-- `test:colab_model_media_qa`: **PASS** — v1.1 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (50 KTX2/Meshopt compat infos), 19/19 spec +/-2mm (max 1.7mm), 10/10 BOM, 20/20 unique nodes, 5/5 LED mats, 43.7k tris, 4.933MB KTX2+Meshopt GLB (24 KTX2 <=2048px, 0 transmission), 4x PNG, 4x WebP (0.335MB<=1.2MB), 2x H264 yuv420p MP4
-- `test:colab_playwright_e2e`: **PASS** — v1.1 Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844, Pixel 7 412x915, commit de01cfd): 0 errors, 0 overflow, 19/19 KTX2+Meshopt nodes, diff 61.9-68.1%, Cabling+CZ/EN+Tour10+Airflow+VM+Migration+HA+Ceph+ZFS+Quiz10+SVG20+HUD+WebP+MP4+PWA PASS
+- `test:colab_model_media_qa`: **PASS** — v1.2.0 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (70 KTX2/Meshopt compat infos), 7.769MB<=10MB, 60,376 tris<=300k, 34/34 ALL-UASTC KTX2<=2048px, 227/227 textured TANGENT (419/419 total), 54/54 unique hierarchy nodes (24 top+10 NVMe+4 SN861+12 JBOD+4 HC590), 6/6 LED mats, 0 transmission, 23/23 spec +/-2mm (max 1.7mm), 11/11 BOM, 0 overlaps, 4x PNG + 4x q90 WebP (0.568MB<=1.2MB) + 2x H264 yuv420p MP4
+- `test:colab_playwright_e2e`: **PASS** — v1.2.0 Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844@2x, Pixel 7 412x915@2x, commit 2810ca8, live GitHub Pages PASS): 0 console/page/HTTP errors, 0 overflow, 23/23 UASTC+Meshopt nodes, dpr 2x on mobile (aniso 16x), audioMuted default, diff 63.1-70.0%, Pillar A (2N/UPS/NUT/HotSwap ZFS+Ceph/JL1) + Pillar B (WD SN861+HC590 4-layer) + Pillar D (Proxmox+AlmaLinux Cockpit+Podman+Terminal) + all v1.1 flows + 7 QA screenshots PASS
 - `test:m2_geometry_qa`: **PASS** — 18/18 unique nodes built in Colab L4 OPTIX, 28,516 tris, max dev 1.7mm <= 2.0mm, 0 overlaps at Frame 60, blend 0.616 MB
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
+- `2810ca8` (2026-12-30): M12: Dual-Stack Proxmox/AlmaLinux Cockpit UI, WD SN861/HC590 Drive Anatomy, 2N Power/UPS/Storage lab & Crisp 2x WebGL
 - `fbf764a` (2026-12-30): M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests
 - `944bf59` (2026-12-30): M10: 2N PDU-A/B, 2U UPS, U4-U5 2U 12-Bay JBOD, exploded WD SN861 & HC590, ALL-UASTC KTX2+Meshopt GLB & q90 AgX renders
 - `97ef3c7` (2026-12-30): M9: MikkTSpace tangents in KTX2+Meshopt GLB, v1.1 Colab Model QA & Playwright 3/3 PASS
@@ -96,4 +97,3 @@ _Updated: 2026-12-30T21:54:53+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `decf922` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
 - `8c6ce70` (2026-12-30): M4.1: polish exploded board camera framing below raised SM_Top_Cover
 - `5eba323` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
-- `e31884a` (2026-12-30): M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s

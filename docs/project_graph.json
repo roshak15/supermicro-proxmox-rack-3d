@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T21:54:53+00:00",
+  "updated_at": "2026-12-30T22:21:51+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -34,7 +34,7 @@
       "label": "File",
       "props": {
         "path": "README.md",
-        "size_kb": 7.2
+        "size_kb": 7.0
       }
     },
     "file:scripts/colab_task.py": {
@@ -1613,8 +1613,8 @@
       "label": "Test",
       "props": {
         "status": "PASS",
-        "summary": "v1.1 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (50 KTX2/Meshopt compat infos), 19/19 spec +/-2mm (max 1.7mm), 10/10 BOM, 20/20 unique nodes, 5/5 LED mats, 43.7k tris, 4.933MB KTX2+Meshopt GLB (24 KTX2 <=2048px, 0 transmission), 4x PNG, 4x WebP (0.335MB<=1.2MB), 2x H264 yuv420p MP4",
-        "ran_at": "2026-12-30T19:40:09+00:00"
+        "summary": "v1.2.0 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (70 KTX2/Meshopt compat infos), 7.769MB<=10MB, 60,376 tris<=300k, 34/34 ALL-UASTC KTX2<=2048px, 227/227 textured TANGENT (419/419 total), 54/54 unique hierarchy nodes (24 top+10 NVMe+4 SN861+12 JBOD+4 HC590), 6/6 LED mats, 0 transmission, 23/23 spec +/-2mm (max 1.7mm), 11/11 BOM, 0 overlaps, 4x PNG + 4x q90 WebP (0.568MB<=1.2MB) + 2x H264 yuv420p MP4",
+        "ran_at": "2026-12-30T22:19:58+00:00"
       }
     },
     "file:app.js": {
@@ -2046,7 +2046,7 @@
       "label": "File",
       "props": {
         "path": "scripts/colab_model_qa.py",
-        "size_kb": 64.8
+        "size_kb": 70.6
       }
     },
     "module:scripts.colab_model_qa": {
@@ -2062,7 +2062,7 @@
       "label": "Function",
       "props": {
         "name": "_sha256",
-        "line": 164,
+        "line": 188,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2071,7 +2071,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_pil",
-        "line": 172,
+        "line": 196,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2080,7 +2080,7 @@
       "label": "Function",
       "props": {
         "name": "_parse_glb",
-        "line": 200,
+        "line": 224,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2089,7 +2089,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_gltf_validator",
-        "line": 237,
+        "line": 261,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2098,7 +2098,7 @@
       "label": "Function",
       "props": {
         "name": "_run_gltf_validator",
-        "line": 299,
+        "line": 323,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2107,7 +2107,7 @@
       "label": "Function",
       "props": {
         "name": "_read_glb_animation_times",
-        "line": 451,
+        "line": 475,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2116,7 +2116,7 @@
       "label": "Function",
       "props": {
         "name": "_inspect_glb_textures",
-        "line": 496,
+        "line": 520,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2125,7 +2125,7 @@
       "label": "Function",
       "props": {
         "name": "_collect_action_frames",
-        "line": 560,
+        "line": 611,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2134,7 +2134,7 @@
       "label": "Function",
       "props": {
         "name": "_mesh_verts_bbox_mm",
-        "line": 610,
+        "line": 661,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2143,7 +2143,7 @@
       "label": "Function",
       "props": {
         "name": "_cluster_material_polygons_mm",
-        "line": 638,
+        "line": 689,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2152,7 +2152,7 @@
       "label": "Function",
       "props": {
         "name": "_check_bom_counts",
-        "line": 748,
+        "line": 799,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2161,7 +2161,7 @@
       "label": "Function",
       "props": {
         "name": "_check_mp4_faststart",
-        "line": 888,
+        "line": 953,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2170,7 +2170,7 @@
       "label": "Function",
       "props": {
         "name": "_locate_media_file",
-        "line": 928,
+        "line": 993,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2179,7 +2179,7 @@
       "label": "Function",
       "props": {
         "name": "_validate_media",
-        "line": 946,
+        "line": 1011,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2188,7 +2188,7 @@
       "label": "Function",
       "props": {
         "name": "main",
-        "line": 1151,
+        "line": 1216,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2205,7 +2205,7 @@
       "label": "File",
       "props": {
         "path": "tests/model_test_results.json",
-        "size_kb": 26.7
+        "size_kb": 32.9
       }
     },
     "asset:docs/qa_screenshots/desktop_exploded.png": {
@@ -2214,7 +2214,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_exploded.png",
         "ext": "png",
-        "size_kb": 588.6
+        "size_kb": 614.3
       }
     },
     "asset:docs/qa_screenshots/desktop_proxmox_vm.png": {
@@ -2223,7 +2223,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_proxmox_vm.png",
         "ext": "png",
-        "size_kb": 557.1
+        "size_kb": 545.7
       }
     },
     "asset:docs/qa_screenshots/desktop_schematic.png": {
@@ -2232,7 +2232,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_schematic.png",
         "ext": "png",
-        "size_kb": 286.1
+        "size_kb": 277.5
       }
     },
     "asset:docs/qa_screenshots/iphone13_view.png": {
@@ -2241,7 +2241,7 @@
       "props": {
         "path": "docs/qa_screenshots/iphone13_view.png",
         "ext": "png",
-        "size_kb": 255.0
+        "size_kb": 294.0
       }
     },
     "asset:docs/qa_screenshots/pixel7_view.png": {
@@ -2250,7 +2250,7 @@
       "props": {
         "path": "docs/qa_screenshots/pixel7_view.png",
         "ext": "png",
-        "size_kb": 300.5
+        "size_kb": 286.8
       }
     },
     "file:scripts/colab_playwright_qa.py": {
@@ -2258,7 +2258,7 @@
       "label": "File",
       "props": {
         "path": "scripts/colab_playwright_qa.py",
-        "size_kb": 67.8
+        "size_kb": 97.3
       }
     },
     "module:scripts.colab_playwright_qa": {
@@ -2274,7 +2274,7 @@
       "label": "Function",
       "props": {
         "name": "_pick_webgl_args",
-        "line": 95,
+        "line": 96,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2283,7 +2283,7 @@
       "label": "Function",
       "props": {
         "name": "_wait_fn_safe",
-        "line": 138,
+        "line": 139,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2292,7 +2292,7 @@
       "label": "Function",
       "props": {
         "name": "_resolve_job_dir",
-        "line": 146,
+        "line": 147,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2301,7 +2301,7 @@
       "label": "Function",
       "props": {
         "name": "_bootstrap_via_system_python",
-        "line": 164,
+        "line": 165,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2310,7 +2310,7 @@
       "label": "Function",
       "props": {
         "name": "_http_get_text",
-        "line": 205,
+        "line": 210,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2319,7 +2319,7 @@
       "label": "Function",
       "props": {
         "name": "_http_head_or_range",
-        "line": 219,
+        "line": 224,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2328,7 +2328,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_playwright_and_chromium",
-        "line": 248,
+        "line": 253,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2337,7 +2337,7 @@
       "label": "Function",
       "props": {
         "name": "_run_install_phase",
-        "line": 315,
+        "line": 320,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2346,7 +2346,7 @@
       "label": "Function",
       "props": {
         "name": "_run_poll_phase",
-        "line": 328,
+        "line": 333,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2355,7 +2355,7 @@
       "label": "Function",
       "props": {
         "name": "_run_setup_phase",
-        "line": 384,
+        "line": 389,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2364,7 +2364,7 @@
       "label": "Function",
       "props": {
         "name": "_compute_image_diff",
-        "line": 389,
+        "line": 394,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2373,7 +2373,7 @@
       "label": "Function",
       "props": {
         "name": "_save_compact_png",
-        "line": 424,
+        "line": 429,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2382,7 +2382,7 @@
       "label": "Function",
       "props": {
         "name": "_parse_first_int",
-        "line": 437,
+        "line": 442,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2391,7 +2391,7 @@
       "label": "Function",
       "props": {
         "name": "_run_device_tests",
-        "line": 466,
+        "line": 473,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2400,7 +2400,7 @@
       "label": "Function",
       "props": {
         "name": "_build_contact_sheet",
-        "line": 1421,
+        "line": 1977,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2409,7 +2409,7 @@
       "label": "Function",
       "props": {
         "name": "_run_finalize_phase",
-        "line": 1455,
+        "line": 2011,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2418,7 +2418,7 @@
       "label": "Function",
       "props": {
         "name": "_start_git_mirror_server",
-        "line": 1546,
+        "line": 2105,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2427,7 +2427,7 @@
       "label": "Function",
       "props": {
         "name": "main",
-        "line": 1586,
+        "line": 2145,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2436,7 +2436,7 @@
       "label": "File",
       "props": {
         "path": "tests/playwright_test_results.json",
-        "size_kb": 25.0
+        "size_kb": 30.6
       }
     },
     "test:colab_playwright_e2e": {
@@ -2444,8 +2444,8 @@
       "label": "Test",
       "props": {
         "status": "PASS",
-        "summary": "v1.1 Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844, Pixel 7 412x915, commit de01cfd): 0 errors, 0 overflow, 19/19 KTX2+Meshopt nodes, diff 61.9-68.1%, Cabling+CZ/EN+Tour10+Airflow+VM+Migration+HA+Ceph+ZFS+Quiz10+SVG20+HUD+WebP+MP4+PWA PASS",
-        "ran_at": "2026-12-30T19:36:26+00:00"
+        "summary": "v1.2.0 Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844@2x, Pixel 7 412x915@2x, commit 2810ca8, live GitHub Pages PASS): 0 console/page/HTTP errors, 0 overflow, 23/23 UASTC+Meshopt nodes, dpr 2x on mobile (aniso 16x), audioMuted default, diff 63.1-70.0%, Pillar A (2N/UPS/NUT/HotSwap ZFS+Ceph/JL1) + Pillar B (WD SN861+HC590 4-layer) + Pillar D (Proxmox+AlmaLinux Cockpit+Podman+Terminal) + all v1.1 flows + 7 QA screenshots PASS",
+        "ran_at": "2026-12-30T22:19:58+00:00"
       }
     },
     "file:.github/workflows/pages.yml": {
@@ -3647,7 +3647,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_repo_mirror",
-        "line": 71,
+        "line": 95,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -3656,7 +3656,7 @@
       "label": "Function",
       "props": {
         "name": "_decode_glb_for_blender",
-        "line": 85,
+        "line": 109,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -3665,7 +3665,7 @@
       "label": "Function",
       "props": {
         "name": "_collect_own_meshes",
-        "line": 596,
+        "line": 647,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -3674,7 +3674,7 @@
       "label": "Function",
       "props": {
         "name": "_capture_png",
-        "line": 442,
+        "line": 447,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -3683,7 +3683,7 @@
       "label": "Function",
       "props": {
         "name": "_fast_click",
-        "line": 460,
+        "line": 465,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -4647,6 +4647,42 @@
         "file": "src/proxmox-sim.js"
       }
     },
+    "asset:docs/qa_screenshots/desktop_almalinux_cockpit.png": {
+      "id": "asset:docs/qa_screenshots/desktop_almalinux_cockpit.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_almalinux_cockpit.png",
+        "ext": "png",
+        "size_kb": 404.6
+      }
+    },
+    "asset:docs/qa_screenshots/desktop_wd_anatomy.png": {
+      "id": "asset:docs/qa_screenshots/desktop_wd_anatomy.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_wd_anatomy.png",
+        "ext": "png",
+        "size_kb": 583.0
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_desktop_v12_shots": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_desktop_v12_shots",
+      "label": "Function",
+      "props": {
+        "name": "_run_desktop_v12_shots",
+        "line": 1906,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "commit:2810ca8": {
+      "id": "commit:2810ca8",
+      "label": "Commit",
+      "props": {
+        "sha": "2810ca8",
+        "date": "2026-12-30",
+        "message": "M12: Dual-Stack Proxmox/AlmaLinux Cockpit UI, WD SN861/HC590 Drive Anatomy, 2N Power/UPS/Storage lab & Crisp 2x WebGL"
+      }
+    },
     "commit:fbf764a": {
       "id": "commit:fbf764a",
       "label": "Commit",
@@ -4744,15 +4780,6 @@
         "sha": "4985e1c",
         "date": "2026-12-30",
         "message": "M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json"
-      }
-    },
-    "commit:232dcb0": {
-      "id": "commit:232dcb0",
-      "label": "Commit",
-      "props": {
-        "sha": "232dcb0",
-        "date": "2026-12-30",
-        "message": "M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json"
       }
     }
   },
@@ -8812,6 +8839,90 @@
       "props": {}
     },
     {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_desktop_v12_shots",
+      "props": {}
+    },
+    {
+      "src": "file:.github/workflows/ci.yml",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:hardware_data.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:index.html",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:src/airflow.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:src/drive-inspector.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:src/i18n.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:src/model.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:src/os-cockpit.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:src/proxmox-sim.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:src/scene.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:styles.css",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
+      "src": "file:sw.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:2810ca8",
+      "props": {}
+    },
+    {
       "src": "file:src/audio-fx.js",
       "label": "CHANGED_IN",
       "dst": "commit:fbf764a",
@@ -9517,66 +9628,6 @@
       "src": "file:scripts/sm_materials.py",
       "label": "CHANGED_IN",
       "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "file:docs/references/extracted_facts.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_block_diagram.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_front_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_h13ssw_layout.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_rear_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_top_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "file:docs/references/status.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "file:docs/spec.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/colab_extract_spec.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
       "props": {}
     }
   ]
