@@ -1,0 +1,1845 @@
+{
+  "manuals": {
+    "MNL-2579": {
+      "page_count": 115,
+      "revision": "Revision 1.0c",
+      "cover_text": "USER’S MANUAL \nRevision 1.0c\nA+ Server®\nAS -1115CS-TNR\nAS -1115CS-TNR-EU\n\n---\nThe information in this User’s Manual has been carefully reviewed and is believed to be accurate. The vendor assumes \nno responsibility for any inaccuracies that may be contained in this document, and makes no commitment to update \nor to keep current the information in this manual, or to notify any person or organization of the updates. Please Note: \nFor the most up-to-date version of this manual, please see our website at www.supermicro.com.\nSuper Micro Computer, Inc. (\"Supermicro\") reserves the right to make changes to the product described in this manual \nat any time and without notice. This product, including software and documentation, is the property of Supermicro and/\nor its licensors, and is supplied only under a license. Any use or reproduction of this product is not allowed, except \nas expressly permitted by the terms of said license.\nIN NO EVENT WILL Super Micro Computer, Inc. BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, \nSPECULATIVE OR CONSEQUENTIAL DAMAGES ARISING FROM THE USE OR INABILITY TO USE THIS PRODUCT \nOR DOCUMENTATION, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. IN PARTICULAR, SUPER \nMICRO COMPUTER, INC. SHALL NOT HAVE LIABILITY FOR ANY HARDWARE, SOFTWARE, OR DATA STORED \nOR USED WITH THE PRODUCT, INCLUDING THE COSTS OF REPAIRING, REPLACING, INTEGRATING, \nINSTALLING OR RECOVERING SUCH HARDWARE, SOFTWARE, OR DATA.\nAny disputes arising between manufacturer and customer shall be governed by the laws of Santa Clara County in the \nState of California, USA. The State of California, County of Santa Clara shall be the exclusive venue for the resolution \nof any such disputes. Supermicro's total liability for all claims will not exceed the price paid for the hardware product. \nFCC Statement: This equipment has been tested and found to comply with the limits for a Class A or Class B digital \ndevice pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against \nharmful interference when the equipment is operated in industrial environment for Class A device or in residential \nenvironment for Class B device. This equipment generates, uses, and can radiate radio frequency energy and, if not \ninstalled and used in accordance with the manufacturer’s instruction manual, may cause harmful interference with \nradio communications. Operation of this equipment in a residential area is likely to cause harmful interference, in \nwhich case you will be required to correct the interference at your own expense.\nCalifornia Best Management Practices Regulations for Perchlorate Materials: This Perchlorate warning applies only \nto products containing CR (Manganese Dioxide) Lithium coin cells. “Perchlorate Material-special handling may apply. \nSee www.dtsc.ca.gov/hazardouswaste/perchlorate”.\n \n \n \n \n \n \nWARNING: This product can expose you to chemicals including \nlead, known to the State of California to cause cancer and bi",
+      "figures_count": 52,
+      "figures": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 11,
+          "printed_page": "11",
+          "caption": "Figure 1-1. Front View",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 38
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 13,
+          "printed_page": "13",
+          "caption": "Figure 1-2. Control Panel",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 10778
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 14,
+          "printed_page": "2",
+          "caption": "Figure 1-3. System: Rear View",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 85
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 16,
+          "printed_page": "16",
+          "caption": "Figure 1-4. System: Top View",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 54
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 17,
+          "printed_page": "17",
+          "caption": "Figure 1-5. Main Component Locations",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 11
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 18,
+          "printed_page": "18",
+          "caption": "Figure 1-6. Motherboard Layout",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 13856
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 20,
+          "printed_page": "20",
+          "caption": "Figure 1-7. Chipset Block Diagram",
+          "is_toc": false,
+          "images": 85,
+          "drawings": 57
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 24,
+          "printed_page": "24",
+          "caption": "Figure 2-1. Identifying the Sections of the Rack Rails",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 32376
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 25,
+          "printed_page": "25",
+          "caption": "Figure 2-2. Installing the Outer Rails to the Rack",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 7336
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 26,
+          "printed_page": "26",
+          "caption": "Figure 2-3. Installing the Server into the Rack",
+          "is_toc": false,
+          "images": 2,
+          "drawings": 82
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 27,
+          "printed_page": "27",
+          "caption": "Figure 2-4. Removing the Chassis from the Rack",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 38274
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 28,
+          "printed_page": "28",
+          "caption": "Figure 2-5. Installing the Server into a Telco Rack",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 35989
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 30,
+          "printed_page": "30",
+          "caption": "Figure 3-1. Removing the Chassis Cover",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 37789
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 32,
+          "printed_page": "32",
+          "caption": "Figure 3-2. Removing Screw from the Force Frame",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 2284
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 33,
+          "printed_page": "33",
+          "caption": "Figure 3-3. Force Frame Lifting",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 16399
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 33,
+          "printed_page": "33",
+          "caption": "Figure 3-4. Rail Frame Lifting",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 16399
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 34,
+          "printed_page": "34",
+          "caption": "Figure 3-5. Removing the Cap",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 11071
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 34,
+          "printed_page": "34",
+          "caption": "Figure 3-6. Installing into the Rail Frame",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 11071
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 35,
+          "printed_page": "35",
+          "caption": "Figure 3-7. Removing PnP Cover Cap",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 12189
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 36,
+          "printed_page": "36",
+          "caption": "Figure 3-8. Securing the Force Frame",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 6940
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 36,
+          "printed_page": "36",
+          "caption": "Figure 3-9. Replacing Screws",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 6940
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 37,
+          "printed_page": "37",
+          "caption": "Figure 3-10. Screws Replaced",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 24453
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 37,
+          "printed_page": "37",
+          "caption": "Figure 3-11. Heatsink Placement",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 24453
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 38,
+          "printed_page": "38",
+          "caption": "Figure 3-12. Tightening Heatsink Screws",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 14007
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 42,
+          "printed_page": "42",
+          "caption": "Figure 3-13. DIMM Numbering",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 51
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "caption": "Figure 3-14. Installing the Onboard Battery",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 523
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 45,
+          "printed_page": "9",
+          "caption": "Figure 3-16. Removing a Drive Carrier",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 3584
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 45,
+          "printed_page": "9",
+          "caption": "Figure 3-15. Logical Drive Numbers",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 3584
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 46,
+          "printed_page": "46",
+          "caption": "Figure 3-17. Installing a Drive into a Carrier",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 4053
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 47,
+          "printed_page": "47",
+          "caption": "Figure 3-18. Installing a 3.5\" Drive into a Carrier",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 12630
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 48,
+          "printed_page": "48",
+          "caption": "Figure 3-19. Fan Positions",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 39081
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 49,
+          "printed_page": "49",
+          "caption": "Figure 3-20. Installing the Air Shrouds",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 113681
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 50,
+          "printed_page": "50",
+          "caption": "Figure 3-21. Replacing the Power Supply",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 8
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 51,
+          "printed_page": "51",
+          "caption": "Figure 3-22. AIOM Chassis Slots",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 55497
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 51,
+          "printed_page": "51",
+          "caption": "Figure 3-23. Installing AIOMs",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 55497
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 52,
+          "printed_page": "52",
+          "caption": "Figure 3-25. Riser Card Bracket and Expansion Slots",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 53488
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 52,
+          "printed_page": "52",
+          "caption": "Figure 3-24. Expansion Card Slots in the Chassis",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 53488
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 53,
+          "printed_page": "53",
+          "caption": "Figure 3-26. Example Expansion Cards",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 95298
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 61,
+          "printed_page": "61",
+          "caption": "Figure 4-1. JF1 Control Panel Pins",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 50
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 64,
+          "printed_page": "5",
+          "caption": "Figure 4-2 below for the locations and descriptions of the various I/O ports on the rear",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 43
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 64,
+          "printed_page": "5",
+          "caption": "Figure 4-2. I/O Port Locations and Definitions",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 43
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 65,
+          "printed_page": "65",
+          "caption": "Figure 4-3. Jumpers",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 148
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 68,
+          "printed_page": "68",
+          "caption": "Figure 5-1. Select Boot Device",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 3
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 69,
+          "printed_page": "69",
+          "caption": "Figure 5-2. Load Driver Link",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 3
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 70,
+          "printed_page": "70",
+          "caption": "Figure 5-3. Driver and Tool Installation Screen",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 3
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 71,
+          "printed_page": "71",
+          "caption": "Figure 5-4. SuperDoctor 5 Interface Display Screen (Health Information)",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 3
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 72,
+          "printed_page": "72",
+          "caption": "Figure 5-5. BMC Password Label",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 3
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 74,
+          "printed_page": "74",
+          "caption": "Figure 6-1. Cable Management Arm",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 1462
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 75,
+          "printed_page": "75",
+          "caption": "Figure 6-2. Installing the Connectors",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 10550
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 77,
+          "printed_page": "77",
+          "caption": "Figure 7-1. Supermicro Website",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 15
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 78,
+          "printed_page": "78",
+          "caption": "Figure 7-2. BMC Sample Dashboard",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 10
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 83,
+          "printed_page": "83",
+          "caption": "Figure 7-3. IPMI Event Log",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 5
+        }
+      ]
+    },
+    "MNL-2564": {
+      "page_count": 95,
+      "revision": "Revision 1.0d",
+      "cover_text": "USER’S MANUAL\nRevision 1.0d\nH13SSW\n\n---\nThe information in this User’s Manual has been carefully reviewed and is believed to be accurate. The vendor assumes \nno responsibility for any inaccuracies that may be contained in this document, and makes no commitment to update \nor to keep current the information in this manual, or to notify any person or organization of the updates. Please Note: \nFor the most up-to-date version of this manual, please see our website at www.supermicro.com.\nSuper Micro Computer, Inc. (\"Supermicro\") reserves the right to make changes to the product described in this manual \nat any time and without notice. This product, including software and documentation, is the property of Supermicro and/\nor its licensors, and is supplied only under a license. Any use or reproduction of this product is not allowed, except \nas expressly permitted by the terms of said license. \nIN NO EVENT WILL Super Micro Computer, Inc. BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, \nSPECULATIVE OR CONSEQUENTIAL DAMAGES ARISING FROM THE USE OR INABILITY TO USE THIS PRODUCT \nOR DOCUMENTATION, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. IN PARTICULAR, SUPER \nMICRO COMPUTER, INC. SHALL NOT HAVE LIABILITY FOR ANY HARDWARE, SOFTWARE, OR DATA STORED \nOR USED WITH THE PRODUCT, INCLUDING THE COSTS OF REPAIRING, REPLACING, INTEGRATING, \nINSTALLING OR RECOVERING SUCH HARDWARE, SOFTWARE, OR DATA. \nAny disputes arising between manufacturer and customer shall be governed by the laws of Santa Clara County in the \nState of California, USA. The State of California, County of Santa Clara shall be the exclusive venue for the resolution \nof any such disputes. Supermicro's total liability for all claims will not exceed the price paid for the hardware product. \nFCC Statement: This equipment has been tested and found to comply with the limits for a Class A or Class B digital \ndevice pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against \nharmful interference when the equipment is operated in industrial environment for Class A device or in residential \nenvironment for Class B device. This equipment generates, uses, and can radiate radio frequency energy and, if not \ninstalled and used in accordance with the manufacturer’s instruction manual, may cause harmful interference with \nradio communications. Operation of this equipment in a residential area is likely to cause harmful interference, in \nwhich case you will be required to correct the interference at your own expense.\nCalifornia Best Management Practices Regulations for Perchlorate Materials: This Perchlorate warning applies only \nto products containing CR (Manganese Dioxide) Lithium coin cells. “Perchlorate Material-special handling may apply. \nSee www.dtsc.ca.gov/hazardouswaste/perchlorate”.\nThe products sold by Supermicro are not intended for and will not be used in life support systems, medical equipment, \nnuclear facilities or systems, aircraft, aircraft d",
+      "figures_count": 10,
+      "figures": [
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 9,
+          "printed_page": "9",
+          "caption": "Figure 1-1. H13SSW Motherboard Image",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 3
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 10,
+          "printed_page": "10",
+          "caption": "Figure 1-2. H13SSW Layout",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 13854
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 14,
+          "printed_page": "14",
+          "caption": "Figure 1-3. System Block Diagram",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 716
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 20,
+          "printed_page": "20",
+          "caption": "Figure 2-1. Motherboard Mounting Holes",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 10
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 32,
+          "printed_page": "32",
+          "caption": "Figure 2-2. DIMM Numbering",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 51
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 34,
+          "printed_page": "5",
+          "caption": "Figure 2-1 below for the locations and descriptions of the various I/O ports on the rear",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 42
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 34,
+          "printed_page": "5",
+          "caption": "Figure 2-3. I/O Port Locations and Definitions",
+          "is_toc": false,
+          "images": 1,
+          "drawings": 42
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 35,
+          "printed_page": "35",
+          "caption": "Figure 2-4. JF1 Pin Definitions",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 13805
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 51,
+          "printed_page": "",
+          "caption": "Figure 3-1).",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 3
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 52,
+          "printed_page": "",
+          "caption": "Figure 3-1. Battery Installation",
+          "is_toc": false,
+          "images": 0,
+          "drawings": 523
+        }
+      ]
+    }
+  },
+  "selected_diagrams": {
+    "ref_front_view.png": {
+      "selected": {
+        "manual": "MNL-2579",
+        "pdf_page": 11,
+        "printed_page": "11",
+        "score": 91.76,
+        "images": 1,
+        "drawings": 38,
+        "snippet": "11 Chapter 1: Introduction 1.2 System Features The following views of the system display the main features. Refer to Appendix B for additional specifications. Front View Figure 1-1. Front View Logical Storage Drive Numbe"
+      },
+      "top_candidates": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 11,
+          "printed_page": "11",
+          "score": 91.76,
+          "images": 1,
+          "drawings": 38,
+          "snippet": "11 Chapter 1: Introduction 1.2 System Features The following views of the system display the main features. Refer to Appendix B for additional specifications. Front View Figure 1-1. Front View Logical Storage Drive Numbe"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 45,
+          "printed_page": "9",
+          "score": 66.0,
+          "images": 1,
+          "drawings": 3584,
+          "snippet": "45 Chapter 3: Maintenance and Component Installation Removing a Hot-Swap Drive Carrier from the Chassis 1. Push the release button on the drive carrier, which will extend the drive carrier handle. 2. Use the drive carrie"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 20,
+          "printed_page": "20",
+          "score": 62.14,
+          "images": 85,
+          "drawings": 57,
+          "snippet": "20 Chapter 1: Introduction Figure 1-7. Chipset Block Diagram System Block Diagram Note: This is a general block diagram and may not exactly represent the features in your system. COM Internal Header BMC AST2600 VGA,COM, "
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "printed_page": "5",
+          "score": 59.82,
+          "images": 4,
+          "drawings": 141,
+          "snippet": "55 Chapter 3: Maintenance and Component Installation 10 SATA/10 NVMe Hybrid 1 2 3 4 5 6 7 8 9 10 5 5 6 3 1 4 7 8 Cable DescripƟon BPN/Riser and Port MB Port NA RSC-D-6G5 (Slot 1) Gold Finger JLWIO2 NA RSC-DR-6G5 (Slot 2)"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 51,
+          "printed_page": "51",
+          "score": 56.0,
+          "images": 1,
+          "drawings": 55497,
+          "snippet": "51 Chapter 3: Maintenance and Component Installation Figure 3-22. AIOM Chassis Slots 3.10 AIOM Cards The system supports up to two advanced input/output module (AIOM) network port cards. AIOM Configurations Slot Mechanic"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 52,
+          "printed_page": "52",
+          "score": 56.0,
+          "images": 1,
+          "drawings": 53488,
+          "snippet": "52 Chapter 3: Maintenance and Component Installation 3.11 PCIe Expansion Cards The system accepts two full-height, half-length expansion cards, mounted on riser cards and brackets. Installing an Expansion Card 1. Power d"
+        }
+      ]
+    },
+    "ref_rear_view.png": {
+      "selected": {
+        "manual": "MNL-2579",
+        "pdf_page": 14,
+        "printed_page": "2",
+        "score": 94.7,
+        "images": 1,
+        "drawings": 85,
+        "snippet": "14 Chapter 1: Introduction Rear View Figure 1-3. System: Rear View System Features: Rear Feature Description Power Supplies Two redundant power supply modules VGA Port Video port When the UID LED is on, the rear VGA may "
+      },
+      "top_candidates": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 14,
+          "printed_page": "2",
+          "score": 94.7,
+          "images": 1,
+          "drawings": 85,
+          "snippet": "14 Chapter 1: Introduction Rear View Figure 1-3. System: Rear View System Features: Rear Feature Description Power Supplies Two redundant power supply modules VGA Port Video port When the UID LED is on, the rear VGA may "
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 66,
+          "printed_page": "66",
+          "score": 65.62,
+          "images": 6,
+          "drawings": 131,
+          "snippet": "66 Chapter 4: Motherboard Connections 4.5 LED Indicators BMC LAN Port LEDs A dedicated BMC LAN is located on the rear I/O panel and has two LED indicators. The LED on the right indicates connection and activity, while th"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 20,
+          "printed_page": "20",
+          "score": 64.14,
+          "images": 85,
+          "drawings": 57,
+          "snippet": "20 Chapter 1: Introduction Figure 1-7. Chipset Block Diagram System Block Diagram Note: This is a general block diagram and may not exactly represent the features in your system. COM Internal Header BMC AST2600 VGA,COM, "
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 13,
+          "printed_page": "13",
+          "score": 63.0,
+          "images": 0,
+          "drawings": 10778,
+          "snippet": "13 Chapter 1: Introduction Control Panel Features Feature Description UID Button BMC Reset The unit identification (UID) button turns on or off the blue light function of the Information LED and a blue LED on the rear of"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 45,
+          "printed_page": "9",
+          "score": 56.0,
+          "images": 1,
+          "drawings": 3584,
+          "snippet": "45 Chapter 3: Maintenance and Component Installation Removing a Hot-Swap Drive Carrier from the Chassis 1. Push the release button on the drive carrier, which will extend the drive carrier handle. 2. Use the drive carrie"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 51,
+          "printed_page": "51",
+          "score": 56.0,
+          "images": 1,
+          "drawings": 55497,
+          "snippet": "51 Chapter 3: Maintenance and Component Installation Figure 3-22. AIOM Chassis Slots 3.10 AIOM Cards The system supports up to two advanced input/output module (AIOM) network port cards. AIOM Configurations Slot Mechanic"
+        }
+      ]
+    },
+    "ref_top_view.png": {
+      "selected": {
+        "manual": "MNL-2579",
+        "pdf_page": 16,
+        "printed_page": "16",
+        "score": 70.08,
+        "images": 1,
+        "drawings": 54,
+        "snippet": "16 Chapter 1: Introduction Top View Figure 1-4. System: Top View System Features: Top Feature Description AIOM Slots Two AIOM Slots M.2 Slots Two slots for PCIe 3.0 x2 M.2 NVMe (Boot drive only) Power Supply Dual redunda"
+      },
+      "top_candidates": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 16,
+          "printed_page": "16",
+          "score": 70.08,
+          "images": 1,
+          "drawings": 54,
+          "snippet": "16 Chapter 1: Introduction Top View Figure 1-4. System: Top View System Features: Top Feature Description AIOM Slots Two AIOM Slots M.2 Slots Two slots for PCIe 3.0 x2 M.2 NVMe (Boot drive only) Power Supply Dual redunda"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 20,
+          "printed_page": "20",
+          "score": 64.14,
+          "images": 85,
+          "drawings": 57,
+          "snippet": "20 Chapter 1: Introduction Figure 1-7. Chipset Block Diagram System Block Diagram Note: This is a general block diagram and may not exactly represent the features in your system. COM Internal Header BMC AST2600 VGA,COM, "
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 45,
+          "printed_page": "9",
+          "score": 56.0,
+          "images": 1,
+          "drawings": 3584,
+          "snippet": "45 Chapter 3: Maintenance and Component Installation Removing a Hot-Swap Drive Carrier from the Chassis 1. Push the release button on the drive carrier, which will extend the drive carrier handle. 2. Use the drive carrie"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 51,
+          "printed_page": "51",
+          "score": 56.0,
+          "images": 1,
+          "drawings": 55497,
+          "snippet": "51 Chapter 3: Maintenance and Component Installation Figure 3-22. AIOM Chassis Slots 3.10 AIOM Cards The system supports up to two advanced input/output module (AIOM) network port cards. AIOM Configurations Slot Mechanic"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 52,
+          "printed_page": "52",
+          "score": 56.0,
+          "images": 1,
+          "drawings": 53488,
+          "snippet": "52 Chapter 3: Maintenance and Component Installation 3.11 PCIe Expansion Cards The system accepts two full-height, half-length expansion cards, mounted on riser cards and brackets. Installing an Expansion Card 1. Power d"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 66,
+          "printed_page": "66",
+          "score": 53.62,
+          "images": 6,
+          "drawings": 131,
+          "snippet": "66 Chapter 4: Motherboard Connections 4.5 LED Indicators BMC LAN Port LEDs A dedicated BMC LAN is located on the rear I/O panel and has two LED indicators. The LED on the right indicates connection and activity, while th"
+        }
+      ]
+    },
+    "ref_h13ssw_layout.png": {
+      "selected": {
+        "manual": "MNL-2579",
+        "pdf_page": 18,
+        "printed_page": "18",
+        "score": 90.0,
+        "images": 0,
+        "drawings": 13856,
+        "snippet": "18 Chapter 1: Introduction Figure 1-6. Motherboard Layout 1.4 Motherboard Layout Below is a layout of the H13SSW motherboard with jumper, connector and LED locations shown. See the table on the following page for descrip"
+      },
+      "top_candidates": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 18,
+          "printed_page": "18",
+          "score": 90.0,
+          "images": 0,
+          "drawings": 13856,
+          "snippet": "18 Chapter 1: Introduction Figure 1-6. Motherboard Layout 1.4 Motherboard Layout Below is a layout of the H13SSW motherboard with jumper, connector and LED locations shown. See the table on the following page for descrip"
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 42,
+          "printed_page": "42",
+          "score": 68.58,
+          "images": 0,
+          "drawings": 129,
+          "snippet": "42 H13SSW User's Manual 2.8 Jumper Settings How Jumpers Work To modify the operation of the motherboard, jumpers can be used to choose between optional settings. Jumpers create shorts between two pins to change the funct"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 65,
+          "printed_page": "65",
+          "score": 62.96,
+          "images": 0,
+          "drawings": 148,
+          "snippet": "65 Chapter 4: Motherboard Connections 4.4 Jumpers Explanation of Jumpers To modify the operation of the motherboard, jumpers are used to choose between optional settings. Jumpers create shorts between two pins to change "
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 57,
+          "printed_page": "57",
+          "score": 61.78,
+          "images": 0,
+          "drawings": 89,
+          "snippet": "57 Chapter 4: Motherboard Connections Chapter 4 Motherboard Connections This section describes the jumpers, connections and LEDs on the motherboard and provides pinout definitions. Some connections might not be used in t"
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 32,
+          "printed_page": "32",
+          "score": 57.02,
+          "images": 1,
+          "drawings": 51,
+          "snippet": "32 H13SSW User's Manual DIMM Module Population Sequence There is no specific order or sequence required when installing memory modules. However do keep the following in mind: • Mixed DIMM speeds can be installed. However"
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "score": 53.62,
+          "images": 6,
+          "drawings": 131,
+          "snippet": "44 H13SSW User's Manual 2.9 LED Indicators BMC LAN Port LEDs A dedicated BMC LAN is located on the rear I/O panel and has two LED indicators. The LED on the right indicates connection and activity, while the LED on the l"
+        }
+      ]
+    },
+    "ref_block_diagram.png": {
+      "selected": {
+        "manual": "MNL-2564",
+        "pdf_page": 14,
+        "printed_page": "14",
+        "score": 214.32,
+        "images": 0,
+        "drawings": 716,
+        "snippet": "14 H13SSW User's Manual Figure 1-3. System Block Diagram BMC ROM BMC AST2600 DDR4 SPI COM1 PHY RTL8211F VGA G0 SPI Front USB2.0 X2 SPI Front USB2.0 X2 CPU G2 [0:7] CPU G3 [8:15] CPU G2 [8:15] G2 MCIO x8 MCIO x8 MCIO x8 J"
+      },
+      "top_candidates": [
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 14,
+          "printed_page": "14",
+          "score": 214.32,
+          "images": 0,
+          "drawings": 716,
+          "snippet": "14 H13SSW User's Manual Figure 1-3. System Block Diagram BMC ROM BMC AST2600 DDR4 SPI COM1 PHY RTL8211F VGA G0 SPI Front USB2.0 X2 SPI Front USB2.0 X2 CPU G2 [0:7] CPU G3 [8:15] CPU G2 [8:15] G2 MCIO x8 MCIO x8 MCIO x8 J"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 20,
+          "printed_page": "20",
+          "score": 155.14,
+          "images": 85,
+          "drawings": 57,
+          "snippet": "20 Chapter 1: Introduction Figure 1-7. Chipset Block Diagram System Block Diagram Note: This is a general block diagram and may not exactly represent the features in your system. COM Internal Header BMC AST2600 VGA,COM, "
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 51,
+          "printed_page": "51",
+          "score": 64.0,
+          "images": 1,
+          "drawings": 55497,
+          "snippet": "51 Chapter 3: Maintenance and Component Installation Figure 3-22. AIOM Chassis Slots 3.10 AIOM Cards The system supports up to two advanced input/output module (AIOM) network port cards. AIOM Configurations Slot Mechanic"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 52,
+          "printed_page": "52",
+          "score": 64.0,
+          "images": 1,
+          "drawings": 53488,
+          "snippet": "52 Chapter 3: Maintenance and Component Installation 3.11 PCIe Expansion Cards The system accepts two full-height, half-length expansion cards, mounted on riser cards and brackets. Installing an Expansion Card 1. Power d"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "printed_page": "5",
+          "score": 57.82,
+          "images": 4,
+          "drawings": 141,
+          "snippet": "55 Chapter 3: Maintenance and Component Installation 10 SATA/10 NVMe Hybrid 1 2 3 4 5 6 7 8 9 10 5 5 6 3 1 4 7 8 Cable DescripƟon BPN/Riser and Port MB Port NA RSC-D-6G5 (Slot 1) Gold Finger JLWIO2 NA RSC-DR-6G5 (Slot 2)"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 56,
+          "printed_page": "56",
+          "score": 56.92,
+          "images": 4,
+          "drawings": 96,
+          "snippet": "56 Chapter 3: Maintenance and Component Installation 10 SAS/SATA RAID 1 2 3 4 5 6 7 8 9 10 3 3 7 7 5 5 5 5 Cable Description BPN/Riser and Port AOC Port CBL-SAST-1276F-100 SAS 0-3 BP CN1 CN1* SAS 4-7 BP CN2 CBL-SAST-1265"
+        }
+      ]
+    }
+  },
+  "rendered_pngs": {
+    "ref_front_view.png": {
+      "path": "/content/jobs/1798646958_05814c/ref_front_view.png",
+      "width_px": 1200,
+      "height_px": 1553,
+      "bytes": 204583,
+      "pdf_page": 11,
+      "manual": "MNL-2579",
+      "printed_page": "11"
+    },
+    "ref_rear_view.png": {
+      "path": "/content/jobs/1798646958_05814c/ref_rear_view.png",
+      "width_px": 1200,
+      "height_px": 1553,
+      "bytes": 288440,
+      "pdf_page": 14,
+      "manual": "MNL-2579",
+      "printed_page": "2"
+    },
+    "ref_top_view.png": {
+      "path": "/content/jobs/1798646958_05814c/ref_top_view.png",
+      "width_px": 1200,
+      "height_px": 1553,
+      "bytes": 534535,
+      "pdf_page": 16,
+      "manual": "MNL-2579",
+      "printed_page": "16"
+    },
+    "ref_h13ssw_layout.png": {
+      "path": "/content/jobs/1798646958_05814c/ref_h13ssw_layout.png",
+      "width_px": 1200,
+      "height_px": 1553,
+      "bytes": 275526,
+      "pdf_page": 18,
+      "manual": "MNL-2579",
+      "printed_page": "18"
+    },
+    "ref_block_diagram.png": {
+      "path": "/content/jobs/1798646958_05814c/ref_block_diagram.png",
+      "width_px": 1200,
+      "height_px": 1553,
+      "bytes": 106601,
+      "pdf_page": 14,
+      "manual": "MNL-2564",
+      "printed_page": "14"
+    }
+  },
+  "part_numbers": {
+    "AOC-LPC80-20": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 82,
+          "context": "computer to read I/O port 0080h (Supermicro p/n AOC-LPC80-20)."
+        }
+      ]
+    },
+    "AOM-TPM-9670V": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 76,
+          "context": "• AOM-TPM-9670V"
+        }
+      ]
+    },
+    "AST2600": {
+      "count": 5,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 20,
+          "context": "AST2600"
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 12,
+          "context": "• ASPEED AST2600 BMC chip with one VGA port"
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 14,
+          "context": "AST2600"
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 17,
+          "context": "The ASpeed AST2600 Super I/O provides one high-speed, 16550 compatible Universal"
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 63,
+          "context": "• Super IO Chip AST2600"
+        }
+      ]
+    },
+    "BPN-NVME5-LB16A-S10": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 17,
+          "context": "BPN-NVME5-LB16A-S10"
+        }
+      ]
+    },
+    "CBL-MCIO": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 54,
+          "context": "CBL-MCIO-"
+        }
+      ]
+    },
+    "CBL-MCIO-1218M5RE-J": {
+      "count": 4,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "CBL-MCIO-1218M5RE-J"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "CBL-MCIO-1218M5RE-J"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "CBL-MCIO-1218M5RE-J"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "CBL-MCIO-1218M5RE-J"
+        }
+      ]
+    },
+    "CBL-MCIO-1227EQS4": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "CBL-MCIO-1227EQS4"
+        }
+      ]
+    },
+    "CBL-MCIO-1228M5RE": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "CBL-MCIO-1228M5RE"
+        }
+      ]
+    },
+    "CBL-MCIO-1243S4Y": {
+      "count": 2,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 54,
+          "context": "CBL-MCIO-1243S4Y"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "CBL-MCIO-1243S4Y"
+        }
+      ]
+    },
+    "CBL-SAST-1265F-100": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 56,
+          "context": "CBL-SAST-1265F-100"
+        }
+      ]
+    },
+    "CBL-SAST-1276F-100": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 56,
+          "context": "CBL-SAST-1276F-100"
+        }
+      ]
+    },
+    "CSE-LB16TS-R860AWP-A": {
+      "count": 2,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 9,
+          "context": "CSE-LB16TS-R860AWP-A"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 113,
+          "context": "CSE-LB16TS-R860AWP-A; 1U rackmount, (WxHxD) 17.2 x 1.7 x 23.5 in. (43.7 x 4.3 x 60 cm)"
+        }
+      ]
+    },
+    "FAN-0163L4": {
+      "count": 3,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 16,
+          "context": "Six 4-cm counter-rotating fans with Optimal Fan Speed Control, FAN-0163L4"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 73,
+          "context": "Superior cooling can be provided by an optional upgrade to FAN-0163L4. See Section 3.7"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 74,
+          "context": "Upgraded fans: six FAN-0163L4"
+        }
+      ]
+    },
+    "H13SSW": {
+      "count": 74,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 9,
+          "context": "H13SSW"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 17,
+          "context": "H13SSW"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 18,
+          "context": "Below is a layout of the H13SSW motherboard with jumper, connector and LED locations"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 18,
+          "context": "H13SSW"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 40,
+          "context": "The H13SSW supports up to 3 TB of ECC DDR5 6400 MT/s speed (motherboard revision"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 45,
+          "context": "compatible storage drives, see the H13SSW motherboard web page."
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 1,
+          "context": "H13SSW"
+        },
+        {
+          "manual": "MNL-2564",
+          "pdf_page": 3,
+          "context": "It provides information for the installation and use of the H13SSW motherboard."
+        }
+      ]
+    },
+    "MCP-290": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 28,
+          "context": "To install the server into a Telco (or “open”) type rack, use L-shaped brackets (p/n MCP-290-"
+        }
+      ]
+    },
+    "MCP-290-00063-0N": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 24,
+          "context": "The chassis comes with two sets of rack rails (MCP-290-00063-0N), one set for the right"
+        }
+      ]
+    },
+    "MCP-290-00152-0N": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 74,
+          "context": "MCP-290-00152-0N"
+        }
+      ]
+    },
+    "PWS-860P-1R2": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 114,
+          "context": "Model: PWS-860P-1R2, 860 W redundant modules, 80Plus Platinum level*"
+        }
+      ]
+    },
+    "PWS-861A-1R": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 114,
+          "context": "Model: PWS-861A-1R, 860 W redundant modules, 80Plus Titanium level*"
+        }
+      ]
+    },
+    "RSC-D-6G4": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 17,
+          "context": "RSC-D-6G4"
+        }
+      ]
+    },
+    "RSC-D-6G5": {
+      "count": 3,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 54,
+          "context": "RSC-D-6G5"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "RSC-D-6G5"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 56,
+          "context": "RSC-D-6G5"
+        }
+      ]
+    },
+    "RSC-DR-6G4": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 17,
+          "context": "RSC-DR-6G4"
+        }
+      ]
+    },
+    "RSC-DR-6G5": {
+      "count": 3,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 54,
+          "context": "RSC-DR-6G5"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 55,
+          "context": "RSC-DR-6G5"
+        },
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 56,
+          "context": "RSC-DR-6G5"
+        }
+      ]
+    },
+    "RSC-H-66G5L": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 20,
+          "context": "RSC-H-66G5L"
+        }
+      ]
+    },
+    "RSC-H-6G5L": {
+      "count": 1,
+      "occurrences": [
+        {
+          "manual": "MNL-2579",
+          "pdf_page": 20,
+          "context": "RSC-H-6G5L"
+        }
+      ]
+    }
+  },
+  "sections_2579": {
+    "ch1_overview_views_layout": [
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 7,
+        "printed_page": "7",
+        "text": "7\nPreface\nRecovering the Main BIOS Block with a USB Device.......................................................84\n7.7\t CMOS Clear........................................................................................................................89\n7.8\t BMC Reset..........................................................................................................................89\n7.9\t Where to Get Replacement Components...........................................................................90\n7.10\tReporting an Issue............................................................................................................90\nTechnical Support Procedures...........................................................................................90\nReturning Merchandise for Service...................................................................................90\n7.11\t Feedback...........................................................................................................................91\n7.12\tContacting Supermicro......................................................................................................92\nAppendix A Standardized Warning Statements for AC Systems\nAppendix B System Specifications\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 8,
+        "printed_page": "8",
+        "text": "8\nPreface\nContacting Supermicro\nHeadquarters\nAddress:\nSuper Micro Computer, Inc.\n980 Rock Ave.\nSan Jose, CA  95131 U.S.A.\nTel:\n+1 (408) 503-8000\nFax:\n+1 (408) 503-8008\nEmail:\nmarketing@supermicro.com (General Information)\nSales-USA@supermicro.com (Sales Inquiries)\nGovernment_Sales-USA@supermicro.com (Gov. Sales Inquiries)\nsupport@supermicro.com (Technical Support)\nRMA@supermicro.com (RMA Support)\nWebmaster@supermicro.com (Webmaster)\nWebsite:\nwww.supermicro.com\n \nEurope\nAddress:\nSuper Micro Computer B.V.\nHet Sterrenbeeld 28, 5215 ML \n's-Hertogenbosch, The Netherlands\nTel:\n+31 (0) 73-6400390\nFax:\n+31 (0) 73-6416525\nEmail:\nSales_Europe@supermicro.com (Sales Inquiries)\nSupport_Europe@supermicro.com (Technical Support)\nRMA_Europe@supermicro.com (RMA Support)\nWebsite:\nwww.supermicro.nl\n \nAsia-Pacific\nAddress:\nSuper Micro Computer, Inc.\n3F, No. 150, Jian 1st Rd.\nZhonghe Dist., New Taipei City 235\nTaiwan (R.O.C)\nTel:\n+886-(2) 8226-3990\nFax:\n+886-(2) 8226-3992\nEmail:\nSales-Asia@supermicro.com.tw (Sales Inquiries)\nSupport@supermicro.com.tw (Technical Support)\nRMA@supermicro.com.tw (RMA Support)\nWebsite:\nwww.supermicro.com.tw\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 9,
+        "printed_page": "9",
+        "text": "9\nChapter 1: Introduction\nChapter 1  \n \nIntroduction\n1.1\tOverview\nThis chapter provides an outline of the functions and features of the SuperServer \nAS -1115CS-TNR/TNR-EU. \nSystem Overview\nMotherboard\nH13SSW\nChassis\nCSE-LB16TS-R860AWP-A\nProcessors\nSingle AMD EPYC™ 9004/9005 (Motherboard revision 2.00 or later is required) Series \nprocessor in SP5 socket and a Thermal Design Power (TDP) unit up to 400 W*\n(*Depending on thermal validation and system configuration. Contact a Supermicro \nrepresentative for details.)\nMemory\n12 DIMM slots with 1DPC that support up to\n• 3 TB of ECC DDR5/3DS RDIMM at 4800 MT/s (9004 Series CPU) \n• 3 TB of ECC DDR5/3DS RDIMM at 6000 MT/s (9005 Series CPU and MB Rev. 2.00 \nrequired)\n• 3 TB of ECC DDR5/3DS RDIMM at 6400 MT/s (9005 Series CPU and MB Rev. 2.01 or \nlater required)\nNote: For details, refer to Section 3.4.\nStorage\nTen hot-swap 2.5\" SATA/NVMe*/SAS* front drive bays (*require additional parts)\nTwo Gen 3 M.2 NVMe PCIe 3.0x2 SSDs for boot drive\nExpansion Slots\nTwo PCIe 5.0 x16 full-height, half-length (see Section 3.10 for details)\nI/O Ports\nTwo AIOM network modules, PCIe 5.0 x16 (OCP 3.0 NIC)\nTwo USB 3.0 ports (rear)\nTwo USB 2.0 port (front)\nOne VGA port (rear)\nOne serial port (rear)\nSystem Cooling\nSix counter-rotating fans with optimal fan speed control \nOne air shrouds\nPower\nTwo 860 W Platinum redundant power supplies\nTwo 860 W Titanium redundant power supplies (EU)\n(Note: Full redundancy based on configuration and application load).\nForm Factor\n1U; 17.2” x 1.7” x 23.5” (depth) (43.7 x 4.3 x 60 cm)\nA Quick Reference Guide can be found on the product page of the Supermicro website.\nThe following safety models associated with the AS -1115CS-TNR/TNR-EU have been \ncertified as compliant with UL or CSA: LB16CDC-R8H13, LB16CDC-R12H13, LB16CDC-\nR6DH13, LB16CDC-R6H13, LB16-8, LB16-12, LB16-6D, LB16-6.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 10,
+        "printed_page": "10",
+        "text": "10\nChapter 1: Introduction\nNetwork Connection Options\nThe system accepts many different advanced input/output module (AIOMs) that provide \nnetwork connectivity. It supports OCP 3.0 specifications using PCIe Gen 5.0 x16. Options \ninclude RJ45, SFP+, QSFP28, etc. at 1/10/25/100GbE capabilities, with two or four ports per \nmodule, up to two modules. See the web product page for current choices. At supermicro.\ncom, search for the product by model number.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 11,
+        "printed_page": "11",
+        "text": "11\nChapter 1: Introduction\n1.2\tSystem Features\nThe following views of the system display the main features. Refer to Appendix B for additional \nspecifications.\nFront View\nFigure 1-1. Front View\nLogical Storage Drive Numbers\nItem\nDescription\n0-9\nTen 2.5-inch front drive bays (SAS*/SATA/NVMe*)\n* SAS and NVMe support available with additional parts; see optional parts list\nControl Panel\n1\n7\n6\n5\n4\n2\n3\n0\n9\n8\nService Tag\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 12,
+        "printed_page": "12",
+        "text": "12\nChapter 1: Introduction\nDrive Carrier Indicators\nEach drive carrier has two LED indicators: an activity indicator and a status indicator. For \nRAID configurations using a controller, the meaning of the status indicator is described in \nthe table below. For OS RAID or non-RAID configurations, some LED indications are not \nsupported, such as hot spare.\nDrive Carrier LED Indicator\nColor\nBlinking Pattern\nBehavior for Device\nActivity LED\nBlue\nSolid On\nIdle SAS/NVMe drive installed\nBlue\nBlinking\nI/O activity\nOff\nIdle SATA or no drive\nStatus LED\nRed\nSolid On\nDrive failure\nRed\nBlinking at 1 Hz\nRebuilding drive\nRed\nBlinking with two blinks and one \nstop at 1 Hz\nHot spare for drive\nRed\nOn for five seconds, then off\nPower on for drive\nRed\nBlinking at 4 Hz\nIdentify drive\nGreen\nSolid On\nSafe to remove NVMe drive\nAmber\nBlinking at 1 Hz\nDo not remove NVMe drive\nOff\nIdle SATA or no drive\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 13,
+        "printed_page": "13",
+        "text": "13\nChapter 1: Introduction\nControl Panel Features\nFeature\nDescription\nUID Button\nBMC Reset\nThe unit identification (UID) button turns on or off the blue light function of the Information \nLED and a blue LED on the rear of the chassis. \nThis button can also be used to reset the BMC and will disable the rear VGA port to enable \nthe front VGA port, if available.\nPower button\nApplies or removes primary power from the power supply to the server but standby power is \nmaintained.\nInformation LED\nAlerts operator to several states, as noted in the table below.\nNIC LEDs\nIndicates network activity on LANs when flashing.\nDrive LED\nIndicates activity on the storage drives when flashing.\nPower LED\nSteady on – Power on \nBlinking at 4 Hz – Checking BIOS/BMC integrity \nBlinking at 4 Hz and \"i\" LED is blue – BIOS firmware updating \nTwo blinks at 4 Hz, one pause 2 Hz and \"i\" LED blue – BMC firmware updating \nBlinking at 1 Hz and \"i\" LED red – Fault detected\nUSB Ports\nTwo USB ports\nInformation LED\nColor, Status\nDescription\nRed, solid \nAn overheat condition has occurred. \nRed, blinking at 1 Hz\nFan failure, check for an inoperative fan.\nRed, blinking at 0.25 Hz\nPower failure, check for a non-operational power supply.\nRed, solid, with Power LED blinking \ngreen\nFault detected\nControl Panel\nFigure 1-2. Control Panel\nUID Button \nBMC Reset\nPower Button\nPower LED\nInformation LED\nDrive LED\nNIC LEDs\nUSB Ports\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 14,
+        "printed_page": "2",
+        "text": "14\nChapter 1: Introduction\nRear View\nFigure 1-3. System: Rear View\nSystem Features: Rear\nFeature\nDescription\nPower Supplies\nTwo redundant power supply modules\nVGA Port\nVideo port  \nWhen the UID LED is on, the rear VGA may be disabled to enable the front VGA \nport, if available.\nUSB Ports\nTwo USB 3.0 ports\nCOM Port\nSerial port\nUID LED\nUnit identifier indicator light\nDedicated BMC LAN Port\nBMC LAN port (for indicator details, see BMC LAN LEDs)\nPower Supplies\nUSB Ports\nBMC LAN Port\nVGA Port\nCOM Port\nUID LED\n1\nA1\nInformation LED\nColor, Status\nDescription\nBlue and red, blinking at 10 Hz\nRecovery mode\nBlue, solid \nUID has been activated locally to locate the server in a rack \nenvironment.\nBlue, blinking at 1 Hz\nUID has been activated using the BMC to locate the server in a rack \nenvironment.\nBlue, blinking at 2 Hz\nBMC is resetting\nBlue, blinking at 4 Hz\nBMC is setting factory defaults\nBlue, blinking at 10 Hz with Power \nLED blinking green\nBMC/BIOS firmware is updating\nA2\n2\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 15,
+        "printed_page": "15",
+        "text": "15\nChapter 1: Introduction\nPower Supply Indicator\nPower Supply Indicator\nLED Color and State\nPower Supply Condition\nSolid Green\nIndicates that the power supply is on\nBlinking Green\nIndicates that the power supply is plugged in and turned off by the system.\nBlinking Amber\nIndicates that the power supply has a warning condition and continues to operate.\nSolid Amber\nIndicates that the power supply is plugged in, and is in an abnormal state. The \nsystem might need service. Please contact Supermicro technical support.\nOff\nNo AC power to modules\nExpansion Card Slots\nItem\nDescription\n1\nPCIe 5.0 x16 slot: full-height, half-length\n2\nPCIe 5.0 x16 slot: full-height, half-length\nA1\nPCIe 5.0 x16 OCP 3.0 Compatible AIOM slot\nA2\nPCIe 5.0 x16 OCP 3.0 Compatible AIOM slot\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 16,
+        "printed_page": "16",
+        "text": "16\nChapter 1: Introduction\nTop View\nFigure 1-4. System: Top View\nSystem Features: Top\nFeature\nDescription\nAIOM Slots\nTwo AIOM Slots\nM.2 Slots\nTwo slots for PCIe 3.0 x2 M.2 NVMe (Boot drive only)\nPower Supply\nDual redundant modules\nDIMM Slots\nTwelve DDR5 DIMM slots\nProcessor\nSingle AMD EPYC™ 9004/9005 (motherboard revision 2.00 or later is required) Series \nProcessor\nSystem Fans\nSix 4-cm counter-rotating fans with Optimal Fan Speed Control, FAN-0163L4\n12 DIMM Slots DDR5\nTwo M.2 Ports\nSix System Fans\nS i n g l e A M D E P Y C \n9004/9005 Processor\nPower Supply Modules\nTwo AIOM Slots\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 17,
+        "printed_page": "17",
+        "text": "17\nChapter 1: Introduction\n1.3\tSystem Architecture\nThis section shows the locations of the system electronic components.\nFigure 1-5. Main Component Locations\nStorage Backplane \nBPN-NVME5-LB16A-S10\nMotherboard \nH13SSW\nRiser Card \nRSC-DR-6G4\nRiser Card \nRSC-D-6G4\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 18,
+        "printed_page": "18",
+        "text": "18\nChapter 1: Introduction\nFigure 1-6. Motherboard Layout\n1.4\tMotherboard Layout\nBelow is a layout of the H13SSW motherboard with jumper, connector and LED locations \nshown. See the table on the following page for descriptions. For detailed descriptions, pinout \ninformation and jumper settings, refer to Chapter 4 or the Motherboard Manual.\nMEGERAC LICENSE\nMAC CODE\nIPMI CODE\nBAR CODE\nREV:1.00\nH13SSW\n1\n5\n10\nA\nE\nK\n3\nC\nC\nA\nC\nA\nC\nA\nC\nC\nA\nC\nA\nC\nC\nA\nC\nC\nA\nMAC CODE\nIPMI CODE\nBAR CODE\nDESIGNED IN USA\n3\n2\n1\n3\n2\n1\nFAN1\nFAN2\nFAN3\nFAN4\nFAN5\nFAN6\nJFP1\nJF1\nAIOM2 \nJBT1\nUSB0/1\nPWRI2C\nJPWR2\nJPWR3\nNVMe8/9\nNVMe10/11\nNVMe12/13\nSATA 0~7\nJTPM1\nDIMML1\nDIMMK1\nDIMMJ1\nDIMMI1\nDIMMH1\nDIMMG1\nIPMI LAN\nCOM1\nUID SW\nVGA\nDIMMA1\nDIMMB1\nDIMMC1\nDIMMD1\nDIMME1\nDIMMF1\nM.2-C1\nJSATA1\nNVMe0/1\nNVMe4/5\nNVMe6/7\nNVMe2/3\nJL1\nJNCSI\nAIOM1 \nM.2-C2\nLWIO\nRWIO\nJSEN1\nJIPMB1\nNVMe14/15\nSATA 8~15\nLED8\nUSB4/5\nLED7\nLED1\nBT1\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 19,
+        "printed_page": "19",
+        "text": "19\nChapter 1: Introduction\nQuick Reference Table\nJumper\nDescription\nDefault Setting\nJBT1\nCMOS Clear\nOpen (Normal)\nUID SW\nUnit ID Switch (Push-Button Toggle Switch ON/OFF)\nOff\nLED\nDescription\nStatus\nLED7\nPower LED\nSolid Green: Power On\nLED1\nBMC Heartbeat LED\nGreen: Blinking (BMC Normal) \nGreen: Fast Blinking (BMC Initializing)\nLED8\nUID LED\nBlue: UID Activated\nConnector\nDescription\nJL1\nChassis Intrusion Header\nJSATA1\n3-Pin Connector for HDD Use \nJNCSI1\nNCSI Connector\nJPWR2\n12V 8-Pin CPU Core Power Supply Connector\nJPWR3\n24-Pin ATX Power Supply Connector\nJF1\nFront Control Panel Header\nBT1\nOnboard Battery\nM.2-C1/M.2-C2\nM.2 PCIe Interfaces\nNVMe0~11\nNVMe Ports \nNVMe12~15, SATA0~15\nNVMe/SATA Hybrid Ports\nJIPMB1\n4-Pin BMC External I2C Header (For an IPMI-Supported Card)\nDIMMA1~DIMML1\nDIMM Slots\nFAN1~FAN6\nSystem Cooling Fans \nAIOM1~AIOM2 \nSupermicro® Advanced I/O Module (AIOM) Slots\nJFP1\nFront Control Panel Header 1\nLWIO/ RWIO\nRiser Slots\nIPMI LAN\nRJ45 Dedicated IPMI LAN Port \nJTPM1\nTPM (Trusted Platform Module)/Port 80\nPWRI2C\nPower Supply SMBus I2C Header\nCOM1\nRear Panel COM Port #1\nVGA\nRear Panel VGA Port\nJSEN1\nInlet Sensor Header\nUSB0/1\nUSB 2.0 Ports\nUSB4/5\nUSB 3.0 Ports\nNote: Jumpers, connectors, switches, and LED indicators that are not described in the \npreceding tables are for manufacturing testing purposes only, and are not covered in this \nmanual.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 20,
+        "printed_page": "20",
+        "text": "20\nChapter 1: Introduction\nFigure 1-7. Chipset Block Diagram\nSystem Block Diagram\nNote: This is a general block diagram and may not exactly represent the features in your \nsystem.\nCOM Internal \nHeader\nBMC \nAST2600\nVGA,COM, \nIPMI LAN \nRJ45\nRear IO \nBoard\n2  USB 3.0 \nRear\nJIO \nConnector\n1  USB 3.0 \nFront\nUSB 3.0 \nHeader\nSubject to change without noƟce\n24 DDR5 DIMM Slots\nPCI-E x16\n8 NVMe/SATA/SAS Backplane\n-\n8 NVMe Drive Bays \nOr\n- 8 SATA/SAS Drive Bays \nM.2 \nPCI-E 3.0 x4\nAMD EPYC\n(CPU)\nAIOM Slot A1\n(OCP 3.0, PCI-E \n5.0 x16 )\nPCI-E x16\nM.2 \nPCI-E 3.0 x2\nRiser Card \nRSC-H-6G5L\n-\n1 PCI-E 5.0 x16 (Slot 1)\n4 NVMe/SATA/SAS Backplane\n-\n4 NVMe Drive Bays \nOr\n- 4 SATA/SAS Drive Bays\nJMCIO_P0B\n(PCIe x8 / 2x \nNVMe /8x \nSATA)\nJMCIO_P0A\n(PCIe x8 / 2x \nNVMe /8x \nSATA)\nJMCIO_G0B\n(PCIe x8 / \n2x NVMe)\nJMCIO_G0A \n(PCIe x8 / 2x \nNVMe)\nJMCIO_G2B \n(PCIe x8 / 2x \nNVMe)\nJMCIO_G2A  \n(PCIe x8 / 2x \nNVMe)\nJPCIE2 RH Riser Slot\n(16 PCI-E Lanes)\nRiser Card \nRSC-H-66G5L\n-\n2 PCI-E 5.0 x16 (Slot 2&3)\nJPCIE1 LH Riser Slot\n(16 PCI-E Lanes)\nKey\n       ConnecƟon\n       MCIO to MCIO cable\n       MCIO to SATA cable\n       Misc. Cable\nJMCIO_G3B  \n(PCIe x8 / 2x \nNVMe/ 8x \nSATA)\nJMCIO_G3A   \n(PCIe x8 / 2x \nNVMe/ 8x \nSATA)\nJMCIO_G1B\n(PCIe x8 / \n2x NVMe)\nJMCIO_G1A\n(PCIe x8 / \n2x NVMe)\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 21,
+        "printed_page": "21",
+        "text": "21\nChapter 2: Server Installation\nChapter 2  \n \nServer Installation\n2.1\tOverview\nThis chapter provides advice and instructions for mounting your system in a server rack. \nIf your system is not already fully integrated with processors, system memory etc., refer to \nChapter 3 for details on installing those specific components.\nImportant: Electrostatic Discharge (ESD) can damage electronic components. To prevent such \ndamage to PCBs (printed circuit boards), it is important to use a grounded wrist strap, handle \nall PCBs by their edges and keep them in anti-static bags when not in use.\n2.2\tUnpacking the System\nInspect the box in which the system was shipped, and note if it was damaged. If any equipment \nappears damaged, file a claim with the carrier.\nDecide on a suitable location for the rack unit that will hold the server. It should be situated \nin a clean, dust-free area that is well ventilated. Avoid areas where heat, electrical noise and \nelectromagnetic fields are generated. It will also require a grounded AC power outlet nearby. \nBe sure to read the precautions and considerations noted in Appendix A.\n2.3\tPreparing for Setup\nThe box in which the system was shipped should include the rackmount hardware needed to \ninstall it into the rack. Please read this section in its entirety before you begin the installation.\nChoosing a Setup Location\n•\tThe system should be situated in a clean, dust-free area that is well ventilated. Avoid areas \nwhere heat, electrical noise and electromagnetic fields are generated.\n•\tLeave enough clearance in front of the rack so that you can open the front door completely \n(approximately 25 inches) and approximately 30 inches of clearance in the back of the \nrack to allow sufficient space for airflow and access when servicing.\n•\tThis product should be installed only in a Restricted Access Location (dedicated equipment \nrooms, service closets, etc.).\n"
+      }
+    ],
+    "ch2_rails": [
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 24,
+        "printed_page": "24",
+        "text": "24\nChapter 2: Server Installation\n2.4\tInstalling the Rails\nThere are a variety of rack units on the market, which may require a slightly different assembly \nprocedure. This rail set fits a rack between 25.6\" and 33\" deep.\nThe following is a basic guideline for installing the system into a rack with the rack mounting \nhardware provided. You should also refer to the installation instructions that came with the \nspecific rack you are using.\nIf you are installing into a two-post \"telco\" rack, skip to that section later in this chapter.\nIdentifying the Rails\nThe chassis comes with two sets of rack rails (MCP-290-00063-0N), one set for the right \nside of the chassis and one for the left. Each set consists of an inner rail that is pre-attached \nto the chassis, an outer rail that attaches to the rack, and a middle rail that slides forward in \nthe outer rail.\nFigure 2-1. Identifying the Sections of the Rack Rails\nMiddle Rail (not shown)-- \nslides forward from the \nouter rail\nInner rail-- \npre-attached to \nthe chassis\nOuter rail, front \nand rear brackets\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 25,
+        "printed_page": "25",
+        "text": "25\nChapter 2: Server Installation\nBracket with \nsquare pegs\nFigure 2-2. Installing the Outer Rails to the Rack\nInstalling the Outer Rails onto the Rack\nImportant: Stability hazard. The rack stabilizing mechanism must be in place, or the rack \nmust be bolted to the floor before you slide the unit out for servicing. Failure to stabilize the \nrack can cause the rack to tip over.\nImportant: Do not pick up the server with the front handles. They are designed to pull the \nsystem from a rack only.\nEach end of the assembled outer rail includes a bracket with square pegs to fit into your rack \nholes. If you have an older rack with round holes, these brackets must be removed, and you \nmust use screws to secure the rail to the rack.\nOuter Rail Installation\n1.\tAlign the square pegs on the front end of the rail with the square holes on the front of \nthe rack (C). Push the rail into the rack until the quick release bracket snaps into place, \nsecuring the rail to the rack. Keep the rail horizontal.\n2.\tAdjust the rail to reach just past the full depth of your rack. \n3.\tAlign the square pegs on the rear end of the rail to the holes on the rack (D) and push \nthe rail into the rack until the quick release bracket snaps into place, securing the rail to \nthe rack.\nD\nC\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 26,
+        "printed_page": "26",
+        "text": "26\nChapter 2: Server Installation\n2.5\tInstalling the Chassis into a Rack\nOnce rails are attached to the chassis and the rack, you can install the server.\nFigure 2-3. Installing the Server into the Rack\nWarning! Stability hazard. The rack may tip over causing serious personal injury. \nBefore extending the rack to the installation position, read the installation instructions. \nDo not put any load on the slide-rail mounted equipment in the installation position. \nDo not leave the slide-rail mounted equipment in the installation position.\nAvertissement! Danger d’instabilité. Le rack peut basculer et provoquer des blessures \ncorporelles graves. Avant d’étendre le rack en position d’installation, lire les instructions \nd’installation. Ne pas charger l’équipement monté sur rail de glissière en position \nd’installation. Ne pas laisser l’équipement monté sur rail de glissière en position \nd’installation.\nInstalling the Chassis into a Rack\n1.\tPull the middle rail out of the front of the outer rail and make sure that the ball bearing \nshuttle is locked at the front of the middle rail.\n2.\tAlign the rear of the chassis rails with the middle rails and then push evenly on both \nsides of the chassis until it clicks into the fully extended position.\n3.\tDepress the locking tabs on both sides of the chassis and push the it fully into the rack. \nThe locking tabs should \"click\".\n4.\tThumb screws may be used to secure the front of the chassis to the rack.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 27,
+        "printed_page": "27",
+        "text": "27\nChapter 2: Server Installation\nFigure 2-4. Removing the Chassis from the Rack\nRemoving the Chassis from the Rack\nImportant: It is dangerous for a single person to off-load the heavy chassis from the rack \nwithout assistance. Be sure to have sufficient assistance supporting the chassis when \nremoving it from the rack. Use a lift.\n1.\tIf necessary, loosen the thumb screws on the front of the chassis that hold it in the rack.\n2.\tPull the chassis forward out the front of the rack until it stops.\n3.\tPress the release latches on each of the inner rails downward simultaneously and \ncontinue to pull the chassis forward and out of the rack.\nInner rail \nlatch\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 28,
+        "printed_page": "28",
+        "text": "28\nChapter 2: Server Installation\nInstalling the Server into a Telco Rack\nTo install the server into a Telco (or “open”) type rack, use L-shaped brackets (p/n MCP-290-\n00016-0N) on either side of the chassis (four total).\n1.\tDetermine how far the server will extend out from the front of the rack. The chassis \nshould be positioned so that the weight is balanced between front and back.\n2.\tAttach the two front brackets to each side of the chassis, then the two rear brackets \npositioned with just enough space to accommodate the width of the rack.\n3.\tFinish by sliding the chassis into the rack and tightening the brackets to the rack.\nFigure 2-5. Installing the Server into a Telco Rack\nNote: The figure above is for illustrative purposes only. Always install servers at the bottom \nof the rack first.\n"
+      }
+    ],
+    "ch3_components_part2": [
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 44,
+        "printed_page": "44",
+        "text": "44\nChapter 3: Maintenance and Component Installation\nOR\n3.6\tMotherboard Battery\nThe motherboard uses non-volatile memory to retain system information when system power \nis removed. This memory is powered by a lithium battery residing on the motherboard.\nBattery Removal\nTo remove the onboard battery, follow the steps below:\n1.\tPower off your system and unplug your power cable.\n2.\tLocate the onboard battery as shown below.\n3.\tUsing a tool such as a pen or a small screwdriver, push the battery lock outwards to \nunlock it. Once unlocked, the battery will pop out from the holder.\n4.\tRemove the battery.\nProper Battery Disposal\nImportant: Handle used batteries carefully. Do not damage the battery in any way; a damaged \nbattery may release hazardous materials into the environment. Do not discard a used battery \nin the garbage or a public landfill. Please comply with the regulations set up by your local \nhazardous waste management agency to dispose of your used battery properly.\nBattery Installation\nTo install an onboard battery, follow steps 1 and 2 above and continue below:\nImportant: When replacing a battery, be sure to only replace it with the same type.\n1.\tIdentify the battery's polarity. The positive (+) side should be facing up.\n2.\tInsert the battery into the battery holder and push it down until you hear a click to \nensure that the battery is securely locked.\nFigure 3-14. Installing the Onboard Battery\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 45,
+        "printed_page": "9",
+        "text": "45\nChapter 3: Maintenance and Component Installation\nRemoving a Hot-Swap Drive Carrier from the Chassis\n1.\tPush the release button on the drive carrier, which will extend the drive carrier handle.\n2.\tUse the drive carrier handle to pull the drive out of the chassis.\nFigure 3-16. Removing a Drive Carrier\nInstalling Drives\nFigure 3-15. Logical Drive Numbers\n3.7\tStorage Drives\nThe system supports ten hot-swap 2.5\" SAS/SATA/NVMe storage drives in hybrid bays. An \noptional controller card kit is required to support SAS. Optional cables are required to support \nNVMe.\nThe drives are mounted in tool-less drive carriers that simplify their removal from the chassis. \nThese carriers also help promote proper airflow. Each carrier has a small space on the front \nto receive a label, orange or purple, to help distinguish SAS/SATA/NVMe from other protocols. \nNote: Enterprise level hard disk drives are recommended for use in Supermicro servers. For \ncompatible storage drives, see the H13SSW motherboard web page.\n1\n1\n7\n6\n5\n4\n2\n3\n0\n8\n9\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 46,
+        "printed_page": "46",
+        "text": "46\nChapter 3: Maintenance and Component Installation\nFigure 3-17. Installing a Drive into a Carrier\nInstalling a Drive\n1.\tPosition the drive above the carrier with the PCB side facing down and the connector \nend toward the rear of the carrier. \n2.\tTilt the drive to insert it onto the two posts on the right inside of the carrier.\n3.\tPull out the two spring locking clasps and allow the drive to sit fully in the carrier, then \nclose them to secure the drive.\n4.\tInsert the drive carrier into its bay, keeping the release button on the right. When the \ncarrier reaches the rear of the bay, the release handle will retract.\n5.\tPush the handle in until it clicks into its locked position.\nLocking Clasps\nPost\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 47,
+        "printed_page": "47",
+        "text": "47\nChapter 3: Maintenance and Component Installation\nM.2 Solid State Drives \nThe motherboard supports two PCIe 3.0 M.2 slots in the M-Key 2280/22110 form factor.\nNote: Use industry-standard anti-static equipment, such as gloves or wrist strap, and follow \nprecautions to avoid damage caused by ESD.\nMEGERAC LICENSE\nMAC CODE\nIPMI CODE\nBAR CODE\nREV:1.00\nH13SSW\n1\n5\n10\nA\nE\nK\n3\nC\nC\nA\nC\nA\nC\nC\nA\nC\nA\nC\nA\nC\nC\nA\nMAC CODE\nIPMI CODE\nBAR CODE\nDESIGNED IN USA\n3\n2\n1\nFigure 3-18. Installing a 3.5\" Drive into a Carrier\nM.2-C1\nM.2-C2\nInstalling an M.2 SSD\n1.\tLocate the M.2 socket on the motherboard (M.2-C1 or M.2-C2). \n2.\tNext locate the M.2 hole containing a plastic pin. \n3.\tIf needed, move the plastic pin to the M.2 hole that supports the 2280 SSD. \n4.\tInsert the M.2 SSD into the socket and secure the SSD with the plastic pin.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 48,
+        "printed_page": "48",
+        "text": "48\nChapter 3: Maintenance and Component Installation\n3.8\tSystem Cooling\nFans\nSix 4-cm counter-rotating fans provide the cooling for the system. Each fan unit is actually \nmade up of two fans joined back-to-back, which rotate in opposite directions. This counter-\nrotating action generates exceptional airflow and works to dampen vibration levels. \nMake sure the chassis top cover makes a good seal so air circulates properly through the \nchassis.\nFigure 3-19. Fan Positions\n1\n6\n5\n4\n3\n2\nChanging a System Fan\n1.\tDetermine which fan is failing. If possible, use the BMC. Remove the chassis lid to \nexamine the fans.\n2.\tPower down the system.\n3.\tRemove the power cable of the failed fan from the motherboard. (Diagram)\n4.\tHold down fan housing with one hand and use the other to lift up the failed fan from the \nhousing and out of the chassis.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 49,
+        "printed_page": "49",
+        "text": "49\nChapter 3: Maintenance and Component Installation\nFigure 3-20. Installing the Air Shrouds\nAir Shrouds\nAir shrouds concentrate airflow to maximize fan efficiency. They do not require screws to \ninstall. \nInstalling the Standard Air Shrouds\n•\tPosition the air shrouds as illustrated in the figure below, sliding the front over the edge \nof the fan tray. \nShrouds\n5.\tPlace the replacement fan into the vacant space in the housing while checking proper \norientation. Ensure the mounting pins are secured in the housing.\n6.\tConnect the fan power cable to the motherboard.\n7.\tConfirm the fans are working properly before closing the chassis lid.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 50,
+        "printed_page": "50",
+        "text": "50\nChapter 3: Maintenance and Component Installation\n3.9\tPower Supply\nThe chassis features redundant power supplies. The system will continue to operate if one \nmodule fails. It should be replaced as soon as possible. The power supply modules are hot-\nswappable, meaning they can be changed without powering down the system. New units can \nbe ordered directly from Supermicro or authorized distributors. \nThese power supplies are auto-switching capable. This feature enables them to automatically \nsense the input voltage and operate at a 100-120 V or 180-240 V. \nPower Supply LEDs\nOn the rear of the power supply module, an LED displays the status.\n•\tSolid Green: When illuminated, indicates that the power supply is on.\n•\tBlinking Green: When blinking, indicates that the power supply is plugged in and turned \noff by the system.\n•\tBlinking Amber: When blinking, indicates that the power supply has a warning condition \nand continues to operate. \n•\tSolid Amber: When illuminated, indicates that the power supply is plugged in, and is in \nan abnormal state. The system might need service. Please contact Supermicro technical \nsupport.\nChanging the Power Supply Module:  \n1.\tUnplug the AC cord from the module to be replaced.  \n2.\tOn the back of the module, push the release tab sideways.\n3.\tPull the module out using the handle.\n4.\tPush the new power supply module into the power bay until it clicks. Replace with the \nsame model.\n5.\tPlug the AC power cord back into the module.\nFigure 3-21. Replacing the Power Supply\nRelease Tabs\nPWS1\nPWS2\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 51,
+        "printed_page": "51",
+        "text": "51\nChapter 3: Maintenance and Component Installation\nFigure 3-22. AIOM Chassis Slots\n3.10\tAIOM Cards\nThe system supports up to two advanced input/output module (AIOM) network port cards.\n \nAIOM Configurations\nSlot\nMechanical\nElectrical\nA1\nSmall Form Factor, OCP 3.0 Compatible\nPCIe 5.0 x16\nA2\nFull-height, half-length, OCP 3.0 Compatible\nPCIe 5.0 x16\nInstalling AIOM\n1.\tRemove the blank cover plate( A1 or A2 ), unscrewing the thumbscrew.\n2.\tSlide the AIOM card in the opening until it seats in the motherboard slot.\n3.\tSecure with the thumbscrew.\nFigure 3-23. Installing AIOMs\nA1\nA2\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 52,
+        "printed_page": "52",
+        "text": "52\nChapter 3: Maintenance and Component Installation\n3.11\t PCIe Expansion Cards \nThe system accepts two full-height, half-length expansion cards, mounted on riser cards and \nbrackets. \nInstalling an Expansion Card \n1.\tPower down the system as described in Section 3.1 and remove the cover. \n2.\tPull the riser bracket up and out using the pull-tabs. \nFigure 3-25. Riser Card Bracket and Expansion Slots\nRiser Bracket\n1\n2\nFigure 3-24. Expansion Card Slots in the Chassis\nExpansion Card Configurations\nSlot\nMechanical\nElectrical\n1\nFull-height, half-length\nPCIe 5.0 x16\n2\nFull-height, half-length\nPCIe 5.0 x16\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 53,
+        "printed_page": "53",
+        "text": "53\nChapter 3: Maintenance and Component Installation\n3.\tInsert the expansion card into a slot on the riser card while aligning the expansion card \nbackplate with the open slot in the rear of the chassis. Flip the small plastic lever to \nsecure the backplate.\n4.\tInsert the riser card into the motherboard expansion slot while aligning the riser card \nbracket with the rear of the chassis. There are two guide pins on the rear of the riser \nbracket, and one guide pin on the motherboard.\nFigure 3-26. Example Expansion Cards\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 54,
+        "printed_page": "54",
+        "text": "54\nChapter 3: Maintenance and Component Installation\n3.12\t Cable Routing \n10 SATA (Default)\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n5\n5\n6\n3\n1\n4\n7\n8\nCable\nDescription\nBPN/Riser \nand Port\nMB Port\nCBL-MCIO-1243S4Y\nSATA 0-3\nBP\nCN1\nJMCIO7\nSATA 4-7\nBP\nCN2\nCBL-MCIO-\n1227EQS4\nSATA 8-9\nBP\nCN3\nJMCIO8\n5\n6\nCable\nDescription\nBPN/Riser and \nPort\nMB Port\nNA\nRSC-D-6G5\n(Slot 1)\nGold Finger\nJLWIO2\nNA\nRSC-DR-6G5\n(Slot 2)\nGold Finger\nJRWIO2\n9\n10\n2 AIOM slot (AIOM card optional but required to install at least 1 AIOM NIC in slot A1)\nRear PCIe Cable\nFront cables\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 55,
+        "printed_page": "5",
+        "text": "55\nChapter 3: Maintenance and Component Installation\n10 SATA/10 NVMe Hybrid\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n5\n5\n6\n3\n1\n4\n7\n8\nCable\nDescripƟon\nBPN/Riser and \nPort\nMB Port\nNA\nRSC-D-6G5\n(Slot 1)\nGold Finger\nJLWIO2\nNA\nRSC-DR-6G5\n(Slot 2)\nGold Finger\nJRWIO2\n9\n10\n2 AIOM slot (AIOM card opƟonal but required to install at least 1 AIOM NIC in slot A1)\nRear PCIe Cable\nFront cables\nCable\nDescripƟon\nBPN/Riser and \nPort\nMB Port\nCBL-MCIO-1243S4Y\nSATA 0-3\nBP\nCN1\nJMCIO7\nSATA 4-7\nBP\nCN2\nCBL-MCIO-1227EQS4\nSATA 8-9\nBP\nCN3\nJMCIO8\nCBL-MCIO-1218M5RE-J\nNVMe 0-1\nBP\nNVMe1\nJMCIO1\nCBL-MCIO-1218M5RE-J\nNVMe 2-3\nBP\nNVMe2\nJMCIO2\nCBL-MCIO-1228M5RE\nNVMe 4-5\nBP\nNVMe3\nJMCIO3\nCBL-MCIO-1218M5RE-J\nNVMe 6-7\nBP\nNVMe4\nJMCIO5\nCBL-MCIO-1218M5RE-J\nNVMe 8-9\nBP\nNVMe5\nJMCIO6\n6\n8\n7\n3\n4\n1\n5\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 56,
+        "printed_page": "56",
+        "text": "56\nChapter 3: Maintenance and Component Installation\n10 SAS/SATA RAID\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n3\n3\n7\n7\n5\n5\n5\n5\nCable\nDescription\nBPN/Riser and \nPort\nAOC Port\nCBL-SAST-1276F-100\nSAS 0-3\nBP\nCN1\nCN1*\nSAS 4-7\nBP\nCN2\nCBL-SAST-1265F-100\nSAS 8-9\nBP\nCN3\nCN2*\nNA\nSAS AOC in Riser Slot\nNA\nNA\nCable\nDescription\nBPN/Riser and \nPort\nMB Port\nNA\nRSC-D-6G5\n(Slot 1)\nGold Finger\nJLWIO2\nNA\nRSC-DR-6G5\n(Slot 2)\nGold Finger\nJRWIO2\n9\n10\nRear PCIe Cable\nFront cables\n* Storage AOC Connector\n2 AIOM slot (AIOM card optional but required to install at least 1 AIOM NIC in slot A1)\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 57,
+        "printed_page": "57",
+        "text": "57\nChapter 4: Motherboard Connections\nChapter 4  \n \nMotherboard Connections\nThis section describes the jumpers, connections and LEDs on the motherboard and provides \npinout definitions. Some connections might not be used in this system. A motherboard layout \nindicating component locations may be found in Chapter 1. More detail can be found in the \nMotherboard Manual.\n4.1\tPower Connections\n12 V 8-pin Auxiliary Power Connector (JPWR2)\nJPWR2 is an 8-pin ATX power input to provide auxiliary power to the processor. Refer to the \ntable below for pin definitions.\n12 V 8-pin Power Connector  \nPin Definitions\nPin#\nDefinition\nPin#\nDefinition\n1\nGround\n5\n+12 V\n2\nGround\n6\n+12 V\n3\nGround\n7\n+12 V\n4\nGround\n8\n+12 V\n \nMain Power Supply Connector (JPWR3)\nThe primary power supply connector (JPWR3) is an ATX power connector that the power \nsupply plugs into directly.\nATX Power 24-pin Connector\nPin Definitions \nPin#\nDefinition\nPin#\nDefinition\n1\n+3.3 V\n13\n+3.3 V\n2\n+3.3 V\n14\n-12 V\n3\nGround\n15\nGround\n4\n+5 V\n16\nPS_ON\n5\nGround\n17\nGround\n6\n+5 V\n18\nGround\n7\nGround\n19\nGround\n8\nPWR_OK\n20\nRes (NC)\n9\n5 VSB\n21\n+5 V\n10\n+12 V\n22\n+5 V\n11\n+12 V\n23\n+5 V\n12\n+3.3 V\n24\nGround\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 58,
+        "printed_page": "58",
+        "text": "58\nChapter 4: Motherboard Connections\n4.2\tHeaders and Connectors\nNVMe Ports (NVMe 0 to 11)\nThe H13SSW has twelve NVMe ports (2 ports per 1 MCIO x 8) on the motherboard. These \nports provide high speed and low latency directly from the CPU to NVMe Solid State (SSD) \ndrives. This greatly increases SSD data-throughput performance and significantly reduces \nPCIe latency by simplifying driver/software requirements resulting from direct PCIe interface \nfrom the CPU to the NVMe SSD drives. \n \nSATA/NVMe Hybrid Ports (NVMe12 to 15, SATA 0 to 15)\nEach SATA/NVMe hybrid port can support up to eight SATA 3.0 ports or two NVMe ports \n(PCIe x4), for a total of sixteen SATA ports or four NVMe ports.\n \nPCIe M.2 Connectors (M.2-C1, M.2-C2)\nThe PCIe M.2 connectors are for devices such as memory cards, wireless adapters, etc. \nThese devices must conform to the PCIe M.2 specifications (formerly known as NGFF). These \nparticular PCIe M.2 connectors support M-Key (PCIe x2) storage cards. M.2-C1 and M.2-C2 \ncan support a speed of PCIe 3.0.\n \nTPM/Port 80 Header\nA Trusted Platform Module (TPM)/Port 80 header is located at JTPM1 to provide TPM support \nand Port 80 connection. Use this header to enhance system performance and data security. \nRefer to the table below for pin definitions. Please go to the following link for more information \non the TPM: http://www.supermicro.com/manuals/other/TPM.pdf.\nTrusted Platform Module Header\nPin Definitions\nPin#\nDefinition\nPin#\nDefinition\n1\n+3.3 V\n2\nSPI_CS#\n3\nRESET#\n4\nSPI_MISO\n5\nSPI_CLK\n6\nGND\n7\nSPI_MOSI\n8\nNC\n9\n+1.8 V Stdby\n10\nSPI_IRQ#\n"
+      }
+    ],
+    "ch4_io_panel": [
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 60,
+        "printed_page": "60",
+        "text": "60\nChapter 4: Motherboard Connections\nPower SMB Header (PWRI2C)\nPower System Management Bus (I2C) header monitors power supply, fan and system \ntemperatures. See the table below for pin definitions. \nPower SMB Header \nPin Definitions \nPin#\nDefinition\n1\nClock\n2\nData\n3\nAlert\n4\nGround\n5\n+3.3 V\n \n4-pin External BMC I2C Header\nA System Management Bus header for IPMI 2.0 is located at JIPMB1. Connect a cable to \nthis header to use the IPMB I2C connection on your system. Refer to the table below for pin \ndefinitions. \nExternal I2C Header\nPin Definitions\nPin#\nDefinition\n1\nData\n2\nGround\n3\nClock\n4\n+3.3 V Stdby\n \n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 61,
+        "printed_page": "61",
+        "text": "61\nChapter 4: Motherboard Connections\nFigure 4-1. JF1 Control Panel Pins\nControl Panel\nJF1 contains header pins for various control panel connections. See the figure below for the \npin locations and definitions of the control panel buttons and LED indicators.\nAll JF1 wires have been bundled into a single cable to simplify this connection. Make sure \nthe red wire plugs into pin 1 as marked on the motherboard. The other end connects to the \ncontrol panel PCB board.\nUID LED-\n1\nNIC1 Link LED-\nKey, no pin\nKey, no pin\n2\nHDD LED-\nPWR_LED-\nGround\nGround\nGround\n19\n20\nPower Fail LED+\nReset Switch \nPower Fail LED-\nNIC2 Link LED-\nUID LED+\nNIC1 Link LED+\nHDD LED+/UID Switch+\nPWR LED+\nNMI Switch\nNIC2 Link LED+\nPower Switch \n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 62,
+        "printed_page": "62",
+        "text": "62\nChapter 4: Motherboard Connections\nNMI Button\nThe non-maskable interrupt button header is located on pins 19 and 20 of JF1. Refer to the \ntable below for pin definitions.\nNMI Button \nPin Definitions (JF1)\nPin#\nDefinition\n19\nNMI Switch\n20\nGround\n \nPower LED \nThe Power LED connection is located on pins 15 and 16 of JF1. Refer to the table below \nfor pin definitions. \nPower LED \nPin Definitions (JF1)\nPin#\nDefinition\n15\nPWR_LED+\n16\nPWR_LED-\n \nHDD LED\nThe HDD LED connection is located on pins 13 and 14 of JF1. Attach a hard drive LED cable \nhere to display disk activity detected on the motherboard's built-in disk controllers. See the \ntable below for pin definitions.\nHDD LED \nPin Definitions (JF1)\nPin#\nDefinition\n13\nHDD LED+/UID Switch+\n14\nHDD_LED-\n \nNIC1/NIC2 Link LED\nThe NIC (Network Interface Controller) LED connection for LAN port 1 is located on pins 11 \nand 12 of JF1, and the LED connection for LAN Port 2 is on pins 9 and 10. Attach the NIC \nLED cables to display network activity. Refer to the table below for pin definitions.\nNIC1/NIC2 LED \nPin Definitions (JF1)\nPin#\nDefinition\n9/11\nNIC Link LED+\n10/12\nNIC Link LED-\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 63,
+        "printed_page": "63",
+        "text": "63\nChapter 4: Motherboard Connections\nUID LED\nThe UID LED is on pins 7 and 8 of JF1. Connect the front panel UID LED to this header to \nindicate when the rear UID switch is turned on. Refer to the table below for pin definitions.\nUID LED \nPin Definitions (JF1)\nPin#\nDefinition\n7\nUID LED+\n8\nUID LED-\n \nPower Fail LED\nThe Power Fail LED connection is located on pins 5 and 6 of JF1. Refer to the table below \nfor pin definitions.\nPower Fail LED \nPin Definitions (JF1)\nPin#\nDefinition\n5\nPower Fail LED+\n6\nPower Fail LED-\n \nReset Button \nThe Reset Button connection is located on pins 3 and 4 of JF1. Attach the hardware reset \nswitch from the computer case to this header to reset the system. Refer to the table below \nfor pin definitions. \nReset Button\nPin Definitions (JF1)\nPin#\nDefinition\n3\nReset Switch\n4\nGround\n \nPower Button \nThe Power Button connection is located on pins 1 and 2 of JF1. Momentarily contacting both \npins will power on/off the system. This button can also be configured to function as a suspend \nbutton (with a setting in the BIOS). To turn off the power in the suspend mode, press the \nbutton for at least 4 seconds. Refer to the table below for pin definitions.\nPower Button\nPin Definitions (JF1)\nPin#\nDefinition\n1\nPower Switch\n2\nGround\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 64,
+        "printed_page": "5",
+        "text": "64\nChapter 4: Motherboard Connections\n4.3\tInput/Output Ports\nSee Figure 4-2 below for the locations and descriptions of the various I/O ports on the rear \nof the motherboard.\nFigure 4-2. I/O Port Locations and Definitions \nI/O Ports\n#\nDescription\n#\nDescription\n1\nVGA Port\n4\nCOM Port\n2\nIPMI LAN Port\n5\nUID Switch & UID LED\n3\nUSB Ports (USB 3.0)\n1. VGA Port\nThere is one VGA port on the rear I/O panel.\n2. IPMI LAN Port\nOne dedicated IPMI LAN port is located on the rear I/O panel. This port accepts an RJ45 \ntype cable.\n3. Universal Serial Bus (USB) Ports\nThere are two USB 3.0 ports on the rear I/O panel. These support the type A connector.\n4. COM Port\nOne serial communications (COM) port is included on the rear I/O panel.\n5. UID Switch and UID LED\nA Unit Identifier (UID SW) switch and UID LED (LED8) are located on the I/O backpanel. \nThe rear UID LED (LED8) is located next to the UID switch. When you press the UID switch, \nboth rear and front UID LED indicators will turn on. Press the UID switch again to turn off \nthe LED indicators. The UID Indicator provides easy identification of a system that may be \nin need of service.\nNote: UID can also be triggered via IPMI on the serverboard. For more information on IPMI, \nplease refer to the IPMI User's Guide posted on our website at http://www.supermicro.com\n1\n4\n3\n3\n2\n5\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 65,
+        "printed_page": "65",
+        "text": "65\nChapter 4: Motherboard Connections\n4.4\tJumpers\nExplanation of Jumpers\nTo modify the operation of the motherboard, jumpers are used to choose between optional \nsettings. Jumpers create shorts between two pins to change the function associated with it. \nPin 1 is identified with a square solder pad on the printed circuit board. See the motherboard \nlayout page for jumper locations.\nNote: On a two-pin jumper, \"Closed\" means the jumper is on both pins and \"Open\" indicates \nthe jumper is either on only one pin or has been completely removed.\nConnector\nPins\nJumper\nSetting\n3      2      1\n3      2      1\nJSATA1\nThis 3-pin power connector at JSATA1 provides power from the motherboard to internal SATA \nhard drive or SSD device. Refer to the table below for pin definitions.\nJSATA1\nPin Definitions\nPin#\nDefinition\n1-2\nAuto (Default)\n2-3\nForce SATA\nFigure 4-3. Jumpers\n"
+      }
+    ],
+    "appendix_b_specs": [
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 107,
+        "printed_page": "107",
+        "text": "107\nAppendix A: Warning Statements\nProduct Disposal\n경고!\n현 지역 및 국가의 전기 규정에 따라 장비를 설치해야 합니다. \nWaarschuwing \nBij installatie van de apparatuur moet worden voldaan aan de lokale en nationale \nelektriciteitsvoorschriften.\n製品の廃棄\nこの製品を廃棄処分する場合、国の関係する全ての法律・条例に従い処理する必要があります。\n警告\n本产品的废弃处理应根据所有国家的法律和规章进行。\n警告\n本產品的廢棄處理應根據所有國家的法律和規章進行。\nWarnung \nDie Entsorgung dieses Produkts sollte gemäß allen Bestimmungen und Gesetzen des Landes \nerfolgen.\nWarning! Ultimate disposal of this product should be handled according to all national \nlaws and regulations.\n¡Advertencia! \nAl deshacerse por completo de este producto debe seguir todas las leyes y reglamentos \nnacionales.\nתיאום חוקי החשמל הארצי\nאזהרה!\nהתקנת הציוד חייבת להיות תואמת לחוקי החשמל המקומיים והארציים.\nتركيب املعدات الكهربائية يجب أن ميتثل للقىاويه املحلية والىطىية املتعلقة\nبالكهرباء\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 108,
+        "printed_page": "108",
+        "text": "108\nAppendix A: Warning Statements\nWaarschuwing \nDe uiteindelijke verwijdering van dit product dient te geschieden in overeenstemming met alle \nnationale wetten en reglementen.\n경고!\n이 제품은 해당 국가의 관련 법규 및 규정에 따라 폐기되어야 합니다. \nAttention \nLa mise au rebut ou le recyclage de ce produit sont généralement soumis à des lois et/ou \ndirectives de respect de l'environnement. Renseignez-vous auprès de l'organisme compétent.\nFan Warning\nWarning! Hazardous moving parts. Keep away from moving fan blades. The fans might \nstill be turning when you remove the fan assembly from the chassis. Keep fingers, \nscrewdrivers, and other objects away from the openings in the fan assembly's housing.\nWARNING\nファンの警告\n警告！回転部品に注意。運転中は回転部(羽根)に触れないでください。 シャーシから冷却ファン装\n置を取り外した際、ファンがまだ回転している可能性があります。 ファンの開口部に、指、ドライバ\nー、およびその他のものを近づけないで下さい。\n警告!\n警告！危险的可移动性零件。请务必与转动的风扇叶片保持距离。 当您从机架移除风扇装置，\n风扇可能仍在转动。小心不要将手指、螺丝起子和其他物品太靠近风扇\n警告\n危險的可移動性零件。請務必與轉動的風扇葉片保持距離。 當您從機架移除風扇裝置，風扇可\n能仍在轉動。小心不要將手指、螺絲起子和其他物品太靠近風扇。\nסילוק המוצר\nאזהרה!\nסילוק סופי של מוצר זה חייב להיות בהתאם להנחיות וחוקי המדינה.\nالتخلص النهايئ من هذا املنتج ينبغي التعامل معه وفقا لجميع القىانني واللىائح الىطنية عند\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 109,
+        "printed_page": "109",
+        "text": "109\nAppendix A: Warning Statements\nWarnung\nGefährlich Bewegende Teile. Von den bewegenden Lüfterblätter fern halten. Die Lüfter drehen \nsich u. U. noch, wenn die Lüfterbaugruppe aus dem Chassis genommen wird. Halten Sie \nFinger, Schraubendreher und andere Gegenstände von den Öffnungen des Lüftergehäuses \nentfernt.\n \n¡Advertencia! \nRiesgo de piezas móviles. Mantener alejado de las aspas del ventilador. Los ventiladores \npodran dar vuelta cuando usted quite ell montaje del ventilador del chasis. Mandtenga los \ndedos, los destornilladores y todos los objetos lejos de las aberturas del ventilador\n \nAttention \nPieces mobiles dangereuses. Se tenir a l’ecart des lames du ventilateur Il est possible que les \nventilateurs soient toujours en rotation lorsque vous retirerez le bloc ventilateur du châssis. \nPrenez garde à ce que doigts, tournevis et autres objets soient éloignés du logement du \nbloc ventilateur.\n경고!\n움직이는 위험한 부품. 회전하는 송풍 날개에 접근하지 마세요. 섀시로부터 팬 조립품을 \n제거할 때 팬은 여전히 회전하고 있을 수 있습니다. 팬 조림품 외관의 열려있는 부분들로부터 \n손가락 및 스크류드라이버, 다른 물체들이 가까이 하지 않도록 배치해 주십시오. \nWaarschuwing\nGevaarlijk bewegende onderdelen. Houd voldoende afstand tot de bewegende ventilatorbladen. \nHet is mogelijk dat de ventilator nog draait tijdens het verwijderen van het ventilatorsamenstel \nuit het chassis. Houd uw vingers, schroevendraaiers en eventuele andere voorwerpen uit de \nbuurt van de openingen in de ventilatorbehuizing.\n!אזהרה\nחלקים נעים מסוכנים. התרחק מלהבי המאוורר בפעולהכאשר מסירים את חלקי\nהמאוורר מהמארז, יתכן והמאווררים עדיין עובדים. יש להרחיק למרחק בטוח את\nהאצבעות וכלי עבודה שונים מהפתחים בתוך המאוורר\nتحذیر! أجزاء متحركة خطرة. ابتعد عن شفرات املروحة املتحركة.من املمكن أن\nاملراوح ال تزال تدورعند إزالة كتلة املروحة من الھیكل یجب إبقاء األصابع\n.ومفكات الرباغي وغیرھا من األشیاء بعیدا عن الفتحات يف كتلة املروحة\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 110,
+        "printed_page": "110",
+        "text": "110\nAppendix A: Warning Statements\nPower Cable and AC Adapter \nWarnung \nNutzen Sie beim Installieren des Produkts ausschließlich die von uns zur Verfügung gestellten \nVerbindungskabeln, Stromkabeln und/oder Adapater, die Ihre örtlichen Sicherheitsstandards \neinhalten. Der Gebrauch von anderen Kabeln und Adapter können Fehlfunktionen oder \nFeuer verursachen. Die Richtlinien untersagen das Nutzen von UL oder CAS zertifizierten \nKabeln (mit UL/CSA gekennzeichnet), an Geräten oder Produkten die nicht mit Supermicro \ngekennzeichnet sind.\n電源コードとACアダプター\n製品を設置する場合、提供または指定および購入された接続ケーブル、電源コードとACアダプター\nを 該当する地域の条例や安全基準に適合するコードサイズやプラグと共に使用下さい。 他のケー\nブルやアダプタを使用すると故障や火災の原因になることがあります。\n電気用品安全法は、ULまたはCSA認定のケーブル(UL/CSAマークがコードに表記)を Supermicro\nが指定する製品以外に使用することを禁止しています。\n警告\n安装此产品时,请使用本身提供的或指定的或采购的连接线,电源线和电源适配器，包含遵照当\n地法规和安全要求的合规的电源线尺寸和插头.使用其它线材或适配器可能会引起故障或火灾。\n除了Supermicro所指定的产品,电气用品和材料安全法律规定禁止 \n使用未经UL或CSA认证的线材。(线材上会显示UL/CSA符号)。\n警告\n安裝此產品時,請使用本身提供的或指定的或採購的連接線,電源線和電源適配器，包含遵照當\n地法規和安全要求的合規的電源線尺寸和插頭.使用其它線材或適配器可能會引起故障或火災。\n除了Supermicro所指定的產品,電氣用品和材料安全法律規定禁止\n使用未經UL或CSA認證的線材。 (線材上會顯示UL/CSA符號)。\nWarning! When installing the product, use the provided or designated connection \ncables, power cables and AC adaptors. Using any other cables and adaptors could \ncause a malfunction or a fire. Electrical Appliance and Material Safety Law prohibits \nthe use of UL or CSA -certified cables (that have UL/CSA shown on the cord) for any \nother electrical devices than products designated by Supermicro only.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 111,
+        "printed_page": "111",
+        "text": "111\nAppendix A: Warning Statements\nAttention \nLors de l'installation du produit, utilisez les cables de connection fournis ou désigné ou \nachetez des cables, cables de puissance et adaptateurs respectant les normes locales et \nles conditions de securite y compris les tailles de cables et les prises electriques appropries. \nL'utilisation d'autres cables et adaptateurs peut provoquer un dysfonctionnement ou un \nincendie. Appareils électroménagers et la Loi sur la Sécurité Matériel interdit l'utilisation de \ncâbles certifies- UL ou CSA (qui ont UL ou CSA indiqué sur le code) pour tous les autres \nappareils électriques sauf les produits désignés par Supermicro seulement.\n  ימאתמו םיילמשח םילבכAC\n!הרהזא\n םימאתמו םיקפס ,םילבכב שמתשהל שי ,רצומה תא םיניקתמ רשאכAC   ךרוצל ומאתוה וא ושכרנ רשא\n לכב שומיש . עקתהו לבכה לש הנוכנ הדימ ללוכ ,תוימוקמה תוחיטבה תושירדל  ומאתוה רשאו ,הנקתהה\n למשחה ירישכמב שומישה יקוחל םאתהב .ילמשח רצק וא הלקתל םורגל לולע ,רחא גוסמ םאתמ וא לבכ\nב םיכמסומה םילבכב שמתשהל רוסיא םייק ,תוחיטבה יקוחו- UL ב וא-CSA  ( לש דוק םהילע עיפומ רשאכ\n(UL/CSA  י\"ע םאתוה רשא רצומב קר אלא ,רחא ילמשח רצומ לכ רובעSupermicro .דבלב\n تالباكلا ءارشب مق وأ ةددحملا وأ ةرفوتملا تاليصوتلا مادختساب مق ،جتنملا بيكرت دنع\n كلذ يف امب ةيلحملا ةمالسلا تابلطتمو نيناوقب مازتلالا عم ددرتملا رايتلا تالوحمو ةيئابرهكلا\n .قيرح وأ لطع يف ببستي دق ىرخأ تالوحمو تالباك يأ مادختسا .ميلسلا سباقلاو لصوملا مجح\n لبق نم ةدمتعملا تالباكلا مادختسا تادعملاو ةيئابرهكلا ةزهجألل ةمالسلا نوناق رظحيUL  وأCSA \n( ةمالع لمحت يتلاوUL/CSA)  لبق نم ةددحملاو ةينعملا تاجتنملا ريغ ىرخأ تادعم يأ عمSupermicro.\n¡Advertencia! \nCuando instale el producto, utilice la conexión provista o designada o procure cables, Cables \nde alimentación y adaptadores de CA que cumplan con los códigos locales y los requisitos \nde seguridad, incluyendo el tamaño adecuado del cable y el enchufe. El uso de otros cables \ny adaptadores podría causar un mal funcionamiento o un incendio. La Ley de Seguridad de \nAparatos Eléctricos y de Materiales prohíbe El uso de cables certificados por UL o CSA (que \ntienen el certificado UL / CSA en el código) para cualquier otros dispositivos eléctricos que \nlos productos designados únicamente por Supermicro.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 112,
+        "printed_page": "112",
+        "text": "112\nAppendix A: Warning Statements\n전원 케이블 및 AC 어댑터\n경고! 제품을 설치할 때 현지 코드 및 적절한 굵기의 코드와 플러그를 포함한 안전 요구 \n사항을 준수하여 제공되거나 지정된 연결 혹은 구매 케이블, 전원 케이블 및 AC 어댑터를 \n사용하십시오.\n다른 케이블이나 어댑터를 사용하면 오작동이나 화재가 발생할 수 있습니다. 전기 용품 \n안전법은 UL 또는 CSA 인증 케이블 (코드에 UL / CSA가 표시된 케이블)을 Supermicro\n가 지정한 제품 이외의 전기 장치에 사용하는 것을 금지합니다.\nStroomkabel en AC-Adapter\nWaarschuwing! Bij het aansluiten van het Product uitsluitend gebruik maken van de geleverde \nKabels of een andere geschikte aan te schaffen Aansluitmethode, deze moet altijd voldoen \naan de lokale voorschriften en veiligheidsnormen, inclusief de juiste kabeldikte en stekker. \nHet gebruik van niet geschikte Kabels en/of Adapters kan een storing of brand veroorzaken. \nWetgeving voor Elektrische apparatuur en Materiaalveiligheid verbied het gebruik van UL of \nCSA -gecertificeerde Kabels (met UL/CSA in de code) voor elke andere toepassing dan de \ndoor Supermicro hiervoor beoogde Producten.\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 113,
+        "printed_page": "113",
+        "text": "113\nAppendix B: System Specifications\nAppendix B  \n \nSystem Specifications\nProcessors\nSingle AMD EPYC™ 9004/9005 (Motherboard revision 2.00 or later is required) Series Processor in Socket SP5\nChipset\nSystem on Chip \nBIOS\n256Mb SPI AMI BIOS® SM Flash UEFI BIOS\nACPI 6.4, SMBIOS 3.5.0, Plug-and-Play (PnP), RTC (Real Time Clock) wakeup, Riser Card Auto-Detection Support\nMemory\n12 DIMM slots with 1DPC that support up to\n• 3 TB of ECC DDR5/3DS RDIMM at 4800 MT/s (9004 Series CPU) \n• 3 TB of ECC DDR5/3DS RDIMM at 6000 MT/s (9005 Series CPU and MB Rev. 2.00 required)\n• 3 TB of ECC DDR5/3DS RDIMM at 6400 MT/s (9005 Series CPU and MB Rev. 2.01 or later required)\nFor details, please refer to Section 3.4\nStorage Drives\nTen hot-swap 2.5\" SATA/NVMe*/SAS* front drive bays (* require additional parts)\nTwo Gen 3 M.2 NVMe PCIe 3.0x2 SSDs for boot drive\nPCI Expansion Slots\nTwo PCIe 5.0 x16 (FHHL) slots\nInput/Output\nNetwork: One or two AIOM modules (OCP 3.0 NIC)\nBMC: Dedicated LAN port\nUSB: Two rear USB 3.0 ports, two front USB 2.0 ports\nVideo\t: One VGA port\nCOM: One serial port\nMotherboard\nH13SSW; 12.29\" (W) x13.4\" (L) (312.16 x 340.36 mm) \nChassis\nCSE-LB16TS-R860AWP-A; 1U rackmount, (WxHxD) 17.2 x 1.7 x 23.5 in. (43.7 x 4.3 x 60 cm)\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 114,
+        "printed_page": "114",
+        "text": "114\nAppendix B: System Specifications\nSystem Cooling\nSix 4-cm counter-rotating fans, one CPU heatsink, air shroud to direct air flow\nPower Supply\nModel: PWS-860P-1R2, 860 W redundant modules, 80Plus Platinum level*\n*Full redundancy based on configuration and application load\nAC Input\t\n   800 W: 100-127 Vac / 9A-7.5 A / 50-60 Hz\n   860 W: 200-240 Vac / 6A-4.5 A / 50-60 Hz\n+12 V\t\n   Max: 66.6 A / Min: 0 A (100 Vac-127 Vac)\n   Max: 71.6 A / Min: 0 A (200 Vac-240 Vac)\n5 V SB\t\n   Max: 4 A / Min: 0 A\nModel: PWS-861A-1R, 860 W redundant modules, 80Plus Titanium level*\n*Full redundancy based on configuration and application load\nAC Input\n800 W: 100-127 Vac\n860 W: 200-240 Vdc\n860 W: 200-240 Vac\n+12 V\nMax: 66.67 A / Min: 0 A (100 Vac-127 Vac)\nMax: 71.67 A / Min: 0 A (200 Vdc-240 Vdc)\nMax: 71.67 A / Min: 0 A (200 Vac-240 Vac)\n5V SB\nMax: 4 A / Min: 0 A\nOperating Environment\nOperating Temperature: 10º to 35º C (50º to 95º F)*\n*Operating temperature is based on the configurations.\nNon-operating Temperature: -40º to 60º C (-40º to 140º F)\nOperating Relative Humidity: 8% to 90% (non-condensing)\nNon-operating Relative Humidity: 5% to 95% (non-condensing)\nRegulatory Compliance\nFCC, ICES, CE, VCCI, RCM, UKCA, NRTL, CB\n"
+      },
+      {
+        "manual": "MNL-2579",
+        "pdf_page": 115,
+        "printed_page": "115",
+        "text": "115\nAppendix B: System Specifications\nApplied Directives, Standards\nEMC/EMI: 2014/30/EU (EMC Directive)\nElectromagnetic Compatibility Regulations 2016\nFCC Part 15 Subpart B\nICES-003\nVCCI-CISPR 32\nAS/NZS CISPR 32\nBS/EN55032\nBS/EN55035\nCISPR 32\nBS/EN 61000-3-2\nBS/EN 61000-3-3\nBS/EN 61000-4-2\nBS/EN 61000-4-3\nBS/EN 61000-4-4\nBS/EN 61000-4-5\nBS/EN 61000-4-6\nBS/EN 61000-4-8\nBS/EN 61000-4-11\nEnvironment: \nDelegated Directive (EU) 2015/863\nDirective 2011/65/EU (RoHS)\nREACH Regulation EC 1907/2006\nWEEE Directive 2012/19/EU\nCalifornia Proposition 65\nProduct Safety: 2014/35/EU (LVD Directive)\nUL/CSA 62368-1 (USA and Canada)\nElectrical Equipment (Safety) Regulations 2016\nIEC/BS/EN 62368-1\nPerchlorate Warning\nCalifornia Best Management Practices Regulations for Perchlorate Materials: This Perchlorate warning applies only to products \ncontaining CR (Manganese Dioxide) Lithium coin cells. “Perchlorate Material-special handling may apply. See www.dtsc.ca.gov/\nhazardouswaste/perchlorate”\n"
+      }
+    ]
+  },
+  "sections_2564": {
+    "ch1_mb_overview_layout_block": [
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 7,
+        "printed_page": "7",
+        "text": "7\nAppendix A Software\nA.1\t Microsoft Windows OS Installation.....................................................................................89\nA.2\t Driver Installation................................................................................................................91\nA.3\t SuperDoctor® 5...................................................................................................................92\nA.4\t IPMI.....................................................................................................................................92\nAppendix B Standardized Warning Statements\nB.1\t Battery Handling.................................................................................................................93\nB.2\t Product Disposal.................................................................................................................95\nTable of Contents\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 8,
+        "printed_page": "8",
+        "text": "8\nH13SSW User's Manual\nChapter 1 \n\nIntroduction\nCongratulations on purchasing your computer motherboard from an industry leader. Supermicro \nboards are designed to provide you with the highest standards in quality and performance. \nIn addition to the motherboard, several important parts that are included with the system are \nlisted below. If anything listed is damaged or missing, please contact your retailer.\nImportant Links\nFor your system to work properly, please follow the links below to download all necessary \ndrivers/utilities and the user’s manual for your server.\n•\tSupermicro product manuals: http://www.supermicro.com/support/manuals/\n•\tProduct drivers and utilities: https://www.supermicro.com/wdl\n•\tProduct safety info: http://www.supermicro.com/about/policies/safety_information.cfm\n•\tA secure data deletion tool designed to fully erase all data from storage devices can be \nfound at our website: https://www.supermicro.com/about/policies/disclaimer.cfm?url=/wdl/\nutility/Lot9_Secure_Data_Deletion_Utility\n•\tIf you have any questions, please contact our support team at: support@supermicro.com\nThis manual may be periodically updated without notice. Please check the Supermicro website \nfor possible updates to the manual revision level.\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 9,
+        "printed_page": "9",
+        "text": "9\nChapter 1: Introduction\nFigure 1-1. H13SSW Motherboard Image\nNote: All graphics shown in this manual were based upon the latest PCB revision available \nat the time of publication of the manual. The motherboard you received may or may not look \nexactly the same as the graphics shown in this manual.\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 10,
+        "printed_page": "10",
+        "text": "10\nH13SSW User's Manual\nMEGERAC LICENSE\nMAC CODE\nIPMI CODE\nBAR CODE\nREV:1.00\nH13SSW\n1\n5\n10\nA\nE\nK\n3\nC\nC\nA\nC\nA\nC\nA\nC\nC\nA\nC\nA\nC\nC\nA\nC\nC\nA\nMAC CODE\nIPMI CODE\nBAR CODE\nDESIGNED IN USA\n3\n2\n1\n3\n2\n1\nNotes: \n•\tComponents not documented are for internal testing only.\n•\tSee Chapter 2 for detailed information on jumpers, I/O ports, and JF1 front panel connec­\ntions.\n•\tUse only the correct type of onboard CMOS battery as specified by the manufacturer. Do \nnot install the onboard battery upside down to avoid possible explosion.\nFigure 1-2. H13SSW Layout\n1.1\tQuick Reference\nFAN1\nFAN2\nFAN3\nFAN4\nFAN5\nFAN6\nJFP1\nJF1\nAIOM2 \nJBT1\nUSB0/1\nPWRI2C\nJPWR2\nJPWR3\nNVMe8/9\nNVMe10/11\nNVMe12/13\nSATA 0~7\nJTPM1\nDIMML1\nDIMMK1\nDIMMJ1\nDIMMI1\nDIMMH1\nDIMMG1\nIPMI LAN\nCOM1\nUID SW\nVGA\nDIMMA1\nDIMMB1\nDIMMC1\nDIMMD1\nDIMME1\nDIMMF1\nM.2-C1\nJSATA1\nNVMe0/1\nNVMe4/5\nNVMe6/7\nNVMe2/3\nJL1\nJNCSI\nAIOM1 \nM.2-C2\nLWIO\nRWIO\nJSEN1\nJIPMB1\nNVMe14/15\nSATA 8~15\nLED8\nUSB4/5\nLED7\nLED1\nBT1\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 11,
+        "printed_page": "11",
+        "text": "11\nChapter 1: Introduction\nQuick Reference Table\nJumper\nDescription\nDefault Setting\nJBT1\nCMOS Clear\nOpen (Normal)\nUID SW\nUnit ID Switch (Push-Button Toggle Switch ON/OFF)\nOff\nLED\nDescription\nStatus\nLED1\nBMC Heartbeat LED\nGreen: Blinking (BMC Normal) \nGreen: Fast Blinking (BMC Initializing)\nLED7\nPower LED\nSolid Green: Power On\nLED8\nUID LED\nBlue: UID Activated\nConnector\nDescription\nAIOM1~AIOM2 \nSupermicro® Advanced I/O Module (AIOM) Slots\nBT1\nOnboard Battery\nCOM1\nRear Panel COM Port #1\nDIMMA1~DIMML1\nDIMM Slots\nFAN1~FAN6\nSystem Cooling Fans \nIPMI LAN\nRJ45 Dedicated IPMI LAN Port \nJF1\nFront Control Panel Header\nJFP1\nFront Control Panel Header 1\nJIPMB1\n4-Pin BMC External I2C Header (For an IPMI-Supported Card)\nJL1\nChassis Intrusion Header\nJNCSI1\nNCSI Connector\nJPWR2\n12V 8-Pin CPU Core Power Supply Connector\nJPWR3\n24-Pin ATX Power Supply Connector\nJSATA1\n3-Pin Connector for HDD Use \nJSEN1\nInlet Sensor Header\nJTPM1\nTPM (Trusted Platform Module)/Port 80\nLWIO/ RWIO\nRiser Slots\nM.2-C1/M.2-C2\nM.2 PCIe Interfaces\nNVMe0~11\nNVMe Ports \nNVMe12~15, SATA0~15\nNVMe/SATA Hybrid Ports\nPWRI2C\nPower Supply SMBus I2C Header\nUSB0/1\nUSB 2.0 Ports\nUSB4/5\nUSB 3.0 Ports\nVGA\nRear Panel VGA Port\nNote: Jumpers, connectors, switches, and LED indicators that are not described in the \npreceding tables are for manufacturing testing purposes only, and are not covered in this \nmanual.\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 12,
+        "printed_page": "12",
+        "text": "12\nH13SSW User's Manual\nNote: The table above is continued on the next page.\nCPU\n•\t AMD EPYC™ 9004/9005 (Motherboard revision 2.00 or above is required) Series processors  in Socket SP5\nMemory\n12 DIMM slots with 1DPC, supporting:\n•\t Up to 3 TB of ECC DDR5/3DS RDIMM at 4800 MT/s with EPYC™ 9004 series processors.\n•\t Up to 3 TB of ECC DDR5/3DS RDIMM at 6000 MT/s with EPYC™ 9005 series processors (requires MB Rev 2.00).\n•\t Up to 3 TB of ECC DDR5/3DS RDIMM at 6400 MT/s with EPYC™ 9005 series processors (requires MB Rev 2.01 or later).\nDIMM Size\n•\t Up to 256 GB (Motherboard revision 2.00 or above is required.)\nChipset\n•\t System on Chip (SoC)\nExpansion Slots\n•\t Two PCIe 5.0 x16 riser slots (LWIO and RWIO)\n•\t Two AIOM sockets, AIOM1(PCIe 5.0 x16), AIOM2 (PCIe 5.0 x16)\n•\t Six PCIe 5.0 x8 MCIO connectors\n•\t Two PCIe 5.0 or SATA3 x8 MCIO hybrid port connectors\n•\t Two M.2 NVMe (PCIe 3.0 x2) \nNetwork\n•\t ATEN IPMI from ASPEED BMC for one gigabit RJ45 port\nGraphics\n•\t ASPEED AST2600 BMC chip with one VGA port\nBIOS\n•\t 256Mb SPI AMI BIOS® SM Flash UEFI BIOS\n•\t ACPI 6.4 or later, SMBIOS 3.5.0 or later, Plug-and-Play (PnP), RTC (Real Time Clock) wakeup, Riser Card Auto-Detection \nSupport\nPower Management\n•\t ACPI power management (S5)\n•\t Wake-On-LAN\n•\t Power-on mode for AC power recovery\nSystem Health Monitoring\nMotherboard Features\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 13,
+        "printed_page": "13",
+        "text": "13\nChapter 1: Introduction\n•\t Onboard voltage monitoring for +3.3 V, +5 V, +12 V, +3.3 VStb, +5 Stb, CPU temperature, system temperature, memory \ntemperature, and peripheral temperature\n•\t CPU Thermal Trip support\nFan Control\n•\t One 4-pin fan header (spare)\n•\t Fan speed control\nSystem Management\n•\t IPMIView/SMCIPMITOOL/IPMICFG\n•\t SDO/SPM/SSM/SUM-OOB/InBand\n•\t SuperDoctor® 5\n•\t Trusted Platform Module (TPM) support\nLED Indicators\n•\t Power / Suspend-state Indicator\n•\t UID / Remote UID\nDimensions\n•\t 12.29\" (W) x13.4\" (L) (312.16 x 340.36 mm)\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 14,
+        "printed_page": "14",
+        "text": "14\nH13SSW User's Manual\nFigure 1-3. System Block Diagram \nBMC ROM\n    BMC\nAST2600\nDDR4\nSPI\nCOM1\n    PHY\nRTL8211F\nVGA\nG0\nSPI\nFront USB2.0 X2\nSPI\nFront USB2.0 X2\nCPU G2 [0:7]\nCPU G3 [8:15]\nCPU G2 [8:15]\nG2\nMCIO\n   x8\nMCIO\n   x8\nMCIO\n   x8\nJMCIO5\nJMCIO7\nJMCIO6\nMCIO\n   x8\nJMCIO8\nUSB2.0 [3:2]\nCPU P5 [2]\nG3\nESPI1\nuPD720202\nCPU P3 [0:15]\nSPI\nUSB 3.0\nX 2\nEMMC\nIPMI LAN\n   RJ45\nM.2-C2\nCPU P4 [1:0] \nM.2-C1\nM.2 Conn\nM key\nH13SSW\nAMD SP5 Rev. 1.01\nM.2 Conn\nM key\nCPU P4 [2:3]\nDDR5 DIMM\nCPU\nDDR5 DIMM\nJ182\n#0\nJ172\nJ\nC\n#0\nDDR5 DIMM\nDDR5 DIMM\nH\nDDR5 DIMM\nJ33\nDDR5 DIMM\nJ184\nDDR5 DIMM\nDDR5 DIMM\nK\nDDR5 DIMM\n#0\nA\n#0\nJ186\nD\nE\n#0\n#0\n#0\nDDR5 DIMM\nJ174\n#0\nJ178\n#0\nJ180\n#0\nEPYC Processor (AMD Socket SP5)\n#0\nG\nL\nDDR5 DIMM\nJ192\nB\nDDR5 DIMM\n#0\nJ193\nF\nI\nJ176\nJ211\nCPU G1 [8:15]\nJMCIO2\nJMCIO3\nCPU G0 [0:7]\nCPU G0 [8:15]\nCPU G1 [0:7]\nMCIO\n   x8\nJMCIO4\nMCIO\n   x8\nMCIO\n   x8\nMCIO\n   x8\nJMCIO1\nTPM\nJLWIO\n2\nM\nO\nI\nA\nJ\n1\nM\nO\nI\nA\nJ\nJRWIO\nEMMC\nBIOS ROM\nCPLD\nEMMC\n   USB\nHUB 1x4\nJ18\nFP2\n   USB\nHUB 1x4\nCPU P0 [0:15]\nCPU P5 [0]\nESPI0\n]5\n1\n:0\n[ 2\nP\n \nU\nP\nC\n]5\n1\n:0\n[ 1\nP\n \nU\nP\nC\nP4\nP1\nP0\nP5\nP2\nP3\nG1\nCPU G3 [0:7]\nPCIE GEN3\nPCIE GEN3\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN3\nBlock Diagram\nNote: This is a general block diagram and may not exactly represent the features on your \nmotherboard. See the previous pages for the actual specifications of your motherboard.\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 15,
+        "printed_page": "15",
+        "text": "15\nChapter 1: Introduction\n1.2\tProcessor and Chipset Overview\nBuilt upon the functionality and capability of the AMD EPYC™ 9004/9005 (Motherboard \nrevision 2.00 or above is required) series processors  in Socket SP5, the H13SSW motherboard \noffers maximum I/O expendability, energy efficiency, and data reliability in a 5 nm process \narchitecture, and is optimized for embedded storage solutions, networking applications, or \ncloud-computing platforms. \nWith support of the new microarchitecture 5 nm process technology, the H13SSW drastically \nincreases system performance for a multitude of server applications. \nThe AMD EPYC™ 9004/9005 (Motherboard revision 2.00 or above is required) series \nprocessors support the following features:\n•\tACPI Power Management Logic Support Rev. 6.4\n•\tAdaptive Thermal Management/Monitoring\n•\tPCIe 5.0 w/transfer rate of up to 32.0 GT/s and SATA 3.0 w/ transfer rate of up to 6.0 GB/s\n•\tSystem Management Bus (SMBus) Specification Version 3.5.0\n1.3\tSpecial Features\nThis section describes the health monitoring features of the H13SSW motherboard. The \nmotherboard has an onboard System Hardware Monitor chip that supports system health \nmonitoring.\nRecovery from AC Power Loss\nThe Basic I/O System (BIOS) provides a setting that determines how the system will respond \nwhen AC power is lost and then restored to the system. You can choose for the system to \nremain powered off (in which case you must press the power switch to turn it back on), or \n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 16,
+        "printed_page": "16",
+        "text": "16\nH13SSW User's Manual\nfor it to automatically return to the power-on state. See the Advanced BIOS Setup section \nfor this setting. The default setting is Last State.\n1.4\tSystem Health Monitoring\nThis section describes the health monitoring features of the H13SSW motherboard. The \nmotherboard has an onboard Baseboard Management Controller (BMC) chip that supports \nsystem health monitoring. Once a voltage becomes unstable, a warning is given or an error \nmessage is sent to the screen. The user can adjust the voltage thresholds to define the \nsensitivity of the voltage monitor.\nOnboard Voltage Monitors\nThe onboard voltage monitor will continuously scan crucial voltage levels. Once a voltage \nbecomes unstable, it will give a warning or send an error message to the screen. The user \ncan adjust the voltage thresholds to define the sensitivity of the voltage monitor. Real time \nreadings of these voltage levels are all displayed in BMC.\nFan Status Monitor with Firmware Control\nPC health monitoring in the BIOS can check the RPM status of the cooling fans. The onboard \nCPU and chassis fans are controlled by Thermal Management.\nEnvironmental Temperature Control\nThe thermal control sensor monitors the CPU temperature in real time and will turn on the \nthermal control fan whenever the CPU temperature exceeds a user-defined threshold. The \noverheat circuitry runs independently from the CPU. Once the thermal sensor detects that \nthe CPU temperature is too high, it will automatically turn on the thermal fans to prevent the \nCPU from overheating. The onboard chassis thermal circuitry can monitor the overall system \ntemperature and alert the user when the chassis temperature is too high.\nNote: To avoid possible system overheating, please be sure to provide adequate airflow to \nyour system.\nSystem Resource Alert\nThis feature is available when used with SuperDoctor 5®. SuperDoctor 5 is used to notify the \nuser of certain system events. For example, you can configure SuperDoctor 5 to provide you \n"
+      }
+    ],
+    "ch2_mounting_memory_io": [
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 19,
+        "printed_page": "19",
+        "text": "19\nChapter 2: Installation\n2.2\tMotherboard Installation\nAll motherboards have standard mounting holes to fit different types of chassis. Make sure \nthat the locations of all the mounting holes for both the motherboard and the chassis match. \nAlthough a chassis may have both plastic and metal mounting fasteners, metal ones are \nhighly recommended because they ground the motherboard to the chassis. Make sure that \nthe metal standoffs click in or are screwed in tightly.\nPhilips Screwdriver (1)\nStandoffs (6)\nOnly if Needed\nPhilips Screws (6)\nTools Needed\nLocation of Mounting Holes\nNotes: \n1.\t To avoid damaging the motherboard and its components, please do not use a force \ngreater than 8 lb/inch on each mounting screw during motherboard installation. \n2.\t Some components are very close to the mounting holes. Please take precautionary \nmeasures to avoid damaging these components when installing the motherboard to the \nchassis.\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 20,
+        "printed_page": "20",
+        "text": "20\nH13SSW User's Manual\nFigure 2-1. Motherboard Mounting Holes\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 21,
+        "printed_page": "21",
+        "text": "21\nChapter 2: Installation\nInstalling the Motherboard\n1.\t Install the I/O shield into the back of the chassis. \n2.\t Locate the mounting holes on the motherboard. See the previous page for the location.\n3.\t Locate the matching mounting holes on the chassis. Align the mounting holes on the \nmotherboard against the mounting holes on the chassis.\n4.\t Install standoffs in the chassis as needed.\n5.\t Install the motherboard into the chassis carefully to avoid damaging other motherboard \ncomponents.\n6.\t Using the Phillips screwdriver, insert a Phillips head #6 screw into a mounting hole on \nthe motherboard and its matching mounting hole on the chassis. \n7.\t Repeat Step 5 to insert #6 screws into all mounting holes.\n8.\t Make sure that the motherboard is securely placed in the chassis.\nNote: Images displayed are for illustration only. Your chassis or components might look \ndifferent from those shown in this manual.\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 31,
+        "printed_page": "31",
+        "text": "31\nChapter 2: Installation\nPopulating RDIMM/RDIMM 3DS DDR5 Memory Modules with \nAMD EPYCTM 9004 Series Processor\nType\nDIMM Population\nMaximum Frequency\nDIMM1\n5600 MT/s Grade DIMM\n4800 MT/s Grade DIMM\nRDIMM\n1R\n4800\n4800\n2R \n4800\n4800\n3DS RDIMM\n2S2R (4 ranks)\n4800\n4800\n2S4R (8 ranks)\n4800\n4800\nPopulating RDIMM/RDIMM 3DS DDR5 Memory Modules with \nAMD EPYCTM 9005 Series Processor \n(Motherboard revision 2.00 or above is required)\nType\nDIMM \nPopulation\nMaximum Frequency (MT/s)\nDIMM1\n6400 MT/s Grade DIMM\n5600 MT/s \nGrade DIMM\n4800 MT/s \nGrade DIMM\nMB Rev 2.01 \nor later\nMB Rev 2.00\nRDIMM\n1R\n6400\n6000\n5600\n4800\n2R\n6400\n6000\n5600\n4800\n3DS RDIMM\n2S2R (4 ranks)\n6400\n6000\n5600\n4800\n2S2R (8 ranks)\n6400\n6000\n5600\n4800\nNote: A memory speed of 6400 MT/s requires a motherboard revision of 2.01 or later, and \nperformance may vary depending on the memory DIMM model. Use Supermicro-validated \nmemory. Contact a Supermicro representative for more details. \n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 32,
+        "printed_page": "32",
+        "text": "32\nH13SSW User's Manual\nDIMM Module Population Sequence\nThere is no specific order or sequence required when installing memory modules. However \ndo keep the following in mind: \n•\tMixed DIMM speeds can be installed. However, all DIMMs will run at the speed of the \nslowest DIMM. \n•\tThe motherboard will support odd-numbered modules (1 or 3 modules installed). Populating \nwith an even number of DIMMs will result in interleaved memory. However, to achieve the \nbest memory performance, fully populate the motherboard with validated memory modules.\nFigure 2-2. DIMM Numbering\nDIMML1\nDIMMK1\nDIMMJ1\nDIMMI1\nDIMMH1\nDIMMG1\nDIMMF1\nDIMME1\nDIMMD1\nDIMMC1\nDIMMB1\nDIMMA1\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 33,
+        "printed_page": "33",
+        "text": "33\nChapter 2: Installation\nPress both ends \nstraight down into \nthe memory slot.\nDIMM Installation\n1.\t Insert the desired number of DIMMs into \nthe memory slots. See Memory Support \nfor details on memory population \nguidelines.\n2.\t Push the release tabs outwards on both \nends of the DIMM slot to unlock it.\n3.\t Align the key of the DIMM module with \nthe receptive point on the memory slot.\n4.\t Align the notches on both ends of the \nmodule against the receptive points on \nthe ends of the slot.\n5.\t Press both ends of the module straight \ndown into the slot until the module \nsnaps into place.\n6.\t Press the release tabs to the lock \npositions to secure the DIMM module \ninto the slot.\nDIMM Removal\nPress both release tabs on the ends of the \nDIMM module to unlock it. Once the DIMM \nmodule is loosened, remove it from the \nmemory slot.\nRelease Tabs\nNotches\nReceptive Point\nKey\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 34,
+        "printed_page": "5",
+        "text": "34\nH13SSW User's Manual\n2.5\tRear I/O Ports\nSee Figure 2-1 below for the locations and descriptions of the various I/O ports on the rear \nof the motherboard.\nFigure 2-3. I/O Port Locations and Definitions\nRear I/O Ports\n#\nDescription\n#\nDescription\n1\nVGA Port\n4\nCOM Port\n2\nIPMI LAN Port\n5\nUID Switch & UID LED\n3\nUSB Ports (USB 3.0)\n1. VGA Port\nThere is one VGA port on the rear I/O panel.\n2. IPMI LAN Port\nOne dedicated IPMI LAN port is located on the rear I/O panel. This port accepts an RJ45 \ntype cable.\n3. Universal Serial Bus (USB) Ports\nThere are two USB 3.0 ports on the rear I/O panel. These support the type A connector.\n4. COM Port\nOne serial communications (COM) port is included on the rear I/O panel.\n5. UID Switch & UID LED\nA Unit Identifier (UID SW) switch and UID LED (LED8) are located on the I/O backpanel. The \nrear UID LED (LED8) is located next to the UID switch. When you press the UID switch, both \nrear and front UID LED indicators will turn on. Press the UID switch again to turn off the LED \nindicators. The UID Indicator provides easy identification of a system that may be in need of \nservice. See 2.6 for the front panel UID LED header location on JF1.\nNote: UID can also be triggered via IPMI on the serverboard. For more information on IPMI, \nplease refer to the IPMI User's Guide posted on our website at http://www.supermicro.com\n1\n4\n3\n3\n2\n5\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 35,
+        "printed_page": "35",
+        "text": "35\nChapter 2: Installation\n2.6\tFront Control Panel\nJF1 contains header pins for various buttons and indicators that are normally located on a \ncontrol panel at the front of the chassis. These connectors are designed specifically for use \nwith Supermicro chassis. See the figure below for the location of JF1.\nMEGERAC LICENSE\nMAC CODE\nIPMI CODE\nBAR CODE\nREV:1.00\nH13SSW\n1\n5\n10\nA\nE\nK\n3\nC\nC\nA\nC\nA\nC\nA\nC\nC\nA\nC\nA\nC\nC\nA\nC\nC\nA\nMAC CODE\nIPMI CODE\nBAR CODE\nDESIGNED IN USA\n3\n2\n1\n3\n2\n1\nUID LED-\n1\nNIC1 Link LED-\nKey, no pin\nKey, no pin\n2\nHDD LED-\nPWR_LED-\nGround\nGround\nGround\n19\n20\nPower Fail LED+\nReset Switch \nPower Fail LED-\nNIC2 Link LED-\nUID LED+\nNIC1 Link LED+\nHDD LED+/UID Switch+\nPWR LED+\nNMI Switch\nNIC2 Link LED+\nPower Switch \nFigure 2-4. JF1 Pin Definitions\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 36,
+        "printed_page": "36",
+        "text": "36\nH13SSW User's Manual\nFront Control Panel Pin Definitions\n\nNMI Button\nThe non-maskable interrupt button header is located on pins 19 and 20 of JF1. Refer to the \ntable below for pin definitions.\nNMI Button \nPin Definitions (JF1)\nPin#\nDefinition\n19\nNMI Switch\n20\nGround\n\nPower LED \nThe Power LED connection is located on pins 15 and 16 of JF1. Refer to the table below \nfor pin definitions. \nPower LED \nPin Definitions (JF1)\nPin#\nDefinition\n15\nPWR_LED+\n16\nPWR_LED-\n\nHDD LED\nThe HDD LED connection is located on pins 13 and 14 of JF1. Attach a hard drive LED cable \nhere to display disk activity detected on the motherboard's built-in disk controllers. See the \ntable below for pin definitions.\nHDD LED \nPin Definitions (JF1)\nPin#\nDefinition\n13\nHDD LED+/UID Switch+\n14\nHDD_LED-\n\nNIC1/NIC2 Link LED\nThe NIC (Network Interface Controller) LED connection for LAN port 1 is located on pins 11 \nand 12 of JF1, and the LED connection for LAN Port 2 is on pins 9 and 10. Attach the NIC \nLED cables to display network activity. Refer to the table below for pin definitions.\nNIC1/NIC2 LED \nPin Definitions (JF1)\nPin#\nDefinition\n9/11\nNIC Link LED+\n10/12\nNIC Link LED-\n"
+      }
+    ],
+    "mb_specs_search": [
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 10,
+        "printed_page": "10",
+        "matched": [
+          "M.2"
+        ],
+        "text": "10\nH13SSW User's Manual\nMEGERAC LICENSE\nMAC CODE\nIPMI CODE\nBAR CODE\nREV:1.00\nH13SSW\n1\n5\n10\nA\nE\nK\n3\nC\nC\nA\nC\nA\nC\nA\nC\nC\nA\nC\nA\nC\nC\nA\nC\nC\nA\nMAC CODE\nIPMI CODE\nBAR CODE\nDESIGNED IN USA\n3\n2\n1\n3\n2\n1\nNotes: \n•\tComponents not documented are for internal testing only.\n•\tSee Chapter 2 for detailed information on jumpers, I/O ports, and JF1 front panel connec­\ntions.\n•\tUse only the correct type of onboard CMOS battery as specified by the manufacturer. Do \nnot install the onboard battery upside down to avoid possible explosion.\nFigure 1-2. H13SSW Layout\n1.1\tQuick Reference\nFAN1\nFAN2\nFAN3\nFAN4\nFAN5\nFAN6\nJFP1\nJF1\nAIOM2 \nJBT1\nUSB0/1\nPWRI2C\nJPWR2\nJPWR3\nNVMe8/9\nNVMe10/11\nNVMe12/13\nSATA 0~7\nJTPM1\nDIMML1\nDIMMK1\nDIMMJ1\nDIMMI1\nDIMMH1\nDIMMG1\nIPMI LAN\nCOM1\nUID SW\nVGA\nDIMMA1\nDIMMB1\nDIMMC1\nDIMMD1\nDIMME1\nDIMMF1\nM.2-C1\nJSATA1\nNVMe0/1\nNVMe4/5\nNVMe6/7\nNVMe2/3\nJL1\nJNCSI\nAIOM1 \nM.2-C2\nLWIO\nRWIO\nJSEN1\nJIPMB1\nNVMe14/15\nSATA 8~15\nLED8\nUSB4/5\nLED7\nLED1\nBT1\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 11,
+        "printed_page": "11",
+        "matched": [
+          "M.2"
+        ],
+        "text": "11\nChapter 1: Introduction\nQuick Reference Table\nJumper\nDescription\nDefault Setting\nJBT1\nCMOS Clear\nOpen (Normal)\nUID SW\nUnit ID Switch (Push-Button Toggle Switch ON/OFF)\nOff\nLED\nDescription\nStatus\nLED1\nBMC Heartbeat LED\nGreen: Blinking (BMC Normal) \nGreen: Fast Blinking (BMC Initializing)\nLED7\nPower LED\nSolid Green: Power On\nLED8\nUID LED\nBlue: UID Activated\nConnector\nDescription\nAIOM1~AIOM2 \nSupermicro® Advanced I/O Module (AIOM) Slots\nBT1\nOnboard Battery\nCOM1\nRear Panel COM Port #1\nDIMMA1~DIMML1\nDIMM Slots\nFAN1~FAN6\nSystem Cooling Fans \nIPMI LAN\nRJ45 Dedicated IPMI LAN Port \nJF1\nFront Control Panel Header\nJFP1\nFront Control Panel Header 1\nJIPMB1\n4-Pin BMC External I2C Header (For an IPMI-Supported Card)\nJL1\nChassis Intrusion Header\nJNCSI1\nNCSI Connector\nJPWR2\n12V 8-Pin CPU Core Power Supply Connector\nJPWR3\n24-Pin ATX Power Supply Connector\nJSATA1\n3-Pin Connector for HDD Use \nJSEN1\nInlet Sensor Header\nJTPM1\nTPM (Trusted Platform Module)/Port 80\nLWIO/ RWIO\nRiser Slots\nM.2-C1/M.2-C2\nM.2 PCIe Interfaces\nNVMe0~11\nNVMe Ports \nNVMe12~15, SATA0~15\nNVMe/SATA Hybrid Ports\nPWRI2C\nPower Supply SMBus I2C Header\nUSB0/1\nUSB 2.0 Ports\nUSB4/5\nUSB 3.0 Ports\nVGA\nRear Panel VGA Port\nNote: Jumpers, connectors, switches, and LED indicators that are not described in the \npreceding tables are for manufacturing testing purposes only, and are not covered in this \nmanual.\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 12,
+        "printed_page": "12",
+        "matched": [
+          "Expansion Slots",
+          "M.2",
+          "MCIO",
+          "AST2600"
+        ],
+        "text": "12\nH13SSW User's Manual\nNote: The table above is continued on the next page.\nCPU\n•\t AMD EPYC™ 9004/9005 (Motherboard revision 2.00 or above is required) Series processors  in Socket SP5\nMemory\n12 DIMM slots with 1DPC, supporting:\n•\t Up to 3 TB of ECC DDR5/3DS RDIMM at 4800 MT/s with EPYC™ 9004 series processors.\n•\t Up to 3 TB of ECC DDR5/3DS RDIMM at 6000 MT/s with EPYC™ 9005 series processors (requires MB Rev 2.00).\n•\t Up to 3 TB of ECC DDR5/3DS RDIMM at 6400 MT/s with EPYC™ 9005 series processors (requires MB Rev 2.01 or later).\nDIMM Size\n•\t Up to 256 GB (Motherboard revision 2.00 or above is required.)\nChipset\n•\t System on Chip (SoC)\nExpansion Slots\n•\t Two PCIe 5.0 x16 riser slots (LWIO and RWIO)\n•\t Two AIOM sockets, AIOM1(PCIe 5.0 x16), AIOM2 (PCIe 5.0 x16)\n•\t Six PCIe 5.0 x8 MCIO connectors\n•\t Two PCIe 5.0 or SATA3 x8 MCIO hybrid port connectors\n•\t Two M.2 NVMe (PCIe 3.0 x2) \nNetwork\n•\t ATEN IPMI from ASPEED BMC for one gigabit RJ45 port\nGraphics\n•\t ASPEED AST2600 BMC chip with one VGA port\nBIOS\n•\t 256Mb SPI AMI BIOS® SM Flash UEFI BIOS\n•\t ACPI 6.4 or later, SMBIOS 3.5.0 or later, Plug-and-Play (PnP), RTC (Real Time Clock) wakeup, Riser Card Auto-Detection \nSupport\nPower Management\n•\t ACPI power management (S5)\n•\t Wake-On-LAN\n•\t Power-on mode for AC power recovery\nSystem Health Monitoring\nMotherboard Features\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 13,
+        "printed_page": "13",
+        "matched": [
+          "Dimensions"
+        ],
+        "text": "13\nChapter 1: Introduction\n•\t Onboard voltage monitoring for +3.3 V, +5 V, +12 V, +3.3 VStb, +5 Stb, CPU temperature, system temperature, memory \ntemperature, and peripheral temperature\n•\t CPU Thermal Trip support\nFan Control\n•\t One 4-pin fan header (spare)\n•\t Fan speed control\nSystem Management\n•\t IPMIView/SMCIPMITOOL/IPMICFG\n•\t SDO/SPM/SSM/SUM-OOB/InBand\n•\t SuperDoctor® 5\n•\t Trusted Platform Module (TPM) support\nLED Indicators\n•\t Power / Suspend-state Indicator\n•\t UID / Remote UID\nDimensions\n•\t 12.29\" (W) x13.4\" (L) (312.16 x 340.36 mm)\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 14,
+        "printed_page": "14",
+        "matched": [
+          "M.2",
+          "MCIO",
+          "AST2600"
+        ],
+        "text": "14\nH13SSW User's Manual\nFigure 1-3. System Block Diagram \nBMC ROM\n    BMC\nAST2600\nDDR4\nSPI\nCOM1\n    PHY\nRTL8211F\nVGA\nG0\nSPI\nFront USB2.0 X2\nSPI\nFront USB2.0 X2\nCPU G2 [0:7]\nCPU G3 [8:15]\nCPU G2 [8:15]\nG2\nMCIO\n   x8\nMCIO\n   x8\nMCIO\n   x8\nJMCIO5\nJMCIO7\nJMCIO6\nMCIO\n   x8\nJMCIO8\nUSB2.0 [3:2]\nCPU P5 [2]\nG3\nESPI1\nuPD720202\nCPU P3 [0:15]\nSPI\nUSB 3.0\nX 2\nEMMC\nIPMI LAN\n   RJ45\nM.2-C2\nCPU P4 [1:0] \nM.2-C1\nM.2 Conn\nM key\nH13SSW\nAMD SP5 Rev. 1.01\nM.2 Conn\nM key\nCPU P4 [2:3]\nDDR5 DIMM\nCPU\nDDR5 DIMM\nJ182\n#0\nJ172\nJ\nC\n#0\nDDR5 DIMM\nDDR5 DIMM\nH\nDDR5 DIMM\nJ33\nDDR5 DIMM\nJ184\nDDR5 DIMM\nDDR5 DIMM\nK\nDDR5 DIMM\n#0\nA\n#0\nJ186\nD\nE\n#0\n#0\n#0\nDDR5 DIMM\nJ174\n#0\nJ178\n#0\nJ180\n#0\nEPYC Processor (AMD Socket SP5)\n#0\nG\nL\nDDR5 DIMM\nJ192\nB\nDDR5 DIMM\n#0\nJ193\nF\nI\nJ176\nJ211\nCPU G1 [8:15]\nJMCIO2\nJMCIO3\nCPU G0 [0:7]\nCPU G0 [8:15]\nCPU G1 [0:7]\nMCIO\n   x8\nJMCIO4\nMCIO\n   x8\nMCIO\n   x8\nMCIO\n   x8\nJMCIO1\nTPM\nJLWIO\n2\nM\nO\nI\nA\nJ\n1\nM\nO\nI\nA\nJ\nJRWIO\nEMMC\nBIOS ROM\nCPLD\nEMMC\n   USB\nHUB 1x4\nJ18\nFP2\n   USB\nHUB 1x4\nCPU P0 [0:15]\nCPU P5 [0]\nESPI0\n]5\n1\n:0\n[ 2\nP\n \nU\nP\nC\n]5\n1\n:0\n[ 1\nP\n \nU\nP\nC\nP4\nP1\nP0\nP5\nP2\nP3\nG1\nCPU G3 [0:7]\nPCIE GEN3\nPCIE GEN3\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN5\nPCIE GEN3\nBlock Diagram\nNote: This is a general block diagram and may not exactly represent the features on your \nmotherboard. See the previous pages for the actual specifications of your motherboard.\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 17,
+        "printed_page": "17",
+        "matched": [
+          "AST2600"
+        ],
+        "text": "17\nChapter 1: Introduction\nwith warnings when the system temperature, CPU temperatures, voltages and fan speeds \ngo beyond a predefined range.\n1.5\tACPI Features\nACPI stands for Advanced Configuration and Power Interface. The ACPI specification defines \na flexible and abstract hardware interface that provides a standard way to integrate power \nmanagement features throughout a computer system including its hardware, operating system \nand application software. This enables the system to automatically turn on and off peripherals \nsuch as network cards, hard disk drives and printers. \nIn addition to enabling operating system-directed power management, ACPI also provides a \ngeneric system event mechanism for Plug and Play and an operating system-independent \ninterface for configuration control. ACPI leverages the Plug and Play BIOS data structures \nwhile providing a processor architecture-independent implementation that is compatible with \nWindows Server 2019 operating systems.\n1.6\tPower Supply\nAs with all computer products, a stable power source is necessary for proper and reliable \noperation. It is even more important for processors that have high CPU clock rates. In areas \nwhere noisy power transmission is present, you may choose to install a line filter to shield \nthe computer from noise. It is recommended that you also install a power surge protector to \nhelp avoid problems caused by power surges.\n1.7\tSuper I/O\nThe ASpeed AST2600 Super I/O provides one high-speed, 16550 compatible Universal \nAsynchronous Receiver/Transmitter (UART), which supports serial infrared communications. \nThis UART includes a send/receive FIFO, a programmable baud rate generator, complete \nmodem control capability and a processor interrupt system. This UART provides legacy speed \nwith baud rate of up to 115.2 Kbps as well as an advanced speed with baud rates of 250 K, \n500 K, or 1 Mb/s, which support higher speed modems.\nThe Super I/O provides functions that comply with ACPI (Advanced Configuration and Power \nInterface), which includes support of legacy and ACPI power management through the System \nManagement Interrupt (SMI) or System Control Interrupt (SCI). It also features auto power \nmanagement to reduce power consumption. \n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 39,
+        "printed_page": "39",
+        "matched": [
+          "M.2",
+          "MCIO"
+        ],
+        "text": "39\nChapter 2: Installation\nNVMe Ports (NVMe 0~11)\nThe H13SSW has twelve NVMe ports (2 ports per 1 MCIO x 8) on the motherboard. These \nports provide high speed and low latency directly from the CPU to NVMe Solid State (SSD) \ndrives. This greatly increases SSD data-throughput performance and significantly reduces \nPCIe latency by simplifying driver/software requirements resulting from direct PCIe interface \nfrom the CPU to the NVMe SSD drives. \n\nSATA/NVMe Hybrid Ports (NVMe12~15, SATA 0~15)\nEach SATA/NVMe hybrid port can support up to eight SATA 3.0 ports or two NVMe ports \n(PCIe x4), for a total of sixteen SATA ports or four NVMe ports.\n\nPCIe M.2 Connectors (M.2-C1, M.2-C2)\nThe PCIe M.2 connectors are for devices such as memory cards, wireless adapters, etc. \nThese devices must conform to the PCIe M.2 specifications (formerly known as NGFF). These \nparticular PCIe M.2 connectors support M-Key (PCIe x2) storage cards. M.2-C1 and M.2-C2 \ncan support a speed of PCIe 3.0.\n\nTPM/Port 80 Header\nA Trusted Platform Module (TPM)/Port 80 header is located at JTPM1 to provide TPM support \nand Port 80 connection. Use this header to enhance system performance and data security. \nRefer to the table below for pin definitions. Please go to the following link for more information \non the TPM: http://www.supermicro.com/manuals/other/TPM.pdf.\nTrusted Platform Module Header\nPin Definitions\nPin#\nDefinition\nPin#\nDefinition\n1\n+3.3V\n2\nSPI_CS#\n3\nRESET#\n4\nSPI_MISO\n5\nSPI_CLK\n6\nGND\n7\nSPI_MOSI\n8\nNC\n9\n+1.8V Stdby\n10\nSPI_IRQ#\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 40,
+        "printed_page": "40",
+        "matched": [
+          "Expansion Slots"
+        ],
+        "text": "40\nH13SSW User's Manual\nUSB Ports (USB0/1)\nThere are a total of four USB ports supported on the motherboard. Two are located on the \nfront panel, and two are located on the back panel.\nFront Panel USB 0/1 (2.0)\n Pin Definitions\nPin#\nDefinition\nPin#\nDefinition\n1\n+5V\n2\n+5V\n3\nUSB7_N\n4\nUSB8_N\n5\nUSB7_P\n6\nUSB8_P\n7\nGround\n8\nGround\n9\nKey\n10\nUSB_OC#\nExpansion Slots\nThe motherboard features several expansion slots. The table below describes each slot's \ntype and speed.\nExpansion Slots\nName\nDescription\nLWIO\nLeft-hand riser card slot supports PCIe 5.0 x16\nRWIO\nRight-hand riser card slot supports PCIe 5.0 x16\nAIOM1\nAIOM (Advanced I/O Module) supports PCIe 5.0 x16 with NCSI\nAIOM2\nAIOM (Advanced I/O Module) supports PCIe 5.0 x16\n\nOnboard Battery (BT1)\nThe onboard back up battery is located at BT1. The onboard battery provides backup power \nto the on-chip CMOS, which stores the BIOS' setup information. It also provides power to \nthe Real Time Clock (RTC) to keep it running.\n\nChassis Intrusion (JL1)\nA Chassis Intrusion header is located at JL1 on the motherboard. Attach the appropriate cable \nfrom the chassis to the header to inform you when the chassis has been opened.\nChassis Intrusion\nPin Definitions\nPins\nDefinition\n1\nIntrusion Input\n2\nGround\n"
+      },
+      {
+        "manual": "MNL-2564",
+        "pdf_page": 63,
+        "printed_page": "",
+        "matched": [
+          "AST2600"
+        ],
+        "text": "Chapter 4: BIOS\n63\nTrusted Computing\nConfiguration\nSecurity Device Support\nIf this feature and the TPM jumper on the motherboard are both set to Enabled, onboard \nsecurity devices will be enabled for TPM (Trusted Platform Module) support to enhance data \nintegrity and network security. Please reboot the system for a change on this setting to take \neffect. The options are Disabled and Enabled. \nACPI Settings\nACPI Settings\nHigh Precision Event Timer\nThe High Precision Event Timer (HPET) can produce periodic interrupts and is used to \nsynchronize multimedia streams, providing smooth playback and reducing the need to use \nother timestamp calculations. The options are Disabled and Enabled.\nPCI AER Support \nUse this feature to enable Advanced Error Reporting capability. The options are Disabled \nand Enabled.\nNUMA Nodes Per Socket \nUse this feature to specify the number of desired NUMA nodes per socket. The options are \nNPS0, NPS1, NPS2, NPS4 and Auto.\nACPI SRAT L3 Cache As NUMA Domain\nUse this setting to enable/disable ACPI SRAT L3 Cache As NUMA Domain. The options are \nDisabled, Enabled and Auto.\nSuper IO Configuration \nSuper IO Configuration \nThe following Super IO information will display:\n•\tSuper IO Chip AST2600\n"
+      }
+    ]
+  }
+}

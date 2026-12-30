@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T15:49:04+00:00",
+  "updated_at": "2026-12-30T16:14:22+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -200,6 +200,595 @@
       "label": "Commit",
       "props": {
         "sha": "85f60de",
+        "date": "2026-12-30",
+        "message": "M0: init repo, Spanner-compatible project graph, and Colab task runner"
+      }
+    },
+    "file:docs/references/extracted_facts.json": {
+      "id": "file:docs/references/extracted_facts.json",
+      "label": "File",
+      "props": {
+        "path": "docs/references/extracted_facts.json",
+        "size_kb": 144.0
+      }
+    },
+    "asset:docs/references/ref_block_diagram.png": {
+      "id": "asset:docs/references/ref_block_diagram.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/references/ref_block_diagram.png",
+        "ext": "png",
+        "size_kb": 104.1
+      }
+    },
+    "asset:docs/references/ref_front_view.png": {
+      "id": "asset:docs/references/ref_front_view.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/references/ref_front_view.png",
+        "ext": "png",
+        "size_kb": 199.8
+      }
+    },
+    "asset:docs/references/ref_h13ssw_layout.png": {
+      "id": "asset:docs/references/ref_h13ssw_layout.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/references/ref_h13ssw_layout.png",
+        "ext": "png",
+        "size_kb": 269.1
+      }
+    },
+    "asset:docs/references/ref_rear_view.png": {
+      "id": "asset:docs/references/ref_rear_view.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/references/ref_rear_view.png",
+        "ext": "png",
+        "size_kb": 281.7
+      }
+    },
+    "asset:docs/references/ref_top_view.png": {
+      "id": "asset:docs/references/ref_top_view.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/references/ref_top_view.png",
+        "ext": "png",
+        "size_kb": 522.0
+      }
+    },
+    "file:docs/references/status.json": {
+      "id": "file:docs/references/status.json",
+      "label": "File",
+      "props": {
+        "path": "docs/references/status.json",
+        "size_kb": 2.4
+      }
+    },
+    "file:docs/spec.json": {
+      "id": "file:docs/spec.json",
+      "label": "File",
+      "props": {
+        "path": "docs/spec.json",
+        "size_kb": 40.8
+      }
+    },
+    "file:scripts/colab_extract_spec.py": {
+      "id": "file:scripts/colab_extract_spec.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/colab_extract_spec.py",
+        "size_kb": 23.4
+      }
+    },
+    "module:scripts.colab_extract_spec": {
+      "id": "module:scripts.colab_extract_spec",
+      "label": "Module",
+      "props": {
+        "path": "scripts/colab_extract_spec.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/colab_extract_spec.py:_is_valid_pdf": {
+      "id": "fn:scripts/colab_extract_spec.py:_is_valid_pdf",
+      "label": "Function",
+      "props": {
+        "name": "_is_valid_pdf",
+        "line": 57,
+        "file": "scripts/colab_extract_spec.py"
+      }
+    },
+    "fn:scripts/colab_extract_spec.py:download_pdf": {
+      "id": "fn:scripts/colab_extract_spec.py:download_pdf",
+      "label": "Function",
+      "props": {
+        "name": "download_pdf",
+        "line": 65,
+        "file": "scripts/colab_extract_spec.py"
+      }
+    },
+    "fn:scripts/colab_extract_spec.py:_ensure_fitz": {
+      "id": "fn:scripts/colab_extract_spec.py:_ensure_fitz",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_fitz",
+        "line": 167,
+        "file": "scripts/colab_extract_spec.py"
+      }
+    },
+    "fn:scripts/colab_extract_spec.py:_ensure_system_python_fitz": {
+      "id": "fn:scripts/colab_extract_spec.py:_ensure_system_python_fitz",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_system_python_fitz",
+        "line": 201,
+        "file": "scripts/colab_extract_spec.py"
+      }
+    },
+    "fn:scripts/colab_extract_spec.py:main": {
+      "id": "fn:scripts/colab_extract_spec.py:main",
+      "label": "Function",
+      "props": {
+        "name": "main",
+        "line": 610,
+        "file": "scripts/colab_extract_spec.py"
+      }
+    },
+    "spec:rack_cabinet_18u": {
+      "id": "spec:rack_cabinet_18u",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_cabinet_18u",
+        "part_number": "EIA-310-D-18U / MCP-290-00063-0N",
+        "count": 1,
+        "dimensions_mm": [
+          600.0,
+          950.0,
+          1000.0
+        ],
+        "source_ref": "EIA-310-D standard; MNL-2579 Rev 1.0c p.22-28 (Rack Precautions & MCP-290-00063-0N Rails)"
+      }
+    },
+    "comp:Rack_Cabinet_18U": {
+      "id": "comp:Rack_Cabinet_18U",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_Cabinet_18U",
+        "name": "18U 19\" Server Rack Cabinet (+ 2U UPS & 0U PDU)",
+        "category": "rack",
+        "status": "planned"
+      }
+    },
+    "spec:rack_tor_switch_1u": {
+      "id": "spec:rack_tor_switch_1u",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_tor_switch_1u",
+        "part_number": "TOR-25G-SFP28-24P-4Q",
+        "count": 1,
+        "dimensions_mm": [
+          440.0,
+          400.0,
+          43.5
+        ],
+        "source_ref": "Rack U16 architecture; MNL-2579 Rev 1.0c p.10 (1/10/25/100GbE AIOM uplinks)"
+      }
+    },
+    "comp:Rack_ToR_Switch_1U": {
+      "id": "comp:Rack_ToR_Switch_1U",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_ToR_Switch_1U",
+        "name": "1U ToR 25GbE SFP28 Switch (U16)",
+        "category": "networking",
+        "status": "planned"
+      }
+    },
+    "spec:rack_cluster_nodes": {
+      "id": "spec:rack_cluster_nodes",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_cluster_nodes",
+        "part_number": "AS-1115CS-TNR (x2 Peers)",
+        "count": 2,
+        "dimensions_mm": [
+          482.6,
+          616.0,
+          131.9
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.9,11,14 (AS-1115CS-TNR 1U cluster peers)"
+      }
+    },
+    "comp:Rack_Cluster_Nodes": {
+      "id": "comp:Rack_Cluster_Nodes",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_Cluster_Nodes",
+        "name": "Proxmox Cluster Peer Nodes pve2 (U9) & pve3 (U7)",
+        "category": "compute",
+        "status": "planned"
+      }
+    },
+    "spec:sm_chassis_base": {
+      "id": "spec:sm_chassis_base",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_chassis_base",
+        "part_number": "CSE-LB16TS-R860AWP-A",
+        "count": 1,
+        "dimensions_mm": [
+          437.0,
+          600.0,
+          41.5
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.9,11,14,16,113 (CSE-LB16TS-R860AWP-A: 17.2x1.7x23.5 in / 43.7x4.3x60 cm)"
+      }
+    },
+    "comp:SM_Chassis_Base": {
+      "id": "comp:SM_Chassis_Base",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_Chassis_Base",
+        "name": "1U Chassis Base CSE-LB16TS-R860AWP-A",
+        "category": "chassis",
+        "status": "planned"
+      }
+    },
+    "spec:sm_top_cover": {
+      "id": "spec:sm_top_cover",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_top_cover",
+        "part_number": "CSE-LB16TS-R860AWP-A (Top Cover)",
+        "count": 1,
+        "dimensions_mm": [
+          437.0,
+          560.0,
+          3.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.30 Fig 3-1 (Removing the Chassis Cover), p.48 (Airflow seal)"
+      }
+    },
+    "comp:SM_Top_Cover": {
+      "id": "comp:SM_Top_Cover",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_Top_Cover",
+        "name": "Tool-less 1U Chassis Top Cover",
+        "category": "chassis",
+        "status": "planned"
+      }
+    },
+    "spec:sm_front_control_ears": {
+      "id": "spec:sm_front_control_ears",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_front_control_ears",
+        "part_number": "CSE-LB16TS-R860AWP-A (Front Panel / JF1)",
+        "count": 1,
+        "dimensions_mm": [
+          482.6,
+          40.0,
+          43.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.11 Fig 1-1, p.13 Fig 1-2 (Control Panel), p.14 (Info LED); MNL-2564 p.35 (JF1)"
+      }
+    },
+    "comp:SM_Front_Control_Ears": {
+      "id": "comp:SM_Front_Control_Ears",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_Front_Control_Ears",
+        "name": "Front Control Panel, Service Tag & 19\" Rack Ears",
+        "category": "management",
+        "status": "planned"
+      }
+    },
+    "spec:sm_nvme_caddies_10x": {
+      "id": "spec:sm_nvme_caddies_10x",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_nvme_caddies_10x",
+        "part_number": "CSE-LB16TS-R860AWP-A (Tool-less 2.5\" Carrier ×10)",
+        "count": 10,
+        "dimensions_mm": [
+          395.0,
+          125.0,
+          36.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.11 Fig 1-1, p.12 (Drive Carrier Indicators), p.45-46 Fig 3-15..3-17"
+      }
+    },
+    "comp:SM_NVMe_Caddies_10x": {
+      "id": "comp:SM_NVMe_Caddies_10x",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_NVMe_Caddies_10x",
+        "name": "10× Hot-Swap 2.5\" NVMe Drive Carriers (Bays 0–9)",
+        "category": "storage",
+        "status": "planned"
+      }
+    },
+    "spec:sm_nvme_backplane": {
+      "id": "spec:sm_nvme_backplane",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_nvme_backplane",
+        "part_number": "BPN-NVME5-LB16A-S10",
+        "count": 1,
+        "dimensions_mm": [
+          396.0,
+          8.0,
+          36.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.17 Fig 1-5 (BPN-NVME5-LB16A-S10), p.54-56 (MCIO Cable Routing)"
+      }
+    },
+    "comp:SM_NVMe_Backplane": {
+      "id": "comp:SM_NVMe_Backplane",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_NVMe_Backplane",
+        "name": "10-Bay PCIe 5.0 NVMe/SATA/SAS Backplane BPN-NVME5-LB16A-S10",
+        "category": "storage",
+        "status": "planned"
+      }
+    },
+    "spec:sm_fan_wall_6x": {
+      "id": "spec:sm_fan_wall_6x",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_fan_wall_6x",
+        "part_number": "FAN-0163L4",
+        "count": 6,
+        "dimensions_mm": [
+          306.0,
+          56.0,
+          40.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.16 Fig 1-4 (FAN-0163L4), p.48 Fig 3-19 (Fan Positions), p.114"
+      }
+    },
+    "comp:SM_Fan_Wall_6x": {
+      "id": "comp:SM_Fan_Wall_6x",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_Fan_Wall_6x",
+        "name": "6× 4cm Counter-Rotating System Fans FAN-0163L4",
+        "category": "cooling",
+        "status": "planned"
+      }
+    },
+    "spec:sm_air_shroud": {
+      "id": "spec:sm_air_shroud",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_air_shroud",
+        "part_number": "CSE-LB16TS-R860AWP-A (Molded Air Shroud)",
+        "count": 1,
+        "dimensions_mm": [
+          262.0,
+          220.0,
+          32.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.9,16 Fig 1-4, p.49 Fig 3-20 (Installing the Air Shrouds), p.114"
+      }
+    },
+    "comp:SM_Air_Shroud": {
+      "id": "comp:SM_Air_Shroud",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_Air_Shroud",
+        "name": "1U Molded Airflow Shroud",
+        "category": "cooling",
+        "status": "planned"
+      }
+    },
+    "spec:sm_motherboard_h13ssw": {
+      "id": "spec:sm_motherboard_h13ssw",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_motherboard_h13ssw",
+        "part_number": "H13SSW",
+        "count": 1,
+        "dimensions_mm": [
+          312.16,
+          340.36,
+          2.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.17-19 Fig 1-6, p.113; MNL-2564 Rev 1.0d p.10-14 (12.29\" x 13.4\" = 312.16 x 340.36 mm)"
+      }
+    },
+    "comp:SM_Motherboard_H13SSW": {
+      "id": "comp:SM_Motherboard_H13SSW",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_Motherboard_H13SSW",
+        "name": "Supermicro H13SSW Motherboard (Socket SP5)",
+        "category": "compute",
+        "status": "planned"
+      }
+    },
+    "spec:sm_cpu_epyc_sp5": {
+      "id": "spec:sm_cpu_epyc_sp5",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_cpu_epyc_sp5",
+        "part_number": "Socket SP5 (LGA-6096) / AMD EPYC 9004/9005",
+        "count": 1,
+        "dimensions_mm": [
+          108.0,
+          86.0,
+          10.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.9,16,32-39 Fig 3-2..3-10, p.113; MNL-2564 p.12,14"
+      }
+    },
+    "comp:SM_CPU_EPYC_SP5": {
+      "id": "comp:SM_CPU_EPYC_SP5",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_CPU_EPYC_SP5",
+        "name": "AMD EPYC 9004/9005 Processor & Socket SP5 (LGA-6096)",
+        "category": "compute",
+        "status": "planned"
+      }
+    },
+    "spec:sm_heatsink_1u": {
+      "id": "spec:sm_heatsink_1u",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_heatsink_1u",
+        "part_number": "CSE-LB16TS-R860AWP-A (1U Passive SP5 Heatsink)",
+        "count": 1,
+        "dimensions_mm": [
+          118.0,
+          92.0,
+          21.8
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.37-38 Fig 3-11..3-12 (6-screw diagonal Torx T20 tightening), p.114"
+      }
+    },
+    "comp:SM_Heatsink_1U": {
+      "id": "comp:SM_Heatsink_1U",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_Heatsink_1U",
+        "name": "1U Passive SP5 CPU Heatsink (6× Torx T20)",
+        "category": "cooling",
+        "status": "planned"
+      }
+    },
+    "spec:sm_ddr5_dimms_12x": {
+      "id": "spec:sm_ddr5_dimms_12x",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_ddr5_dimms_12x",
+        "part_number": "DIMMA1-DIMML1 (12× DDR5 ECC RDIMM 1DPC)",
+        "count": 12,
+        "dimensions_mm": [
+          224.0,
+          142.0,
+          31.3
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.18 Fig 1-6, p.40-43 Fig 3-13; MNL-2564 p.12,31-33 Fig 2-2"
+      }
+    },
+    "comp:SM_DDR5_DIMMs_12x": {
+      "id": "comp:SM_DDR5_DIMMs_12x",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_DDR5_DIMMs_12x",
+        "name": "12× DDR5 ECC RDIMM Memory Slots (DIMMA1–DIMML1)",
+        "category": "memory",
+        "status": "planned"
+      }
+    },
+    "spec:sm_m2_boot_ssds_2x": {
+      "id": "spec:sm_m2_boot_ssds_2x",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_m2_boot_ssds_2x",
+        "part_number": "M.2-C1 / M.2-C2 (NVMe 2280/22110 Boot)",
+        "count": 2,
+        "dimensions_mm": [
+          95.0,
+          265.0,
+          6.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.16,18 Fig 1-6, p.47,58; MNL-2564 p.12,14 Fig 1-3"
+      }
+    },
+    "comp:SM_M2_Boot_SSDs_2x": {
+      "id": "comp:SM_M2_Boot_SSDs_2x",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_M2_Boot_SSDs_2x",
+        "name": "2× M.2 PCIe 3.0 x2 Boot NVMe SSDs (M.2-C1 & M.2-C2)",
+        "category": "storage",
+        "status": "planned"
+      }
+    },
+    "spec:sm_pcie_aiom_networking": {
+      "id": "spec:sm_pcie_aiom_networking",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_pcie_aiom_networking",
+        "part_number": "RSC-D-6G5 + RSC-DR-6G5 + AIOM1/AIOM2 (OCP 3.0)",
+        "count": 4,
+        "dimensions_mm": [
+          308.0,
+          160.0,
+          32.5
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.10,14-17,51-56 Fig 3-22..3-26; MNL-2564 p.12,14"
+      }
+    },
+    "comp:SM_PCIe_AIOM_Networking": {
+      "id": "comp:SM_PCIe_AIOM_Networking",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_PCIe_AIOM_Networking",
+        "name": "PCIe 5.0 x16 Risers (RSC-D-6G5 / RSC-DR-6G5) & Dual OCP 3.0 AIOM",
+        "category": "networking",
+        "status": "planned"
+      }
+    },
+    "spec:sm_bmc_ast2600_io": {
+      "id": "spec:sm_bmc_ast2600_io",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_bmc_ast2600_io",
+        "part_number": "ASPEED AST2600 + RTL8211F + uPD720202",
+        "count": 1,
+        "dimensions_mm": [
+          84.0,
+          120.0,
+          25.8
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3, p.18-20,64 Fig 4-2; MNL-2564 p.12,14,34 Fig 2-3"
+      }
+    },
+    "comp:SM_BMC_AST2600_IO": {
+      "id": "comp:SM_BMC_AST2600_IO",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_BMC_AST2600_IO",
+        "name": "ASPEED AST2600 BMC & Rear I/O Panel",
+        "category": "management",
+        "status": "planned"
+      }
+    },
+    "spec:sm_psu_redundant_2x": {
+      "id": "spec:sm_psu_redundant_2x",
+      "label": "SpecItem",
+      "props": {
+        "id": "sm_psu_redundant_2x",
+        "part_number": "PWS-860P-1R2 / PWS-861A-1R",
+        "count": 2,
+        "dimensions_mm": [
+          112.0,
+          270.0,
+          40.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.9,14-16 Fig 1-3..1-4, p.50 Fig 3-21, p.114 (PWS-860P-1R2 / PWS-861A-1R)"
+      }
+    },
+    "comp:SM_PSU_Redundant_2x": {
+      "id": "comp:SM_PSU_Redundant_2x",
+      "label": "Component",
+      "props": {
+        "glb_node": "SM_PSU_Redundant_2x",
+        "name": "2× 860W Redundant Hot-Swap Power Supplies",
+        "category": "power",
+        "status": "planned"
+      }
+    },
+    "commit:76742ad": {
+      "id": "commit:76742ad",
+      "label": "Commit",
+      "props": {
+        "sha": "76742ad",
         "date": "2026-12-30",
         "message": "M0: init repo, Spanner-compatible project graph, and Colab task runner"
       }
@@ -409,6 +998,246 @@
       "label": "DEFINES",
       "dst": "fn:scripts/project_graph.py:main",
       "props": {}
+    },
+    {
+      "src": "file:scripts/colab_extract_spec.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.colab_extract_spec",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:re",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:urllib.request",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "IMPORTS",
+      "dst": "ext:typing",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_extract_spec.py:_is_valid_pdf",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_extract_spec.py:download_pdf",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_extract_spec.py:_ensure_fitz",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_extract_spec.py:_ensure_system_python_fitz",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_extract_spec",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_extract_spec.py:main",
+      "props": {}
+    },
+    {
+      "src": "comp:Rack_Cabinet_18U",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_cabinet_18u",
+      "props": {
+        "glb_node": "Rack_Cabinet_18U"
+      }
+    },
+    {
+      "src": "comp:Rack_ToR_Switch_1U",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_tor_switch_1u",
+      "props": {
+        "glb_node": "Rack_ToR_Switch_1U"
+      }
+    },
+    {
+      "src": "comp:Rack_Cluster_Nodes",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_cluster_nodes",
+      "props": {
+        "glb_node": "Rack_Cluster_Nodes"
+      }
+    },
+    {
+      "src": "comp:SM_Chassis_Base",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_chassis_base",
+      "props": {
+        "glb_node": "SM_Chassis_Base"
+      }
+    },
+    {
+      "src": "comp:SM_Top_Cover",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_top_cover",
+      "props": {
+        "glb_node": "SM_Top_Cover"
+      }
+    },
+    {
+      "src": "comp:SM_Front_Control_Ears",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_front_control_ears",
+      "props": {
+        "glb_node": "SM_Front_Control_Ears"
+      }
+    },
+    {
+      "src": "comp:SM_NVMe_Caddies_10x",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_nvme_caddies_10x",
+      "props": {
+        "glb_node": "SM_NVMe_Caddies_10x"
+      }
+    },
+    {
+      "src": "comp:SM_NVMe_Backplane",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_nvme_backplane",
+      "props": {
+        "glb_node": "SM_NVMe_Backplane"
+      }
+    },
+    {
+      "src": "comp:SM_Fan_Wall_6x",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_fan_wall_6x",
+      "props": {
+        "glb_node": "SM_Fan_Wall_6x"
+      }
+    },
+    {
+      "src": "comp:SM_Air_Shroud",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_air_shroud",
+      "props": {
+        "glb_node": "SM_Air_Shroud"
+      }
+    },
+    {
+      "src": "comp:SM_Motherboard_H13SSW",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_motherboard_h13ssw",
+      "props": {
+        "glb_node": "SM_Motherboard_H13SSW"
+      }
+    },
+    {
+      "src": "comp:SM_CPU_EPYC_SP5",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_cpu_epyc_sp5",
+      "props": {
+        "glb_node": "SM_CPU_EPYC_SP5"
+      }
+    },
+    {
+      "src": "comp:SM_Heatsink_1U",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_heatsink_1u",
+      "props": {
+        "glb_node": "SM_Heatsink_1U"
+      }
+    },
+    {
+      "src": "comp:SM_DDR5_DIMMs_12x",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_ddr5_dimms_12x",
+      "props": {
+        "glb_node": "SM_DDR5_DIMMs_12x"
+      }
+    },
+    {
+      "src": "comp:SM_M2_Boot_SSDs_2x",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_m2_boot_ssds_2x",
+      "props": {
+        "glb_node": "SM_M2_Boot_SSDs_2x"
+      }
+    },
+    {
+      "src": "comp:SM_PCIe_AIOM_Networking",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_pcie_aiom_networking",
+      "props": {
+        "glb_node": "SM_PCIe_AIOM_Networking"
+      }
+    },
+    {
+      "src": "comp:SM_BMC_AST2600_IO",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_bmc_ast2600_io",
+      "props": {
+        "glb_node": "SM_BMC_AST2600_IO"
+      }
+    },
+    {
+      "src": "comp:SM_PSU_Redundant_2x",
+      "label": "MAPS_TO",
+      "dst": "spec:sm_psu_redundant_2x",
+      "props": {
+        "glb_node": "SM_PSU_Redundant_2x"
+      }
     }
   ]
 }

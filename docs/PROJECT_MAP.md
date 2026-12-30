@@ -1,20 +1,46 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T15:49:04+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 21 | Edges: 34_
+_Updated: 2026-12-30T16:14:22+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 73 | Edges: 68_
 
 ## 1. Repository Files & Modules
 - `.gitignore` (0.1 KB)
 - `README.md` (1.4 KB)
+- `docs/references/extracted_facts.json` (144.0 KB)
+- `docs/references/status.json` (2.4 KB)
+- `docs/spec.json` (40.8 KB)
+- `scripts/colab_extract_spec.py` (23.4 KB)
 - `scripts/colab_task.py` (6.0 KB)
 - `scripts/project_graph.py` (12.7 KB)
 
 ## 2. 3D Assets, Renders & Videos
-- _(none generated yet — pending Phase 1 Colab build)_
+- `docs/references/ref_block_diagram.png` [png] (104.1 KB)
+- `docs/references/ref_front_view.png` [png] (199.8 KB)
+- `docs/references/ref_h13ssw_layout.png` [png] (269.1 KB)
+- `docs/references/ref_rear_view.png` [png] (281.7 KB)
+- `docs/references/ref_top_view.png` [png] (522.0 KB)
 
 ## 3. Server & Rack Components ↔ SpecItem ↔ GLB Nodes
-- _(pending docs/spec.json extraction from MNL-2579 & MNL-2564)_
+- `Rack_Cabinet_18U` (18U 19" Server Rack Cabinet (+ 2U UPS & 0U PDU)) → `EIA-310-D-18U / MCP-290-00063-0N` [600.0, 950.0, 1000.0] [planned]
+- `Rack_Cluster_Nodes` (Proxmox Cluster Peer Nodes pve2 (U9) & pve3 (U7)) → `AS-1115CS-TNR (x2 Peers)` [482.6, 616.0, 131.9] [planned]
+- `Rack_ToR_Switch_1U` (1U ToR 25GbE SFP28 Switch (U16)) → `TOR-25G-SFP28-24P-4Q` [440.0, 400.0, 43.5] [planned]
+- `SM_Air_Shroud` (1U Molded Airflow Shroud) → `CSE-LB16TS-R860AWP-A (Molded Air Shroud)` [262.0, 220.0, 32.0] [planned]
+- `SM_BMC_AST2600_IO` (ASPEED AST2600 BMC & Rear I/O Panel) → `ASPEED AST2600 + RTL8211F + uPD720202` [84.0, 120.0, 25.8] [planned]
+- `SM_CPU_EPYC_SP5` (AMD EPYC 9004/9005 Processor & Socket SP5 (LGA-6096)) → `Socket SP5 (LGA-6096) / AMD EPYC 9004/9005` [108.0, 86.0, 10.0] [planned]
+- `SM_Chassis_Base` (1U Chassis Base CSE-LB16TS-R860AWP-A) → `CSE-LB16TS-R860AWP-A` [437.0, 600.0, 41.5] [planned]
+- `SM_DDR5_DIMMs_12x` (12× DDR5 ECC RDIMM Memory Slots (DIMMA1–DIMML1)) → `DIMMA1-DIMML1 (12× DDR5 ECC RDIMM 1DPC)` [224.0, 142.0, 31.3] [planned]
+- `SM_Fan_Wall_6x` (6× 4cm Counter-Rotating System Fans FAN-0163L4) → `FAN-0163L4` [306.0, 56.0, 40.0] [planned]
+- `SM_Front_Control_Ears` (Front Control Panel, Service Tag & 19" Rack Ears) → `CSE-LB16TS-R860AWP-A (Front Panel / JF1)` [482.6, 40.0, 43.0] [planned]
+- `SM_Heatsink_1U` (1U Passive SP5 CPU Heatsink (6× Torx T20)) → `CSE-LB16TS-R860AWP-A (1U Passive SP5 Heatsink)` [118.0, 92.0, 21.8] [planned]
+- `SM_M2_Boot_SSDs_2x` (2× M.2 PCIe 3.0 x2 Boot NVMe SSDs (M.2-C1 & M.2-C2)) → `M.2-C1 / M.2-C2 (NVMe 2280/22110 Boot)` [95.0, 265.0, 6.0] [planned]
+- `SM_Motherboard_H13SSW` (Supermicro H13SSW Motherboard (Socket SP5)) → `H13SSW` [312.16, 340.36, 2.0] [planned]
+- `SM_NVMe_Backplane` (10-Bay PCIe 5.0 NVMe/SATA/SAS Backplane BPN-NVME5-LB16A-S10) → `BPN-NVME5-LB16A-S10` [396.0, 8.0, 36.0] [planned]
+- `SM_NVMe_Caddies_10x` (10× Hot-Swap 2.5" NVMe Drive Carriers (Bays 0–9)) → `CSE-LB16TS-R860AWP-A (Tool-less 2.5" Carrier ×10)` [395.0, 125.0, 36.0] [planned]
+- `SM_PCIe_AIOM_Networking` (PCIe 5.0 x16 Risers (RSC-D-6G5 / RSC-DR-6G5) & Dual OCP 3.0 AIOM) → `RSC-D-6G5 + RSC-DR-6G5 + AIOM1/AIOM2 (OCP 3.0)` [308.0, 160.0, 32.5] [planned]
+- `SM_PSU_Redundant_2x` (2× 860W Redundant Hot-Swap Power Supplies) → `PWS-860P-1R2 / PWS-861A-1R` [112.0, 270.0, 40.0] [planned]
+- `SM_Top_Cover` (Tool-less 1U Chassis Top Cover) → `CSE-LB16TS-R860AWP-A (Top Cover)` [437.0, 560.0, 3.0] [planned]
 
 ## 4. Automated Tests (Colab)
 - _(not executed yet)_
 
 ## 5. Recent Milestones / Commits
 - `85f60de` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner
+- `76742ad` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner

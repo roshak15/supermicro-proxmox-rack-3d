@@ -1,0 +1,915 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from": {
+    "MNL-2579": {
+      "url": "https://www.supermicro.com/manuals/superserver/1U/MNL-2579.pdf",
+      "title": "A+ Server AS-1115CS-TNR / AS-1115CS-TNR-EU User's Manual",
+      "revision": "Revision 1.0c",
+      "page_count": 115,
+      "extracted_reference_pages": {
+        "ref_front_view.png": {
+          "pdf_page": 11,
+          "printed_page": "11",
+          "figure": "Figure 1-1. Front View"
+        },
+        "ref_rear_view.png": {
+          "pdf_page": 14,
+          "printed_page": "14",
+          "figure": "Figure 1-3. System: Rear View"
+        },
+        "ref_top_view.png": {
+          "pdf_page": 16,
+          "printed_page": "16",
+          "figure": "Figure 1-4. System: Top View"
+        },
+        "ref_h13ssw_layout.png": {
+          "pdf_page": 18,
+          "printed_page": "18",
+          "figure": "Figure 1-6. Motherboard Layout"
+        }
+      }
+    },
+    "MNL-2564": {
+      "url": "https://www.supermicro.com/manuals/motherboard/H13/MNL-2564.pdf",
+      "title": "H13SSW Motherboard User's Manual",
+      "revision": "Revision 1.0d",
+      "page_count": 95,
+      "extracted_reference_pages": {
+        "ref_block_diagram.png": {
+          "pdf_page": 14,
+          "printed_page": "14",
+          "figure": "Figure 1-3. System Block Diagram"
+        }
+      }
+    }
+  },
+  "coordinate_convention": {
+    "units": "millimeters",
+    "blender_scale_factor_to_meters": 0.001,
+    "handedness": "right-handed",
+    "up_axis_blender": "+Z",
+    "front_facing_axis_blender": "-Y",
+    "rear_facing_axis_blender": "+Y",
+    "left_facing_from_front_blender": "-X",
+    "right_facing_from_front_blender": "+X",
+    "rack_origin_mm": [0.0, 0.0, 0.0],
+    "rack_origin_description": "Bottom-center of 18U 19-inch rack floor footprint (X=0 center, Y=0 mid-depth, Z=0 floor). Front door faces -Y; sliding a server out moves in -Y.",
+    "pve1_origin_in_rack_mm": [0.0, -380.0, 544.5],
+    "pve1_origin_description": "Bottom-center of AS-1115CS-TNR (pve1, U11) chassis body at front EIA-310-D mounting rail plane (Y=0 front body face, Y=+600 rear face, X in [-218.5,+218.5], Z in [0,43]).",
+    "local_pos_anchor": "component_bbox_center_mm",
+    "blender_ortho_consistency": {
+      "front_ortho_numpad1": "Looks from -Y toward +Y: -X left, +X right, +Z up (matches MNL-2579 Fig 1-1 Front View: Drive bays 0-9 left-to-right, Control Panel on +X right).",
+      "top_ortho_numpad7": "Looks from +Z toward -Z: -X left, +X right, -Y bottom (front), +Y top (rear) (matches MNL-2579 Fig 1-4 Top View & Fig 1-6 H13SSW Layout: H13SSW on -X left, 2x PSUs on +X right).",
+      "rear_ortho_ctrl_numpad1": "Looks from +Y toward -Y: +X left, -X right, +Z up (matches MNL-2579 Fig 1-3 Rear View: 2x PSUs on left, Slot 2/A2, VGA->USB3+IPMI->COM1->UID, Slot 1/A1 on right)."
+    },
+    "threejs_gltf_conversion": {
+      "export_yup": true,
+      "mapping": "(X_bl, Y_bl, Z_bl) -> (X_gltf = X_bl, Y_gltf = Z_bl, Z_gltf = -Y_bl)",
+      "result": "Rack front (-Y_bl) maps to +Z_gltf facing default Three.js camera; +Z_bl up maps to +Y_gltf up; +X_bl right stays +X_gltf right; sliding pve1 out (-Y_bl) moves +Z_gltf toward viewer."
+    }
+  },
+  "system": {
+    "model": "AS-1115CS-TNR",
+    "model_eu": "AS-1115CS-TNR-EU",
+    "family": "Supermicro A+ CloudDC 1U Server",
+    "chassis": "CSE-LB16TS-R860AWP-A",
+    "motherboard": "H13SSW",
+    "manual_urls": [
+      "https://www.supermicro.com/manuals/superserver/1U/MNL-2579.pdf",
+      "https://www.supermicro.com/manuals/motherboard/H13/MNL-2564.pdf"
+    ],
+    "manual_revisions": {
+      "MNL-2579": "Revision 1.0c",
+      "MNL-2564": "Revision 1.0d"
+    },
+    "dimensions_mm": {
+      "chassis_w_d_h": [437.0, 600.0, 43.0],
+      "chassis_inches_exact": [17.2, 23.5, 1.7],
+      "chassis_exact_converted_mm": [436.88, 596.9, 43.18],
+      "chassis_with_rack_ears_w_mm": 482.6,
+      "motherboard_w_l_mm": [312.16, 340.36],
+      "motherboard_inches": [12.29, 13.4]
+    },
+    "discovered_part_numbers": {
+      "system": "AS-1115CS-TNR",
+      "chassis": "CSE-LB16TS-R860AWP-A",
+      "motherboard": "H13SSW",
+      "backplane": "BPN-NVME5-LB16A-S10",
+      "fans": "FAN-0163L4",
+      "psu_platinum": "PWS-860P-1R2",
+      "psu_titanium_eu": "PWS-861A-1R",
+      "riser_slot1_lwio": "RSC-D-6G5",
+      "riser_slot2_rwio": "RSC-DR-6G5",
+      "riser_fig1_5_alt": ["RSC-D-6G4", "RSC-DR-6G4"],
+      "rail_kit": "MCP-290-00063-0N",
+      "telco_rail_brackets_opt": "MCP-290-00016-0N",
+      "cable_mgmt_arm_opt": "MCP-290-00152-0N",
+      "bmc_chip": "ASPEED AST2600",
+      "bmc_lan_phy": "Realtek RTL8211F",
+      "usb3_controller": "uPD720202",
+      "tpm_module_opt": "AOM-TPM-9670V",
+      "mcio_nvme_cables": [
+        "CBL-MCIO-1218M5RE-J",
+        "CBL-MCIO-1228M5RE",
+        "CBL-MCIO-1243S4Y",
+        "CBL-MCIO-1227EQS4"
+      ],
+      "sas_raid_cables_opt": [
+        "CBL-SAST-1276F-100",
+        "CBL-SAST-1265F-100"
+      ]
+    },
+    "processor_support": "Single AMD EPYC 9004/9005 Series (Socket SP5, up to 400W TDP; MB Rev 2.00+ for 9005)",
+    "memory_support": "12x DDR5 ECC RDIMM/3DS RDIMM (1DPC, DIMMA1-DIMML1, up to 3 TB, 4800/6000/6400 MT/s)",
+    "storage_support": "10x 2.5-inch hot-swap NVMe/SATA/SAS front bays (logical 0-9) + 2x M.2 PCIe 3.0 x2 NVMe boot slots (M.2-C1, M.2-C2, 2280/22110)",
+    "expansion_support": "2x PCIe 5.0 x16 FHHL risers (Slot 1 LWIO, Slot 2 RWIO) + 2x PCIe 5.0 x16 OCP 3.0 AIOM slots (A1 SFF, A2)",
+    "cooling_support": "6x 4-cm counter-rotating PWM fans (FAN-0163L4) + 1U passive SP5 heatsink + molded air shroud",
+    "power_support": "2x 860W redundant hot-swap PSUs (PWS-860P-1R2 80Plus Platinum / PWS-861A-1R 80Plus Titanium EU)",
+    "operating_temp_c": [10, 35],
+    "source_ref": "MNL-2579 Rev 1.0c p.9,11-20,24,40-58,113-114; MNL-2564 Rev 1.0d p.10-14,34"
+  },
+  "rack": {
+    "standard": "EIA-310-D 19-inch",
+    "total_u": 18,
+    "u_pitch_mm": 44.45,
+    "dimensions_mm": [600.0, 950.0, 1000.0],
+    "inner_rail_clear_width_mm": 450.0,
+    "ear_flange_width_mm": 482.6,
+    "mounting_hole_pitch_x_mm": 465.1,
+    "u1_bottom_z_mm": 100.0,
+    "front_rail_y_mm": -380.0,
+    "rear_rail_y_mm": 320.0,
+    "u_slots": [
+      {
+        "u_range": [16, 16],
+        "z_bottom_mm": 766.75,
+        "height_mm": 44.45,
+        "device": "ToR 25GbE SFP28 Switch (24x 25GbE + 4x 100GbE QSFP28)",
+        "glb_node": "Rack_ToR_Switch_1U",
+        "role": "Cluster Corosync, Ceph Storage, VM Bridge & IPMI Mgmt"
+      },
+      {
+        "u_range": [11, 11],
+        "z_bottom_mm": 544.5,
+        "height_mm": 44.45,
+        "device": "Supermicro AS-1115CS-TNR (Proxmox VE node pve1 — Hero Interactive Server)",
+        "glb_node": "SM_Chassis_Base",
+        "role": "Primary interactive Proxmox VE 8 node (KVM + LXC + ZFS/Ceph NVMe)"
+      },
+      {
+        "u_range": [9, 9],
+        "z_bottom_mm": 455.6,
+        "height_mm": 44.45,
+        "device": "Supermicro AS-1115CS-TNR (Proxmox VE node pve2)",
+        "glb_node": "Rack_Cluster_Nodes",
+        "role": "Cluster peer node for HA quorum and Live Migration target"
+      },
+      {
+        "u_range": [7, 7],
+        "z_bottom_mm": 366.7,
+        "height_mm": 44.45,
+        "device": "Supermicro AS-1115CS-TNR (Proxmox VE node pve3)",
+        "glb_node": "Rack_Cluster_Nodes",
+        "role": "Cluster peer node (3-node Corosync quorum + Ceph OSD replica)"
+      },
+      {
+        "u_range": [1, 2],
+        "z_bottom_mm": 100.0,
+        "height_mm": 88.9,
+        "device": "2U Online Double-Conversion Rack UPS (3000 VA)",
+        "glb_node": "Rack_Cabinet_18U",
+        "role": "Redundant AC power protection for rack servers and ToR switch"
+      }
+    ],
+    "vertical_pdu": {
+      "type": "0U Vertical Metered Rack PDU (12x IEC C13 + 2x C19)",
+      "dimensions_mm": [56.0, 52.0, 760.0],
+      "local_pos_mm": [248.0, 385.0, 500.0],
+      "glb_node": "Rack_Cabinet_18U"
+    }
+  },
+  "components": [
+    {
+      "id": "rack_cabinet_18u",
+      "glb_node": "Rack_Cabinet_18U",
+      "name": "18U 19\" Server Rack Cabinet (+ 2U UPS & 0U PDU)",
+      "category": "rack",
+      "part_number": "EIA-310-D-18U / MCP-290-00063-0N",
+      "count": 1,
+      "parent_frame": "rack",
+      "dimensions_mm": [600.0, 950.0, 1000.0],
+      "local_pos_mm": [0.0, 0.0, 500.0],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "sub_elements": {
+        "ups_2u_u1_u2": {
+          "dimensions_mm": [438.0, 580.0, 87.5],
+          "local_pos_mm": [0.0, -90.0, 143.75]
+        },
+        "pdu_0u_vertical_rear_right": {
+          "dimensions_mm": [56.0, 52.0, 760.0],
+          "local_pos_mm": [248.0, 385.0, 500.0]
+        },
+        "slide_rails_pve1": {
+          "part_number": "MCP-290-00063-0N",
+          "dimensions_mm": [450.0, 700.0, 40.0],
+          "local_pos_mm": [0.0, -30.0, 566.0]
+        }
+      },
+      "source_ref": "EIA-310-D standard; MNL-2579 Rev 1.0c p.22-28 (Rack Precautions & MCP-290-00063-0N Rails)",
+      "schematic_block_id": "psu_redundant",
+      "build_status": "planned",
+      "description_cs": "18U 19palcový datacentrový rack dle normy EIA-310-D (600×950×1000 mm) s vertikálními kolejnicemi (rozteč 1U = 44,45 mm), perforovaným chlazením, rychloupínacími pojezdy MCP-290-00063-0N, spodní 2U online UPS (U1–U2) a zadní vertikální 0U PDU lištou.",
+      "specs_cs": [
+        "Rozměry skříně: 600 × 950 × 1000 mm (18U, 1U = 44,45 mm)",
+        "Kolejnice: 4× EIA-310-D s výsuvy Supermicro MCP-290-00063-0N",
+        "Napájení racku: 2U Online UPS (U1–U2) + 0U zadní PDU lišta",
+        "Proudění vzduchu: studený vzduch zpředu (-Y) dozadu (+Y)"
+      ]
+    },
+    {
+      "id": "rack_tor_switch_1u",
+      "glb_node": "Rack_ToR_Switch_1U",
+      "name": "1U ToR 25GbE SFP28 Switch (U16)",
+      "category": "networking",
+      "part_number": "TOR-25G-SFP28-24P-4Q",
+      "count": 1,
+      "parent_frame": "rack",
+      "dimensions_mm": [440.0, 400.0, 43.5],
+      "local_pos_mm": [0.0, -180.0, 788.5],
+      "explode_delta_mm": [0.0, -60.0, 0.0],
+      "source_ref": "Rack U16 architecture; MNL-2579 Rev 1.0c p.10 (1/10/25/100GbE AIOM uplinks)",
+      "schematic_block_id": "tor_switch",
+      "build_status": "planned",
+      "description_cs": "Top-of-Rack 1U přepínač na pozici U16 zajišťující vysokorychlostní 25GbE SFP28 propojení všech uzlů Proxmox VE clusteru (VM VLAN, Ceph replikace, Live Migration, Corosync) i samostatný 1GbE management pro IPMI/BMC.",
+      "specs_cs": [
+        "Pozice v racku: U16 (Z = 766,75–810,25 mm)",
+        "Porty: 24× 25GbE SFP28 + 4× 100GbE QSFP28 + 1× Mgmt RJ45",
+        "Propojení: LACP bondy do AIOM1/AIOM2 uzlů pve1–pve3",
+        "Oddělené VLAN: vmbr0 (produkce), Ceph public/cluster, Corosync, IPMI"
+      ]
+    },
+    {
+      "id": "rack_cluster_nodes",
+      "glb_node": "Rack_Cluster_Nodes",
+      "name": "Proxmox Cluster Peer Nodes pve2 (U9) & pve3 (U7)",
+      "category": "compute",
+      "part_number": "AS-1115CS-TNR (x2 Peers)",
+      "count": 2,
+      "parent_frame": "rack",
+      "dimensions_mm": [482.6, 616.0, 131.9],
+      "local_pos_mm": [0.0, -88.0, 432.65],
+      "explode_delta_mm": [0.0, -40.0, 0.0],
+      "sub_elements": {
+        "pve2_u9": {
+          "u_slot": 9,
+          "dimensions_mm": [437.0, 600.0, 43.0],
+          "local_pos_mm": [0.0, -80.0, 477.1]
+        },
+        "pve3_u7": {
+          "u_slot": 7,
+          "dimensions_mm": [437.0, 600.0, 43.0],
+          "local_pos_mm": [0.0, -80.0, 388.2]
+        }
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.9,11,14 (AS-1115CS-TNR 1U cluster peers)",
+      "schematic_block_id": "cluster_peers",
+      "build_status": "planned",
+      "description_cs": "Dva identické 1U servery Supermicro AS-1115CS-TNR (pve2 v U9 a pve3 v U7), které spolu s hlavním uzlem pve1 (U11) tvoří tříuzlový Proxmox VE HA cluster s kvórem Corosync a živou migrací virtuálních strojů.",
+      "specs_cs": [
+        "Uzel pve2: pozice U9 (Z = 455,6 mm), 1U 437 × 600 × 43 mm",
+        "Uzel pve3: pozice U7 (Z = 366,7 mm), 1U 437 × 600 × 43 mm",
+        "Tříuzlový Corosync 3 cluster (quorum 2/3) + HA failover",
+        "Cíl živé migrace KVM VM a replikace Ceph / ZFS z uzlu pve1"
+      ]
+    },
+    {
+      "id": "sm_chassis_base",
+      "glb_node": "SM_Chassis_Base",
+      "name": "1U Chassis Base CSE-LB16TS-R860AWP-A",
+      "category": "chassis",
+      "part_number": "CSE-LB16TS-R860AWP-A",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [437.0, 600.0, 41.5],
+      "local_pos_mm": [0.0, 300.0, 20.75],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "source_ref": "MNL-2579 Rev 1.0c p.9,11,14,16,113 (CSE-LB16TS-R860AWP-A: 17.2x1.7x23.5 in / 43.7x4.3x60 cm)",
+      "schematic_block_id": "mcio_nvme_left",
+      "build_status": "planned",
+      "description_cs": "Ocelová 1U základna šasi Supermicro CSE-LB16TS-R860AWP-A (437 × 600 × 43 mm) s přední klecí pro 10× 2,5\" disky, přepážkou pro redundantní zdroje na pravé straně (+X) a distančními sloupky pro desku H13SSW.",
+      "specs_cs": [
+        "Model šasi: CSE-LB16TS-R860AWP-A (1U Rackmount)",
+        "Rozměry: 437 × 600 × 43 mm (17,2\" × 23,5\" × 1,7\")",
+        "Pojezdy: rychloupínací sada MCP-290-00063-0N",
+        "Uspořádání: deska H13SSW vlevo (-X), 2× PSU vpravo (+X)"
+      ]
+    },
+    {
+      "id": "sm_top_cover",
+      "glb_node": "SM_Top_Cover",
+      "name": "Tool-less 1U Chassis Top Cover",
+      "category": "chassis",
+      "part_number": "CSE-LB16TS-R860AWP-A (Top Cover)",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [437.0, 560.0, 3.0],
+      "local_pos_mm": [0.0, 320.0, 41.5],
+      "explode_delta_mm": [0.0, 0.0, 220.0],
+      "source_ref": "MNL-2579 Rev 1.0c p.30 Fig 3-1 (Removing the Chassis Cover), p.48 (Airflow seal)",
+      "schematic_block_id": "cooling_thermal",
+      "build_status": "planned",
+      "description_cs": "Snímatelný bezšroubový horní kryt 1U šasi s rychloupínacími západkami a servisním schématem. Podle manuálu zajišťuje těsný aerodynamický kanál, bez kterého 4cm ventilátory neuchladí CPU a DIMM.",
+      "specs_cs": [
+        "Rozměry krytu: 437 × 560 × 3 mm (uzavírá horní stěnu na Z = 43 mm)",
+        "Beznástrojové uvolnění stiskem dvou západek a posunem vzad",
+        "Klíčový prvek pro statický tlak proudění od 6× FAN-0163L4",
+        "Integrovaný spínač otevření šasi (Chassis Intrusion header JL1)"
+      ]
+    },
+    {
+      "id": "sm_front_control_ears",
+      "glb_node": "SM_Front_Control_Ears",
+      "name": "Front Control Panel, Service Tag & 19\" Rack Ears",
+      "category": "management",
+      "part_number": "CSE-LB16TS-R860AWP-A (Front Panel / JF1)",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [482.6, 40.0, 43.0],
+      "local_pos_mm": [0.0, 4.0, 21.5],
+      "explode_delta_mm": [0.0, -90.0, 0.0],
+      "sub_elements": {
+        "left_ear_and_service_tag": {
+          "dimensions_mm": [24.0, 38.0, 43.0],
+          "local_pos_mm": [-229.3, 3.0, 21.5]
+        },
+        "right_ear": {
+          "dimensions_mm": [24.0, 38.0, 43.0],
+          "local_pos_mm": [229.3, 3.0, 21.5]
+        },
+        "control_panel_right": {
+          "dimensions_mm": [34.0, 22.0, 39.0],
+          "local_pos_mm": [198.5, 9.0, 21.5]
+        }
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.11 Fig 1-1, p.13 Fig 1-2 (Control Panel), p.14 (Info LED); MNL-2564 p.35 (JF1)",
+      "schematic_block_id": "front_panel_usb",
+      "build_status": "planned",
+      "description_cs": "Čelní 19\" montážní uši (celková šířka 482,6 mm), levý výsuvný Service Tag a pravý ovládací panel s tlačítky Power a UID/BMC Reset, 5 stavovými LED diodami (Power, HDD, NIC1, NIC2, Info) a 2× předními porty USB 2.0.",
+      "specs_cs": [
+        "Montážní rozpon: 482,6 mm (19\" EIA-310-D) s aretačními západkami",
+        "Pravý ovládací panel (+X): Power, UID/BMC Reset, 2× USB 2.0",
+        "Indikace LED: Power, Drive, NIC1/NIC2, Info LED (přehřátí/fan/PSU/UID)",
+        "Levý výsuvný Service Tag s výrobním číslem a výchozím heslem BMC"
+      ]
+    },
+    {
+      "id": "sm_nvme_caddies_10x",
+      "glb_node": "SM_NVMe_Caddies_10x",
+      "name": "10× Hot-Swap 2.5\" NVMe Drive Carriers (Bays 0–9)",
+      "category": "storage",
+      "part_number": "CSE-LB16TS-R860AWP-A (Tool-less 2.5\" Carrier ×10)",
+      "count": 10,
+      "parent_frame": "pve1",
+      "dimensions_mm": [395.0, 125.0, 36.0],
+      "local_pos_mm": [-18.0, 62.5, 21.0],
+      "explode_delta_mm": [0.0, -140.0, 0.0],
+      "layout_grid": {
+        "columns": 5,
+        "rows": 2,
+        "bay_pitch_x_mm": 79.0,
+        "bay_pitch_z_mm": 18.5,
+        "single_carrier_mm": [76.0, 125.0, 17.5],
+        "logical_numbering_bottom_to_top_left_to_right": [
+          [0, 1],
+          [2, 3],
+          [4, 5],
+          [6, 7],
+          [8, 9]
+        ],
+        "col_x_centers_mm": [-176.0, -97.0, -18.0, 61.0, 140.0],
+        "row_z_centers_mm": [11.75, 30.25]
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.11 Fig 1-1, p.12 (Drive Carrier Indicators), p.45-46 Fig 3-15..3-17",
+      "schematic_block_id": "nvme_bays_10x",
+      "build_status": "planned",
+      "description_cs": "Deset bezšroubových hot-swap rámečků pro 2,5\" NVMe/SATA/SAS disky uspořádaných v mřížce 5 sloupců × 2 řady (logické číslování 0–9 zdola nahoru, zleva doprava). Každý rámeček má uvolňovací páčku vpravo a 2 LED (modrá aktivita, červená/zelená/oranžová stav).",
+      "specs_cs": [
+        "Počet pozic: 10× 2,5\" hot-swap U.2/U.3 NVMe / SATA / SAS (5×2 mřížka)",
+        "Číslování (MNL-2579 Fig 1-1): [0/1], [2/3], [4/5], [6/7], [8/9]",
+        "LED: Modrá = NVMe přítomnost/I/O, Červená = chyba/rebuild, Zelená = bezpečné vyjmutí",
+        "Proxmox využití: ZFS mirror/RAIDZ nebo Ceph NVMe OSD pool pro VM disky"
+      ]
+    },
+    {
+      "id": "sm_nvme_backplane",
+      "glb_node": "SM_NVMe_Backplane",
+      "name": "10-Bay PCIe 5.0 NVMe/SATA/SAS Backplane BPN-NVME5-LB16A-S10",
+      "category": "storage",
+      "part_number": "BPN-NVME5-LB16A-S10",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [396.0, 8.0, 36.0],
+      "local_pos_mm": [-16.0, 130.0, 21.5],
+      "explode_delta_mm": [0.0, -50.0, 75.0],
+      "source_ref": "MNL-2579 Rev 1.0c p.17 Fig 1-5 (BPN-NVME5-LB16A-S10), p.54-56 (MCIO Cable Routing)",
+      "schematic_block_id": "bpn_nvme5",
+      "build_status": "planned",
+      "description_cs": "Desetipozicový hybridní backplane BPN-NVME5-LB16A-S10 s přímým PCIe 5.0 připojením 10 NVMe disků k procesoru přes 5× MCIO x8 kabely (CBL-MCIO-1218M5RE-J, CBL-MCIO-1228M5RE) a podporou SATA/SAS portů CN1–CN3.",
+      "specs_cs": [
+        "Part Number: BPN-NVME5-LB16A-S10 (přímé propojení bez PCIe switche)",
+        "Konektory NVMe: 5× MCIO x8 (NVMe1–NVMe5 -> JMCIO1,2,3,5,6)",
+        "Konektory SATA/SAS: CN1–CN3 (kabely CBL-MCIO-1243S4Y / 1227EQS4)",
+        "Propustnost: až PCIe 5.0 x4 na každý z 10 předních NVMe slotů"
+      ]
+    },
+    {
+      "id": "sm_fan_wall_6x",
+      "glb_node": "SM_Fan_Wall_6x",
+      "name": "6× 4cm Counter-Rotating System Fans FAN-0163L4",
+      "category": "cooling",
+      "part_number": "FAN-0163L4",
+      "count": 6,
+      "parent_frame": "pve1",
+      "dimensions_mm": [306.0, 56.0, 40.0],
+      "local_pos_mm": [-59.0, 196.0, 21.5],
+      "explode_delta_mm": [0.0, -20.0, 105.0],
+      "layout_row": {
+        "single_fan_mm": [40.0, 56.0, 40.0],
+        "fan_pitch_x_mm": 50.5,
+        "fan_x_centers_mm": [-185.25, -134.75, -84.25, -33.75, 16.75, 67.25],
+        "headers": ["FAN6", "FAN5", "FAN4", "FAN3", "FAN2", "FAN1"]
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.16 Fig 1-4 (FAN-0163L4), p.48 Fig 3-19 (Fan Positions), p.114",
+      "schematic_block_id": "cooling_thermal",
+      "build_status": "planned",
+      "description_cs": "Šest protiběžných (counter-rotating) 4cm systémových ventilátorů FAN-0163L4 (40×40×56 mm) v jedné řadě před deskou H13SSW. Dva protichůdné rotory vytvářejí vysoký statický tlak a tlumí vibrace; otáčky řídí BMC AST2600 přes PWM.",
+      "specs_cs": [
+        "Part Number: 6× FAN-0163L4 (40 × 40 × 56 mm, counter-rotating)",
+        "Připojení: 6× PWM hlaviček FAN1–FAN6 na přední hraně H13SSW",
+        "Řízení: Optimal Fan Speed Control z BMC AST2600 dle teplot CPU/DIMM",
+        "Chladicí zóna: šířka desky H13SSW (-X až +94 mm), zdroje mají vlastní ventilátory"
+      ]
+    },
+    {
+      "id": "sm_air_shroud",
+      "glb_node": "SM_Air_Shroud",
+      "name": "1U Molded Airflow Shroud",
+      "category": "cooling",
+      "part_number": "CSE-LB16TS-R860AWP-A (Molded Air Shroud)",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [262.0, 220.0, 32.0],
+      "local_pos_mm": [-57.0, 334.0, 25.5],
+      "explode_delta_mm": [0.0, 0.0, 165.0],
+      "source_ref": "MNL-2579 Rev 1.0c p.9,16 Fig 1-4, p.49 Fig 3-20 (Installing the Air Shrouds), p.114",
+      "schematic_block_id": "cooling_thermal",
+      "build_status": "planned",
+      "description_cs": "Tvarovaný černý vzduchový usměrňovač (air shroud) nasazený bezšroubově za řadou ventilátorů. Soustřeďuje proud studeného vzduchu přímo přes pasivní 1U chladič EPYC SP5 a obě banky 12× DDR5 RDIMM.",
+      "specs_cs": [
+        "Montáž: bezšroubové nasunutí přes hranu fan tray (MNL-2579 Fig 3-20)",
+        "Směrování: koncentruje tlakový vzduch z FAN1–FAN6 přes CPU + 12× DIMM",
+        "Zabraňuje obtékání vzduchu kolem chladiče při TDP procesoru až 400 W",
+        "Materiál: tepelně odolný černý polykarbonát/ABS"
+      ]
+    },
+    {
+      "id": "sm_motherboard_h13ssw",
+      "glb_node": "SM_Motherboard_H13SSW",
+      "name": "Supermicro H13SSW Motherboard (Socket SP5)",
+      "category": "compute",
+      "part_number": "H13SSW",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [312.16, 340.36, 2.0],
+      "local_pos_mm": [-57.92, 425.82, 7.2],
+      "explode_delta_mm": [0.0, 0.0, 30.0],
+      "source_ref": "MNL-2579 Rev 1.0c p.17-19 Fig 1-6, p.113; MNL-2564 Rev 1.0d p.10-14 (12.29\" x 13.4\" = 312.16 x 340.36 mm)",
+      "schematic_block_id": "cpld_tpm_bios",
+      "build_status": "planned",
+      "description_cs": "Serverová základní deska Supermicro H13SSW (proprietární WIO/CloudDC formát 312,16 × 340,36 mm) pro jeden procesor AMD EPYC 9004/9005 s 12 sloty DDR5, 8× MCIO x8 PCIe 5.0 konektory, 2× WIO risery, 2× AIOM, 2× M.2 a BMC AST2600.",
+      "specs_cs": [
+        "Rozměry PCB: 312,16 × 340,36 mm (12,29\" × 13,4\", MNL-2564 p.13)",
+        "Architektura: SoC (bez externího čipsetu), 256Mb SPI AMI UEFI BIOS",
+        "Úložné sběrnice: 6× MCIO x8 PCIe 5.0 + 2× MCIO x8 PCIe 5.0/SATA3 hybrid",
+        "Napájení & bezpečnost: JPWR3 (24-pin), JPWR2 (8-pin), PWRI2C, JTPM1 (AOM-TPM-9670V), BT1 CR2032"
+      ]
+    },
+    {
+      "id": "sm_cpu_epyc_sp5",
+      "glb_node": "SM_CPU_EPYC_SP5",
+      "name": "AMD EPYC 9004/9005 Processor & Socket SP5 (LGA-6096)",
+      "category": "compute",
+      "part_number": "Socket SP5 (LGA-6096) / AMD EPYC 9004/9005",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [108.0, 86.0, 10.0],
+      "local_pos_mm": [-56.0, 351.0, 13.2],
+      "explode_delta_mm": [0.0, 0.0, 75.0],
+      "source_ref": "MNL-2579 Rev 1.0c p.9,16,32-39 Fig 3-2..3-10, p.113; MNL-2564 p.12,14",
+      "schematic_block_id": "cpu_sp5",
+      "build_status": "planned",
+      "description_cs": "Jednoprocesorová patice AMD Socket SP5 (LGA-6096) s přítlačným rámem Force Frame + Rail Frame (utahovací moment 12,5–15,0 kgf·cm Torx T20) osazená procesorem AMD EPYC řady 9004/9005 s až 128 PCIe 5.0 linkami a 12kanálovým řadičem DDR5.",
+      "specs_cs": [
+        "Patice: AMD Socket SP5 (LGA-6096), podpora TDP až 400 W",
+        "Generace: AMD EPYC 9004 (Genoa/Bergamo) a 9005 (Turin, MB Rev 2.00+)",
+        "I/O linky: 128× PCIe 5.0 (P0–P3 pro WIO/AIOM, G0–G3 pro 8× MCIO x8)",
+        "Virtualizace: AMD-V, SEV-SNP, IOMMU pro KVM & PCIe passthrough v Proxmox VE"
+      ]
+    },
+    {
+      "id": "sm_heatsink_1u",
+      "glb_node": "SM_Heatsink_1U",
+      "name": "1U Passive SP5 CPU Heatsink (6× Torx T20)",
+      "category": "cooling",
+      "part_number": "CSE-LB16TS-R860AWP-A (1U Passive SP5 Heatsink)",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [118.0, 92.0, 21.8],
+      "local_pos_mm": [-56.0, 351.0, 29.1],
+      "explode_delta_mm": [0.0, 0.0, 125.0],
+      "source_ref": "MNL-2579 Rev 1.0c p.37-38 Fig 3-11..3-12 (6-screw diagonal Torx T20 tightening), p.114",
+      "schematic_block_id": "cooling_thermal",
+      "build_status": "planned",
+      "description_cs": "Nízkoprofilový 1U pasivní chladič pro Socket SP5 s měděnou základnou, tepelnými trubicemi, hustým hliníkovým žebrováním orientovaným ve směru proudění (-Y -> +Y) a 6 odpruženými šrouby Torx T20.",
+      "specs_cs": [
+        "Rozměry: 118 × 92 × 21,8 mm (výška v 1U šasi pod krytem Z = 43 mm)",
+        "Uchycení: 6× Torx T20 šroub, křížové utažení 12,5–15,0 kgf·cm (Fig 3-12)",
+        "Typ: pasivní 1U chladič (proud vzduchu dodává stěna 6× FAN-0163L4 + Air Shroud)",
+        "Tepelný výkon: navržen pro AMD EPYC SP5 až do 400 W TDP"
+      ]
+    },
+    {
+      "id": "sm_ddr5_dimms_12x",
+      "glb_node": "SM_DDR5_DIMMs_12x",
+      "name": "12× DDR5 ECC RDIMM Memory Slots (DIMMA1–DIMML1)",
+      "category": "memory",
+      "part_number": "DIMMA1-DIMML1 (12× DDR5 ECC RDIMM 1DPC)",
+      "count": 12,
+      "parent_frame": "pve1",
+      "dimensions_mm": [224.0, 142.0, 31.3],
+      "local_pos_mm": [-56.0, 351.0, 23.85],
+      "explode_delta_mm": [0.0, 0.0, 95.0],
+      "banks": {
+        "left_bank_6_slots": {
+          "labels": ["DIMMA1", "DIMMB1", "DIMMC1", "DIMMD1", "DIMME1", "DIMMF1"],
+          "x_centers_mm": [-166.0, -157.5, -149.0, -140.5, -132.0, -123.5],
+          "y_center_mm": 351.0
+        },
+        "right_bank_6_slots": {
+          "labels": ["DIMMG1", "DIMMH1", "DIMMI1", "DIMMJ1", "DIMMK1", "DIMML1"],
+          "x_centers_mm": [11.5, 20.0, 28.5, 37.0, 45.5, 54.0],
+          "y_center_mm": 351.0
+        },
+        "single_dimm_mm": [4.5, 133.35, 31.25]
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.18 Fig 1-6, p.40-43 Fig 3-13; MNL-2564 p.12,31-33 Fig 2-2",
+      "schematic_block_id": "ddr5_bank_af",
+      "build_status": "planned",
+      "description_cs": "Dvanáct slotů pro ECC DDR5 RDIMM / 3DS RDIMM rozdělených symetricky po 6 modulech vlevo (DIMMA1–DIMMF1) a 6 modulech vpravo (DIMMG1–DIMML1) od patice SP5. Konfigurace 1DPC využívá všech 12 paměťových kanálů EPYC s kapacitou až 3 TB.",
+      "specs_cs": [
+        "Architektura: 12 kanálů (1 DIMM per Channel), levá banka A–F, pravá G–L",
+        "Kapacita: až 3 TB ECC DDR5 RDIMM/3DS RDIMM (až 256 GB na modul)",
+        "Rychlost: 4800 MT/s (EPYC 9004), 6000/6400 MT/s (EPYC 9005, MB Rev 2.00/2.01+)",
+        "Podpora NUMA NPS1 / NPS2 / NPS4 — ideální pro RAM virtualizaci a ZFS ARC"
+      ]
+    },
+    {
+      "id": "sm_m2_boot_ssds_2x",
+      "glb_node": "SM_M2_Boot_SSDs_2x",
+      "name": "2× M.2 PCIe 3.0 x2 Boot NVMe SSDs (M.2-C1 & M.2-C2)",
+      "category": "storage",
+      "part_number": "M.2-C1 / M.2-C2 (NVMe 2280/22110 Boot)",
+      "count": 2,
+      "parent_frame": "pve1",
+      "dimensions_mm": [95.0, 265.0, 6.0],
+      "local_pos_mm": [-157.5, 432.5, 13.0],
+      "explode_delta_mm": [-65.0, 0.0, 85.0],
+      "sub_positions_mm": {
+        "M.2-C1": {
+          "pos_mm": [-194.0, 355.0, 13.0],
+          "dimensions_mm": [22.0, 110.0, 4.5],
+          "pcie_lanes": "CPU P4 [1:0] PCIe 3.0 x2"
+        },
+        "M.2-C2": {
+          "pos_mm": [-121.0, 525.0, 12.25],
+          "dimensions_mm": [22.0, 80.0, 4.5],
+          "pcie_lanes": "CPU P4 [2:3] PCIe 3.0 x2"
+        }
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.16,18 Fig 1-6, p.47,58; MNL-2564 p.12,14 Fig 1-3",
+      "schematic_block_id": "m2_boot",
+      "build_status": "planned",
+      "description_cs": "Dva interní M.2 M-Key sloty (M.2-C1 vlevo vedle DIMMA1, M.2-C2 vzadu vlevo vedle LWIO) pro bootovací NVMe SSD formátu 2280/22110 s bezšroubovým plastovým kolíkem. V Proxmox VE tvoří redundantní ZFS RAID-1 boot mirror.",
+      "specs_cs": [
+        "Sloty: M.2-C1 (CPU P4[1:0]) a M.2-C2 (CPU P4[2:3]) — PCIe 3.0 x2 M-Key",
+        "Formát: 2280 / 22110 (22 × 80 / 110 mm), určené výhradně pro OS boot",
+        "Uchycení: bezšroubový plastový zajišťovací pin (MNL-2579 p.47)",
+        "Proxmox VE: hardwarově oddělený ZFS RAID-1 systémový svazek (rpool)"
+      ]
+    },
+    {
+      "id": "sm_pcie_aiom_networking",
+      "glb_node": "SM_PCIe_AIOM_Networking",
+      "name": "PCIe 5.0 x16 Risers (RSC-D-6G5 / RSC-DR-6G5) & Dual OCP 3.0 AIOM",
+      "category": "networking",
+      "part_number": "RSC-D-6G5 + RSC-DR-6G5 + AIOM1/AIOM2 (OCP 3.0)",
+      "count": 4,
+      "parent_frame": "pve1",
+      "dimensions_mm": [308.0, 160.0, 32.5],
+      "local_pos_mm": [-58.0, 516.0, 24.75],
+      "explode_delta_mm": [0.0, 55.0, 115.0],
+      "sub_positions_mm": {
+        "AIOM1_slot_A1": {
+          "pos_mm": [-174.0, 538.0, 14.25],
+          "dimensions_mm": [76.0, 115.0, 11.5],
+          "interface": "PCIe 5.0 x16 OCP 3.0 SFF (CPU P1 [0:15])"
+        },
+        "AIOM2_slot_A2": {
+          "pos_mm": [45.0, 538.0, 14.25],
+          "dimensions_mm": [76.0, 115.0, 11.5],
+          "interface": "PCIe 5.0 x16 OCP 3.0 (CPU P3 [0:15])"
+        },
+        "LWIO_slot_1_RSC-D-6G5": {
+          "pos_mm": [-156.0, 516.0, 31.0],
+          "dimensions_mm": [108.0, 160.0, 20.0],
+          "interface": "PCIe 5.0 x16 FHHL (CPU P0 [0:15])"
+        },
+        "RWIO_slot_2_RSC-DR-6G5": {
+          "pos_mm": [43.0, 516.0, 31.0],
+          "dimensions_mm": [106.0, 160.0, 20.0],
+          "interface": "PCIe 5.0 x16 FHHL (CPU P2 [0:15])"
+        }
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.10,14-17,51-56 Fig 3-22..3-26; MNL-2564 p.12,14",
+      "schematic_block_id": "aiom1",
+      "build_status": "planned",
+      "description_cs": "Čtyři plnohodnotné PCIe 5.0 x16 rozšiřující pozice v zadní části šasi: dva spodní síťové moduly AIOM OCP 3.0 (A1 a A2, např. dual 25GbE SFP28) a nad nimi dva FHHL PCIe 5.0 x16 risery RSC-D-6G5 (Slot 1 / LWIO) a RSC-DR-6G5 (Slot 2 / RWIO).",
+      "specs_cs": [
+        "AIOM1 (A1) & AIOM2 (A2): 2× PCIe 5.0 x16 OCP 3.0 (1/10/25/100GbE)",
+        "Riser Slot 1 (LWIO): RSC-D-6G5 (PCIe 5.0 x16 FHHL, CPU P0[0:15])",
+        "Riser Slot 2 (RWIO): RSC-DR-6G5 (PCIe 5.0 x16 FHHL, CPU P2[0:15])",
+        "Beznástrojová výměna AIOM křídlovým šroubem zezadu bez otevření šasi"
+      ]
+    },
+    {
+      "id": "sm_bmc_ast2600_io",
+      "glb_node": "SM_BMC_AST2600_IO",
+      "name": "ASPEED AST2600 BMC & Rear I/O Panel",
+      "category": "management",
+      "part_number": "ASPEED AST2600 + RTL8211F + uPD720202",
+      "count": 1,
+      "parent_frame": "pve1",
+      "dimensions_mm": [84.0, 120.0, 25.8],
+      "local_pos_mm": [-56.0, 536.0, 21.1],
+      "explode_delta_mm": [0.0, 70.0, 65.0],
+      "rear_io_ports_x_mm": {
+        "UID_SW_LED8": -92.0,
+        "COM1_DB9": -76.0,
+        "IPMI_LAN_RJ45_top_USB45_2xUSB3_bottom": -56.0,
+        "VGA_DSUB15": -32.0
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3, p.18-20,64 Fig 4-2; MNL-2564 p.12,14,34 Fig 2-3",
+      "schematic_block_id": "bmc_ast2600",
+      "build_status": "planned",
+      "description_cs": "Integrovaný řadič vzdálené správy ASPEED AST2600 BMC s vyhrazeným 1GbE RJ45 IPMI portem (PHY RTL8211F), zadním VGA výstupem, sériovým portem COM1, dvojicí USB 3.0 (uPD720202) a zadním tlačítkem/LED UID.",
+      "specs_cs": [
+        "Řadič: ASPEED AST2600 (HTML5 iKVM, Redfish, IPMI 2.0, Virtual Media)",
+        "Zadní I/O (pohled zezadu zleva): VGA, IPMI LAN + 2× USB 3.0, COM1, UID",
+        "Připojení k CPU: PCIe P5[2], USB 2.0[3:2], eSPI0/1, vlastní DDR4 & SPI ROM",
+        "Telemetrie: monitoring napětí, otáček FAN1–6, teplot CPU/DIMM a PSU SMBus"
+      ]
+    },
+    {
+      "id": "sm_psu_redundant_2x",
+      "glb_node": "SM_PSU_Redundant_2x",
+      "name": "2× 860W Redundant Hot-Swap Power Supplies",
+      "category": "power",
+      "part_number": "PWS-860P-1R2 / PWS-861A-1R",
+      "count": 2,
+      "parent_frame": "pve1",
+      "dimensions_mm": [112.0, 270.0, 40.0],
+      "local_pos_mm": [158.0, 465.0, 21.5],
+      "explode_delta_mm": [45.0, 130.0, 0.0],
+      "sub_positions_mm": {
+        "PWS1_inner": {
+          "pos_mm": [130.0, 480.0, 21.5],
+          "dimensions_mm": [54.5, 240.0, 40.0]
+        },
+        "PWS2_outer": {
+          "pos_mm": [186.0, 480.0, 21.5],
+          "dimensions_mm": [54.5, 240.0, 40.0]
+        },
+        "PDB_front_distributor": {
+          "pos_mm": [158.0, 345.0, 21.5],
+          "dimensions_mm": [108.0, 30.0, 36.0]
+        }
+      },
+      "source_ref": "MNL-2579 Rev 1.0c p.9,14-16 Fig 1-3..1-4, p.50 Fig 3-21, p.114 (PWS-860P-1R2 / PWS-861A-1R)",
+      "schematic_block_id": "psu_redundant",
+      "build_status": "planned",
+      "description_cs": "Dvojice redundantních 860W hot-swap napájecích zdrojů (PWS-860P-1R2 80Plus Platinum nebo PWS-861A-1R 80Plus Titanium EU) umístěných vedle sebe v zadní pravé části šasi (+X; při pohledu zezadu vlevo).",
+      "specs_cs": [
+        "Modely: 2× PWS-860P-1R2 (Platinum) / PWS-861A-1R (Titanium EU)",
+        "Výkon: 860 W @ 200–240 Vac (71,6 A na +12 V) / 800 W @ 100–127 Vac",
+        "Hot-swap výměna zezadu bez výpadku serveru (uvolňovací západka + madlo)",
+        "LED stav: Zelená = OK, Blikající zelená = Standby, Oranžová = varování/porucha"
+      ]
+    }
+  ],
+  "block_diagram": {
+    "source_ref": "MNL-2564 Rev 1.0d p.14 Fig 1-3 (System Block Diagram); MNL-2579 Rev 1.0c p.20 Fig 1-7",
+    "nodes": [
+      {
+        "id": "cpu_sp5",
+        "label": "AMD EPYC 9004/9005 (Socket SP5)",
+        "sublabel": "SoC · 128× PCIe 5.0 · 12-Ch DDR5 · ≤400W TDP",
+        "group": "compute",
+        "glb_node": "SM_CPU_EPYC_SP5",
+        "pos_2d": [50, 52]
+      },
+      {
+        "id": "ddr5_bank_af",
+        "label": "DDR5 Channels A–F",
+        "sublabel": "DIMMA1–DIMMF1 (6 slots, 1DPC)",
+        "group": "memory",
+        "glb_node": "SM_DDR5_DIMMs_12x",
+        "pos_2d": [20, 52]
+      },
+      {
+        "id": "ddr5_bank_gl",
+        "label": "DDR5 Channels G–L",
+        "sublabel": "DIMMG1–DIMML1 (6 slots, 1DPC)",
+        "group": "memory",
+        "glb_node": "SM_DDR5_DIMMs_12x",
+        "pos_2d": [80, 52]
+      },
+      {
+        "id": "aiom1",
+        "label": "JAIOM1 (Slot A1)",
+        "sublabel": "OCP 3.0 SFF · PCIe 5.0 x16 (P1)",
+        "group": "networking",
+        "glb_node": "SM_PCIe_AIOM_Networking",
+        "pos_2d": [12, 22]
+      },
+      {
+        "id": "lwio_riser",
+        "label": "JLWIO / RSC-D-6G5",
+        "sublabel": "Slot 1 FHHL · PCIe 5.0 x16 (P0)",
+        "group": "networking",
+        "glb_node": "SM_PCIe_AIOM_Networking",
+        "pos_2d": [28, 16]
+      },
+      {
+        "id": "rwio_riser",
+        "label": "JRWIO / RSC-DR-6G5",
+        "sublabel": "Slot 2 FHHL · PCIe 5.0 x16 (P2)",
+        "group": "networking",
+        "glb_node": "SM_PCIe_AIOM_Networking",
+        "pos_2d": [72, 16]
+      },
+      {
+        "id": "aiom2",
+        "label": "JAIOM2 (Slot A2)",
+        "sublabel": "OCP 3.0 · PCIe 5.0 x16 (P3)",
+        "group": "networking",
+        "glb_node": "SM_PCIe_AIOM_Networking",
+        "pos_2d": [88, 22]
+      },
+      {
+        "id": "m2_boot",
+        "label": "M.2-C1 & M.2-C2",
+        "sublabel": "2× PCIe 3.0 x2 M-Key Boot (P4)",
+        "group": "storage",
+        "glb_node": "SM_M2_Boot_SSDs_2x",
+        "pos_2d": [25, 34]
+      },
+      {
+        "id": "bmc_ast2600",
+        "label": "ASPEED AST2600 BMC",
+        "sublabel": "P5[2] · eSPI0/1 · DDR4 · eMMC · SPI",
+        "group": "management",
+        "glb_node": "SM_BMC_AST2600_IO",
+        "pos_2d": [54, 24]
+      },
+      {
+        "id": "bmc_io_ports",
+        "label": "Rear I/O Cluster",
+        "sublabel": "IPMI LAN (RTL8211F) · VGA · COM1 · 2× USB 3.0",
+        "group": "management",
+        "glb_node": "SM_BMC_AST2600_IO",
+        "pos_2d": [54, 8]
+      },
+      {
+        "id": "cpld_tpm_bios",
+        "label": "CPLD · BIOS · TPM",
+        "sublabel": "256Mb SPI BIOS · JTPM1 (AOM-TPM-9670V)",
+        "group": "compute",
+        "glb_node": "SM_Motherboard_H13SSW",
+        "pos_2d": [40, 24]
+      },
+      {
+        "id": "front_panel_usb",
+        "label": "Front Panel (JF1)",
+        "sublabel": "Power/UID · LEDs · 2× Front USB 2.0",
+        "group": "management",
+        "glb_node": "SM_Front_Control_Ears",
+        "pos_2d": [66, 34]
+      },
+      {
+        "id": "mcio_nvme_left",
+        "label": "JMCIO1–JMCIO4",
+        "sublabel": "4× MCIO x8 · PCIe 5.0 (G0 & G1)",
+        "group": "storage",
+        "glb_node": "SM_Motherboard_H13SSW",
+        "pos_2d": [32, 70]
+      },
+      {
+        "id": "mcio_nvme_right",
+        "label": "JMCIO5–JMCIO8",
+        "sublabel": "4× MCIO x8 · PCIe 5.0 / SATA3 (G2 & G3)",
+        "group": "storage",
+        "glb_node": "SM_Motherboard_H13SSW",
+        "pos_2d": [68, 70]
+      },
+      {
+        "id": "bpn_nvme5",
+        "label": "BPN-NVME5-LB16A-S10",
+        "sublabel": "10-Bay Hybrid NVMe5 / SATA / SAS Backplane",
+        "group": "storage",
+        "glb_node": "SM_NVMe_Backplane",
+        "pos_2d": [50, 82]
+      },
+      {
+        "id": "nvme_bays_10x",
+        "label": "10× 2.5\" NVMe Bays (0–9)",
+        "sublabel": "5×2 Hot-Swap Carriers · ZFS / Ceph OSD",
+        "group": "storage",
+        "glb_node": "SM_NVMe_Caddies_10x",
+        "pos_2d": [50, 94]
+      },
+      {
+        "id": "cooling_thermal",
+        "label": "6× FAN-0163L4 + Shroud",
+        "sublabel": "4cm Counter-Rotating PWM · 1U SP5 Heatsink",
+        "group": "cooling",
+        "glb_node": "SM_Fan_Wall_6x",
+        "pos_2d": [14, 78]
+      },
+      {
+        "id": "psu_redundant",
+        "label": "2× 860W Redundant PSU",
+        "sublabel": "PWS-860P-1R2 / PWS-861A-1R · JPWR2/3 · SMBus",
+        "group": "power",
+        "glb_node": "SM_PSU_Redundant_2x",
+        "pos_2d": [86, 78]
+      },
+      {
+        "id": "tor_switch",
+        "label": "ToR 25GbE Switch (U16)",
+        "sublabel": "24× 25GbE SFP28 · LACP · Corosync / Ceph",
+        "group": "rack",
+        "glb_node": "Rack_ToR_Switch_1U",
+        "pos_2d": [12, 6]
+      },
+      {
+        "id": "cluster_peers",
+        "label": "Proxmox Peers pve2 & pve3",
+        "sublabel": "U9 & U7 · 3-Node HA Quorum & Live Migration",
+        "group": "rack",
+        "glb_node": "Rack_Cluster_Nodes",
+        "pos_2d": [88, 6]
+      }
+    ],
+    "edges": [
+      { "from": "cpu_sp5", "to": "ddr5_bank_af", "label": "6× DDR5 1DPC (Ch A–F)", "bus": "memory" },
+      { "from": "cpu_sp5", "to": "ddr5_bank_gl", "label": "6× DDR5 1DPC (Ch G–L)", "bus": "memory" },
+      { "from": "cpu_sp5", "to": "lwio_riser", "label": "CPU P0 [0:15] PCIe 5.0 x16", "bus": "pcie5" },
+      { "from": "cpu_sp5", "to": "aiom1", "label": "CPU P1 [0:15] PCIe 5.0 x16", "bus": "pcie5" },
+      { "from": "cpu_sp5", "to": "rwio_riser", "label": "CPU P2 [0:15] PCIe 5.0 x16", "bus": "pcie5" },
+      { "from": "cpu_sp5", "to": "aiom2", "label": "CPU P3 [0:15] PCIe 5.0 x16", "bus": "pcie5" },
+      { "from": "cpu_sp5", "to": "m2_boot", "label": "CPU P4 [0:3] 2× PCIe 3.0 x2", "bus": "pcie3" },
+      { "from": "cpu_sp5", "to": "bmc_ast2600", "label": "P5[2] + USB2.0[3:2] + eSPI0/1", "bus": "mgmt" },
+      { "from": "cpu_sp5", "to": "bmc_io_ports", "label": "CPU P5[0] -> uPD720202 USB 3.0 ×2", "bus": "io" },
+      { "from": "bmc_ast2600", "to": "bmc_io_ports", "label": "RTL8211F 1GbE + VGA + COM1", "bus": "mgmt" },
+      { "from": "bmc_ast2600", "to": "cpld_tpm_bios", "label": "SPI / LPC / eSPI", "bus": "mgmt" },
+      { "from": "cpu_sp5", "to": "front_panel_usb", "label": "USB Hub 1×4 (2× Front USB 2.0) + JF1", "bus": "io" },
+      { "from": "cpu_sp5", "to": "mcio_nvme_left", "label": "CPU G0 & G1 [0:15] 4× MCIO x8 PCIe 5.0", "bus": "pcie5" },
+      { "from": "cpu_sp5", "to": "mcio_nvme_right", "label": "CPU G2 & G3 [0:15] 4× MCIO x8 PCIe 5.0/SATA", "bus": "pcie5" },
+      { "from": "mcio_nvme_left", "to": "bpn_nvme5", "label": "CBL-MCIO-1218M5RE-J / 1228M5RE", "bus": "nvme" },
+      { "from": "mcio_nvme_right", "to": "bpn_nvme5", "label": "NVMe 6-9 + SATA 0-9 Hybrid Cables", "bus": "nvme" },
+      { "from": "bpn_nvme5", "to": "nvme_bays_10x", "label": "10× U.2/U.3 PCIe 5.0 x4 Direct", "bus": "nvme" },
+      { "from": "bmc_ast2600", "to": "cooling_thermal", "label": "FAN1–FAN6 PWM Thermal Control", "bus": "thermal" },
+      { "from": "psu_redundant", "to": "bmc_ast2600", "label": "PWRI2C SMBus Power Telemetry", "bus": "power" },
+      { "from": "psu_redundant", "to": "cpu_sp5", "label": "+12V 71.6A via JPWR2/JPWR3", "bus": "power" },
+      { "from": "aiom1", "to": "tor_switch", "label": "2× 25GbE SFP28 DAC (LACP)", "bus": "network" },
+      { "from": "aiom2", "to": "tor_switch", "label": "2× 25GbE SFP28 DAC (Ceph/Corosync)", "bus": "network" },
+      { "from": "tor_switch", "to": "cluster_peers", "label": "25GbE Cluster Fabric (pve2/pve3)", "bus": "network" }
+    ]
+  },
+  "qa_limits": {
+    "max_tris": 300000,
+    "max_glb_mb": 8.0,
+    "max_texture_px": 2048,
+    "tolerance_mm": 2.0
+  }
+}

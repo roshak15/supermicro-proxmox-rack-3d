@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "duration_sec": 22.91,
+  "backend": "inprocess_pymupdf",
+  "job_dir": "/content/jobs/1798646958_05814c",
+  "downloads": {
+    "MNL-2579": {
+      "name": "MNL-2579",
+      "url": "https://www.supermicro.com/manuals/superserver/1U/MNL-2579.pdf",
+      "path": "/content/sm_docs/MNL-2579.pdf",
+      "http_status": 200,
+      "bytes": 14988517,
+      "cached": true
+    },
+    "MNL-2564": {
+      "name": "MNL-2564",
+      "url": "https://www.supermicro.com/manuals/motherboard/H13/MNL-2564.pdf",
+      "path": "/content/sm_docs/MNL-2564.pdf",
+      "http_status": 200,
+      "bytes": 10289732,
+      "cached": true
+    }
+  },
+  "manuals": {
+    "MNL-2579": {
+      "page_count": 115,
+      "revision": "Revision 1.0c",
+      "figures_count": 52
+    },
+    "MNL-2564": {
+      "page_count": 95,
+      "revision": "Revision 1.0d",
+      "figures_count": 10
+    }
+  },
+  "rendered_pngs": {
+    "ref_front_view.png": {
+      "bytes": 204583,
+      "width_px": 1200,
+      "height_px": 1553,
+      "manual": "MNL-2579",
+      "pdf_page": 11,
+      "printed_page": "11"
+    },
+    "ref_rear_view.png": {
+      "bytes": 288440,
+      "width_px": 1200,
+      "height_px": 1553,
+      "manual": "MNL-2579",
+      "pdf_page": 14,
+      "printed_page": "2"
+    },
+    "ref_top_view.png": {
+      "bytes": 534535,
+      "width_px": 1200,
+      "height_px": 1553,
+      "manual": "MNL-2579",
+      "pdf_page": 16,
+      "printed_page": "16"
+    },
+    "ref_h13ssw_layout.png": {
+      "bytes": 275526,
+      "width_px": 1200,
+      "height_px": 1553,
+      "manual": "MNL-2579",
+      "pdf_page": 18,
+      "printed_page": "18"
+    },
+    "ref_block_diagram.png": {
+      "bytes": 106601,
+      "width_px": 1200,
+      "height_px": 1553,
+      "manual": "MNL-2564",
+      "pdf_page": 14,
+      "printed_page": "14"
+    }
+  },
+  "missing_pngs": [],
+  "part_numbers_discovered": [
+    "AOC-LPC80-20",
+    "AOM-TPM-9670V",
+    "AST2600",
+    "BPN-NVME5-LB16A-S10",
+    "CBL-MCIO",
+    "CBL-MCIO-1218M5RE-J",
+    "CBL-MCIO-1227EQS4",
+    "CBL-MCIO-1228M5RE",
+    "CBL-MCIO-1243S4Y",
+    "CBL-SAST-1265F-100",
+    "CBL-SAST-1276F-100",
+    "CSE-LB16TS-R860AWP-A",
+    "FAN-0163L4",
+    "H13SSW",
+    "MCP-290",
+    "MCP-290-00063-0N",
+    "MCP-290-00152-0N",
+    "PWS-860P-1R2",
+    "PWS-861A-1R",
+    "RSC-D-6G4",
+    "RSC-D-6G5",
+    "RSC-DR-6G4",
+    "RSC-DR-6G5",
+    "RSC-H-66G5L",
+    "RSC-H-6G5L"
+  ],
+  "extracted_facts_bytes": 147425,
+  "deviations_from_spec": []
+}
