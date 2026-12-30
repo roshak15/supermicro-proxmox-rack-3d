@@ -1,0 +1,414 @@
+{
+  "schema": "spanner-graph-v1",
+  "backend": "local_json_fallback",
+  "updated_at": "2026-12-30T15:49:04+00:00",
+  "node_labels": [
+    "File",
+    "Module",
+    "Function",
+    "Asset",
+    "Component",
+    "SpecItem",
+    "Test",
+    "Commit"
+  ],
+  "edge_labels": [
+    "DEFINES",
+    "IMPORTS",
+    "RENDERS",
+    "VALIDATES",
+    "MAPS_TO",
+    "CHANGED_IN"
+  ],
+  "nodes": {
+    "file:.gitignore": {
+      "id": "file:.gitignore",
+      "label": "File",
+      "props": {
+        "path": ".gitignore",
+        "size_kb": 0.1
+      }
+    },
+    "file:README.md": {
+      "id": "file:README.md",
+      "label": "File",
+      "props": {
+        "path": "README.md",
+        "size_kb": 1.4
+      }
+    },
+    "file:scripts/colab_task.py": {
+      "id": "file:scripts/colab_task.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/colab_task.py",
+        "size_kb": 6.0
+      }
+    },
+    "module:scripts.colab_task": {
+      "id": "module:scripts.colab_task",
+      "label": "Module",
+      "props": {
+        "path": "scripts/colab_task.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/colab_task.py:_tail_lines": {
+      "id": "fn:scripts/colab_task.py:_tail_lines",
+      "label": "Function",
+      "props": {
+        "name": "_tail_lines",
+        "line": 28,
+        "file": "scripts/colab_task.py"
+      }
+    },
+    "fn:scripts/colab_task.py:sync_files_to_colab": {
+      "id": "fn:scripts/colab_task.py:sync_files_to_colab",
+      "label": "Function",
+      "props": {
+        "name": "sync_files_to_colab",
+        "line": 33,
+        "file": "scripts/colab_task.py"
+      }
+    },
+    "fn:scripts/colab_task.py:run_colab_script": {
+      "id": "fn:scripts/colab_task.py:run_colab_script",
+      "label": "Function",
+      "props": {
+        "name": "run_colab_script",
+        "line": 57,
+        "file": "scripts/colab_task.py"
+      }
+    },
+    "fn:scripts/colab_task.py:main": {
+      "id": "fn:scripts/colab_task.py:main",
+      "label": "Function",
+      "props": {
+        "name": "main",
+        "line": 133,
+        "file": "scripts/colab_task.py"
+      }
+    },
+    "file:scripts/project_graph.py": {
+      "id": "file:scripts/project_graph.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/project_graph.py",
+        "size_kb": 12.7
+      }
+    },
+    "module:scripts.project_graph": {
+      "id": "module:scripts.project_graph",
+      "label": "Module",
+      "props": {
+        "path": "scripts/project_graph.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/project_graph.py:_now_iso": {
+      "id": "fn:scripts/project_graph.py:_now_iso",
+      "label": "Function",
+      "props": {
+        "name": "_now_iso",
+        "line": 31,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:load_graph": {
+      "id": "fn:scripts/project_graph.py:load_graph",
+      "label": "Function",
+      "props": {
+        "name": "load_graph",
+        "line": 35,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:upsert_node": {
+      "id": "fn:scripts/project_graph.py:upsert_node",
+      "label": "Function",
+      "props": {
+        "name": "upsert_node",
+        "line": 49,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:upsert_edge": {
+      "id": "fn:scripts/project_graph.py:upsert_edge",
+      "label": "Function",
+      "props": {
+        "name": "upsert_edge",
+        "line": 57,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:scan_codebase": {
+      "id": "fn:scripts/project_graph.py:scan_codebase",
+      "label": "Function",
+      "props": {
+        "name": "scan_codebase",
+        "line": 68,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:sync_from_spec": {
+      "id": "fn:scripts/project_graph.py:sync_from_spec",
+      "label": "Function",
+      "props": {
+        "name": "sync_from_spec",
+        "line": 123,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:sync_git_commits": {
+      "id": "fn:scripts/project_graph.py:sync_git_commits",
+      "label": "Function",
+      "props": {
+        "name": "sync_git_commits",
+        "line": 148,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:render_project_map": {
+      "id": "fn:scripts/project_graph.py:render_project_map",
+      "label": "Function",
+      "props": {
+        "name": "render_project_map",
+        "line": 179,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:save_graph": {
+      "id": "fn:scripts/project_graph.py:save_graph",
+      "label": "Function",
+      "props": {
+        "name": "save_graph",
+        "line": 238,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "fn:scripts/project_graph.py:main": {
+      "id": "fn:scripts/project_graph.py:main",
+      "label": "Function",
+      "props": {
+        "name": "main",
+        "line": 246,
+        "file": "scripts/project_graph.py"
+      }
+    },
+    "commit:85f60de": {
+      "id": "commit:85f60de",
+      "label": "Commit",
+      "props": {
+        "sha": "85f60de",
+        "date": "2026-12-30",
+        "message": "M0: init repo, Spanner-compatible project graph, and Colab task runner"
+      }
+    }
+  },
+  "edges": [
+    {
+      "src": "file:scripts/colab_task.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.colab_task",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:__future__",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:argparse",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:base64",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:typing",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "IMPORTS",
+      "dst": "ext:blender_client",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_task.py:_tail_lines",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_task.py:sync_files_to_colab",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_task.py:run_colab_script",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_task",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_task.py:main",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/project_graph.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.project_graph",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:__future__",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:argparse",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:ast",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:datetime",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:re",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "IMPORTS",
+      "dst": "ext:typing",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:_now_iso",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:load_graph",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:upsert_node",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:upsert_edge",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:scan_codebase",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:sync_from_spec",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:sync_git_commits",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:render_project_map",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:save_graph",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.project_graph",
+      "label": "DEFINES",
+      "dst": "fn:scripts/project_graph.py:main",
+      "props": {}
+    }
+  ]
+}
