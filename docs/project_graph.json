@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T19:40:46+00:00",
+  "updated_at": "2026-12-30T21:45:49+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -261,7 +261,7 @@
       "label": "File",
       "props": {
         "path": "docs/spec.json",
-        "size_kb": 42.4
+        "size_kb": 49.4
       }
     },
     "file:scripts/colab_extract_spec.py": {
@@ -380,14 +380,14 @@
       "label": "SpecItem",
       "props": {
         "id": "rack_cluster_nodes",
-        "part_number": "AS-1115CS-TNR (×2) + 2U UPS + 0U PDU",
-        "count": 4,
+        "part_number": "AS-1115CS-TNR (×2)",
+        "count": 2,
         "dimensions_mm": [
-          517.3,
-          807.0,
-          780.0
+          482.6,
+          616.0,
+          131.9
         ],
-        "source_ref": "MNL-2579 Rev 1.0c p.9,11,14,22 (AS-1115CS-TNR cluster peers, UPS & rack power distribution)"
+        "source_ref": "MNL-2579 Rev 1.0c p.9,11,14,22 (AS-1115CS-TNR cluster peers pve2 U9 & pve3 U7)"
       }
     },
     "comp:Rack_Cluster_Nodes": {
@@ -395,7 +395,7 @@
       "label": "Component",
       "props": {
         "glb_node": "Rack_Cluster_Nodes",
-        "name": "Proxmox Cluster Peers pve2 (U9), pve3 (U7), 2U UPS (U1–U2) & 0U PDU",
+        "name": "Proxmox Cluster Peers pve2 (U9) & pve3 (U7)",
         "category": "compute",
         "status": "built"
       }
@@ -790,7 +790,7 @@
       "props": {
         "path": "blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
         "ext": "blend",
-        "size_kb": 8646.0
+        "size_kb": 9182.2
       }
     },
     "file:scripts/build_master_scene.py": {
@@ -798,7 +798,7 @@
       "label": "File",
       "props": {
         "path": "scripts/build_master_scene.py",
-        "size_kb": 8.9
+        "size_kb": 9.8
       }
     },
     "module:scripts.build_master_scene": {
@@ -832,7 +832,7 @@
       "label": "Function",
       "props": {
         "name": "_check_exploded_overlaps",
-        "line": 71,
+        "line": 77,
         "file": "scripts/build_master_scene.py"
       }
     },
@@ -841,7 +841,7 @@
       "label": "Function",
       "props": {
         "name": "build_master_scene",
-        "line": 107,
+        "line": 113,
         "file": "scripts/build_master_scene.py"
       }
     },
@@ -990,7 +990,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_rack_chassis.py",
-        "size_kb": 29.2
+        "size_kb": 34.7
       }
     },
     "module:scripts.parts_rack_chassis": {
@@ -1006,7 +1006,7 @@
       "label": "Function",
       "props": {
         "name": "_add_server_1u_peer",
-        "line": 26,
+        "line": 27,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1015,7 +1015,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_cabinet_18u",
-        "line": 74,
+        "line": 75,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1024,7 +1024,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_tor_switch_1u",
-        "line": 181,
+        "line": 180,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1033,7 +1033,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_cluster_nodes",
-        "line": 235,
+        "line": 234,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1042,7 +1042,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_chassis_base",
-        "line": 389,
+        "line": 489,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1051,7 +1051,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_top_cover",
-        "line": 439,
+        "line": 539,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1060,7 +1060,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_front_control_ears",
-        "line": 462,
+        "line": 562,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1069,7 +1069,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch1",
-        "line": 509,
+        "line": 609,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1078,7 +1078,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 522,
+        "line": 626,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1087,7 +1087,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_storage_cooling.py",
-        "size_kb": 12.4
+        "size_kb": 9.5
       }
     },
     "module:scripts.parts_storage_cooling": {
@@ -1103,7 +1103,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_nvme_caddies_10x",
-        "line": 27,
+        "line": 28,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1112,7 +1112,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_nvme_backplane",
-        "line": 72,
+        "line": 32,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1121,7 +1121,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_fan_wall_6x",
-        "line": 124,
+        "line": 84,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1130,7 +1130,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_air_shroud",
-        "line": 187,
+        "line": 147,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1139,7 +1139,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch2",
-        "line": 227,
+        "line": 187,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1148,7 +1148,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 236,
+        "line": 196,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1157,7 +1157,7 @@
       "label": "File",
       "props": {
         "path": "scripts/sm_materials.py",
-        "size_kb": 36.6
+        "size_kb": 40.4
       }
     },
     "module:scripts.sm_materials": {
@@ -1254,7 +1254,7 @@
       "label": "Function",
       "props": {
         "name": "_configure_cycles_gpu",
-        "line": 745,
+        "line": 804,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1263,7 +1263,7 @@
       "label": "Function",
       "props": {
         "name": "setup_studio_world_and_lights",
-        "line": 780,
+        "line": 839,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1272,7 +1272,7 @@
       "label": "Function",
       "props": {
         "name": "render_batch_preview",
-        "line": 811,
+        "line": 881,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1281,7 +1281,7 @@
       "label": "Function",
       "props": {
         "name": "compute_batch_qa",
-        "line": 867,
+        "line": 936,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1300,7 +1300,7 @@
       "props": {
         "path": "assets/render_proxmox_vms.png",
         "ext": "png",
-        "size_kb": 2339.6
+        "size_kb": 2326.2
       }
     },
     "asset:assets/render_rack_overview.png": {
@@ -1309,7 +1309,7 @@
       "props": {
         "path": "assets/render_rack_overview.png",
         "ext": "png",
-        "size_kb": 2099.8
+        "size_kb": 2231.0
       }
     },
     "asset:assets/render_server_assembled.png": {
@@ -1318,7 +1318,7 @@
       "props": {
         "path": "assets/render_server_assembled.png",
         "ext": "png",
-        "size_kb": 2282.1
+        "size_kb": 2397.4
       }
     },
     "asset:assets/render_server_exploded.png": {
@@ -1327,7 +1327,7 @@
       "props": {
         "path": "assets/render_server_exploded.png",
         "ext": "png",
-        "size_kb": 2332.9
+        "size_kb": 2396.2
       }
     },
     "asset:assets/supermicro_rack_as1115cs.glb": {
@@ -1336,7 +1336,7 @@
       "props": {
         "path": "assets/supermicro_rack_as1115cs.glb",
         "ext": "glb",
-        "size_kb": 5051.6
+        "size_kb": 7955.0
       }
     },
     "asset:assets/turntable_360.mp4": {
@@ -1345,7 +1345,7 @@
       "props": {
         "path": "assets/turntable_360.mp4",
         "ext": "mp4",
-        "size_kb": 1256.4
+        "size_kb": 1994.8
       }
     },
     "file:scripts/export_glb.py": {
@@ -1353,7 +1353,7 @@
       "label": "File",
       "props": {
         "path": "scripts/export_glb.py",
-        "size_kb": 17.5
+        "size_kb": 18.6
       }
     },
     "module:scripts.export_glb": {
@@ -2461,7 +2461,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_cabling",
-        "line": 296,
+        "line": 341,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -2479,7 +2479,7 @@
       "label": "File",
       "props": {
         "path": "scripts/textures_pbr.py",
-        "size_kb": 38.5
+        "size_kb": 51.8
       }
     },
     "module:scripts.textures_pbr": {
@@ -2585,7 +2585,7 @@
       "label": "Function",
       "props": {
         "name": "generate_all_pbr_textures",
-        "line": 809,
+        "line": 1012,
         "file": "scripts/textures_pbr.py"
       }
     },
@@ -2594,14 +2594,14 @@
       "label": "SpecItem",
       "props": {
         "id": "rack_cabling",
-        "part_number": "2× IEC C13/C14 + 2× SFP28 DAC 25GbE + CAT6A IPMI",
-        "count": 5,
+        "part_number": "True 2N C13/C14 + C19/C20 UPS + 2× SAS4 SFF-8644 + 2× SFP28 DAC + CAT6A IPMI",
+        "count": 16,
         "dimensions_mm": [
           496.4,
-          792.2,
-          251.0
+          793.7,
+          659.1
         ],
-        "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3 (Rear PSU/AIOM/IPMI ports), p.22 (Rack cabling & MCP-290-00152-0N)"
+        "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3; True 2N A+B Datacenter Power & SAS4 SFF-8644 JBOD Multipath"
       }
     },
     "comp:Rack_Cabling": {
@@ -2609,7 +2609,7 @@
       "label": "Component",
       "props": {
         "glb_node": "Rack_Cabling",
-        "name": "Structured Rack Cabling (2× C13/C14 Power, 2× 25GbE DAC, 1× CAT6A IPMI)",
+        "name": "True 2N Power (PDU-A/B), Dual SAS4 Multipath, 25GbE DAC & IPMI Cabling",
         "category": "networking",
         "status": "built"
       }
@@ -2770,7 +2770,7 @@
       "label": "File",
       "props": {
         "path": "src/airflow.js",
-        "size_kb": 7.0
+        "size_kb": 7.5
       }
     },
     "module:src/airflow.js": {
@@ -2898,7 +2898,7 @@
       "label": "File",
       "props": {
         "path": "src/model.js",
-        "size_kb": 13.7
+        "size_kb": 19.7
       }
     },
     "module:src/model.js": {
@@ -3298,7 +3298,7 @@
       "label": "File",
       "props": {
         "path": "src/scene.js",
-        "size_kb": 13.6
+        "size_kb": 14.3
       }
     },
     "module:src/scene.js": {
@@ -3612,7 +3612,7 @@
       "props": {
         "path": "assets/render_proxmox_vms.webp",
         "ext": "webp",
-        "size_kb": 97.8
+        "size_kb": 146.4
       }
     },
     "asset:assets/render_rack_overview.webp": {
@@ -3621,7 +3621,7 @@
       "props": {
         "path": "assets/render_rack_overview.webp",
         "ext": "webp",
-        "size_kb": 60.1
+        "size_kb": 110.3
       }
     },
     "asset:assets/render_server_assembled.webp": {
@@ -3630,7 +3630,7 @@
       "props": {
         "path": "assets/render_server_assembled.webp",
         "ext": "webp",
-        "size_kb": 91.5
+        "size_kb": 173.5
       }
     },
     "asset:assets/render_server_exploded.webp": {
@@ -3639,7 +3639,7 @@
       "props": {
         "path": "assets/render_server_exploded.webp",
         "ext": "webp",
-        "size_kb": 93.6
+        "size_kb": 150.9
       }
     },
     "fn:scripts/colab_model_qa.py:_ensure_repo_mirror": {
@@ -3685,6 +3685,913 @@
         "name": "_fast_click",
         "line": 460,
         "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "file:scripts/parts_jbod_drives.py": {
+      "id": "file:scripts/parts_jbod_drives.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/parts_jbod_drives.py",
+        "size_kb": 24.8
+      }
+    },
+    "module:scripts.parts_jbod_drives": {
+      "id": "module:scripts.parts_jbod_drives",
+      "label": "Module",
+      "props": {
+        "path": "scripts/parts_jbod_drives.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/parts_jbod_drives.py:_make_empty": {
+      "id": "fn:scripts/parts_jbod_drives.py:_make_empty",
+      "label": "Function",
+      "props": {
+        "name": "_make_empty",
+        "line": 38,
+        "file": "scripts/parts_jbod_drives.py"
+      }
+    },
+    "fn:scripts/parts_jbod_drives.py:_build_wd_sn861_layers": {
+      "id": "fn:scripts/parts_jbod_drives.py:_build_wd_sn861_layers",
+      "label": "Function",
+      "props": {
+        "name": "_build_wd_sn861_layers",
+        "line": 53,
+        "file": "scripts/parts_jbod_drives.py"
+      }
+    },
+    "fn:scripts/parts_jbod_drives.py:_build_nvme_bay_simple": {
+      "id": "fn:scripts/parts_jbod_drives.py:_build_nvme_bay_simple",
+      "label": "Function",
+      "props": {
+        "name": "_build_nvme_bay_simple",
+        "line": 134,
+        "file": "scripts/parts_jbod_drives.py"
+      }
+    },
+    "fn:scripts/parts_jbod_drives.py:build_sm_nvme_caddies_10x": {
+      "id": "fn:scripts/parts_jbod_drives.py:build_sm_nvme_caddies_10x",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_nvme_caddies_10x",
+        "line": 160,
+        "file": "scripts/parts_jbod_drives.py"
+      }
+    },
+    "fn:scripts/parts_jbod_drives.py:_build_wd_hc590_layers": {
+      "id": "fn:scripts/parts_jbod_drives.py:_build_wd_hc590_layers",
+      "label": "Function",
+      "props": {
+        "name": "_build_wd_hc590_layers",
+        "line": 187,
+        "file": "scripts/parts_jbod_drives.py"
+      }
+    },
+    "fn:scripts/parts_jbod_drives.py:_build_jbod_slot_simple": {
+      "id": "fn:scripts/parts_jbod_drives.py:_build_jbod_slot_simple",
+      "label": "Function",
+      "props": {
+        "name": "_build_jbod_slot_simple",
+        "line": 294,
+        "file": "scripts/parts_jbod_drives.py"
+      }
+    },
+    "fn:scripts/parts_jbod_drives.py:build_rack_jbod_2u_12bay": {
+      "id": "fn:scripts/parts_jbod_drives.py:build_rack_jbod_2u_12bay",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_jbod_2u_12bay",
+        "line": 316,
+        "file": "scripts/parts_jbod_drives.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_ups_2u": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_ups_2u",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_ups_2u",
+        "line": 251,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:_build_pdu_0u": {
+      "id": "fn:scripts/parts_rack_chassis.py:_build_pdu_0u",
+      "label": "Function",
+      "props": {
+        "name": "_build_pdu_0u",
+        "line": 305,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_pdu_a_0u": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_pdu_a_0u",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_pdu_a_0u",
+        "line": 331,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_pdu_b_0u": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_pdu_b_0u",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_pdu_b_0u",
+        "line": 336,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:_collect_mesh_descendants": {
+      "id": "fn:scripts/sm_materials.py:_collect_mesh_descendants",
+      "label": "Function",
+      "props": {
+        "name": "_collect_mesh_descendants",
+        "line": 870,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "file:src/audio-fx.js": {
+      "id": "file:src/audio-fx.js",
+      "label": "File",
+      "props": {
+        "path": "src/audio-fx.js",
+        "size_kb": 5.2
+      }
+    },
+    "module:src/audio-fx.js": {
+      "id": "module:src/audio-fx.js",
+      "label": "Module",
+      "props": {
+        "path": "src/audio-fx.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/audio-fx.js:createAudioFxController": {
+      "id": "fn:src/audio-fx.js:createAudioFxController",
+      "label": "Function",
+      "props": {
+        "name": "createAudioFxController",
+        "file": "src/audio-fx.js"
+      }
+    },
+    "fn:src/audio-fx.js:ensureAudioGraph": {
+      "id": "fn:src/audio-fx.js:ensureAudioGraph",
+      "label": "Function",
+      "props": {
+        "name": "ensureAudioGraph",
+        "file": "src/audio-fx.js"
+      }
+    },
+    "fn:src/audio-fx.js:playUpsRelayAndBeep": {
+      "id": "fn:src/audio-fx.js:playUpsRelayAndBeep",
+      "label": "Function",
+      "props": {
+        "name": "playUpsRelayAndBeep",
+        "file": "src/audio-fx.js"
+      }
+    },
+    "fn:src/audio-fx.js:setMuted": {
+      "id": "fn:src/audio-fx.js:setMuted",
+      "label": "Function",
+      "props": {
+        "name": "setMuted",
+        "file": "src/audio-fx.js"
+      }
+    },
+    "fn:src/audio-fx.js:toggleMute": {
+      "id": "fn:src/audio-fx.js:toggleMute",
+      "label": "Function",
+      "props": {
+        "name": "toggleMute",
+        "file": "src/audio-fx.js"
+      }
+    },
+    "fn:src/audio-fx.js:update": {
+      "id": "fn:src/audio-fx.js:update",
+      "label": "Function",
+      "props": {
+        "name": "update",
+        "file": "src/audio-fx.js"
+      }
+    },
+    "file:src/drive-inspector.js": {
+      "id": "file:src/drive-inspector.js",
+      "label": "File",
+      "props": {
+        "path": "src/drive-inspector.js",
+        "size_kb": 15.2
+      }
+    },
+    "module:src/drive-inspector.js": {
+      "id": "module:src/drive-inspector.js",
+      "label": "Module",
+      "props": {
+        "path": "src/drive-inspector.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/drive-inspector.js:createDriveInspector": {
+      "id": "fn:src/drive-inspector.js:createDriveInspector",
+      "label": "Function",
+      "props": {
+        "name": "createDriveInspector",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:bindSceneNodes": {
+      "id": "fn:src/drive-inspector.js:bindSceneNodes",
+      "label": "Function",
+      "props": {
+        "name": "bindSceneNodes",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:worldDeltaToLocal": {
+      "id": "fn:src/drive-inspector.js:worldDeltaToLocal",
+      "label": "Function",
+      "props": {
+        "name": "worldDeltaToLocal",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:applyTransforms": {
+      "id": "fn:src/drive-inspector.js:applyTransforms",
+      "label": "Function",
+      "props": {
+        "name": "applyTransforms",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:resetInactiveDrive": {
+      "id": "fn:src/drive-inspector.js:resetInactiveDrive",
+      "label": "Function",
+      "props": {
+        "name": "resetInactiveDrive",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:focusCameraOnActiveDrive": {
+      "id": "fn:src/drive-inspector.js:focusCameraOnActiveDrive",
+      "label": "Function",
+      "props": {
+        "name": "focusCameraOnActiveDrive",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:openInspector": {
+      "id": "fn:src/drive-inspector.js:openInspector",
+      "label": "Function",
+      "props": {
+        "name": "openInspector",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:closeInspector": {
+      "id": "fn:src/drive-inspector.js:closeInspector",
+      "label": "Function",
+      "props": {
+        "name": "closeInspector",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:setExplodePct": {
+      "id": "fn:src/drive-inspector.js:setExplodePct",
+      "label": "Function",
+      "props": {
+        "name": "setExplodePct",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:selectLayer": {
+      "id": "fn:src/drive-inspector.js:selectLayer",
+      "label": "Function",
+      "props": {
+        "name": "selectLayer",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:update": {
+      "id": "fn:src/drive-inspector.js:update",
+      "label": "Function",
+      "props": {
+        "name": "update",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/drive-inspector.js:getSnapshot": {
+      "id": "fn:src/drive-inspector.js:getSnapshot",
+      "label": "Function",
+      "props": {
+        "name": "getSnapshot",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/model.js:flashObjectHighlight": {
+      "id": "fn:src/model.js:flashObjectHighlight",
+      "label": "Function",
+      "props": {
+        "name": "flashObjectHighlight",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:worldDeltaToLocal": {
+      "id": "fn:src/model.js:worldDeltaToLocal",
+      "label": "Function",
+      "props": {
+        "name": "worldDeltaToLocal",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:syncDriveHotSwapVisuals": {
+      "id": "fn:src/model.js:syncDriveHotSwapVisuals",
+      "label": "Function",
+      "props": {
+        "name": "syncDriveHotSwapVisuals",
+        "file": "src/model.js"
+      }
+    },
+    "file:src/os-cockpit.js": {
+      "id": "file:src/os-cockpit.js",
+      "label": "File",
+      "props": {
+        "path": "src/os-cockpit.js",
+        "size_kb": 33.3
+      }
+    },
+    "module:src/os-cockpit.js": {
+      "id": "module:src/os-cockpit.js",
+      "label": "Module",
+      "props": {
+        "path": "src/os-cockpit.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/os-cockpit.js:escapeHtml": {
+      "id": "fn:src/os-cockpit.js:escapeHtml",
+      "label": "Function",
+      "props": {
+        "name": "escapeHtml",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:makeSparklineSvg": {
+      "id": "fn:src/os-cockpit.js:makeSparklineSvg",
+      "label": "Function",
+      "props": {
+        "name": "makeSparklineSvg",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:createDualStackOsController": {
+      "id": "fn:src/os-cockpit.js:createDualStackOsController",
+      "label": "Function",
+      "props": {
+        "name": "createDualStackOsController",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:logTask": {
+      "id": "fn:src/os-cockpit.js:logTask",
+      "label": "Function",
+      "props": {
+        "name": "logTask",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:getPodmanExtraLoad": {
+      "id": "fn:src/os-cockpit.js:getPodmanExtraLoad",
+      "label": "Function",
+      "props": {
+        "name": "getPodmanExtraLoad",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:stopAllPodsForNut": {
+      "id": "fn:src/os-cockpit.js:stopAllPodsForNut",
+      "label": "Function",
+      "props": {
+        "name": "stopAllPodsForNut",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:recordTelemetrySample": {
+      "id": "fn:src/os-cockpit.js:recordTelemetrySample",
+      "label": "Function",
+      "props": {
+        "name": "recordTelemetrySample",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:evaluateTerminalCommand": {
+      "id": "fn:src/os-cockpit.js:evaluateTerminalCommand",
+      "label": "Function",
+      "props": {
+        "name": "evaluateTerminalCommand",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:renderProxmoxWindow": {
+      "id": "fn:src/os-cockpit.js:renderProxmoxWindow",
+      "label": "Function",
+      "props": {
+        "name": "renderProxmoxWindow",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:renderAlmaCockpitWindow": {
+      "id": "fn:src/os-cockpit.js:renderAlmaCockpitWindow",
+      "label": "Function",
+      "props": {
+        "name": "renderAlmaCockpitWindow",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:render": {
+      "id": "fn:src/os-cockpit.js:render",
+      "label": "Function",
+      "props": {
+        "name": "render",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:wireEvents": {
+      "id": "fn:src/os-cockpit.js:wireEvents",
+      "label": "Function",
+      "props": {
+        "name": "wireEvents",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:setOpen": {
+      "id": "fn:src/os-cockpit.js:setOpen",
+      "label": "Function",
+      "props": {
+        "name": "setOpen",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:setStack": {
+      "id": "fn:src/os-cockpit.js:setStack",
+      "label": "Function",
+      "props": {
+        "name": "setStack",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:runTerminalCommand": {
+      "id": "fn:src/os-cockpit.js:runTerminalCommand",
+      "label": "Function",
+      "props": {
+        "name": "runTerminalCommand",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "fn:src/os-cockpit.js:togglePod": {
+      "id": "fn:src/os-cockpit.js:togglePod",
+      "label": "Function",
+      "props": {
+        "name": "togglePod",
+        "file": "src/os-cockpit.js"
+      }
+    },
+    "file:src/physics-engine.js": {
+      "id": "file:src/physics-engine.js",
+      "label": "File",
+      "props": {
+        "path": "src/physics-engine.js",
+        "size_kb": 8.3
+      }
+    },
+    "module:src/physics-engine.js": {
+      "id": "module:src/physics-engine.js",
+      "label": "Module",
+      "props": {
+        "path": "src/physics-engine.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/physics-engine.js:createThermalPhysicsEngine": {
+      "id": "fn:src/physics-engine.js:createThermalPhysicsEngine",
+      "label": "Function",
+      "props": {
+        "name": "createThermalPhysicsEngine",
+        "file": "src/physics-engine.js"
+      }
+    },
+    "fn:src/physics-engine.js:step": {
+      "id": "fn:src/physics-engine.js:step",
+      "label": "Function",
+      "props": {
+        "name": "step",
+        "file": "src/physics-engine.js"
+      }
+    },
+    "file:src/power-ups.js": {
+      "id": "file:src/power-ups.js",
+      "label": "File",
+      "props": {
+        "path": "src/power-ups.js",
+        "size_kb": 16.7
+      }
+    },
+    "module:src/power-ups.js": {
+      "id": "module:src/power-ups.js",
+      "label": "Module",
+      "props": {
+        "path": "src/power-ups.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/power-ups.js:interpCurve": {
+      "id": "fn:src/power-ups.js:interpCurve",
+      "label": "Function",
+      "props": {
+        "name": "interpCurve",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:psuEfficiencyTitanium": {
+      "id": "fn:src/power-ups.js:psuEfficiencyTitanium",
+      "label": "Function",
+      "props": {
+        "name": "psuEfficiencyTitanium",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:psuPowerFactor": {
+      "id": "fn:src/power-ups.js:psuPowerFactor",
+      "label": "Function",
+      "props": {
+        "name": "psuPowerFactor",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:evaluateDualPsuLoad": {
+      "id": "fn:src/power-ups.js:evaluateDualPsuLoad",
+      "label": "Function",
+      "props": {
+        "name": "evaluateDualPsuLoad",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:calcUnit": {
+      "id": "fn:src/power-ups.js:calcUnit",
+      "label": "Function",
+      "props": {
+        "name": "calcUnit",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:computePeukertRuntimeSec": {
+      "id": "fn:src/power-ups.js:computePeukertRuntimeSec",
+      "label": "Function",
+      "props": {
+        "name": "computePeukertRuntimeSec",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:createPowerUpsEngine": {
+      "id": "fn:src/power-ups.js:createPowerUpsEngine",
+      "label": "Function",
+      "props": {
+        "name": "createPowerUpsEngine",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:pushEvent": {
+      "id": "fn:src/power-ups.js:pushEvent",
+      "label": "Function",
+      "props": {
+        "name": "pushEvent",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:step": {
+      "id": "fn:src/power-ups.js:step",
+      "label": "Function",
+      "props": {
+        "name": "step",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:setGridMains": {
+      "id": "fn:src/power-ups.js:setGridMains",
+      "label": "Function",
+      "props": {
+        "name": "setGridMains",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:setFeedA": {
+      "id": "fn:src/power-ups.js:setFeedA",
+      "label": "Function",
+      "props": {
+        "name": "setFeedA",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:setFeedB": {
+      "id": "fn:src/power-ups.js:setFeedB",
+      "label": "Function",
+      "props": {
+        "name": "setFeedB",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:setPve1Psu": {
+      "id": "fn:src/power-ups.js:setPve1Psu",
+      "label": "Function",
+      "props": {
+        "name": "setPve1Psu",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:setBatteryProfile": {
+      "id": "fn:src/power-ups.js:setBatteryProfile",
+      "label": "Function",
+      "props": {
+        "name": "setBatteryProfile",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:setBatterySoc": {
+      "id": "fn:src/power-ups.js:setBatterySoc",
+      "label": "Function",
+      "props": {
+        "name": "setBatterySoc",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:setTimeWarp": {
+      "id": "fn:src/power-ups.js:setTimeWarp",
+      "label": "Function",
+      "props": {
+        "name": "setTimeWarp",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:setJbodPowered": {
+      "id": "fn:src/power-ups.js:setJbodPowered",
+      "label": "Function",
+      "props": {
+        "name": "setJbodPowered",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/power-ups.js:reset": {
+      "id": "fn:src/power-ups.js:reset",
+      "label": "Function",
+      "props": {
+        "name": "reset",
+        "file": "src/power-ups.js"
+      }
+    },
+    "fn:src/scene.js:normalizeQualityTier": {
+      "id": "fn:src/scene.js:normalizeQualityTier",
+      "label": "Function",
+      "props": {
+        "name": "normalizeQualityTier",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:flyCameraTo": {
+      "id": "fn:src/scene.js:flyCameraTo",
+      "label": "Function",
+      "props": {
+        "name": "flyCameraTo",
+        "file": "src/scene.js"
+      }
+    },
+    "file:src/storage-engine.js": {
+      "id": "file:src/storage-engine.js",
+      "label": "File",
+      "props": {
+        "path": "src/storage-engine.js",
+        "size_kb": 22.6
+      }
+    },
+    "module:src/storage-engine.js": {
+      "id": "module:src/storage-engine.js",
+      "label": "Module",
+      "props": {
+        "path": "src/storage-engine.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/storage-engine.js:evaluatePoolArray": {
+      "id": "fn:src/storage-engine.js:evaluatePoolArray",
+      "label": "Function",
+      "props": {
+        "name": "evaluatePoolArray",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:createStorageEngine": {
+      "id": "fn:src/storage-engine.js:createStorageEngine",
+      "label": "Function",
+      "props": {
+        "name": "createStorageEngine",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:getPoolList": {
+      "id": "fn:src/storage-engine.js:getPoolList",
+      "label": "Function",
+      "props": {
+        "name": "getPoolList",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:ejectDrive": {
+      "id": "fn:src/storage-engine.js:ejectDrive",
+      "label": "Function",
+      "props": {
+        "name": "ejectDrive",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:insertDrive": {
+      "id": "fn:src/storage-engine.js:insertDrive",
+      "label": "Function",
+      "props": {
+        "name": "insertDrive",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:toggleDriveHotSwap": {
+      "id": "fn:src/storage-engine.js:toggleDriveHotSwap",
+      "label": "Function",
+      "props": {
+        "name": "toggleDriveHotSwap",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:repairAllDrives": {
+      "id": "fn:src/storage-engine.js:repairAllDrives",
+      "label": "Function",
+      "props": {
+        "name": "repairAllDrives",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:step": {
+      "id": "fn:src/storage-engine.js:step",
+      "label": "Function",
+      "props": {
+        "name": "step",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:evaluateAll": {
+      "id": "fn:src/storage-engine.js:evaluateAll",
+      "label": "Function",
+      "props": {
+        "name": "evaluateAll",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "fn:src/storage-engine.js:formatCliStatus": {
+      "id": "fn:src/storage-engine.js:formatCliStatus",
+      "label": "Function",
+      "props": {
+        "name": "formatCliStatus",
+        "file": "src/storage-engine.js"
+      }
+    },
+    "file:tests/test_physics_storage.mjs": {
+      "id": "file:tests/test_physics_storage.mjs",
+      "label": "File",
+      "props": {
+        "path": "tests/test_physics_storage.mjs",
+        "size_kb": 6.4
+      }
+    },
+    "spec:rack_jbod_2u_12bay": {
+      "id": "spec:rack_jbod_2u_12bay",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_jbod_2u_12bay",
+        "part_number": "CSE-826 / 12× WD Ultrastar DC HC590 26TB + 2× PWS-920P-SQ",
+        "count": 1,
+        "dimensions_mm": [
+          482.6,
+          648.0,
+          88.0
+        ],
+        "source_ref": "Supermicro CSE-826 2U 12x 3.5\" LFF JBOD; SFF-8301 3.5\" HDD standard; WD Ultrastar DC HC590 26TB HelioSeal"
+      }
+    },
+    "comp:Rack_JBOD_2U_12Bay": {
+      "id": "comp:Rack_JBOD_2U_12Bay",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_JBOD_2U_12Bay",
+        "name": "Supermicro CSE-826 2U 12-Bay 3.5\" LFF SAS4 JBOD (U4–U5)",
+        "category": "storage",
+        "status": "built"
+      }
+    },
+    "spec:rack_ups_2u": {
+      "id": "spec:rack_ups_2u",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_ups_2u",
+        "part_number": "UPS-3000VA-2U-ONLINE (Feed A)",
+        "count": 1,
+        "dimensions_mm": [
+          482.6,
+          580.0,
+          87.5
+        ],
+        "source_ref": "EIA-310-D 2U Online UPS 3000VA / 2700W (IEC C20 16A in, 2x C19 + 8x C13 out, SNMP/NUT)"
+      }
+    },
+    "comp:Rack_UPS_2U": {
+      "id": "comp:Rack_UPS_2U",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_UPS_2U",
+        "name": "2U Online Double-Conversion Rack UPS 3000 VA (U1–U2)",
+        "category": "power",
+        "status": "built"
+      }
+    },
+    "spec:rack_pdu_a_0u": {
+      "id": "spec:rack_pdu_a_0u",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_pdu_a_0u",
+        "part_number": "PDU-0U-12C13-2C19-FEED-A",
+        "count": 1,
+        "dimensions_mm": [
+          56.0,
+          52.0,
+          760.0
+        ],
+        "source_ref": "EIA-310-D True 2N 0U Vertical PDU Feed A (Rear-Right +X, UPS-backed)"
+      }
+    },
+    "comp:Rack_PDU_A_0U": {
+      "id": "comp:Rack_PDU_A_0U",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_PDU_A_0U",
+        "name": "0U Vertical Metered Rack PDU — Feed A (UPS, Rear Right +X)",
+        "category": "power",
+        "status": "built"
+      }
+    },
+    "spec:rack_pdu_b_0u": {
+      "id": "spec:rack_pdu_b_0u",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_pdu_b_0u",
+        "part_number": "PDU-0U-12C13-2C19-FEED-B",
+        "count": 1,
+        "dimensions_mm": [
+          56.0,
+          52.0,
+          760.0
+        ],
+        "source_ref": "EIA-310-D True 2N 0U Vertical PDU Feed B (Rear-Left -X, Independent Utility/ATS)"
+      }
+    },
+    "comp:Rack_PDU_B_0U": {
+      "id": "comp:Rack_PDU_B_0U",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_PDU_B_0U",
+        "name": "0U Vertical Metered Rack PDU — Feed B (Utility/ATS, Rear Left -X)",
+        "category": "power",
+        "status": "built"
+      }
+    },
+    "commit:fd07433": {
+      "id": "commit:fd07433",
+      "label": "Commit",
+      "props": {
+        "sha": "fd07433",
+        "date": "2026-12-30",
+        "message": "M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests"
+      }
+    },
+    "commit:944bf59": {
+      "id": "commit:944bf59",
+      "label": "Commit",
+      "props": {
+        "sha": "944bf59",
+        "date": "2026-12-30",
+        "message": "M10: 2N PDU-A/B, 2U UPS, U4-U5 2U 12-Bay JBOD, exploded WD SN861 & HC590, ALL-UASTC KTX2+Meshopt GLB & q90 AgX renders"
+      }
+    },
+    "commit:97ef3c7": {
+      "id": "commit:97ef3c7",
+      "label": "Commit",
+      "props": {
+        "sha": "97ef3c7",
+        "date": "2026-12-30",
+        "message": "M9: MikkTSpace tangents in KTX2+Meshopt GLB, v1.1 Colab Model QA & Playwright 3/3 PASS"
       }
     },
     "commit:de01cfd": {
@@ -3766,15 +4673,6 @@
         "sha": "232dcb0",
         "date": "2026-12-30",
         "message": "M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json"
-      }
-    },
-    "commit:76742ad": {
-      "id": "commit:76742ad",
-      "label": "Commit",
-      "props": {
-        "sha": "76742ad",
-        "date": "2026-12-30",
-        "message": "M0: init repo, Spanner-compatible project graph, and Colab task runner"
       }
     }
   },
@@ -7121,6 +8019,848 @@
       "src": "module:scripts.export_glb",
       "label": "IMPORTS",
       "dst": "ext:bmesh",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_jbod_drives.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.parts_jbod_drives",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "IMPORTS",
+      "dst": "ext:math",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_jbod_drives.py:_make_empty",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_jbod_drives.py:_build_wd_sn861_layers",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_jbod_drives.py:_build_nvme_bay_simple",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_jbod_drives.py:build_sm_nvme_caddies_10x",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_jbod_drives.py:_build_wd_hc590_layers",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_jbod_drives.py:_build_jbod_slot_simple",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_jbod_drives",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_jbod_drives.py:build_rack_jbod_2u_12bay",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "IMPORTS",
+      "dst": "ext:parts_jbod_drives",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_ups_2u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:_build_pdu_0u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_pdu_a_0u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_pdu_b_0u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:parts_jbod_drives",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:_collect_mesh_descendants",
+      "props": {}
+    },
+    {
+      "src": "file:src/audio-fx.js",
+      "label": "DEFINES",
+      "dst": "module:src/audio-fx.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/audio-fx.js",
+      "label": "DEFINES",
+      "dst": "fn:src/audio-fx.js:createAudioFxController",
+      "props": {}
+    },
+    {
+      "src": "module:src/audio-fx.js",
+      "label": "DEFINES",
+      "dst": "fn:src/audio-fx.js:ensureAudioGraph",
+      "props": {}
+    },
+    {
+      "src": "module:src/audio-fx.js",
+      "label": "DEFINES",
+      "dst": "fn:src/audio-fx.js:playUpsRelayAndBeep",
+      "props": {}
+    },
+    {
+      "src": "module:src/audio-fx.js",
+      "label": "DEFINES",
+      "dst": "fn:src/audio-fx.js:setMuted",
+      "props": {}
+    },
+    {
+      "src": "module:src/audio-fx.js",
+      "label": "DEFINES",
+      "dst": "fn:src/audio-fx.js:toggleMute",
+      "props": {}
+    },
+    {
+      "src": "module:src/audio-fx.js",
+      "label": "DEFINES",
+      "dst": "fn:src/audio-fx.js:update",
+      "props": {}
+    },
+    {
+      "src": "file:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "module:src/drive-inspector.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:createDriveInspector",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:bindSceneNodes",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:worldDeltaToLocal",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:applyTransforms",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:resetInactiveDrive",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:focusCameraOnActiveDrive",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:openInspector",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:closeInspector",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:setExplodePct",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:selectLayer",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:update",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:getSnapshot",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "IMPORTS",
+      "dst": "ext:three",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:flashObjectHighlight",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:worldDeltaToLocal",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:syncDriveHotSwapVisuals",
+      "props": {}
+    },
+    {
+      "src": "file:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "module:src/os-cockpit.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:escapeHtml",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:makeSparklineSvg",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:createDualStackOsController",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:logTask",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:getPodmanExtraLoad",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:stopAllPodsForNut",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:recordTelemetrySample",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:evaluateTerminalCommand",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:renderProxmoxWindow",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:renderAlmaCockpitWindow",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:render",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:wireEvents",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:setOpen",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:setStack",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:runTerminalCommand",
+      "props": {}
+    },
+    {
+      "src": "module:src/os-cockpit.js",
+      "label": "DEFINES",
+      "dst": "fn:src/os-cockpit.js:togglePod",
+      "props": {}
+    },
+    {
+      "src": "file:src/physics-engine.js",
+      "label": "DEFINES",
+      "dst": "module:src/physics-engine.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/physics-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/physics-engine.js:createThermalPhysicsEngine",
+      "props": {}
+    },
+    {
+      "src": "module:src/physics-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/physics-engine.js:step",
+      "props": {}
+    },
+    {
+      "src": "file:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "module:src/power-ups.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:interpCurve",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:psuEfficiencyTitanium",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:psuPowerFactor",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:evaluateDualPsuLoad",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:calcUnit",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:computePeukertRuntimeSec",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:createPowerUpsEngine",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:pushEvent",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:step",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:setGridMains",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:setFeedA",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:setFeedB",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:setPve1Psu",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:setBatteryProfile",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:setBatterySoc",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:setTimeWarp",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:setJbodPowered",
+      "props": {}
+    },
+    {
+      "src": "module:src/power-ups.js",
+      "label": "DEFINES",
+      "dst": "fn:src/power-ups.js:reset",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:normalizeQualityTier",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:flyCameraTo",
+      "props": {}
+    },
+    {
+      "src": "file:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "module:src/storage-engine.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:evaluatePoolArray",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:createStorageEngine",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:getPoolList",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:ejectDrive",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:insertDrive",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:toggleDriveHotSwap",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:repairAllDrives",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:step",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:evaluateAll",
+      "props": {}
+    },
+    {
+      "src": "module:src/storage-engine.js",
+      "label": "DEFINES",
+      "dst": "fn:src/storage-engine.js:formatCliStatus",
+      "props": {}
+    },
+    {
+      "src": "comp:Rack_JBOD_2U_12Bay",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_jbod_2u_12bay",
+      "props": {
+        "glb_node": "Rack_JBOD_2U_12Bay"
+      }
+    },
+    {
+      "src": "comp:Rack_UPS_2U",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_ups_2u",
+      "props": {
+        "glb_node": "Rack_UPS_2U"
+      }
+    },
+    {
+      "src": "comp:Rack_PDU_A_0U",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_pdu_a_0u",
+      "props": {
+        "glb_node": "Rack_PDU_A_0U"
+      }
+    },
+    {
+      "src": "comp:Rack_PDU_B_0U",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_pdu_b_0u",
+      "props": {
+        "glb_node": "Rack_PDU_B_0U"
+      }
+    },
+    {
+      "src": "file:src/audio-fx.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd07433",
+      "props": {}
+    },
+    {
+      "src": "file:src/physics-engine.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd07433",
+      "props": {}
+    },
+    {
+      "src": "file:src/power-ups.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd07433",
+      "props": {}
+    },
+    {
+      "src": "file:src/storage-engine.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd07433",
+      "props": {}
+    },
+    {
+      "src": "file:tests/test_physics_storage.mjs",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd07433",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_rack_overview.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_rack_overview.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_assembled.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_assembled.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_exploded.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/supermicro_rack_as1115cs.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/turntable_360.mp4",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:docs/spec.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/build_master_scene.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/export_glb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/m3_studio_fx.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_jbod_drives.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_rack_chassis.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_storage_cooling.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_turntable.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/sm_materials.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/textures_pbr.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:944bf59",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/supermicro_rack_as1115cs.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/iphone13_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/pixel7_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_model_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_playwright_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/export_glb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "file:tests/model_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
+      "props": {}
+    },
+    {
+      "src": "file:tests/playwright_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:97ef3c7",
       "props": {}
     },
     {

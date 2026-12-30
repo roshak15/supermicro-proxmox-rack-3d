@@ -1,5 +1,5 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T19:40:46+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 426 | Edges: 641_
+_Updated: 2026-12-30T21:45:49+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 532 | Edges: 780_
 
 ## 1. Repository Files & Modules
 - `.github/workflows/ci.yml` (2.2 KB)
@@ -14,37 +14,37 @@ _Updated: 2026-12-30T19:40:46+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/render_server_exploded.webp` (93.6 KB)
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
-- `docs/spec.json` (42.4 KB)
+- `docs/spec.json` (49.4 KB)
 - `hardware_data.js` (53.9 KB)
 - `index.html` (28.7 KB)
 - `manifest.webmanifest` (0.5 KB)
-- `scripts/build_master_scene.py` (8.9 KB)
+- `scripts/build_master_scene.py` (9.8 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
 - `scripts/colab_model_qa.py` (64.8 KB)
 - `scripts/colab_playwright_qa.py` (67.8 KB)
 - `scripts/colab_task.py` (6.0 KB)
-- `scripts/export_glb.py` (17.5 KB)
+- `scripts/export_glb.py` (18.6 KB)
 - `scripts/m3_studio_fx.py` (21.7 KB)
 - `scripts/parts_compute_mb.py` (13.4 KB)
 - `scripts/parts_io_power.py` (12.9 KB)
-- `scripts/parts_rack_chassis.py` (29.2 KB)
-- `scripts/parts_storage_cooling.py` (12.4 KB)
-- `scripts/project_graph.py` (13.0 KB)
+- `scripts/parts_jbod_drives.py` (24.8 KB)
+- `scripts/parts_rack_chassis.py` (34.7 KB)
+- `scripts/parts_storage_cooling.py` (9.5 KB)
 
 ## 2. 3D Assets, Renders & Videos
 - `assets/app-icon.svg` [svg] (1.3 KB)
 - `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
-- `assets/render_proxmox_vms.png` [png] (2339.6 KB)
-- `assets/render_proxmox_vms.webp` [webp] (97.8 KB)
-- `assets/render_rack_overview.png` [png] (2099.8 KB)
-- `assets/render_rack_overview.webp` [webp] (60.1 KB)
-- `assets/render_server_assembled.png` [png] (2282.1 KB)
-- `assets/render_server_assembled.webp` [webp] (91.5 KB)
-- `assets/render_server_exploded.png` [png] (2332.9 KB)
-- `assets/render_server_exploded.webp` [webp] (93.6 KB)
-- `assets/supermicro_rack_as1115cs.glb` [glb] (5051.6 KB)
-- `assets/turntable_360.mp4` [mp4] (1256.4 KB)
-- `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (8646.0 KB)
+- `assets/render_proxmox_vms.png` [png] (2326.2 KB)
+- `assets/render_proxmox_vms.webp` [webp] (146.4 KB)
+- `assets/render_rack_overview.png` [png] (2231.0 KB)
+- `assets/render_rack_overview.webp` [webp] (110.3 KB)
+- `assets/render_server_assembled.png` [png] (2397.4 KB)
+- `assets/render_server_assembled.webp` [webp] (173.5 KB)
+- `assets/render_server_exploded.png` [png] (2396.2 KB)
+- `assets/render_server_exploded.webp` [webp] (150.9 KB)
+- `assets/supermicro_rack_as1115cs.glb` [glb] (7955.0 KB)
+- `assets/turntable_360.mp4` [mp4] (1994.8 KB)
+- `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (9182.2 KB)
 - `docs/qa_screenshots/desktop_exploded.png` [png] (588.6 KB)
 - `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (557.1 KB)
 - `docs/qa_screenshots/desktop_schematic.png` [png] (286.1 KB)
@@ -57,9 +57,13 @@ _Updated: 2026-12-30T19:40:46+00:00 | Backend: `local_json_fallback` (`docs/proj
 
 ## 3. Server & Rack Components ↔ SpecItem ↔ GLB Nodes
 - `Rack_Cabinet_18U` (18U 19" Server Rack Cabinet (+ EIA-310-D Rails)) → `EIA-310-D-18U / MCP-290-00063-0N` [600.0, 950.0, 1000.0] [built]
-- `Rack_Cabling` (Structured Rack Cabling (2× C13/C14 Power, 2× 25GbE DAC, 1× CAT6A IPMI)) → `2× IEC C13/C14 + 2× SFP28 DAC 25GbE + CAT6A IPMI` [496.4, 792.2, 251.0] [built]
-- `Rack_Cluster_Nodes` (Proxmox Cluster Peers pve2 (U9), pve3 (U7), 2U UPS (U1–U2) & 0U PDU) → `AS-1115CS-TNR (×2) + 2U UPS + 0U PDU` [517.3, 807.0, 780.0] [built]
+- `Rack_Cabling` (True 2N Power (PDU-A/B), Dual SAS4 Multipath, 25GbE DAC & IPMI Cabling) → `True 2N C13/C14 + C19/C20 UPS + 2× SAS4 SFF-8644 + 2× SFP28 DAC + CAT6A IPMI` [496.4, 793.7, 659.1] [built]
+- `Rack_Cluster_Nodes` (Proxmox Cluster Peers pve2 (U9) & pve3 (U7)) → `AS-1115CS-TNR (×2)` [482.6, 616.0, 131.9] [built]
+- `Rack_JBOD_2U_12Bay` (Supermicro CSE-826 2U 12-Bay 3.5" LFF SAS4 JBOD (U4–U5)) → `CSE-826 / 12× WD Ultrastar DC HC590 26TB + 2× PWS-920P-SQ` [482.6, 648.0, 88.0] [built]
+- `Rack_PDU_A_0U` (0U Vertical Metered Rack PDU — Feed A (UPS, Rear Right +X)) → `PDU-0U-12C13-2C19-FEED-A` [56.0, 52.0, 760.0] [built]
+- `Rack_PDU_B_0U` (0U Vertical Metered Rack PDU — Feed B (Utility/ATS, Rear Left -X)) → `PDU-0U-12C13-2C19-FEED-B` [56.0, 52.0, 760.0] [built]
 - `Rack_ToR_Switch_1U` (1U ToR 25GbE SFP28 Switch (U16)) → `TOR-25G-SFP28-24P-4Q` [482.6, 400.0, 43.5] [built]
+- `Rack_UPS_2U` (2U Online Double-Conversion Rack UPS 3000 VA (U1–U2)) → `UPS-3000VA-2U-ONLINE (Feed A)` [482.6, 580.0, 87.5] [built]
 - `SM_Air_Shroud` (1U Molded Airflow Shroud) → `CSE-LB16TS-R860AWP-A (Molded Air Shroud)` [262.0, 220.0, 32.0] [built]
 - `SM_BMC_AST2600_IO` (ASPEED AST2600 BMC & Rear I/O Panel) → `ASPEED AST2600 + RTL8211F + uPD720202` [84.0, 120.0, 25.8] [built]
 - `SM_CPU_EPYC_SP5` (AMD EPYC 9004/9005 Processor & Socket SP5 (LGA-6096)) → `Socket SP5 (LGA-6096) / AMD EPYC 9004/9005` [108.0, 86.0, 10.0] [built]
@@ -83,6 +87,9 @@ _Updated: 2026-12-30T19:40:46+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
+- `fd07433` (2026-12-30): M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests
+- `944bf59` (2026-12-30): M10: 2N PDU-A/B, 2U UPS, U4-U5 2U 12-Bay JBOD, exploded WD SN861 & HC590, ALL-UASTC KTX2+Meshopt GLB & q90 AgX renders
+- `97ef3c7` (2026-12-30): M9: MikkTSpace tangents in KTX2+Meshopt GLB, v1.1 Colab Model QA & Playwright 3/3 PASS
 - `de01cfd` (2026-12-30): M8: KTX2+Meshopt frontend, modular src/, CZ/EN, tour, airflow, HA/Ceph/ZFS, quiz, PWA & CI
 - `877cc5e` (2026-12-30): M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB
 - `bdd65ac` (2026-12-30): M6: switch GitHub Pages to Actions workflow and add .nojekyll
@@ -90,6 +97,3 @@ _Updated: 2026-12-30T19:40:46+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `8c6ce70` (2026-12-30): M4.1: polish exploded board camera framing below raised SM_Top_Cover
 - `5eba323` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
 - `e31884a` (2026-12-30): M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s
-- `4985e1c` (2026-12-30): M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json
-- `232dcb0` (2026-12-30): M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json
-- `76742ad` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner
