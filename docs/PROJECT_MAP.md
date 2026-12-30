@@ -1,5 +1,5 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T17:01:20+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 245 | Edges: 388_
+_Updated: 2026-12-30T17:26:10+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 272 | Edges: 424_
 
 ## 1. Repository Files & Modules
 - `.gitignore` (0.1 KB)
@@ -13,6 +13,7 @@ _Updated: 2026-12-30T17:01:20+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/build_master_scene.py` (8.8 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
 - `scripts/colab_model_qa.py` (52.1 KB)
+- `scripts/colab_playwright_qa.py` (44.1 KB)
 - `scripts/colab_task.py` (6.0 KB)
 - `scripts/export_glb.py` (6.2 KB)
 - `scripts/m3_studio_fx.py` (21.2 KB)
@@ -27,6 +28,7 @@ _Updated: 2026-12-30T17:01:20+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/sm_materials.py` (37.0 KB)
 - `styles.css` (39.2 KB)
 - `tests/model_test_results.json` (19.2 KB)
+- `tests/playwright_test_results.json` (11.1 KB)
 
 ## 2. 3D Assets, Renders & Videos
 - `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
@@ -37,6 +39,11 @@ _Updated: 2026-12-30T17:01:20+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/supermicro_rack_as1115cs.glb` [glb] (540.6 KB)
 - `assets/turntable_360.mp4` [mp4] (1163.2 KB)
 - `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (631.0 KB)
+- `docs/qa_screenshots/desktop_exploded.png` [png] (520.0 KB)
+- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (511.7 KB)
+- `docs/qa_screenshots/desktop_schematic.png` [png] (269.8 KB)
+- `docs/qa_screenshots/iphone13_view.png` [png] (717.7 KB)
+- `docs/qa_screenshots/pixel7_view.png` [png] (695.9 KB)
 - `docs/references/ref_block_diagram.png` [png] (104.1 KB)
 - `docs/references/ref_front_view.png` [png] (199.8 KB)
 - `docs/references/ref_h13ssw_layout.png` [png] (269.1 KB)
@@ -75,3 +82,4 @@ _Updated: 2026-12-30T17:01:20+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `4985e1c` (2026-12-30): M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json
 - `e31884a` (2026-12-30): M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s
 - `1467542` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
+- `5eba323` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA

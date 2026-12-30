@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T17:01:20+00:00",
+  "updated_at": "2026-12-30T17:26:10+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -2258,6 +2258,246 @@
       "label": "Commit",
       "props": {
         "sha": "1467542",
+        "date": "2026-12-30",
+        "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
+      }
+    },
+    "asset:docs/qa_screenshots/desktop_exploded.png": {
+      "id": "asset:docs/qa_screenshots/desktop_exploded.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_exploded.png",
+        "ext": "png",
+        "size_kb": 520.0
+      }
+    },
+    "asset:docs/qa_screenshots/desktop_proxmox_vm.png": {
+      "id": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_proxmox_vm.png",
+        "ext": "png",
+        "size_kb": 511.7
+      }
+    },
+    "asset:docs/qa_screenshots/desktop_schematic.png": {
+      "id": "asset:docs/qa_screenshots/desktop_schematic.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_schematic.png",
+        "ext": "png",
+        "size_kb": 269.8
+      }
+    },
+    "asset:docs/qa_screenshots/iphone13_view.png": {
+      "id": "asset:docs/qa_screenshots/iphone13_view.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/iphone13_view.png",
+        "ext": "png",
+        "size_kb": 717.7
+      }
+    },
+    "asset:docs/qa_screenshots/pixel7_view.png": {
+      "id": "asset:docs/qa_screenshots/pixel7_view.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/pixel7_view.png",
+        "ext": "png",
+        "size_kb": 695.9
+      }
+    },
+    "file:scripts/colab_playwright_qa.py": {
+      "id": "file:scripts/colab_playwright_qa.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/colab_playwright_qa.py",
+        "size_kb": 44.1
+      }
+    },
+    "module:scripts.colab_playwright_qa": {
+      "id": "module:scripts.colab_playwright_qa",
+      "label": "Module",
+      "props": {
+        "path": "scripts/colab_playwright_qa.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_pick_webgl_args": {
+      "id": "fn:scripts/colab_playwright_qa.py:_pick_webgl_args",
+      "label": "Function",
+      "props": {
+        "name": "_pick_webgl_args",
+        "line": 92,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_wait_fn_safe": {
+      "id": "fn:scripts/colab_playwright_qa.py:_wait_fn_safe",
+      "label": "Function",
+      "props": {
+        "name": "_wait_fn_safe",
+        "line": 135,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_resolve_job_dir": {
+      "id": "fn:scripts/colab_playwright_qa.py:_resolve_job_dir",
+      "label": "Function",
+      "props": {
+        "name": "_resolve_job_dir",
+        "line": 143,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_bootstrap_via_system_python": {
+      "id": "fn:scripts/colab_playwright_qa.py:_bootstrap_via_system_python",
+      "label": "Function",
+      "props": {
+        "name": "_bootstrap_via_system_python",
+        "line": 161,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_http_get_text": {
+      "id": "fn:scripts/colab_playwright_qa.py:_http_get_text",
+      "label": "Function",
+      "props": {
+        "name": "_http_get_text",
+        "line": 193,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_http_head_or_range": {
+      "id": "fn:scripts/colab_playwright_qa.py:_http_head_or_range",
+      "label": "Function",
+      "props": {
+        "name": "_http_head_or_range",
+        "line": 207,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_ensure_playwright_and_chromium": {
+      "id": "fn:scripts/colab_playwright_qa.py:_ensure_playwright_and_chromium",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_playwright_and_chromium",
+        "line": 236,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_install_phase": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_install_phase",
+      "label": "Function",
+      "props": {
+        "name": "_run_install_phase",
+        "line": 303,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_poll_phase": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_poll_phase",
+      "label": "Function",
+      "props": {
+        "name": "_run_poll_phase",
+        "line": 316,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_setup_phase": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_setup_phase",
+      "label": "Function",
+      "props": {
+        "name": "_run_setup_phase",
+        "line": 372,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_compute_image_diff": {
+      "id": "fn:scripts/colab_playwright_qa.py:_compute_image_diff",
+      "label": "Function",
+      "props": {
+        "name": "_compute_image_diff",
+        "line": 377,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_save_compact_png": {
+      "id": "fn:scripts/colab_playwright_qa.py:_save_compact_png",
+      "label": "Function",
+      "props": {
+        "name": "_save_compact_png",
+        "line": 412,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_parse_first_int": {
+      "id": "fn:scripts/colab_playwright_qa.py:_parse_first_int",
+      "label": "Function",
+      "props": {
+        "name": "_parse_first_int",
+        "line": 425,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_device_tests": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_device_tests",
+      "label": "Function",
+      "props": {
+        "name": "_run_device_tests",
+        "line": 430,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_build_contact_sheet": {
+      "id": "fn:scripts/colab_playwright_qa.py:_build_contact_sheet",
+      "label": "Function",
+      "props": {
+        "name": "_build_contact_sheet",
+        "line": 966,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_finalize_phase": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_finalize_phase",
+      "label": "Function",
+      "props": {
+        "name": "_run_finalize_phase",
+        "line": 1000,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_start_git_mirror_server": {
+      "id": "fn:scripts/colab_playwright_qa.py:_start_git_mirror_server",
+      "label": "Function",
+      "props": {
+        "name": "_start_git_mirror_server",
+        "line": 1063,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:main": {
+      "id": "fn:scripts/colab_playwright_qa.py:main",
+      "label": "Function",
+      "props": {
+        "name": "main",
+        "line": 1089,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "file:tests/playwright_test_results.json": {
+      "id": "file:tests/playwright_test_results.json",
+      "label": "File",
+      "props": {
+        "path": "tests/playwright_test_results.json",
+        "size_kb": 11.1
+      }
+    },
+    "commit:5eba323": {
+      "id": "commit:5eba323",
+      "label": "Commit",
+      "props": {
+        "sha": "5eba323",
         "date": "2026-12-30",
         "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
       }
@@ -4626,6 +4866,222 @@
       "src": "file:tests/model_test_results.json",
       "label": "CHANGED_IN",
       "dst": "commit:1467542",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_playwright_qa.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.colab_playwright_qa",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:re",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:urllib.error",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:urllib.request",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_pick_webgl_args",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_wait_fn_safe",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_resolve_job_dir",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_bootstrap_via_system_python",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_http_get_text",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_http_head_or_range",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_ensure_playwright_and_chromium",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_install_phase",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_poll_phase",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_setup_phase",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_compute_image_diff",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_save_compact_png",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_parse_first_int",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_device_tests",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_build_contact_sheet",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_finalize_phase",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_start_git_mirror_server",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:main",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:hardware_data.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:index.html",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_model_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:styles.css",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:tests/model_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
       "props": {}
     }
   ]

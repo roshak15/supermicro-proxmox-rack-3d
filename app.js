@@ -939,8 +939,8 @@ function getCameraPreset(name) {
       };
     case "board":
       return {
-        pos: [pve1SlidCenter.x - 0.34, pve1SlidCenter.y + 0.62, pve1SlidCenter.z + 0.48],
-        target: [pve1SlidCenter.x - 0.05, pve1SlidCenter.y + 0.08, pve1SlidCenter.z - 0.08],
+        pos: [pve1SlidCenter.x - 0.68, pve1SlidCenter.y + 0.28, pve1SlidCenter.z + 0.88],
+        target: [pve1SlidCenter.x - 0.02, pve1SlidCenter.y + 0.11, pve1SlidCenter.z - 0.02],
       };
     case "rear":
       return {
