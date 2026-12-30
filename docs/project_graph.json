@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T16:14:22+00:00",
+  "updated_at": "2026-12-30T16:28:18+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -270,7 +270,7 @@
       "label": "File",
       "props": {
         "path": "docs/spec.json",
-        "size_kb": 40.8
+        "size_kb": 41.0
       }
     },
     "file:scripts/colab_extract_spec.py": {
@@ -354,9 +354,9 @@
       "label": "Component",
       "props": {
         "glb_node": "Rack_Cabinet_18U",
-        "name": "18U 19\" Server Rack Cabinet (+ 2U UPS & 0U PDU)",
+        "name": "18U 19\" Server Rack Cabinet (+ EIA-310-D Rails)",
         "category": "rack",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:rack_tor_switch_1u": {
@@ -367,7 +367,7 @@
         "part_number": "TOR-25G-SFP28-24P-4Q",
         "count": 1,
         "dimensions_mm": [
-          440.0,
+          482.6,
           400.0,
           43.5
         ],
@@ -381,7 +381,7 @@
         "glb_node": "Rack_ToR_Switch_1U",
         "name": "1U ToR 25GbE SFP28 Switch (U16)",
         "category": "networking",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:rack_cluster_nodes": {
@@ -389,14 +389,14 @@
       "label": "SpecItem",
       "props": {
         "id": "rack_cluster_nodes",
-        "part_number": "AS-1115CS-TNR (x2 Peers)",
-        "count": 2,
+        "part_number": "AS-1115CS-TNR (×2) + 2U UPS + 0U PDU",
+        "count": 4,
         "dimensions_mm": [
-          482.6,
-          616.0,
-          131.9
+          517.3,
+          807.0,
+          780.0
         ],
-        "source_ref": "MNL-2579 Rev 1.0c p.9,11,14 (AS-1115CS-TNR 1U cluster peers)"
+        "source_ref": "MNL-2579 Rev 1.0c p.9,11,14,22 (AS-1115CS-TNR cluster peers, UPS & rack power distribution)"
       }
     },
     "comp:Rack_Cluster_Nodes": {
@@ -404,9 +404,9 @@
       "label": "Component",
       "props": {
         "glb_node": "Rack_Cluster_Nodes",
-        "name": "Proxmox Cluster Peer Nodes pve2 (U9) & pve3 (U7)",
+        "name": "Proxmox Cluster Peers pve2 (U9), pve3 (U7), 2U UPS (U1–U2) & 0U PDU",
         "category": "compute",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_chassis_base": {
@@ -431,7 +431,7 @@
         "glb_node": "SM_Chassis_Base",
         "name": "1U Chassis Base CSE-LB16TS-R860AWP-A",
         "category": "chassis",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_top_cover": {
@@ -456,7 +456,7 @@
         "glb_node": "SM_Top_Cover",
         "name": "Tool-less 1U Chassis Top Cover",
         "category": "chassis",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_front_control_ears": {
@@ -481,7 +481,7 @@
         "glb_node": "SM_Front_Control_Ears",
         "name": "Front Control Panel, Service Tag & 19\" Rack Ears",
         "category": "management",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_nvme_caddies_10x": {
@@ -506,7 +506,7 @@
         "glb_node": "SM_NVMe_Caddies_10x",
         "name": "10× Hot-Swap 2.5\" NVMe Drive Carriers (Bays 0–9)",
         "category": "storage",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_nvme_backplane": {
@@ -518,7 +518,7 @@
         "count": 1,
         "dimensions_mm": [
           396.0,
-          8.0,
+          38.0,
           36.0
         ],
         "source_ref": "MNL-2579 Rev 1.0c p.17 Fig 1-5 (BPN-NVME5-LB16A-S10), p.54-56 (MCIO Cable Routing)"
@@ -531,7 +531,7 @@
         "glb_node": "SM_NVMe_Backplane",
         "name": "10-Bay PCIe 5.0 NVMe/SATA/SAS Backplane BPN-NVME5-LB16A-S10",
         "category": "storage",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_fan_wall_6x": {
@@ -556,7 +556,7 @@
         "glb_node": "SM_Fan_Wall_6x",
         "name": "6× 4cm Counter-Rotating System Fans FAN-0163L4",
         "category": "cooling",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_air_shroud": {
@@ -581,7 +581,7 @@
         "glb_node": "SM_Air_Shroud",
         "name": "1U Molded Airflow Shroud",
         "category": "cooling",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_motherboard_h13ssw": {
@@ -594,7 +594,7 @@
         "dimensions_mm": [
           312.16,
           340.36,
-          2.0
+          16.0
         ],
         "source_ref": "MNL-2579 Rev 1.0c p.17-19 Fig 1-6, p.113; MNL-2564 Rev 1.0d p.10-14 (12.29\" x 13.4\" = 312.16 x 340.36 mm)"
       }
@@ -606,7 +606,7 @@
         "glb_node": "SM_Motherboard_H13SSW",
         "name": "Supermicro H13SSW Motherboard (Socket SP5)",
         "category": "compute",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_cpu_epyc_sp5": {
@@ -631,7 +631,7 @@
         "glb_node": "SM_CPU_EPYC_SP5",
         "name": "AMD EPYC 9004/9005 Processor & Socket SP5 (LGA-6096)",
         "category": "compute",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_heatsink_1u": {
@@ -656,7 +656,7 @@
         "glb_node": "SM_Heatsink_1U",
         "name": "1U Passive SP5 CPU Heatsink (6× Torx T20)",
         "category": "cooling",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_ddr5_dimms_12x": {
@@ -681,7 +681,7 @@
         "glb_node": "SM_DDR5_DIMMs_12x",
         "name": "12× DDR5 ECC RDIMM Memory Slots (DIMMA1–DIMML1)",
         "category": "memory",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_m2_boot_ssds_2x": {
@@ -706,7 +706,7 @@
         "glb_node": "SM_M2_Boot_SSDs_2x",
         "name": "2× M.2 PCIe 3.0 x2 Boot NVMe SSDs (M.2-C1 & M.2-C2)",
         "category": "storage",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_pcie_aiom_networking": {
@@ -731,7 +731,7 @@
         "glb_node": "SM_PCIe_AIOM_Networking",
         "name": "PCIe 5.0 x16 Risers (RSC-D-6G5 / RSC-DR-6G5) & Dual OCP 3.0 AIOM",
         "category": "networking",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_bmc_ast2600_io": {
@@ -756,7 +756,7 @@
         "glb_node": "SM_BMC_AST2600_IO",
         "name": "ASPEED AST2600 BMC & Rear I/O Panel",
         "category": "management",
-        "status": "planned"
+        "status": "built"
       }
     },
     "spec:sm_psu_redundant_2x": {
@@ -764,12 +764,12 @@
       "label": "SpecItem",
       "props": {
         "id": "sm_psu_redundant_2x",
-        "part_number": "PWS-860P-1R2 / PWS-861A-1R",
+        "part_number": "PWS-861A-1R / PWS-860P-1R2",
         "count": 2,
         "dimensions_mm": [
           112.0,
-          270.0,
-          40.0
+          348.0,
+          40.25
         ],
         "source_ref": "MNL-2579 Rev 1.0c p.9,14-16 Fig 1-3..1-4, p.50 Fig 3-21, p.114 (PWS-860P-1R2 / PWS-861A-1R)"
       }
@@ -781,7 +781,7 @@
         "glb_node": "SM_PSU_Redundant_2x",
         "name": "2× 860W Redundant Hot-Swap Power Supplies",
         "category": "power",
-        "status": "planned"
+        "status": "built"
       }
     },
     "commit:76742ad": {
@@ -791,6 +791,525 @@
         "sha": "76742ad",
         "date": "2026-12-30",
         "message": "M0: init repo, Spanner-compatible project graph, and Colab task runner"
+      }
+    },
+    "test:m2_geometry_qa": {
+      "id": "test:m2_geometry_qa",
+      "label": "Test",
+      "props": {
+        "status": "PASS",
+        "summary": "18/18 unique nodes built in Colab L4 OPTIX, 28,516 tris, max dev 1.7mm <= 2.0mm, 0 overlaps at Frame 60, blend 0.616 MB",
+        "ran_at": "2026-12-30T16:28:17+00:00"
+      }
+    },
+    "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend": {
+      "id": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
+      "label": "Asset",
+      "props": {
+        "path": "blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
+        "ext": "blend",
+        "size_kb": 631.0
+      }
+    },
+    "file:scripts/build_master_scene.py": {
+      "id": "file:scripts/build_master_scene.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/build_master_scene.py",
+        "size_kb": 8.8
+      }
+    },
+    "module:scripts.build_master_scene": {
+      "id": "module:scripts.build_master_scene",
+      "label": "Module",
+      "props": {
+        "path": "scripts/build_master_scene.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/build_master_scene.py:_set_bezier_smooth": {
+      "id": "fn:scripts/build_master_scene.py:_set_bezier_smooth",
+      "label": "Function",
+      "props": {
+        "name": "_set_bezier_smooth",
+        "line": 41,
+        "file": "scripts/build_master_scene.py"
+      }
+    },
+    "fn:scripts/build_master_scene.py:_world_aabb_mm": {
+      "id": "fn:scripts/build_master_scene.py:_world_aabb_mm",
+      "label": "Function",
+      "props": {
+        "name": "_world_aabb_mm",
+        "line": 61,
+        "file": "scripts/build_master_scene.py"
+      }
+    },
+    "fn:scripts/build_master_scene.py:_check_exploded_overlaps": {
+      "id": "fn:scripts/build_master_scene.py:_check_exploded_overlaps",
+      "label": "Function",
+      "props": {
+        "name": "_check_exploded_overlaps",
+        "line": 71,
+        "file": "scripts/build_master_scene.py"
+      }
+    },
+    "fn:scripts/build_master_scene.py:build_master_scene": {
+      "id": "fn:scripts/build_master_scene.py:build_master_scene",
+      "label": "Function",
+      "props": {
+        "name": "build_master_scene",
+        "line": 107,
+        "file": "scripts/build_master_scene.py"
+      }
+    },
+    "file:scripts/parts_compute_mb.py": {
+      "id": "file:scripts/parts_compute_mb.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/parts_compute_mb.py",
+        "size_kb": 13.8
+      }
+    },
+    "module:scripts.parts_compute_mb": {
+      "id": "module:scripts.parts_compute_mb",
+      "label": "Module",
+      "props": {
+        "path": "scripts/parts_compute_mb.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/parts_compute_mb.py:build_sm_motherboard_h13ssw": {
+      "id": "fn:scripts/parts_compute_mb.py:build_sm_motherboard_h13ssw",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_motherboard_h13ssw",
+        "line": 26,
+        "file": "scripts/parts_compute_mb.py"
+      }
+    },
+    "fn:scripts/parts_compute_mb.py:build_sm_cpu_epyc_sp5": {
+      "id": "fn:scripts/parts_compute_mb.py:build_sm_cpu_epyc_sp5",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_cpu_epyc_sp5",
+        "line": 97,
+        "file": "scripts/parts_compute_mb.py"
+      }
+    },
+    "fn:scripts/parts_compute_mb.py:build_sm_heatsink_1u": {
+      "id": "fn:scripts/parts_compute_mb.py:build_sm_heatsink_1u",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_heatsink_1u",
+        "line": 128,
+        "file": "scripts/parts_compute_mb.py"
+      }
+    },
+    "fn:scripts/parts_compute_mb.py:build_sm_ddr5_dimms_12x": {
+      "id": "fn:scripts/parts_compute_mb.py:build_sm_ddr5_dimms_12x",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_ddr5_dimms_12x",
+        "line": 183,
+        "file": "scripts/parts_compute_mb.py"
+      }
+    },
+    "fn:scripts/parts_compute_mb.py:build_sm_m2_boot_ssds_2x": {
+      "id": "fn:scripts/parts_compute_mb.py:build_sm_m2_boot_ssds_2x",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_m2_boot_ssds_2x",
+        "line": 215,
+        "file": "scripts/parts_compute_mb.py"
+      }
+    },
+    "fn:scripts/parts_compute_mb.py:build_batch3": {
+      "id": "fn:scripts/parts_compute_mb.py:build_batch3",
+      "label": "Function",
+      "props": {
+        "name": "build_batch3",
+        "line": 244,
+        "file": "scripts/parts_compute_mb.py"
+      }
+    },
+    "fn:scripts/parts_compute_mb.py:run_standalone": {
+      "id": "fn:scripts/parts_compute_mb.py:run_standalone",
+      "label": "Function",
+      "props": {
+        "name": "run_standalone",
+        "line": 254,
+        "file": "scripts/parts_compute_mb.py"
+      }
+    },
+    "file:scripts/parts_io_power.py": {
+      "id": "file:scripts/parts_io_power.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/parts_io_power.py",
+        "size_kb": 13.8
+      }
+    },
+    "module:scripts.parts_io_power": {
+      "id": "module:scripts.parts_io_power",
+      "label": "Module",
+      "props": {
+        "path": "scripts/parts_io_power.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/parts_io_power.py:build_sm_pcie_aiom_networking": {
+      "id": "fn:scripts/parts_io_power.py:build_sm_pcie_aiom_networking",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_pcie_aiom_networking",
+        "line": 26,
+        "file": "scripts/parts_io_power.py"
+      }
+    },
+    "fn:scripts/parts_io_power.py:build_sm_bmc_ast2600_io": {
+      "id": "fn:scripts/parts_io_power.py:build_sm_bmc_ast2600_io",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_bmc_ast2600_io",
+        "line": 102,
+        "file": "scripts/parts_io_power.py"
+      }
+    },
+    "fn:scripts/parts_io_power.py:build_sm_psu_redundant_2x": {
+      "id": "fn:scripts/parts_io_power.py:build_sm_psu_redundant_2x",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_psu_redundant_2x",
+        "line": 169,
+        "file": "scripts/parts_io_power.py"
+      }
+    },
+    "fn:scripts/parts_io_power.py:build_batch4": {
+      "id": "fn:scripts/parts_io_power.py:build_batch4",
+      "label": "Function",
+      "props": {
+        "name": "build_batch4",
+        "line": 227,
+        "file": "scripts/parts_io_power.py"
+      }
+    },
+    "fn:scripts/parts_io_power.py:run_standalone": {
+      "id": "fn:scripts/parts_io_power.py:run_standalone",
+      "label": "Function",
+      "props": {
+        "name": "run_standalone",
+        "line": 235,
+        "file": "scripts/parts_io_power.py"
+      }
+    },
+    "file:scripts/parts_rack_chassis.py": {
+      "id": "file:scripts/parts_rack_chassis.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/parts_rack_chassis.py",
+        "size_kb": 24.8
+      }
+    },
+    "module:scripts.parts_rack_chassis": {
+      "id": "module:scripts.parts_rack_chassis",
+      "label": "Module",
+      "props": {
+        "path": "scripts/parts_rack_chassis.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:_add_server_1u_peer": {
+      "id": "fn:scripts/parts_rack_chassis.py:_add_server_1u_peer",
+      "label": "Function",
+      "props": {
+        "name": "_add_server_1u_peer",
+        "line": 26,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_cabinet_18u": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_cabinet_18u",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_cabinet_18u",
+        "line": 76,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_tor_switch_1u": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_tor_switch_1u",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_tor_switch_1u",
+        "line": 194,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_cluster_nodes": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_cluster_nodes",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_cluster_nodes",
+        "line": 248,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_sm_chassis_base": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_sm_chassis_base",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_chassis_base",
+        "line": 313,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_sm_top_cover": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_sm_top_cover",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_top_cover",
+        "line": 372,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_sm_front_control_ears": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_sm_front_control_ears",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_front_control_ears",
+        "line": 395,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_batch1": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_batch1",
+      "label": "Function",
+      "props": {
+        "name": "build_batch1",
+        "line": 447,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:run_standalone": {
+      "id": "fn:scripts/parts_rack_chassis.py:run_standalone",
+      "label": "Function",
+      "props": {
+        "name": "run_standalone",
+        "line": 459,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "file:scripts/parts_storage_cooling.py": {
+      "id": "file:scripts/parts_storage_cooling.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/parts_storage_cooling.py",
+        "size_kb": 13.4
+      }
+    },
+    "module:scripts.parts_storage_cooling": {
+      "id": "module:scripts.parts_storage_cooling",
+      "label": "Module",
+      "props": {
+        "path": "scripts/parts_storage_cooling.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/parts_storage_cooling.py:build_sm_nvme_caddies_10x": {
+      "id": "fn:scripts/parts_storage_cooling.py:build_sm_nvme_caddies_10x",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_nvme_caddies_10x",
+        "line": 27,
+        "file": "scripts/parts_storage_cooling.py"
+      }
+    },
+    "fn:scripts/parts_storage_cooling.py:build_sm_nvme_backplane": {
+      "id": "fn:scripts/parts_storage_cooling.py:build_sm_nvme_backplane",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_nvme_backplane",
+        "line": 78,
+        "file": "scripts/parts_storage_cooling.py"
+      }
+    },
+    "fn:scripts/parts_storage_cooling.py:build_sm_fan_wall_6x": {
+      "id": "fn:scripts/parts_storage_cooling.py:build_sm_fan_wall_6x",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_fan_wall_6x",
+        "line": 136,
+        "file": "scripts/parts_storage_cooling.py"
+      }
+    },
+    "fn:scripts/parts_storage_cooling.py:build_sm_air_shroud": {
+      "id": "fn:scripts/parts_storage_cooling.py:build_sm_air_shroud",
+      "label": "Function",
+      "props": {
+        "name": "build_sm_air_shroud",
+        "line": 204,
+        "file": "scripts/parts_storage_cooling.py"
+      }
+    },
+    "fn:scripts/parts_storage_cooling.py:build_batch2": {
+      "id": "fn:scripts/parts_storage_cooling.py:build_batch2",
+      "label": "Function",
+      "props": {
+        "name": "build_batch2",
+        "line": 244,
+        "file": "scripts/parts_storage_cooling.py"
+      }
+    },
+    "fn:scripts/parts_storage_cooling.py:run_standalone": {
+      "id": "fn:scripts/parts_storage_cooling.py:run_standalone",
+      "label": "Function",
+      "props": {
+        "name": "run_standalone",
+        "line": 253,
+        "file": "scripts/parts_storage_cooling.py"
+      }
+    },
+    "file:scripts/sm_materials.py": {
+      "id": "file:scripts/sm_materials.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/sm_materials.py",
+        "size_kb": 36.0
+      }
+    },
+    "module:scripts.sm_materials": {
+      "id": "module:scripts.sm_materials",
+      "label": "Module",
+      "props": {
+        "path": "scripts/sm_materials.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/sm_materials.py:get_job_dir": {
+      "id": "fn:scripts/sm_materials.py:get_job_dir",
+      "label": "Function",
+      "props": {
+        "name": "get_job_dir",
+        "line": 29,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:load_spec": {
+      "id": "fn:scripts/sm_materials.py:load_spec",
+      "label": "Function",
+      "props": {
+        "name": "load_spec",
+        "line": 41,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:get_comp_spec": {
+      "id": "fn:scripts/sm_materials.py:get_comp_spec",
+      "label": "Function",
+      "props": {
+        "name": "get_comp_spec",
+        "line": 50,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:clear_scene": {
+      "id": "fn:scripts/sm_materials.py:clear_scene",
+      "label": "Function",
+      "props": {
+        "name": "clear_scene",
+        "line": 57,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:_ensure_pil": {
+      "id": "fn:scripts/sm_materials.py:_ensure_pil",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_pil",
+        "line": 64,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:_get_font": {
+      "id": "fn:scripts/sm_materials.py:_get_font",
+      "label": "Function",
+      "props": {
+        "name": "_get_font",
+        "line": 92,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:_generate_procedural_textures": {
+      "id": "fn:scripts/sm_materials.py:_generate_procedural_textures",
+      "label": "Function",
+      "props": {
+        "name": "_generate_procedural_textures",
+        "line": 106,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:_make_pbr": {
+      "id": "fn:scripts/sm_materials.py:_make_pbr",
+      "label": "Function",
+      "props": {
+        "name": "_make_pbr",
+        "line": 294,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:build_materials": {
+      "id": "fn:scripts/sm_materials.py:build_materials",
+      "label": "Function",
+      "props": {
+        "name": "build_materials",
+        "line": 347,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:_configure_cycles_gpu": {
+      "id": "fn:scripts/sm_materials.py:_configure_cycles_gpu",
+      "label": "Function",
+      "props": {
+        "name": "_configure_cycles_gpu",
+        "line": 659,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:setup_studio_world_and_lights": {
+      "id": "fn:scripts/sm_materials.py:setup_studio_world_and_lights",
+      "label": "Function",
+      "props": {
+        "name": "setup_studio_world_and_lights",
+        "line": 694,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:render_batch_preview": {
+      "id": "fn:scripts/sm_materials.py:render_batch_preview",
+      "label": "Function",
+      "props": {
+        "name": "render_batch_preview",
+        "line": 725,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:compute_batch_qa": {
+      "id": "fn:scripts/sm_materials.py:compute_batch_qa",
+      "label": "Function",
+      "props": {
+        "name": "compute_batch_qa",
+        "line": 781,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "commit:232dcb0": {
+      "id": "commit:232dcb0",
+      "label": "Commit",
+      "props": {
+        "sha": "232dcb0",
+        "date": "2026-12-30",
+        "message": "M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json"
       }
     }
   },
@@ -1238,6 +1757,684 @@
       "props": {
         "glb_node": "SM_PSU_Redundant_2x"
       }
+    },
+    {
+      "src": "test:m2_geometry_qa",
+      "label": "VALIDATES",
+      "dst": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
+      "props": {}
+    },
+    {
+      "src": "test:m2_geometry_qa",
+      "label": "VALIDATES",
+      "dst": "file:docs/spec.json",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/build_master_scene.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.build_master_scene",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:parts_rack_chassis",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:parts_storage_cooling",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:parts_compute_mb",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "IMPORTS",
+      "dst": "ext:parts_io_power",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "DEFINES",
+      "dst": "fn:scripts/build_master_scene.py:_set_bezier_smooth",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "DEFINES",
+      "dst": "fn:scripts/build_master_scene.py:_world_aabb_mm",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "DEFINES",
+      "dst": "fn:scripts/build_master_scene.py:_check_exploded_overlaps",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.build_master_scene",
+      "label": "DEFINES",
+      "dst": "fn:scripts/build_master_scene.py:build_master_scene",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_compute_mb.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.parts_compute_mb",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_compute_mb.py:build_sm_motherboard_h13ssw",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_compute_mb.py:build_sm_cpu_epyc_sp5",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_compute_mb.py:build_sm_heatsink_1u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_compute_mb.py:build_sm_ddr5_dimms_12x",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_compute_mb.py:build_sm_m2_boot_ssds_2x",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_compute_mb.py:build_batch3",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_compute_mb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_compute_mb.py:run_standalone",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_io_power.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.parts_io_power",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_io_power.py:build_sm_pcie_aiom_networking",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_io_power.py:build_sm_bmc_ast2600_io",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_io_power.py:build_sm_psu_redundant_2x",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_io_power.py:build_batch4",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_io_power",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_io_power.py:run_standalone",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_rack_chassis.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.parts_rack_chassis",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:_add_server_1u_peer",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_cabinet_18u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_tor_switch_1u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_cluster_nodes",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_sm_chassis_base",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_sm_top_cover",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_sm_front_control_ears",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_batch1",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:run_standalone",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_storage_cooling.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.parts_storage_cooling",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:math",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_storage_cooling.py:build_sm_nvme_caddies_10x",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_storage_cooling.py:build_sm_nvme_backplane",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_storage_cooling.py:build_sm_fan_wall_6x",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_storage_cooling.py:build_sm_air_shroud",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_storage_cooling.py:build_batch2",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_storage_cooling",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_storage_cooling.py:run_standalone",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/sm_materials.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:math",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:bmesh",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:get_job_dir",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:load_spec",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:get_comp_spec",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:clear_scene",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:_ensure_pil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:_get_font",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:_generate_procedural_textures",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:_make_pbr",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:build_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:_configure_cycles_gpu",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:setup_studio_world_and_lights",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:render_batch_preview",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:compute_batch_qa",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:docs/references/extracted_facts.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_block_diagram.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_front_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_h13ssw_layout.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_rear_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_top_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:docs/references/status.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:docs/spec.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_extract_spec.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
     }
   ]
 }
