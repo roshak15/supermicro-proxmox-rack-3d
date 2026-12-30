@@ -1,13 +1,13 @@
-// Service Worker for Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D PWA
-// Cache-first for app shell, KTX2+Meshopt GLB & WebP assets; passes through MP4 range requests cleanly
+// Service Worker for Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D PWA (v1.2.0)
+// Cache-first for app shell, ALL-UASTC KTX2+Meshopt GLB & WebP assets; passes through MP4 range requests cleanly
 
-const CACHE_NAME = "sm3d-rack-v2";
+const CACHE_NAME = "sm3d-rack-v1.2.0";
 
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=2",
-  "./app.js?v=2",
+  "./styles.css?v=3",
+  "./app.js?v=3",
   "./hardware_data.js",
   "./src/i18n.js",
   "./src/scene.js",
@@ -17,6 +17,12 @@ const APP_SHELL = [
   "./src/schematic.js",
   "./src/tour.js",
   "./src/quiz.js",
+  "./src/power-ups.js",
+  "./src/storage-engine.js",
+  "./src/physics-engine.js",
+  "./src/audio-fx.js",
+  "./src/drive-inspector.js",
+  "./src/os-cockpit.js",
   "./manifest.webmanifest",
   "./assets/app-icon.svg",
   "./assets/supermicro_rack_as1115cs.glb",
@@ -59,7 +65,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for GLB, WebP, SVG, JS, CSS; network-first for HTML navigation
   const isNav = req.mode === "navigate" || url.pathname.endsWith(".html");
   if (isNav) {
     event.respondWith(

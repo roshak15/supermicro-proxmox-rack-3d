@@ -8,6 +8,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 export const QUALITY_PRESETS = {
   low: {
     tier: "low",
+    label: "Low",
     maxDpr: 1.0,
     shadows: false,
     shadowRes: 512,
@@ -16,14 +17,16 @@ export const QUALITY_PRESETS = {
   },
   medium: {
     tier: "medium",
-    maxDpr: 1.5,
+    label: "Balanced",
+    maxDpr: 2.0, // Native crisp Retina/HiDPI up to 2x without expensive shadow map pass
     shadows: false,
     shadowRes: 1024,
-    airflowParticles: 600,
+    airflowParticles: 650,
     contactShadowOpacity: 0.65,
   },
   high: {
     tier: "high",
+    label: "Crisp 2x",
     maxDpr: 2.0,
     shadows: true,
     shadowRes: 2048,
@@ -32,10 +35,18 @@ export const QUALITY_PRESETS = {
   },
 };
 
+export function normalizeQualityTier(q) {
+  const s = String(q || "").toLowerCase();
+  if (s === "crisp" || s === "crisp2x" || s === "high") return "high";
+  if (s === "balanced" || s === "medium") return "medium";
+  if (s === "low") return "low";
+  return null;
+}
+
 export function detectDefaultQuality() {
   const params = new URLSearchParams(window.location.search);
-  const q = params.get("quality");
-  if (q === "low" || q === "medium" || q === "high") return q;
+  const explicit = normalizeQualityTier(params.get("quality"));
+  if (explicit) return explicit;
 
   const isMobile =
     /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 768;
@@ -43,8 +54,8 @@ export function detectDefaultQuality() {
   const cores = navigator.hardwareConcurrency || 8;
 
   if (isMobile) {
-    if (mem <= 4 || cores <= 4) return "low";
-    return "medium";
+    if (mem <= 3 || cores <= 3) return "low";
+    return "medium"; // Full 2x DPR crispness on modern phones
   }
   if (mem <= 4 && cores <= 4) return "medium";
   return "high";
@@ -105,7 +116,8 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
   }
 
   function applyQualityTier(tier) {
-    const preset = QUALITY_PRESETS[tier] || QUALITY_PRESETS.medium;
+    const resolvedTier = normalizeQualityTier(tier) || "medium";
+    const preset = QUALITY_PRESETS[resolvedTier] || QUALITY_PRESETS.medium;
     currentQuality = preset.tier;
 
     if (renderer) {
@@ -146,24 +158,27 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
 
     const info = renderer.info.render;
     const trisK = (info.triangles / 1000).toFixed(1);
-    const tierUp = currentQuality.toUpperCase();
+    const preset = QUALITY_PRESETS[currentQuality];
+    const dprVal = renderer.getPixelRatio().toFixed(2);
     hudEl.innerHTML = `
       <span class="hud-metric"><strong>${fps}</strong> FPS</span>
       <span class="hud-sep">·</span>
       <span class="hud-metric">${lastFrameMs.toFixed(1)} ms</span>
       <span class="hud-sep">·</span>
+      <span class="hud-metric">DPR ${dprVal}</span>
+      <span class="hud-sep">·</span>
       <span class="hud-metric">${info.calls} calls</span>
       <span class="hud-sep">·</span>
       <span class="hud-metric">${trisK}k tris</span>
       <span class="hud-sep">·</span>
-      <button type="button" class="hud-tier-btn" data-hud-cycle title="Click to cycle quality tier">${tierUp}</button>
+      <button type="button" class="hud-tier-btn" data-hud-cycle title="Click to cycle quality tier">${preset.label}</button>
       <span class="hud-sep">·</span>
       <span class="hud-tag">${loaderSummary}</span>
     `;
     const btn = hudEl.querySelector("[data-hud-cycle]");
     if (btn) {
       btn.addEventListener("click", () => {
-        const order = ["low", "medium", "high"];
+        const order = ["high", "medium", "low"];
         const next = order[(order.indexOf(currentQuality) + 1) % order.length];
         applyQualityTier(next);
       });
@@ -192,13 +207,13 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, initPreset.maxDpr));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    // Prefer AgX tone mapping when supported in three@0.170 for crisp PBR metals & dark rack
+    // AgX tone mapping with crisp studio contrast (no milky wash or bloom haze)
     renderer.toneMapping =
       typeof THREE.AgXToneMapping !== "undefined"
         ? THREE.AgXToneMapping
         : THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure =
-      typeof THREE.AgXToneMapping !== "undefined" ? 1.06 : 1.12;
+      typeof THREE.AgXToneMapping !== "undefined" ? 1.08 : 1.12;
     renderer.shadowMap.enabled = initPreset.shadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   } catch (err) {
@@ -209,33 +224,33 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
   if (renderer) {
     scene = new THREE.Scene();
 
-    // Soft studio environment map via RoomEnvironment
+    // Crisp studio environment map via RoomEnvironment (sharp specular highlights on brushed aluminum & mirror HDD platters)
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.025).texture;
     scene.environment = envTex;
-    scene.environmentIntensity = 0.82;
+    scene.environmentIntensity = 0.92;
     pmrem.dispose();
 
-    camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.02, 35);
+    camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.01, 35);
     camera.position.set(1.25, 1.05, 1.95);
 
     controls = new OrbitControls(camera, canvas);
     controls.target.set(0, 0.52, 0.05);
     controls.enableDamping = true;
     controls.dampingFactor = 0.075;
-    controls.minDistance = 0.22;
+    controls.minDistance = 0.09; // Allows razor-sharp macro close-up on WD SN861 PLP caps & HC590 platters
     controls.maxDistance = 5.5;
-    controls.maxPolarAngle = Math.PI * 0.51;
+    controls.maxPolarAngle = Math.PI * 0.53;
     controls.autoRotateSpeed = 1.05;
     controls.addEventListener("change", requestRender);
     controls.update();
 
-    // 3-Point Datacenter Studio Lighting
-    const hemiLight = new THREE.HemisphereLight(0xd8e9ff, 0x101724, 0.62);
+    // Crisp 4-Light Datacenter Studio Rig (sharp metal bevel & platter rim highlights)
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0b111d, 0.58);
     scene.add(hemiLight);
 
-    keyLight = new THREE.DirectionalLight(0xfff6eb, 2.4);
-    keyLight.position.set(-1.6, 2.6, 2.3);
+    keyLight = new THREE.DirectionalLight(0xfff8f0, 2.55);
+    keyLight.position.set(-1.55, 2.75, 2.35);
     const initPreset = QUALITY_PRESETS[currentQuality];
     keyLight.castShadow = initPreset.shadows;
     keyLight.shadow.mapSize.set(initPreset.shadowRes, initPreset.shadowRes);
@@ -250,12 +265,12 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     keyLight.shadow.normalBias = 0.008;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x4ea3ff, 1.7);
-    rimLight.position.set(2.1, 1.7, -1.8);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.95);
+    rimLight.position.set(2.15, 1.8, -1.85);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0xcbe2ff, 0.9);
-    fillLight.position.set(1.8, 1.15, 2.1);
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.95);
+    fillLight.position.set(1.85, 1.2, 2.15);
     scene.add(fillLight);
 
     pveOrangeLight = new THREE.PointLight(0xf97316, 0.0, 2.2, 1.8);
@@ -266,16 +281,15 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     const floorGeo = new THREE.CircleGeometry(3.4, 64);
     floorGeo.rotateX(-Math.PI / 2);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x090f1a,
-      roughness: 0.28,
-      metalness: 0.35,
+      color: 0x070c15,
+      roughness: 0.24,
+      metalness: 0.4,
     });
     const floorMesh = new THREE.Mesh(floorGeo, floorMat);
     floorMesh.position.set(0, -0.002, 0.22);
     floorMesh.receiveShadow = true;
     scene.add(floorMesh);
 
-    // Subtle dark contact-shadow plane under the 18U rack (essential on low/medium shadow-free tiers)
     const csGeo = new THREE.PlaneGeometry(1.02, 1.38);
     csGeo.rotateX(-Math.PI / 2);
     const csMat = new THREE.MeshBasicMaterial({
@@ -333,6 +347,10 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     requestRender();
   }
 
+  function flyCameraTo(posVec3, targetVec3, durationMs = 720) {
+    tweenCamera(posVec3.toArray(), targetVec3.toArray(), durationMs, true);
+  }
+
   function cancelCameraTween() {
     camTween = null;
   }
@@ -360,7 +378,6 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
       const dt = Math.min(0.05, Math.max(0.001, (nowMs - prevNow) * 0.001));
       prevNow = nowMs;
 
-      // Rolling FPS telemetry
       fpsFrames++;
       if (nowMs - fpsLastTime >= 500) {
         fps = Math.round((fpsFrames * 1000) / (nowMs - fpsLastTime));
@@ -371,7 +388,6 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
 
       if (document.hidden) return;
 
-      // Advance camera tween if active
       let hasContinuousMotion = false;
       if (camTween) {
         const t = Math.min(1, (nowMs - camTween.startTime) / camTween.duration);
@@ -382,16 +398,13 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
         hasContinuousMotion = true;
       }
 
-      // Ask application logic if any subsystem is actively animating
       const appActive = onTick ? Boolean(onTick(dt, nowMs)) : false;
       if (appActive || controls.autoRotate) {
         hasContinuousMotion = true;
       }
 
-      // OrbitControls damping triggers 'change' event -> sets needsRender while settling
       controls.update();
 
-      // Gentle low-rate LED heartbeat (~5 Hz) when idle and reduced-motion is off
       const idleHeartbeat =
         !hasContinuousMotion &&
         !prefersReducedMotion &&
@@ -420,10 +433,13 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     requestRender,
     adjustPresetForViewport,
     tweenCamera,
+    flyCameraTo,
     cancelCameraTween,
     applyQualityTier,
     getQualityTier: () => currentQuality,
     getQualityConfig: () => QUALITY_PRESETS[currentQuality],
+    getPixelRatio: () => (renderer ? renderer.getPixelRatio() : 1),
+    getMaxAnisotropy: () => (renderer ? renderer.capabilities.getMaxAnisotropy() : 1),
     toggleHud,
     isHudVisible: () => hudVisible,
     setLoaderSummary,

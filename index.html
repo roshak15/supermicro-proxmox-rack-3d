@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070b12" />
-  <title>Supermicro AS-1115CS-TNR — 19" Rack, H13SSW &amp; Proxmox VE 3D</title>
+  <title>Supermicro AS-1115CS-TNR — 19" Rack, H13SSW, 2N UPS &amp; Proxmox/AlmaLinux 3D</title>
   <meta
     name="description"
-    content="Interaktivní 3D vizualizace 18U 19&quot; serverového racku se serverem Supermicro A+ CloudDC AS-1115CS-TNR (deska H13SSW, AMD EPYC SP5, 10× NVMe Gen5), schématem, airflow, řízenou prohlídkou a simulátorem Proxmox VE."
+    content="Interaktivní 3D vizualizace 18U 19&quot; serverového racku se serverem Supermicro AS-1115CS-TNR (H13SSW, AMD EPYC SP5, 10× WD SN861 NVMe), 2U 12-Bay JBOD (12× WD HC590), 2N PDU-A/B &amp; 3000 VA UPS, fyzikou chlazení a Dual-Stack Proxmox VE / AlmaLinux Cockpit."
   />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script type="importmap">
     {
       "imports": {
@@ -31,12 +31,18 @@
     <!-- Optional ?debug=1 Real-Time Performance HUD -->
     <div id="fps-hud" class="fps-hud glass hidden" role="status" aria-live="off"></div>
 
+    <!-- Prominent Floating JL1 Open-Cover Thermal Intrusion Alarm Banner -->
+    <div id="jl1-alarm-banner" class="jl1-alarm-banner hidden" role="alert" aria-live="assertive">
+      <span class="jl1-alarm-text" data-i18n="physJl1Alarm">⚠️ JL1 KRYT OTEVŘEN — Ztráta statického tlaku! 23 500 RPM / ~86 dBA</span>
+      <button id="btn-jl1-maint" class="jl1-maint-btn" type="button" data-i18n="physMaintLabel">🛠 Servisní pauza (Power-Off)</button>
+    </div>
+
     <!-- Loading Overlay -->
     <div id="loading-overlay" role="status" aria-live="polite">
       <div class="loader-card">
         <div class="spinner" aria-hidden="true"></div>
         <div class="loader-title" id="loader-title" data-i18n="loaderTitle">Načítám 3D datacentrový rack…</div>
-        <div class="loader-sub">Supermicro AS-1115CS-TNR • H13SSW • KTX2 + Meshopt</div>
+        <div class="loader-sub">Supermicro AS-1115CS-TNR • 2U JBOD • 2N UPS • UASTC KTX2</div>
         <div class="progress-track">
           <div id="progress-fill" class="progress-fill"></div>
         </div>
@@ -66,7 +72,7 @@
         </div>
         <div class="brand-text">
           <h1>Supermicro AS-1115CS-TNR</h1>
-          <span class="subtitle">19&quot; Rack • H13SSW • Proxmox VE</span>
+          <span class="subtitle">18U Rack • 2U JBOD • 2N UPS • Proxmox / AlmaLinux</span>
         </div>
       </div>
 
@@ -78,6 +84,14 @@
         <button id="btn-mode-proxmox" class="mode-btn mode-proxmox" type="button" data-mode="proxmox">
           <span class="mode-ico" aria-hidden="true">⚡</span>
           <span class="mode-lbl" data-i18n="modeProxmox">Proxmox &amp; VM</span>
+        </button>
+        <button id="btn-mode-os" class="mode-btn mode-os" type="button">
+          <span class="mode-ico" aria-hidden="true">🖥</span>
+          <span class="mode-lbl" data-i18n="modeOsWeb">OS Web UI</span>
+        </button>
+        <button id="btn-mode-drive" class="mode-btn mode-drive" type="button">
+          <span class="mode-ico" aria-hidden="true">🔬</span>
+          <span class="mode-lbl" data-i18n="modeDriveAnatomy">Rozborka WD</span>
         </button>
         <button id="btn-mode-schematic" class="mode-btn" type="button">
           <span class="mode-ico" aria-hidden="true">📐</span>
@@ -98,6 +112,27 @@
       </nav>
 
       <div class="topbar-right">
+        <button
+          id="btn-quality-tier"
+          class="btn-pill-mini"
+          type="button"
+          data-i18n-aria="ariaQualityCycle"
+          aria-label="Přepnout kvalitu renderu (Crisp 2x / Balanced / Low)"
+          title="Render Sharpness: Crisp 2x / Balanced / Low"
+        >
+          Crisp 2x
+        </button>
+        <button
+          id="btn-audio-mute"
+          class="btn-icon btn-audio"
+          type="button"
+          data-i18n-aria="ariaAudioToggle"
+          aria-label="Zapnout nebo ztlumit zvuk ventilátorů a UPS"
+          aria-pressed="false"
+          title="Fan &amp; UPS WebAudio (Muted by default)"
+        >
+          🔇
+        </button>
         <div class="lang-switch" role="group" aria-label="Language CZ / EN">
           <button type="button" class="lang-btn active" data-lang-btn="cs" aria-pressed="true">CZ</button>
           <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
@@ -108,7 +143,7 @@
           type="button"
           data-i18n-aria="ariaSidebarToggle"
           aria-label="Zobrazit nebo skrýt boční panel"
-          title="Detail &amp; Proxmox panel"
+          title="Detail, Proxmox &amp; Fyzika panel"
         >
           <span id="sidebar-toggle-icon">☰</span>
         </button>
@@ -124,25 +159,28 @@
     <!-- Guided Tour Floating Overlay -->
     <div id="tour-overlay" class="tour-overlay hidden" aria-live="polite"></div>
 
+    <!-- Floating Non-Blocking WD Enterprise Drive Anatomy Inspector (SN861 & HC590) -->
+    <section id="drive-inspector-panel" class="drive-inspector-panel glass hidden" role="region" aria-label="WD Enterprise Drive Anatomy Inspector"></section>
+
     <!-- Mobile Bottom Sheet Trigger Pill (shown only <= 768px when sheet collapsed) -->
-    <button id="btn-mobile-sheet" class="mobile-sheet-trigger glass" type="button" aria-label="Otevřít panel Detail a Proxmox VM">
+    <button id="btn-mobile-sheet" class="mobile-sheet-trigger glass" type="button" aria-label="Otevřít panel Detail, Proxmox a Fyzika">
       <span class="sheet-trigger-dot" aria-hidden="true"></span>
-      <span id="mobile-sheet-label" data-i18n="mobileSheetDefault">Detail &amp; VM</span>
+      <span id="mobile-sheet-label" data-i18n="mobileSheetDefault">Detail &amp; Fyzika</span>
       <span class="sheet-trigger-chev" aria-hidden="true">▲</span>
     </button>
 
-    <!-- Right Info & Proxmox VE Sidebar (Desktop) / Slide-up Bottom Sheet (Mobile <= 768px) -->
-    <aside id="sidebar" class="sidebar glass" aria-label="Inspektor dílů a Proxmox VE ovládání">
+    <!-- Right Info, Proxmox VE & Physics Engineering Sidebar (Desktop) / Slide-up Bottom Sheet (Mobile <= 768px) -->
+    <aside id="sidebar" class="sidebar glass" aria-label="Inspektor dílů, Proxmox VE a fyziky">
       <div class="sidebar-mobile-header">
         <div class="sheet-handle" aria-hidden="true"></div>
         <div class="sidebar-mobile-bar">
-          <span class="sidebar-mobile-title" data-i18n="mobileSheetTitle">Supermicro H13SSW &amp; Proxmox VE</span>
+          <span class="sidebar-mobile-title" data-i18n="mobileSheetTitle">Supermicro H13SSW • Proxmox • Fyzika</span>
           <button id="btn-sidebar-close" class="btn-icon" type="button" data-i18n-aria="ariaSidebarClose" aria-label="Zavřít panel">✕</button>
         </div>
       </div>
 
-      <!-- Two Crisp Tabs -->
-      <div class="sidebar-tabs" role="tablist" aria-label="Přepínač panelu">
+      <!-- Three Crisp Engineering Tabs -->
+      <div class="sidebar-tabs sidebar-tabs-3" role="tablist" aria-label="Přepínač panelu">
         <button
           id="tab-btn-hardware"
           class="sidebar-tab active"
@@ -152,7 +190,7 @@
           aria-controls="panel-hardware"
           data-sidebar-tab="hardware"
         >
-          <span data-i18n="tabHardware">Díly &amp; Popis</span> <span class="tab-count">19</span>
+          <span data-i18n="tabHardware">Díly</span> <span class="tab-count">23</span>
         </button>
         <button
           id="tab-btn-proxmox"
@@ -163,11 +201,22 @@
           aria-controls="panel-proxmox"
           data-sidebar-tab="proxmox"
         >
-          <span data-i18n="tabProxmox">Proxmox VE &amp; VM</span> <span id="tab-vm-count" class="tab-count tab-count-orange">2/4</span>
+          <span data-i18n="tabProxmox">Proxmox</span> <span id="tab-vm-count" class="tab-count tab-count-orange">2/4</span>
+        </button>
+        <button
+          id="tab-btn-physics"
+          class="sidebar-tab tab-physics"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-physics"
+          data-sidebar-tab="physics"
+        >
+          <span data-i18n="tabPhysics">⚡ Fyzika</span>
         </button>
       </div>
 
-      <!-- TAB 1: Hardware Detail & 19 Components -->
+      <!-- TAB 1: Hardware Detail & 23 Components -->
       <div id="panel-hardware" class="sidebar-panel active" role="tabpanel" aria-labelledby="tab-btn-hardware">
         <section class="detail-card" id="detail-card">
           <div class="detail-badge-row">
@@ -192,7 +241,7 @@
 
         <section class="parts-section">
           <div class="section-header">
-            <h3 data-i18n="partsHeading">Komponenty (19)</h3>
+            <h3 data-i18n="partsHeading">Komponenty (23)</h3>
             <div class="section-header-actions">
               <button id="btn-hide-rack-sidebar" class="btn-link" type="button" data-i18n="btnHideRack">Skrýt rám racku</button>
               <button id="btn-show-all" class="btn-link" type="button" data-i18n="btnShowAll">Zobrazit vše</button>
@@ -321,6 +370,127 @@
           </div>
         </section>
       </div>
+
+      <!-- TAB 3: Engineering Physics — 2N Power/UPS, Thermodynamics + JL1 Lid, Storage Array & Hot-Swap Matrix -->
+      <div id="panel-physics" class="sidebar-panel" role="tabpanel" aria-labelledby="tab-btn-physics">
+        <!-- 1. 2N Power & 2U 3000 VA UPS Card -->
+        <section class="eng-card">
+          <div class="eng-card-head">
+            <h3 data-i18n="physPowerTitle">2N Napájení (PDU-A/B) &amp; 2U UPS 3000 VA</h3>
+            <span id="phys-ups-mode-pill" class="eng-pill ok">ONLINE</span>
+          </div>
+          <div class="breaker-grid">
+            <button id="btn-grid-mains" class="btn-breaker on" type="button" aria-pressed="true" data-i18n="physMains">230V Síť</button>
+            <button id="btn-feed-a" class="btn-breaker on" type="button" aria-pressed="true" data-i18n="physFeedA">PDU-A (UPS)</button>
+            <button id="btn-feed-b" class="btn-breaker on" type="button" aria-pressed="true" data-i18n="physFeedB">PDU-B (Modrá)</button>
+            <button id="btn-pve1-psu1" class="btn-breaker on" type="button" aria-pressed="true" data-i18n="physPsu1">pve1 PSU1</button>
+            <button id="btn-pve1-psu2" class="btn-breaker on" type="button" aria-pressed="true" data-i18n="physPsu2">pve1 PSU2</button>
+            <button id="btn-ups-warp" class="btn-breaker" type="button" aria-pressed="false" data-i18n="physWarp">15× Demo</button>
+          </div>
+          <div class="eng-row-inline">
+            <span class="eng-mini-label">UPS Battery:</span>
+            <button id="btn-ups-chem" class="btn-chip-xs active" type="button">LiFePO4 768Wh</button>
+            <span id="phys-ups-soc-val" class="eng-mono-val">100% • 38m</span>
+          </div>
+          <div class="tel-track"><div id="phys-ups-soc-bar" class="tel-fill fill-green" style="width: 100%"></div></div>
+          <div class="eng-stats-grid">
+            <div class="mini-stat"><span class="mini-lbl">pve1 DC → AC</span><strong id="phys-pve1-dc-ac">250W → 265W (94%)</strong></div>
+            <div class="mini-stat"><span class="mini-lbl">Rack Total</span><strong id="phys-rack-total">890W • 3040 BTU/h</strong></div>
+            <div class="mini-stat"><span class="mini-lbl">PDU-A (UPS)</span><strong id="phys-pdu-a">450W • 2.0A</strong></div>
+            <div class="mini-stat"><span class="mini-lbl">PDU-B (Blue)</span><strong id="phys-pdu-b">440W • 1.9A</strong></div>
+          </div>
+        </section>
+
+        <!-- 2. Thermodynamics & JL1 Open-Cover Card -->
+        <section class="eng-card">
+          <div class="eng-card-head">
+            <h3 data-i18n="physThermalTitle">Termodynamika (Q = ṁ·cₚ·ΔT) &amp; JL1 Kryt</h3>
+            <span id="phys-jl1-pill" class="eng-pill ok">JL1 OK</span>
+          </div>
+          <div id="phys-jl1-box" class="jl1-inline-alert hidden" data-i18n="physJl1Alarm">
+            ⚠️ JL1 KRYT OTEVŘEN — Ztráta statického tlaku! 23 500 RPM / ~86 dBA
+          </div>
+          <div class="eng-slider-row">
+            <label for="phys-ambient-slider" data-i18n="physAmbientLabel">Cold Aisle T_in</label>
+            <input id="phys-ambient-slider" type="range" min="16" max="38" step="0.5" value="22" />
+            <span id="phys-ambient-val" class="eng-mono-val">22.0 °C</span>
+          </div>
+          <div class="eng-stats-grid">
+            <div class="mini-stat"><span class="mini-lbl">CPU SP5</span><strong id="phys-cpu-temp">46.0 °C</strong></div>
+            <div class="mini-stat"><span class="mini-lbl">Hot Exhaust</span><strong id="phys-exhaust-temp">31.5 °C (+9.5)</strong></div>
+            <div class="mini-stat"><span class="mini-lbl">6× FAN-0163L4</span><strong id="phys-fan-rpm-dba">6 800 RPM • 59 dBA</strong></div>
+            <div class="mini-stat"><span class="mini-lbl">Heatsink CFM</span><strong id="phys-eff-cfm">28.0 CFM (100%)</strong></div>
+          </div>
+          <label class="failover-switch eng-switch-compact" for="phys-maint-toggle">
+            <input id="phys-maint-toggle" type="checkbox" />
+            <span class="switch-slider" aria-hidden="true"></span>
+            <span class="switch-text"><strong data-i18n="physMaintLabel">🛠 Servisní pauza (Power-Off)</strong></span>
+          </label>
+        </section>
+
+        <!-- 3. Storage Array & Hot-Swap Matrix (10x WD SN861 NVMe + 12x WD HC590 2U JBOD) -->
+        <section class="eng-card">
+          <div class="eng-card-head">
+            <h3 data-i18n="physStorageTitle">Úložiště: 10× WD SN861 NVMe + 12× WD HC590 JBOD</h3>
+          </div>
+
+          <div class="eng-row-inline">
+            <span class="eng-mini-label">Fabric:</span>
+            <button id="btn-fabric-25g" class="btn-chip-xs active" type="button">2× 25GbE</button>
+            <button id="btn-fabric-100g" class="btn-chip-xs" type="button">2× 100GbE</button>
+            <button id="btn-repair-all-drives" class="btn-chip-xs btn-repair" type="button" data-i18n="physRepairAll">🔧 Opravit vše</button>
+          </div>
+          <div id="phys-bottleneck-badge" class="bottleneck-badge">Lokální 40-lane PCIe 5.0 MCIO / NAND</div>
+
+          <!-- Internal 10x WD SN861 NVMe -->
+          <div class="pool-subblock">
+            <div class="pool-subhead">
+              <strong data-i18n="physNvmePool">10× WD SN861 16TB NVMe (Bays 0–9)</strong>
+              <span id="phys-nvme-health" class="eng-pill ok">ONLINE</span>
+            </div>
+            <select id="phys-nvme-topo" class="eng-select" aria-label="NVMe Pool Topology">
+              <option value="zfs_raid10">ZFS Striped Mirrors (RAID 10)</option>
+              <option value="zfs_raidz1">ZFS RAIDZ1 (1× Parity)</option>
+              <option value="zfs_raidz2" selected>ZFS RAIDZ2 (2× Parity)</option>
+              <option value="zfs_raidz3">ZFS RAIDZ3 (3× Parity)</option>
+              <option value="ceph_3x">Ceph BlueStore 3× Replicated</option>
+              <option value="ceph_ec42">Ceph Erasure Coding 4+2</option>
+            </select>
+            <div id="phys-nvme-stats" class="pool-metrics-line">122.9 / 160 TB • R 62 GB/s • W 49.7 GB/s</div>
+            <div id="phys-nvme-matrix" class="drive-matrix matrix-5x2" role="group" aria-label="NVMe Hot-Swap Bays 0-9"></div>
+          </div>
+
+          <!-- External 2U JBOD 12x WD HC590 -->
+          <div class="pool-subblock">
+            <div class="pool-subhead">
+              <strong data-i18n="physJbodPool">12× WD HC590 26TB 2U JBOD (Slots 0–11)</strong>
+              <span id="phys-jbod-health" class="eng-pill ok">ONLINE</span>
+            </div>
+            <select id="phys-jbod-topo" class="eng-select" aria-label="JBOD Pool Topology">
+              <option value="zfs_raid10">ZFS Striped Mirrors (RAID 10)</option>
+              <option value="zfs_raidz1">ZFS RAIDZ1 (1× Parity)</option>
+              <option value="zfs_raidz2" selected>ZFS RAIDZ2 (2× Parity)</option>
+              <option value="zfs_raidz3">ZFS RAIDZ3 (3× Parity)</option>
+              <option value="ceph_3x">Ceph BlueStore 3× Replicated</option>
+              <option value="ceph_ec42">Ceph Erasure Coding 4+2</option>
+            </select>
+            <label class="failover-switch eng-switch-compact" for="phys-hybrid-toggle">
+              <input id="phys-hybrid-toggle" type="checkbox" checked />
+              <span class="switch-slider" aria-hidden="true"></span>
+              <span class="switch-text"><small data-i18n="physHybridVdev">Hybrid SN861 PLP Special VDEV + SLOG</small></span>
+            </label>
+            <div id="phys-jbod-stats" class="pool-metrics-line">249.6 / 312 TB • R 3.4 GB/s • 45k IOPS</div>
+            <div id="phys-jbod-matrix" class="drive-matrix matrix-4x3" role="group" aria-label="JBOD Hot-Swap Slots 0-11"></div>
+          </div>
+
+          <div class="dissect-shortcut-row">
+            <button id="btn-dissect-sn861" class="btn-small" type="button" data-i18n="physDissectSn861">🔬 Rozebrat WD SN861</button>
+            <button id="btn-dissect-hc590" class="btn-small btn-secondary" type="button" data-i18n="physDissectHc590">🔬 Rozebrat WD HC590</button>
+          </div>
+
+          <pre id="phys-cli-out" class="phys-cli-out" aria-live="off"></pre>
+        </section>
+      </div>
     </aside>
 
     <!-- Bottom Controls Dock -->
@@ -413,7 +583,7 @@
         </div>
 
         <div class="modal-body gallery-body">
-          <!-- Tab 1: Showcase MP4 + 4 Chapters (lazy preload="none" + WebP poster) -->
+          <!-- Tab 1: Showcase MP4 + 4 Chapters -->
           <div class="tab-panel active" data-gallery-panel="showcase">
             <div class="video-stage">
               <video
@@ -428,7 +598,7 @@
             <div id="video-chapters" class="chapters-grid"></div>
           </div>
 
-          <!-- Tab 2: 360° Turntable MP4 (lazy preload="none" + WebP poster) -->
+          <!-- Tab 2: 360° Turntable MP4 -->
           <div class="tab-panel" data-gallery-panel="turntable">
             <div class="video-stage">
               <video
@@ -486,9 +656,9 @@
                 href="blend/Supermicro_AS1115CS_Proxmox_Rack.blend"
                 download="Supermicro_AS1115CS_Proxmox_Rack.blend"
               >
-                <span class="doc-badge badge-orange">Blender 4.5 • 8.6 MB</span>
+                <span class="doc-badge badge-orange">Blender 4.5 • 9.2 MB</span>
                 <strong>Stáhnout zdrojový 3D model (.blend)</strong>
-                <span>Kompletní parametrický PBR model 18U racku, strukturované kabeláže a všech 15 podsestav AS-1115CS-TNR.</span>
+                <span>Kompletní parametrický PBR model 18U racku, 2U JBOD, 2N PDU/UPS, rozložitelných WD SN861/HC590 a 15 podsestav AS-1115CS-TNR.</span>
               </a>
 
               <a
@@ -496,9 +666,9 @@
                 href="assets/supermicro_rack_as1115cs.glb"
                 download="supermicro_rack_as1115cs.glb"
               >
-                <span class="doc-badge badge-cyan">KTX2 + Meshopt • 4.8 MB</span>
+                <span class="doc-badge badge-cyan">ALL-UASTC KTX2 + Meshopt • 7.8 MB</span>
                 <strong>Stáhnout webový 3D model (.glb)</strong>
-                <span>Optimalizovaný glTF 2.0 (24× KTX2 PBR + Meshopt) s 19 interaktivními uzly a 60snímkovou animací.</span>
+                <span>Optimalizovaný glTF 2.0 (34× UASTC KTX2 + Meshopt) s 23 kanonickými uzly, 22 hot-swap šachtami a 8 anatomickými vrstvami WD.</span>
               </a>
             </div>
 
@@ -542,8 +712,11 @@
         <div id="quiz-body" class="quiz-body"></div>
       </div>
     </div>
+
+    <!-- MODAL 4: Dual-Stack Enterprise OS Web UI (Proxmox VE 8.3 <-> AlmaLinux 9.5 Cockpit :9090) -->
+    <div id="os-cockpit-modal" class="modal os-modal hidden" role="dialog" aria-modal="true" aria-label="Proxmox VE &amp; AlmaLinux Cockpit Web UI"></div>
   </div>
 
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>

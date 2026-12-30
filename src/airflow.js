@@ -117,7 +117,14 @@ export function createAirflowSystem(scene, initialCount = 600) {
    * Update particle positions & temperatures relative to pve1 live world box.
    * Note glTF Y-up: front of pve1 is +Z (max.z), rear exhaust is -Z (min.z)!
    */
-  function update(dt, timeSec, pve1Box, thermalLoad01 = 0.35, reducedMotion = false) {
+  function update(
+    dt,
+    timeSec,
+    pve1Box,
+    thermalLoad01 = 0.35,
+    reducedMotion = false,
+    coverRemoved = false
+  ) {
     if (!enabled || !points || !pve1Box || pve1Box.isEmpty()) return;
 
     const posAttr = geometry.attributes.position;
@@ -133,33 +140,38 @@ export function createAirflowSystem(scene, initialCount = 600) {
     const spanZ = frontZ - rearZ; // positive distance
 
     const load = THREE.MathUtils.clamp(thermalLoad01, 0, 1);
-    const speedScale = (reducedMotion ? 0.35 : 1.0) * (0.42 + load * 0.55);
+    const emergencyBoost = coverRemoved ? 1.55 : 1.0;
+    const speedScale = (reducedMotion ? 0.35 : 1.0) * (0.42 + load * 0.55) * emergencyBoost;
 
     for (let i = 0; i < count; i++) {
-      // Advance u: 0 = front intake (+Z), 1 = rear exhaust (-Z)
       let u = pU[i] + dt * speedScale * pSpeed[i];
       if (u > 1.0) u -= 1.0;
       pU[i] = u;
 
-      // Slight acceleration through 6x FAN-0163L4 wall (u ~ 0.30..0.44)
-      const inFanZone = u > 0.28 && u < 0.48;
-      const inCpuZone = u >= 0.48 && u < 0.78;
+      const inFanZone = u > 0.28 && u < 0.46;
+      const afterFans = u >= 0.46;
+      const inCpuZone = u >= 0.46 && u < 0.78;
       const isComputeStream = pLaneX[i] < 0.23;
+      const escapesOpenLid = coverRemoved && isComputeStream && i % 7 !== 0; // ~86% of air bypasses upward when 1U lid is off!
 
       let x = cx + pLaneX[i] * widthX;
       let y = cy + pLaneY[i] * 0.032;
-      const z = frontZ - u * spanZ;
+      let z = frontZ - u * spanZ;
 
-      // Subtle swirl through counter-rotating 4cm fans & air shroud channeling around SP5 heatsink
       if (inFanZone && isComputeStream) {
-        const swirl = Math.sin(timeSec * 12.0 + pPhase[i] + u * 20.0) * 0.008;
+        const swirl = Math.sin(timeSec * 14.0 + pPhase[i] + u * 20.0) * 0.008;
         y += swirl;
-        x += Math.cos(timeSec * 10.0 + pPhase[i]) * 0.006;
+        x += Math.cos(timeSec * 11.0 + pPhase[i]) * 0.006;
+      } else if (afterFans && escapesOpenLid) {
+        // Static-pressure collapse: air erupts UPWARD (+Y) out of the open 1U chassis before cooling SP5 heatsink!
+        const leakProg = (u - 0.46) / 0.54;
+        y += Math.pow(leakProg, 1.12) * 0.24;
+        x += Math.sin(pPhase[i] + leakProg * 7.0) * leakProg * 0.065;
+        // Forward travel stalls because horizontal static pressure collapsed
+        z = frontZ - (0.46 + leakProg * 0.26) * spanZ;
       } else if (inCpuZone && isComputeStream) {
-        // Air shroud squeezes flow across SP5 heatsink & DDR5 banks
         y += 0.006 + Math.sin(u * Math.PI) * 0.009;
       } else if (u >= 0.78) {
-        // Rear exhaust plume rises slightly with heat
         const ex = (u - 0.78) / 0.22;
         y += ex * (0.025 + load * 0.035);
         x += Math.sin(pPhase[i] + u * 6.0) * ex * 0.028;
@@ -170,22 +182,24 @@ export function createAirflowSystem(scene, initialCount = 600) {
       posArr[i3 + 1] = y;
       posArr[i3 + 2] = z;
 
-      // Temperature color gradient: Cold Blue -> Cyan -> Amber -> Orange -> Red (hotter with VM load!)
       if (u < 0.35) {
         tmpColor.copy(COLD_BLUE).lerp(MID_CYAN, u / 0.35);
+      } else if (afterFans && escapesOpenLid) {
+        // Escaping un-channeled air flashes cyan-to-amber warning plume while heatsink starves below
+        const leakProg = (u - 0.46) / 0.54;
+        tmpColor.copy(MID_CYAN).lerp(HOT_RED, Math.min(1, leakProg * 1.15));
       } else if (u < 0.62) {
         const k = (u - 0.35) / 0.27;
         tmpColor.copy(MID_CYAN).lerp(WARM_AMBER, k * (0.65 + load * 0.35));
       } else {
         const k = (u - 0.62) / 0.38;
-        const hotTarget = load > 0.45 ? HOT_RED : HOT_ORANGE;
+        const hotTarget = load > 0.45 || coverRemoved ? HOT_RED : HOT_ORANGE;
         tmpColor.copy(WARM_AMBER).lerp(HOT_ORANGE, Math.min(1, k * 1.2));
         if (k > 0.45) {
           tmpColor.lerp(hotTarget, (k - 0.45) / 0.55);
         }
       }
 
-      // Fade smoothly at intake & exhaust tips
       const edgeAlpha =
         u < 0.08 ? u / 0.08 : u > 0.88 ? (1.0 - u) / 0.12 : 1.0;
 

@@ -595,7 +595,16 @@ export function createProxmoxController({
       ? 28
       : Math.round(cap.baseTempC + loadRatio * 34 + (pveState.psuFailover ? 3 : 0) + (pveState.ceph.active ? 4 : 0));
 
-    pveState.telemetry = { totalWatts, iopsK: usedIops, netGbps: usedNet, loadRatio, cpuTemp };
+    pveState.telemetry = {
+      usedVcpu,
+      usedRamGb: usedRam,
+      totalWatts,
+      iopsK: usedIops,
+      netGbps: usedNet,
+      loadRatio,
+      cpuTemp,
+      fanRpm,
+    };
 
     if (dom.telVcpuVal) dom.telVcpuVal.textContent = `${usedVcpu} / ${cap.totalVcpu} vCPU`;
     if (dom.telVcpuBar) dom.telVcpuBar.style.width = `${Math.round((usedVcpu / cap.totalVcpu) * 100)}%`;
@@ -681,12 +690,68 @@ export function createProxmoxController({
     callbacks.requestRender();
   }
 
-  function setPsuFailover(val) {
+  function setPsuFailover(val, fromPowerEngine = false) {
     pveState.psuFailover = Boolean(val);
     if (dom.psuFailoverToggle) dom.psuFailoverToggle.checked = pveState.psuFailover;
+    if (!fromPowerEngine && callbacks.onPsuFailoverChanged) {
+      callbacks.onPsuFailoverChanged(pveState.psuFailover);
+    }
     updateTelemetry();
     callbacks.requestRender();
     return pveState.psuFailover;
+  }
+
+  function applyLivePhysicsTelemetry(physicsSnap, powerSnap) {
+    if (!physicsSnap || !powerSnap) return;
+    const lang = getLang();
+    const p1 = powerSnap.devices?.pve1;
+    const acTotal = p1 ? Math.round(p1.acTotalW) : pveState.telemetry.totalWatts;
+    const psu1Ac = p1 ? Math.round(p1.psu1.acW) : 0;
+    const psu2Ac = p1 ? Math.round(p1.psu2.acW) : 0;
+
+    pveState.telemetry.totalWatts = acTotal;
+    pveState.telemetry.cpuTemp = Math.round(physicsSnap.cpuTempC);
+    pveState.telemetry.fanRpm = Math.round(physicsSnap.fanRpm);
+
+    if (dom.telFanVal) {
+      dom.telFanVal.textContent = `${Math.round(physicsSnap.fanRpm).toLocaleString(lang === "cs" ? "cs-CZ" : "en-US")} RPM`;
+    }
+    if (dom.telTempVal) {
+      dom.telTempVal.textContent = `${Math.round(physicsSnap.cpuTempC)} °C`;
+    }
+    if (dom.telPsuTotal) {
+      dom.telPsuTotal.textContent = `${acTotal} W`;
+    }
+    if (dom.psuCardEl && p1) {
+      const p1Dead = !p1.psu1.alive;
+      const p2Dead = !p1.psu2.alive;
+      const anyFail = p1Dead || p2Dead || pveState.psuFailover;
+      dom.psuCardEl.classList.toggle("failover-active", anyFail);
+      dom.psu1Box.classList.toggle("fault", p1Dead);
+      dom.psu1Box.classList.toggle("boost", !p1Dead && p2Dead);
+      dom.psu2Box.classList.toggle("fault", p2Dead);
+      dom.psu2Box.classList.toggle("boost", p1Dead && !p2Dead);
+      dom.psu1Dot.className = `psu-dot ${p1Dead ? "fault" : p2Dead ? "warn" : "ok"}`;
+      dom.psu2Dot.className = `psu-dot ${p2Dead ? "fault" : p1Dead ? "warn" : "ok"}`;
+      dom.telPsu1Val.textContent = p1Dead ? "0 W (FAULT)" : `${psu1Ac} W${p2Dead ? " (100%)" : ""}`;
+      dom.telPsu2Val.textContent = p2Dead ? "0 W (FAULT)" : `${psu2Ac} W${p1Dead ? " (100%)" : ""}`;
+    }
+  }
+
+  function gracefulShutdownAllVms() {
+    let anyChanged = false;
+    pveState.vms.forEach((v) => {
+      if (v.running) {
+        v.running = false;
+        refreshVmScreenTexture(v);
+        anyChanged = true;
+      }
+    });
+    if (anyChanged) {
+      renderUI();
+      callbacks.requestRender();
+    }
+    return anyChanged;
   }
 
   function triggerLiveMigration() {
@@ -1123,6 +1188,8 @@ export function createProxmoxController({
     toggleVm,
     toggleAllVms,
     setPsuFailover,
+    applyLivePhysicsTelemetry,
+    gracefulShutdownAllVms,
     triggerLiveMigration,
     triggerHA,
     triggerCeph,

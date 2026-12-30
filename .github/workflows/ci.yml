@@ -29,14 +29,19 @@ jobs:
           node --check sw.js
           for f in src/*.js; do node --check "$f"; done
 
-      - name: Validate GLB Structure, KTX2, Meshopt & Limits
+      - name: Physics, 2N Power/UPS & Storage Array Unit Tests
+        run: |
+          node --test tests/test_physics_storage.mjs
+
+      - name: Validate GLB Structure, UASTC KTX2, Meshopt, 54 Hierarchy Nodes & Limits
         run: |
           python3 - <<'PY'
-          import json, struct, pathlib, sys
+          import json, struct, pathlib
           glb = pathlib.Path("assets/supermicro_rack_as1115cs.glb")
           spec = json.loads(pathlib.Path("docs/spec.json").read_text())
+          max_mb = float(spec.get("qa_limits", {}).get("max_glb_mb", 10.0))
           size_mb = glb.stat().st_size / (1024 * 1024)
-          assert size_mb <= 8.0, f"GLB {size_mb:.2f} MB > 8.0 MB"
+          assert size_mb <= max_mb, f"GLB {size_mb:.2f} MB > {max_mb} MB"
           data = glb.read_bytes()
           magic, ver, _ = struct.unpack_from("<4sII", data, 0)
           assert magic == b"glTF" and ver == 2
@@ -49,9 +54,13 @@ jobs:
           assert "EXT_meshopt_compression" in exts, "Meshopt missing"
           nodes = {n.get("name") for n in gltf.get("nodes", [])}
           expected = {"PVE1_SlideRoot"} | {c["glb_node"] for c in spec["components"]}
+          expected |= {f"SM_NVMe_Bay_{i}" for i in range(10)}
+          expected |= {f"JBOD_LFF_Slot_{i}" for i in range(12)}
+          expected |= {"WD_SN861_Caddy", "WD_SN861_TopCover_TIM", "WD_SN861_PCB_PLP", "WD_SN861_BaseTray"}
+          expected |= {"WD_HC590_Caddy_PCB", "WD_HC590_HelioCover", "WD_HC590_Platters_11x", "WD_HC590_HSA_VCM"}
           missing = sorted(expected - nodes)
           assert not missing, f"Missing GLB nodes: {missing}"
-          print(f"PASS: GLB {size_mb:.2f} MB, {len(expected)}/{len(expected)} nodes, KTX2+Meshopt OK")
+          print(f"PASS: GLB {size_mb:.2f} MB <= {max_mb} MB, {len(expected)}/{len(expected)} hierarchy nodes, UASTC KTX2+Meshopt OK")
           PY
 
       - name: Validate Project Graph & PROJECT_MAP <= 150 lines

@@ -1,5 +1,5 @@
-// Supermicro AS-1115CS-TNR — 19" Rack, H13SSW & Proxmox VE 3D
-// Zero-build Native ES Module Bootstrapper connecting src/* modules
+// Supermicro AS-1115CS-TNR — 18U Rack, H13SSW, 2U JBOD, 2N UPS & Dual-Stack Proxmox/AlmaLinux 3D (v1.2.0)
+// Zero-build Native ES Module Bootstrapper connecting all src/* modules
 
 import * as THREE from "three";
 import {
@@ -17,6 +17,12 @@ import { createProxmoxController } from "./src/proxmox-sim.js";
 import { createSchematicController } from "./src/schematic.js";
 import { createTourController } from "./src/tour.js";
 import { createQuizController } from "./src/quiz.js";
+import { createPowerUpsEngine, BATTERY_PROFILES } from "./src/power-ups.js";
+import { createStorageEngine } from "./src/storage-engine.js";
+import { createThermalPhysicsEngine } from "./src/physics-engine.js";
+import { createAudioFxController } from "./src/audio-fx.js";
+import { createDriveInspector, WD_DRIVE_PROFILES } from "./src/drive-inspector.js";
+import { createDualStackOsController } from "./src/os-cockpit.js";
 
 const PARTS_BY_ID = new Map(PARTS_DATA.map((p) => [p.id, p]));
 const PVE1_PART_IDS = new Set(PARTS_DATA.filter((p) => p.parentFrame === "pve1").map((p) => p.id));
@@ -33,10 +39,19 @@ const webglErrorMsg = document.getElementById("webgl-error-msg");
 
 const btnModeHardware = document.getElementById("btn-mode-hardware");
 const btnModeProxmox = document.getElementById("btn-mode-proxmox");
+const btnModeOs = document.getElementById("btn-mode-os");
+const btnModeDrive = document.getElementById("btn-mode-drive");
 const btnModeSchematic = document.getElementById("btn-mode-schematic");
 const btnModeGallery = document.getElementById("btn-mode-gallery");
 const btnModeTour = document.getElementById("btn-mode-tour");
 const btnModeQuiz = document.getElementById("btn-mode-quiz");
+const btnQualityTier = document.getElementById("btn-quality-tier");
+const btnAudioMute = document.getElementById("btn-audio-mute");
+
+const jl1AlarmBanner = document.getElementById("jl1-alarm-banner");
+const btnJl1Maint = document.getElementById("btn-jl1-maint");
+const driveInspectorPanel = document.getElementById("drive-inspector-panel");
+const osCockpitModal = document.getElementById("os-cockpit-modal");
 
 const contextPill = document.getElementById("context-pill");
 const contextPillText = document.getElementById("context-pill-text");
@@ -49,6 +64,7 @@ const btnSidebarClose = document.getElementById("btn-sidebar-close");
 const sidebarTabBtns = Array.from(document.querySelectorAll("[data-sidebar-tab]"));
 const panelHardware = document.getElementById("panel-hardware");
 const panelProxmox = document.getElementById("panel-proxmox");
+const panelPhysics = document.getElementById("panel-physics");
 
 const detailIndexEl = document.getElementById("detail-index");
 const detailCategoryEl = document.getElementById("detail-category");
@@ -66,6 +82,49 @@ const btnHideRackSidebar = document.getElementById("btn-hide-rack-sidebar");
 const btnShowAll = document.getElementById("btn-show-all");
 const partsFiltersEl = document.getElementById("parts-filters");
 const partsListEl = document.getElementById("parts-list");
+
+// Engineering Physics, 2N Power/UPS & Storage DOM
+const physDom = {
+  upsModePill: document.getElementById("phys-ups-mode-pill"),
+  btnGridMains: document.getElementById("btn-grid-mains"),
+  btnFeedA: document.getElementById("btn-feed-a"),
+  btnFeedB: document.getElementById("btn-feed-b"),
+  btnPve1Psu1: document.getElementById("btn-pve1-psu1"),
+  btnPve1Psu2: document.getElementById("btn-pve1-psu2"),
+  btnUpsWarp: document.getElementById("btn-ups-warp"),
+  btnUpsChem: document.getElementById("btn-ups-chem"),
+  upsSocVal: document.getElementById("phys-ups-soc-val"),
+  upsSocBar: document.getElementById("phys-ups-soc-bar"),
+  pve1DcAc: document.getElementById("phys-pve1-dc-ac"),
+  rackTotal: document.getElementById("phys-rack-total"),
+  pduA: document.getElementById("phys-pdu-a"),
+  pduB: document.getElementById("phys-pdu-b"),
+  jl1Pill: document.getElementById("phys-jl1-pill"),
+  jl1Box: document.getElementById("phys-jl1-box"),
+  ambientSlider: document.getElementById("phys-ambient-slider"),
+  ambientVal: document.getElementById("phys-ambient-val"),
+  cpuTemp: document.getElementById("phys-cpu-temp"),
+  exhaustTemp: document.getElementById("phys-exhaust-temp"),
+  fanRpmDba: document.getElementById("phys-fan-rpm-dba"),
+  effCfm: document.getElementById("phys-eff-cfm"),
+  maintToggle: document.getElementById("phys-maint-toggle"),
+  btnFabric25g: document.getElementById("btn-fabric-25g"),
+  btnFabric100g: document.getElementById("btn-fabric-100g"),
+  btnRepairAll: document.getElementById("btn-repair-all-drives"),
+  bottleneckBadge: document.getElementById("phys-bottleneck-badge"),
+  nvmeHealth: document.getElementById("phys-nvme-health"),
+  nvmeTopo: document.getElementById("phys-nvme-topo"),
+  nvmeStats: document.getElementById("phys-nvme-stats"),
+  nvmeMatrix: document.getElementById("phys-nvme-matrix"),
+  jbodHealth: document.getElementById("phys-jbod-health"),
+  jbodTopo: document.getElementById("phys-jbod-topo"),
+  hybridToggle: document.getElementById("phys-hybrid-toggle"),
+  jbodStats: document.getElementById("phys-jbod-stats"),
+  jbodMatrix: document.getElementById("phys-jbod-matrix"),
+  btnDissectSn861: document.getElementById("btn-dissect-sn861"),
+  btnDissectHc590: document.getElementById("btn-dissect-hc590"),
+  cliOut: document.getElementById("phys-cli-out"),
+};
 
 // Dock controls
 const stageButtons = Array.from(document.querySelectorAll("[data-stage]"));
@@ -95,7 +154,7 @@ const renderThumbsEl = document.getElementById("render-thumbs");
 const state = {
   loaded: false,
   mode: "hardware", // "hardware" | "proxmox"
-  sidebarTab: "hardware",
+  sidebarTab: "hardware", // "hardware" | "proxmox" | "physics"
   sidebarOpen: window.innerWidth > 768,
   activeFilter: "all",
   explodeProgress: 0.0,
@@ -126,14 +185,21 @@ function showWebGLError(message) {
   if (message) webglErrorMsg.textContent = message;
 }
 
-// ==================== INITIALIZE MODULES ====================
+// ==================== INITIALIZE CORE & ENGINEERING MODULES ====================
 let airflow = null;
+
+function syncQualityButton() {
+  if (!btnQualityTier || !sceneCtrl) return;
+  const cfg = sceneCtrl.getQualityConfig();
+  btnQualityTier.textContent = cfg.label;
+}
 
 const sceneCtrl = createSceneController({
   canvas,
   onWebGLError: () => showWebGLError(t("webglErrDesc")),
   onQualityChange: (preset) => {
     if (airflow) airflow.setParticleCount(preset.airflowParticles);
+    syncQualityButton();
   },
 });
 
@@ -144,6 +210,17 @@ const modelCtrl = createModelController({
 });
 
 airflow = createAirflowSystem(sceneCtrl.scene, sceneCtrl.getQualityConfig().airflowParticles);
+
+const powerEngine = createPowerUpsEngine({ batteryProfileId: "lifepo4", timeWarp: 1.0 });
+const storageEngine = createStorageEngine();
+const physicsEngine = createThermalPhysicsEngine({ ambientTempC: 22.0 });
+const audioCtrl = createAudioFxController();
+
+let latestStorageSnap = storageEngine.evaluateAll(0.25);
+let latestPhysicsSnap = physicsEngine.step(0.016, {});
+let latestPowerSnap = powerEngine.step(0.016, {});
+let lastEngUiSyncMs = 0;
+let lastResilverWasActive = false;
 
 const proxmoxCtrl = createProxmoxController({
   renderer: sceneCtrl.renderer,
@@ -191,7 +268,14 @@ const proxmoxCtrl = createProxmoxController({
     selectPart: (id, focus) => selectPart(id, focus),
     restoreHighlights: () =>
       modelCtrl.updateAllPartHighlights(state.selectedPartId, state.hoveredPartId, state.mode),
-    onTelemetryUpdated: () => updateContextPill(),
+    onTelemetryUpdated: () => {
+      updateContextPill();
+      stepEngineeringEngines(0.016, true);
+    },
+    onPsuFailoverChanged: (failoverOn) => {
+      powerEngine.setPve1Psu(1, !failoverOn);
+      stepEngineeringEngines(0.016, true);
+    },
     closeMobileSheetIfNarrow: () => {
       if (window.innerWidth <= 768) {
         state.sidebarOpen = false;
@@ -199,6 +283,42 @@ const proxmoxCtrl = createProxmoxController({
       }
     },
     requestRender: sceneCtrl.requestRender,
+  },
+});
+
+const driveInspector = createDriveInspector({
+  sceneCtrl,
+  modelCtrl,
+  callbacks: {
+    ensureServerSlidOut: () => {
+      if (state.targetExplode < 0.25) {
+        setTargetExplode(SLIDE_OUT_PCT, true);
+      }
+    },
+    onRestoreHotSwapPositions: () => {
+      modelCtrl.syncDriveHotSwapVisuals(
+        storageEngine.state.nvmeBays,
+        storageEngine.state.jbodSlots,
+        driveInspector.state
+      );
+    },
+    onStateChange: () => {
+      renderDriveInspectorUI();
+    },
+    requestRender: sceneCtrl.requestRender,
+  },
+});
+
+const osCockpitCtrl = createDualStackOsController({
+  containerEl: osCockpitModal,
+  getLang,
+  proxmoxCtrl,
+  storageEngine,
+  powerEngine,
+  physicsEngine,
+  onStackWorkloadChanged: () => {
+    syncDriveHotSwapAndUi();
+    stepEngineeringEngines(0.016, true);
   },
 });
 
@@ -220,6 +340,8 @@ const schematicCtrl = createSchematicController({
     if (opened) {
       closeGalleryModal();
       quizCtrl.close();
+      osCockpitCtrl.setOpen(false);
+      syncOsButton();
     }
   },
 });
@@ -233,6 +355,8 @@ const quizCtrl = createQuizController({
     if (opened) {
       schematicCtrl.close();
       closeGalleryModal();
+      osCockpitCtrl.setOpen(false);
+      syncOsButton();
       tourCtrl.stop();
     }
   },
@@ -245,6 +369,9 @@ const tourCtrl = createTourController({
     schematicCtrl.close();
     closeGalleryModal();
     quizCtrl.close();
+    osCockpitCtrl.setOpen(false);
+    syncOsButton();
+    driveInspector.closeInspector();
 
     if (window.innerWidth <= 768 && state.sidebarOpen) {
       state.sidebarOpen = false;
@@ -275,6 +402,322 @@ const tourCtrl = createTourController({
     sceneCtrl.requestRender();
   },
 });
+
+function syncOsButton() {
+  if (btnModeOs) btnModeOs.classList.toggle("active", osCockpitCtrl.isOpen());
+}
+
+function syncAudioButton() {
+  if (!btnAudioMute) return;
+  const muted = audioCtrl.isMuted();
+  btnAudioMute.textContent = muted ? "🔇" : "🔊";
+  btnAudioMute.classList.toggle("unmuted", !muted);
+  btnAudioMute.setAttribute("aria-pressed", String(!muted));
+}
+
+// ==================== DRIVE ANATOMY FLOATING INSPECTOR UI ====================
+function renderDriveInspectorUI() {
+  if (!driveInspectorPanel) return;
+  const snap = driveInspector.getSnapshot();
+  driveInspectorPanel.classList.toggle("hidden", !snap.open);
+  if (btnModeDrive) btnModeDrive.classList.toggle("active", snap.open);
+  if (!snap.open) return;
+
+  const cs = getLang() === "cs";
+  const prof = snap.profile;
+  const selLayer = prof.layers[snap.selectedLayerIdx] || prof.layers[0];
+
+  const layerBtns = prof.layers
+    .map((layer, idx) => {
+      const title = cs ? layer.titleCs : layer.titleEn;
+      return `<button type="button" class="di-layer-btn ${idx === snap.selectedLayerIdx ? "active" : ""}" data-di-layer="${idx}">${title}</button>`;
+    })
+    .join("");
+
+  driveInspectorPanel.innerHTML = `
+    <div class="di-head">
+      <h3>🔬 ${t("driveAnatomyTitle")}</h3>
+      <button type="button" class="tour-close" data-di-close="1" aria-label="${t("driveClose")}">✕</button>
+    </div>
+    <div class="di-switcher" role="tablist">
+      <button type="button" class="di-switch-btn ${snap.activeDriveId === "sn861" ? "active" : ""}" data-di-drive="sn861">WD SN861 16TB NVMe</button>
+      <button type="button" class="di-switch-btn ${snap.activeDriveId === "hc590" ? "active" : ""}" data-di-drive="hc590">WD HC590 26TB HDD</button>
+    </div>
+    <div class="di-spec-line">${prof.normSpec}</div>
+    <div class="di-slider-row">
+      <span>${t("driveExplodeLabel")}</span>
+      <input type="range" min="0" max="100" step="1" value="${snap.explodePct}" data-di-explode="1" aria-label="${t("driveExplodeLabel")}" />
+      <span class="eng-mono-val" data-di-pct="1">${snap.explodePct}%</span>
+    </div>
+    <div class="di-layers">${layerBtns}</div>
+    <div class="di-layer-desc">${cs ? selLayer.descCs : selLayer.descEn}</div>
+    <div class="di-role-box">${cs ? prof.roleCs : prof.roleEn}</div>
+    <div class="di-actions">
+      <button type="button" class="btn-small btn-secondary" data-di-focus="1">🎯 ${t("driveFocusCam")}</button>
+      <button type="button" class="btn-small" data-di-close="1">${t("driveClose")}</button>
+    </div>
+  `;
+}
+
+if (driveInspectorPanel) {
+  driveInspectorPanel.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    if (btn.dataset.diClose) {
+      driveInspector.closeInspector();
+      return;
+    }
+    if (btn.dataset.diDrive) {
+      driveInspector.openInspector(btn.dataset.diDrive, 85);
+      return;
+    }
+    if (btn.dataset.diLayer !== undefined) {
+      driveInspector.selectLayer(Number(btn.dataset.diLayer));
+      return;
+    }
+    if (btn.dataset.diFocus) {
+      driveInspector.focusCameraOnActiveDrive();
+    }
+  });
+  driveInspectorPanel.addEventListener("input", (e) => {
+    const inp = e.target.closest("[data-di-explode]");
+    if (!inp) return;
+    const val = Number(inp.value);
+    driveInspector.setExplodePct(val);
+    const pctEl = driveInspectorPanel.querySelector("[data-di-pct]");
+    if (pctEl) pctEl.textContent = `${Math.round(val)}%`;
+  });
+}
+
+// ==================== ENGINEERING PHYSICS, 2N POWER & STORAGE SYNC ====================
+function syncDriveHotSwapAndUi() {
+  modelCtrl.syncDriveHotSwapVisuals(
+    storageEngine.state.nvmeBays,
+    storageEngine.state.jbodSlots,
+    driveInspector.state
+  );
+  renderStorageMatrixUI();
+}
+
+function renderStorageMatrixUI() {
+  const st = latestStorageSnap || storageEngine.evaluateAll();
+  const cs = getLang() === "cs";
+
+  if (physDom.nvmeMatrix) {
+    physDom.nvmeMatrix.innerHTML = storageEngine.state.nvmeBays
+      .map((b) => {
+        const lbl = b.state === "resilvering" ? `B${b.index} ${Math.round(b.resilverProgress * 100)}%` : `B${b.index}`;
+        return `<button type="button" class="drive-bay-btn ${b.state}" data-bay-pool="nvme" data-bay-idx="${b.index}" title="${b.device} (${b.state.toUpperCase()})">${lbl}</button>`;
+      })
+      .join("");
+  }
+
+  if (physDom.jbodMatrix) {
+    physDom.jbodMatrix.innerHTML = storageEngine.state.jbodSlots
+      .map((b) => {
+        const lbl = b.state === "resilvering" ? `S${b.index} ${Math.round(b.resilverProgress * 100)}%` : `S${b.index}`;
+        return `<button type="button" class="drive-bay-btn ${b.state}" data-bay-pool="jbod" data-bay-idx="${b.index}" title="${b.device} (${b.state.toUpperCase()})">${lbl}</button>`;
+      })
+      .join("");
+  }
+
+  const setHealthPill = (el, health) => {
+    if (!el) return;
+    el.textContent = health;
+    el.className = `eng-pill ${health === "ONLINE" ? "ok" : health === "FAULTED" ? "err" : "warn"}`;
+  };
+  setHealthPill(physDom.nvmeHealth, st.nvme.health);
+  setHealthPill(physDom.jbodHealth, st.jbod.health);
+
+  if (physDom.nvmeStats) {
+    physDom.nvmeStats.textContent = `${st.nvme.usableTb}/${st.nvme.rawTb} TB • R ${st.nvme.maxReadGBs} / W ${st.nvme.maxWriteGBs} GB/s • ${st.nvme.writeIopsK}k IOPS`;
+  }
+  if (physDom.jbodStats) {
+    physDom.jbodStats.textContent = `${st.jbod.usableTb}/${st.jbod.rawTb} TB • R ${st.jbod.maxReadGBs} / W ${st.jbod.maxWriteGBs} GB/s • ${st.jbod.writeIopsK}k IOPS`;
+  }
+  if (physDom.bottleneckBadge) {
+    const isWarn = st.nvme.bottleneckCode === "NET_25G_BOTTLENECK";
+    physDom.bottleneckBadge.textContent = cs ? st.nvme.bottleneckCs : st.nvme.bottleneckEn;
+    physDom.bottleneckBadge.classList.toggle("warn", isWarn);
+  }
+  if (physDom.btnFabric25g) physDom.btnFabric25g.classList.toggle("active", st.fabricId === "2x25g");
+  if (physDom.btnFabric100g) physDom.btnFabric100g.classList.toggle("active", st.fabricId === "2x100g");
+  if (physDom.nvmeTopo) physDom.nvmeTopo.value = storageEngine.state.nvmeTopology;
+  if (physDom.jbodTopo) physDom.jbodTopo.value = storageEngine.state.jbodTopology;
+  if (physDom.hybridToggle) physDom.hybridToggle.checked = storageEngine.state.hybridSpecialVdev;
+
+  if (physDom.cliOut) {
+    physDom.cliOut.textContent = storageEngine.formatCliStatus("nvme");
+  }
+}
+
+function renderPhysicsUI() {
+  const pw = latestPowerSnap;
+  const ph = latestPhysicsSnap;
+  if (!pw || !ph) return;
+
+  // Breakers
+  const b = pw.breakers;
+  const toggleBtn = (el, on) => {
+    if (!el) return;
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-pressed", String(on));
+  };
+  toggleBtn(physDom.btnGridMains, b.gridMainsOnline);
+  toggleBtn(physDom.btnFeedA, b.feedABreakerOn);
+  toggleBtn(physDom.btnFeedB, b.feedBBreakerOn);
+  toggleBtn(physDom.btnPve1Psu1, b.pve1Psu1On);
+  toggleBtn(physDom.btnPve1Psu2, b.pve1Psu2On);
+  if (physDom.btnUpsWarp) {
+    const warped = powerEngine.state.timeWarp > 1.5;
+    physDom.btnUpsWarp.classList.toggle("warp-on", warped);
+    physDom.btnUpsWarp.setAttribute("aria-pressed", String(warped));
+  }
+  if (physDom.btnUpsChem) {
+    physDom.btnUpsChem.textContent =
+      powerEngine.state.batteryProfileId === "lifepo4" ? "LiFePO4 768Wh" : "VRLA 648Wh";
+  }
+
+  // UPS & 2N Power Telemetry
+  if (physDom.upsModePill) {
+    physDom.upsModePill.textContent = pw.ups.mode;
+    const cls =
+      pw.ups.mode === "ONLINE" || pw.ups.mode === "CHARGING"
+        ? "ok"
+        : pw.ups.mode === "DEPLETED" || pw.ups.mode === "LOW_BATTERY_FSD"
+        ? "err"
+        : "warn";
+    physDom.upsModePill.className = `eng-pill ${cls}`;
+  }
+  if (physDom.upsSocVal) {
+    physDom.upsSocVal.textContent = `${pw.ups.socPct}% • ${pw.ups.runtimeMin}m • ${pw.ups.loadPct}%`;
+  }
+  if (physDom.upsSocBar) {
+    physDom.upsSocBar.style.width = `${pw.ups.socPct}%`;
+    physDom.upsSocBar.className = `tel-fill ${
+      pw.ups.socPct <= 20 ? "fill-red" : pw.ups.socPct <= 50 ? "fill-amber" : "fill-green"
+    }`;
+  }
+  const p1 = pw.devices.pve1;
+  const effPct = p1.acTotalW > 1 ? Math.round((p1.dcTotalW / p1.acTotalW) * 100) : 0;
+  if (physDom.pve1DcAc) {
+    physDom.pve1DcAc.textContent = `${Math.round(p1.dcTotalW)}W → ${Math.round(p1.acTotalW)}W (${effPct}%)`;
+  }
+  if (physDom.rackTotal) {
+    physDom.rackTotal.textContent = `${Math.round(pw.rack.equipmentAcW)}W • ${Math.round(pw.rack.btuPerHour)} BTU/h`;
+  }
+  if (physDom.pduA) {
+    physDom.pduA.textContent = `${Math.round(pw.pduA.acW)}W • ${pw.pduA.amps.toFixed(1)}A (PF ${pw.pduA.pf.toFixed(2)})`;
+  }
+  if (physDom.pduB) {
+    physDom.pduB.textContent = `${Math.round(pw.pduB.acW)}W • ${pw.pduB.amps.toFixed(1)}A (PF ${pw.pduB.pf.toFixed(2)})`;
+  }
+
+  // Thermodynamics & JL1 Intrusion Alarm
+  if (physDom.ambientSlider && document.activeElement !== physDom.ambientSlider) {
+    physDom.ambientSlider.value = String(physicsEngine.state.ambientTempC);
+  }
+  if (physDom.ambientVal) physDom.ambientVal.textContent = `${ph.ambientTempC.toFixed(1)} °C`;
+  if (physDom.cpuTemp) {
+    physDom.cpuTemp.textContent = `${ph.cpuTempC.toFixed(1)} °C${ph.thermalThrottling ? " (PROCHOT!)" : ""}`;
+  }
+  if (physDom.exhaustTemp) {
+    physDom.exhaustTemp.textContent = `${ph.exhaustTempC.toFixed(1)} °C (+${ph.deltaTAirC.toFixed(1)})`;
+  }
+  if (physDom.fanRpmDba) {
+    physDom.fanRpmDba.textContent = `${Math.round(ph.fanRpm).toLocaleString()} RPM • ${ph.noiseDba.toFixed(1)} dBA`;
+  }
+  if (physDom.effCfm) {
+    physDom.effCfm.textContent = `${ph.effectiveHeatsinkCfm.toFixed(1)} CFM (${Math.round(ph.ductEfficiency * 100)}%)`;
+  }
+  if (physDom.maintToggle) physDom.maintToggle.checked = physicsEngine.state.maintenanceMode;
+
+  if (physDom.jl1Pill) {
+    physDom.jl1Pill.textContent = ph.chassisIntrusionAlarm
+      ? "JL1 ALARM!"
+      : ph.maintenanceMode
+      ? "MAINT OFF"
+      : "JL1 OK";
+    physDom.jl1Pill.className = `eng-pill ${ph.chassisIntrusionAlarm ? "err" : ph.maintenanceMode ? "warn" : "ok"}`;
+  }
+  if (physDom.jl1Box) physDom.jl1Box.classList.toggle("hidden", !ph.chassisIntrusionAlarm);
+  if (jl1AlarmBanner) jl1AlarmBanner.classList.toggle("hidden", !ph.chassisIntrusionAlarm);
+
+  renderStorageMatrixUI();
+}
+
+function stepEngineeringEngines(dtSec, forceUi = false) {
+  const pveSt = proxmoxCtrl.state;
+  const podLoad = osCockpitCtrl.getPodmanExtraLoad();
+  const activeVcpu = (pveSt.telemetry.usedVcpu || 0) + podLoad.vcpu;
+  const activeRamGb = (pveSt.telemetry.usedRamGb || 0) + podLoad.ramGb;
+  const activeIopsK = (pveSt.telemetry.iopsK || 0) + podLoad.iopsK;
+
+  const cpuLoad01 = pveSt.ha.active ? 0.02 : Math.min(1.0, activeVcpu / 64);
+  const ioActivity01 = Math.min(1.0, 0.12 + activeIopsK / 450 + (pveSt.ceph.active ? 0.55 : 0));
+
+  storageEngine.setClusterHealthyPeers(pveSt.ha.active ? 1 : 2);
+  latestStorageSnap = storageEngine.step(dtSec, ioActivity01, physicsEngine.state.ambientTempC);
+
+  const prevPve1Powered = latestPowerSnap ? latestPowerSnap.devices.pve1.powered : true;
+  const prevSinglePsu = latestPowerSnap ? !latestPowerSnap.devices.pve1.redundant : false;
+
+  latestPhysicsSnap = physicsEngine.step(dtSec, {
+    serverPowered: prevPve1Powered && !pveSt.ha.active,
+    cpuLoad01,
+    ramUsedGb: activeRamGb,
+    totalRamGb: 512,
+    nvmeDcW: latestStorageSnap.nvmeDcW,
+    fabricId: latestStorageSnap.fabricId,
+    explodePct: state.explodeProgress * 100,
+    singlePsuBoost: prevSinglePsu || pveSt.psuFailover,
+  });
+
+  latestPowerSnap = powerEngine.step(
+    dtSec,
+    {
+      pve1DcW: latestPhysicsSnap.dcBreakdownW.totalDcW,
+      jbodDcW: latestStorageSnap.jbodTotalDcW,
+    },
+    {
+      onNutGracefulShutdown: () => {
+        proxmoxCtrl.gracefulShutdownAllVms();
+        osCockpitCtrl.stopAllPodsForNut();
+        osCockpitCtrl.logTask("nut-upsmon", "UPS ≤20% SoC (OB LB FSD): Graceful VM & Podman shutdown triggered!");
+      },
+    }
+  );
+
+  // Sync audio synthesizer (stays silent unless unmuted by user!)
+  audioCtrl.update({
+    fanRpm: latestPhysicsSnap.fanRpm,
+    coverRemoved: latestPhysicsSnap.coverRemoved,
+    upsMode: latestPowerSnap.ups.mode,
+  });
+
+  // Update 3D drive bay tints immediately when a resilver finishes
+  if (latestStorageSnap.anyResilvering !== lastResilverWasActive) {
+    lastResilverWasActive = latestStorageSnap.anyResilvering;
+    modelCtrl.syncDriveHotSwapVisuals(
+      storageEngine.state.nvmeBays,
+      storageEngine.state.jbodSlots,
+      driveInspector.state
+    );
+  }
+
+  const now = performance.now();
+  if (forceUi || now - lastEngUiSyncMs >= 320) {
+    lastEngUiSyncMs = now;
+    proxmoxCtrl.applyLivePhysicsTelemetry(latestPhysicsSnap, latestPowerSnap);
+    renderPhysicsUI();
+    osCockpitCtrl.recordTelemetrySample({
+      physicsSnap: latestPhysicsSnap,
+      powerSnap: latestPowerSnap,
+      storageSnap: latestStorageSnap,
+    });
+    if (osCockpitCtrl.isOpen()) osCockpitCtrl.render();
+  }
+}
 
 // ==================== CAMERA PRESETS ====================
 function getCameraPreset(name) {
@@ -379,13 +822,14 @@ function setTargetExplode(pct, immediate = false) {
   state.targetExplode = norm;
   if (immediate || sceneCtrl.prefersReducedMotion) {
     applyExplode(norm, true);
+    stepEngineeringEngines(0.016, true);
   }
   sceneCtrl.requestRender();
 }
 
 // ==================== CONTEXT PILL ====================
 function updateContextPill() {
-  if (tourCtrl.isActive()) {
+  if (tourCtrl.isActive() || (latestPhysicsSnap && latestPhysicsSnap.chassisIntrusionAlarm)) {
     contextPill.classList.add("hidden");
     return;
   }
@@ -705,7 +1149,6 @@ function buildPartsUI() {
 function buildGalleryUI() {
   const lang = getLang();
 
-  // 4 Video Chapters
   videoChaptersEl.innerHTML = "";
   VIDEO_CHAPTERS.forEach((ch, idx) => {
     const btn = document.createElement("button");
@@ -732,7 +1175,6 @@ function buildGalleryUI() {
     videoChaptersEl.appendChild(btn);
   });
 
-  // 4 FullHD Cycles Renders (WebP <picture> with PNG fallback)
   renderThumbsEl.innerHTML = "";
   function showRender(idx) {
     state.activeRenderIdx = idx;
@@ -794,6 +1236,8 @@ function setSidebarTab(tabName) {
   });
   panelHardware.classList.toggle("active", tabName === "hardware");
   panelProxmox.classList.toggle("active", tabName === "proxmox");
+  if (panelPhysics) panelPhysics.classList.toggle("active", tabName === "physics");
+  if (tabName === "physics") renderPhysicsUI();
 }
 
 function setMode(modeName) {
@@ -808,7 +1252,7 @@ function setMode(modeName) {
     setCameraPreset("proxmox");
   } else {
     proxmoxCtrl.setVisible(false);
-    setSidebarTab("hardware");
+    if (state.sidebarTab === "proxmox") setSidebarTab("hardware");
   }
 
   modelCtrl.updateAllPartHighlights(state.selectedPartId, state.hoveredPartId, state.mode);
@@ -819,6 +1263,8 @@ function setMode(modeName) {
 function openGalleryModal(tabName = "showcase") {
   schematicCtrl.close();
   quizCtrl.close();
+  osCockpitCtrl.setOpen(false);
+  syncOsButton();
   galleryModal.classList.remove("hidden");
   btnModeGallery.classList.add("active");
   setGalleryTab(tabName);
@@ -841,6 +1287,20 @@ function setGalleryTab(tabName) {
 // ==================== WIRE UP EVENT LISTENERS ====================
 btnModeHardware.addEventListener("click", () => setMode("hardware"));
 btnModeProxmox.addEventListener("click", () => setMode("proxmox"));
+btnModeOs?.addEventListener("click", () => {
+  const next = !osCockpitCtrl.isOpen();
+  if (next) {
+    schematicCtrl.close();
+    closeGalleryModal();
+    quizCtrl.close();
+  }
+  osCockpitCtrl.setOpen(next);
+  syncOsButton();
+});
+btnModeDrive?.addEventListener("click", () => {
+  if (driveInspector.state.open) driveInspector.closeInspector();
+  else driveInspector.openInspector("sn861", 85);
+});
 btnModeSchematic.addEventListener("click", () => schematicCtrl.open());
 btnModeGallery.addEventListener("click", () => openGalleryModal("showcase"));
 btnModeTour?.addEventListener("click", () => {
@@ -848,6 +1308,24 @@ btnModeTour?.addEventListener("click", () => {
   else tourCtrl.start();
 });
 btnModeQuiz?.addEventListener("click", () => quizCtrl.open());
+
+btnQualityTier?.addEventListener("click", () => {
+  const order = ["high", "medium", "low"];
+  const cur = sceneCtrl.getQualityTier();
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  sceneCtrl.applyQualityTier(next);
+});
+
+btnAudioMute?.addEventListener("click", () => {
+  audioCtrl.toggleMute();
+  syncAudioButton();
+});
+
+btnJl1Maint?.addEventListener("click", () => {
+  physicsEngine.setMaintenanceMode(!physicsEngine.state.maintenanceMode);
+  stepEngineeringEngines(0.016, true);
+  sceneCtrl.requestRender();
+});
 
 // Header CZ | EN language switcher
 document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
@@ -862,6 +1340,9 @@ onLangChange(() => {
   schematicCtrl.syncRefToggleText();
   buildGalleryUI();
   tourCtrl.render();
+  renderDriveInspectorUI();
+  renderPhysicsUI();
+  if (osCockpitCtrl.isOpen()) osCockpitCtrl.render();
   if (quizCtrl.isOpen()) quizCtrl.render();
   btnHideRackSidebar.textContent = state.rackFrameVisible ? t("btnHideRack") : t("btnShowRack");
   updateContextPill();
@@ -917,6 +1398,104 @@ document.getElementById("btn-ha-failover")?.addEventListener("click", () => prox
 document.getElementById("btn-ceph-rep")?.addEventListener("click", () => proxmoxCtrl.triggerCeph());
 document.getElementById("btn-zfs-mirror")?.addEventListener("click", () => proxmoxCtrl.triggerZfs());
 
+// Engineering Physics, 2N Power/UPS & Storage Controls
+physDom.btnGridMains?.addEventListener("click", () => {
+  powerEngine.setGridMains(!powerEngine.state.gridMainsOnline);
+  stepEngineeringEngines(0.016, true);
+  sceneCtrl.requestRender();
+});
+physDom.btnFeedA?.addEventListener("click", () => {
+  powerEngine.setFeedA(!powerEngine.state.feedABreakerOn);
+  stepEngineeringEngines(0.016, true);
+  sceneCtrl.requestRender();
+});
+physDom.btnFeedB?.addEventListener("click", () => {
+  powerEngine.setFeedB(!powerEngine.state.feedBBreakerOn);
+  stepEngineeringEngines(0.016, true);
+  sceneCtrl.requestRender();
+});
+physDom.btnPve1Psu1?.addEventListener("click", () => {
+  const next = !powerEngine.state.pve1Psu1On;
+  powerEngine.setPve1Psu(1, next);
+  proxmoxCtrl.setPsuFailover(!next, true);
+  stepEngineeringEngines(0.016, true);
+  sceneCtrl.requestRender();
+});
+physDom.btnPve1Psu2?.addEventListener("click", () => {
+  powerEngine.setPve1Psu(2, !powerEngine.state.pve1Psu2On);
+  stepEngineeringEngines(0.016, true);
+  sceneCtrl.requestRender();
+});
+physDom.btnUpsWarp?.addEventListener("click", () => {
+  powerEngine.setTimeWarp(powerEngine.state.timeWarp > 1.5 ? 1.0 : 15.0);
+  stepEngineeringEngines(0.016, true);
+});
+physDom.btnUpsChem?.addEventListener("click", () => {
+  const next = powerEngine.state.batteryProfileId === "lifepo4" ? "vrla" : "lifepo4";
+  powerEngine.setBatteryProfile(next);
+  stepEngineeringEngines(0.016, true);
+});
+physDom.ambientSlider?.addEventListener("input", (e) => {
+  physicsEngine.setAmbientTempC(Number(e.target.value));
+  stepEngineeringEngines(0.016, true);
+});
+physDom.maintToggle?.addEventListener("change", (e) => {
+  physicsEngine.setMaintenanceMode(e.target.checked);
+  stepEngineeringEngines(0.016, true);
+  sceneCtrl.requestRender();
+});
+physDom.btnFabric25g?.addEventListener("click", () => {
+  storageEngine.setFabric("2x25g");
+  stepEngineeringEngines(0.016, true);
+});
+physDom.btnFabric100g?.addEventListener("click", () => {
+  storageEngine.setFabric("2x100g");
+  stepEngineeringEngines(0.016, true);
+});
+physDom.btnRepairAll?.addEventListener("click", () => {
+  storageEngine.repairAllDrives();
+  syncDriveHotSwapAndUi();
+  stepEngineeringEngines(0.016, true);
+});
+physDom.nvmeTopo?.addEventListener("change", (e) => {
+  storageEngine.setNvmeTopology(e.target.value);
+  stepEngineeringEngines(0.016, true);
+});
+physDom.jbodTopo?.addEventListener("change", (e) => {
+  storageEngine.setJbodTopology(e.target.value);
+  stepEngineeringEngines(0.016, true);
+});
+physDom.hybridToggle?.addEventListener("change", (e) => {
+  storageEngine.setHybridSpecialVdev(e.target.checked);
+  stepEngineeringEngines(0.016, true);
+});
+physDom.btnDissectSn861?.addEventListener("click", () => {
+  if (window.innerWidth <= 768) {
+    state.sidebarOpen = false;
+    syncSidebarUi();
+  }
+  driveInspector.openInspector("sn861", 85);
+});
+physDom.btnDissectHc590?.addEventListener("click", () => {
+  if (window.innerWidth <= 768) {
+    state.sidebarOpen = false;
+    syncSidebarUi();
+  }
+  driveInspector.openInspector("hc590", 85);
+});
+
+const handleMatrixClick = (e) => {
+  const btn = e.target.closest("[data-bay-pool]");
+  if (!btn) return;
+  const pool = btn.dataset.bayPool;
+  const idx = Number(btn.dataset.bayIdx);
+  storageEngine.toggleDriveHotSwap(pool, idx);
+  syncDriveHotSwapAndUi();
+  stepEngineeringEngines(0.016, true);
+};
+physDom.nvmeMatrix?.addEventListener("click", handleMatrixClick);
+physDom.jbodMatrix?.addEventListener("click", handleMatrixClick);
+
 // Dock Stage Presets & Slider
 stageButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -943,6 +1522,7 @@ explodeSlider.addEventListener("input", () => {
   const norm = Number(explodeSlider.value) / 100;
   state.targetExplode = norm;
   applyExplode(norm, false);
+  stepEngineeringEngines(0.016, true);
 });
 
 camButtons.forEach((btn) => {
@@ -980,12 +1560,21 @@ btnReset.addEventListener("click", () => resetScene());
 
 function resetScene() {
   tourCtrl.stop();
+  driveInspector.closeInspector();
+  osCockpitCtrl.setOpen(false);
+  syncOsButton();
   showAllParts();
   setAirflow(false);
   state.autoRotate = false;
   if (sceneCtrl.controls) sceneCtrl.controls.autoRotate = false;
   btnAutorotate.classList.remove("active");
   btnAutorotate.setAttribute("aria-pressed", "false");
+
+  powerEngine.reset();
+  storageEngine.repairAllDrives();
+  physicsEngine.setAmbientTempC(22.0);
+  physicsEngine.setMaintenanceMode(false);
+  syncDriveHotSwapAndUi();
 
   proxmoxCtrl.resetAll();
   setMode("hardware");
@@ -999,6 +1588,7 @@ function resetScene() {
   schematicCtrl.syncHighlight();
 
   setCameraPreset("rack");
+  stepEngineeringEngines(0.016, true);
   sceneCtrl.requestRender();
 }
 
@@ -1026,6 +1616,9 @@ window.addEventListener("keydown", (e) => {
     closeGalleryModal();
     quizCtrl.close();
     tourCtrl.stop();
+    driveInspector.closeInspector();
+    osCockpitCtrl.setOpen(false);
+    syncOsButton();
   } else if (tourCtrl.isActive()) {
     if (e.key === "ArrowRight") {
       e.preventDefault();
@@ -1037,7 +1630,7 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// ==================== RAYCASTING (TAP VS DRAG > 6px + DESKTOP HOVER) ====================
+// ==================== RAYCASTING (TAP VS DRAG > 6px + HOT-SWAP CLICK + DESKTOP HOVER) ====================
 const raycaster = new THREE.Raycaster();
 const pointerDown = { x: 0, y: 0 };
 let lastHoverCheckMs = 0;
@@ -1107,7 +1700,20 @@ canvas.addEventListener("pointerup", (e) => {
   const hits = raycaster.intersectObjects(collectPickables(), true);
   if (hits.length === 0) return;
 
-  let obj = hits[0].object;
+  // Shift+Click or Physics tab click on individual 3D hot-swap bay (SM_NVMe_Bay_0..9 / JBOD_LFF_Slot_0..11)
+  const hitMesh = hits[0].object;
+  if (
+    (e.shiftKey || state.sidebarTab === "physics") &&
+    hitMesh.userData?.hotSwapPool !== undefined &&
+    hitMesh.userData?.hotSwapIndex !== undefined
+  ) {
+    storageEngine.toggleDriveHotSwap(hitMesh.userData.hotSwapPool, hitMesh.userData.hotSwapIndex);
+    syncDriveHotSwapAndUi();
+    stepEngineeringEngines(0.016, true);
+    return;
+  }
+
+  let obj = hitMesh;
   while (obj) {
     if (obj.userData?.vmId) {
       setMode("proxmox");
@@ -1149,7 +1755,7 @@ function updateHotspots() {
     if (!el) return;
 
     let visibleAtStage = true;
-    if (modelCtrl.isPartHidden(part.id)) {
+    if (modelCtrl.isPartHidden(part.id) || driveInspector.state.open) {
       visibleAtStage = false;
     } else if (state.mode === "proxmox" && part.id !== state.selectedPartId) {
       visibleAtStage =
@@ -1205,7 +1811,7 @@ function updateHotspots() {
   });
 }
 
-// ==================== LOAD KTX2 + MESHOPT GLB ====================
+// ==================== LOAD ALL-UASTC KTX2 + MESHOPT GLB ====================
 modelCtrl.load({
   onProgress: (xhr) => {
     if (xhr.total > 0) {
@@ -1216,7 +1822,7 @@ modelCtrl.load({
       progressText.textContent = `${(xhr.loaded / 1024).toFixed(0)} KB`;
     }
   },
-  onLoaded: () => {
+  onLoaded: ({ rootModel }) => {
     state.targetExplode = 0.0;
     applyExplode(0.0, true);
 
@@ -1226,13 +1832,20 @@ modelCtrl.load({
     sceneCtrl.controls.target.copy(adapted.target);
     sceneCtrl.controls.update();
 
+    driveInspector.bindSceneNodes(rootModel);
     proxmoxCtrl.build3DLayer();
-    sceneCtrl.setLoaderSummary("KTX2 + Meshopt");
+    modelCtrl.syncDriveHotSwapVisuals(
+      storageEngine.state.nvmeBays,
+      storageEngine.state.jbodSlots,
+      driveInspector.state
+    );
+    sceneCtrl.setLoaderSummary("UASTC KTX2 + Meshopt");
 
     state.loaded = true;
     progressFill.style.width = "100%";
     progressText.textContent = "100 %";
     loadingOverlay.classList.add("done");
+    stepEngineeringEngines(0.016, true);
     sceneCtrl.requestRender();
   },
   onError: (err) => {
@@ -1256,6 +1869,19 @@ sceneCtrl.startLoop({
       activeMotion = true;
     }
 
+    // Step unified Storage, Thermal Physics (Q=m*cp*dT + JL1), 2N Power/UPS & WebAudio
+    stepEngineeringEngines(dt, false);
+    if (
+      latestStorageSnap.anyResilvering ||
+      latestPhysicsSnap.chassisIntrusionAlarm ||
+      !powerEngine.state.gridMainsOnline
+    ) {
+      activeMotion = true;
+    }
+
+    // WD SN861 / HC590 Drive Anatomy Cutaway & 7,200 RPM platter spin
+    if (driveInspector.update(dt)) activeMotion = true;
+
     // Proxmox 3D layer & cluster scenarios
     const pveActive = proxmoxCtrl.update(
       timeSec,
@@ -1265,24 +1891,40 @@ sceneCtrl.startLoop({
     );
     if (pveActive) activeMotion = true;
 
-    // 3D Airflow particle system (speed & exhaust color react to live wattage!)
+    // 3D Airflow particle system (with open-cover static-pressure upward leak plume!)
     if (state.airflowActive && modelCtrl.getRootModel()) {
-      const thermalLoad01 = THREE.MathUtils.clamp((proxmoxCtrl.state.telemetry.totalWatts - 165) / 300, 0.12, 1.0);
-      airflow.update(dt, timeSec, modelCtrl.getPve1LiveBox(), thermalLoad01, sceneCtrl.prefersReducedMotion);
+      const thermalLoad01 = THREE.MathUtils.clamp((latestPhysicsSnap.dcBreakdownW.totalDcW - 150) / 340, 0.12, 1.0);
+      airflow.update(
+        dt,
+        timeSec,
+        modelCtrl.getPve1LiveBox(),
+        thermalLoad01,
+        sceneCtrl.prefersReducedMotion,
+        latestPhysicsSnap.coverRemoved
+      );
       activeMotion = true;
     }
 
-    // Dedicated 5-material PBR LED animation
+    // Dedicated 6-material PBR LED animation (including SM_LED_Drive_Fault_Red!)
     if (state.loaded) {
       const pveSt = proxmoxCtrl.state;
+      const p1 = latestPowerSnap.devices.pve1;
+      const storageFaultCount =
+        latestStorageSnap.nvme.nMissing + latestStorageSnap.jbod.nMissing;
       modelCtrl.animateLEDs(timeSec, {
+        serverPowered: p1.powered && !latestPhysicsSnap.maintenanceMode,
         activeVmCount: pveSt.vms.filter((v) => v.running && v.host === "pve1").length,
         iopsK: pveSt.telemetry.iopsK,
         netGbps: pveSt.telemetry.netGbps,
+        psu1Alive: p1.psu1.alive,
+        psu2Alive: p1.psu2.alive,
         psuFailover: pveSt.psuFailover,
         migrationActive: pveSt.migration.active,
         haActive: pveSt.ha.active,
         cephActive: pveSt.ceph.active,
+        chassisIntrusionAlarm: latestPhysicsSnap.chassisIntrusionAlarm,
+        storageFaultCount,
+        storageResilvering: Boolean(latestStorageSnap.anyResilvering),
         tourActive: tourCtrl.isActive(),
         selectedPartId: state.selectedPartId,
       });
@@ -1293,7 +1935,7 @@ sceneCtrl.startLoop({
   },
 });
 
-// ==================== DEBUG / QA TELEMETRY HOOK (100% BACKWARD COMPATIBLE) ====================
+// ==================== DEBUG / QA TELEMETRY HOOK (100% BACKWARD COMPATIBLE + M12 API) ====================
 window.__SM3D_DEBUG__ = {
   getState() {
     const pveSt = proxmoxCtrl.state;
@@ -1319,7 +1961,11 @@ window.__SM3D_DEBUG__ = {
       zfsState: pveSt.zfs.status,
       vmStates: pveSt.vms.map((v) => ({ id: v.id, name: v.name, running: v.running, host: v.host })),
       fps: sceneCtrl.getFps(),
+      quality: sceneCtrl.getQualityTier(),
       qualityTier: sceneCtrl.getQualityTier(),
+      pixelRatio: sceneCtrl.getPixelRatio(),
+      maxAnisotropy: modelCtrl.getAppliedMaxAnisotropy() || sceneCtrl.getMaxAnisotropy(),
+      audioMuted: audioCtrl.isMuted(),
       hudVisible: sceneCtrl.isHudVisible(),
       ktx2Enabled: true,
       meshoptEnabled: true,
@@ -1330,8 +1976,15 @@ window.__SM3D_DEBUG__ = {
       quizOpen: quizCtrl.isOpen(),
       tourActive: tourCtrl.isActive(),
       tourStep: tourCtrl.getStepIndex(),
+      osStack: osCockpitCtrl.getStack(),
+      osWindowOpen: osCockpitCtrl.isOpen(),
+      driveInspector: driveInspector.getSnapshot(),
+      power: latestPowerSnap,
+      storage: latestStorageSnap,
+      thermal: latestPhysicsSnap,
     };
   },
+  // Existing backward-compatible hooks
   selectPart(id, focus = true) {
     selectPart(id, focus);
     return state.selectedPartId;
@@ -1377,7 +2030,6 @@ window.__SM3D_DEBUG__ = {
     syncSidebarUi();
     return state.sidebarOpen;
   },
-  // New W1b + W3 debug hooks
   setLang(lang) {
     return setLang(lang);
   },
@@ -1416,16 +2068,128 @@ window.__SM3D_DEBUG__ = {
   toggleHud(on = null) {
     return sceneCtrl.toggleHud(on);
   },
+  // M12 Drive Anatomy Inspector hooks
+  openDriveInspector(driveId = "sn861", pct = 85) {
+    return driveInspector.openInspector(driveId, pct);
+  },
+  closeDriveInspector() {
+    driveInspector.closeInspector();
+    return driveInspector.getSnapshot();
+  },
+  setDriveExplode(pct) {
+    driveInspector.setExplodePct(pct);
+    return driveInspector.getSnapshot();
+  },
+  selectDriveLayer(idx) {
+    driveInspector.selectLayer(idx);
+    return driveInspector.getSnapshot();
+  },
+  // M12 Dual-Stack OS Web UI (Proxmox VE <-> AlmaLinux Cockpit) hooks
+  openOsWindow(open = true, stack = null) {
+    const res = osCockpitCtrl.setOpen(open, stack);
+    syncOsButton();
+    return res;
+  },
+  setOsStack(stack) {
+    return osCockpitCtrl.setStack(stack);
+  },
+  setCockpitTab(tab) {
+    osCockpitCtrl.setCockpitTab(tab);
+    return osCockpitCtrl.state.cockpitTab;
+  },
+  runCockpitCmd(cmd) {
+    return osCockpitCtrl.runTerminalCommand(cmd);
+  },
+  togglePodmanPod(id, forceState = null) {
+    return osCockpitCtrl.togglePod(id, forceState);
+  },
+  // M12 Storage Array & Hot-Swap Matrix hooks
+  ejectDrive(pool, idx) {
+    const res = storageEngine.ejectDrive(pool, idx);
+    syncDriveHotSwapAndUi();
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  insertDrive(pool, idx) {
+    const res = storageEngine.insertDrive(pool, idx);
+    syncDriveHotSwapAndUi();
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  repairAllDrives() {
+    const res = storageEngine.repairAllDrives();
+    syncDriveHotSwapAndUi();
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  setStorageTopology(pool, topoId) {
+    const res =
+      pool === "jbod"
+        ? storageEngine.setJbodTopology(topoId)
+        : storageEngine.setNvmeTopology(topoId);
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  setFabric(id) {
+    const res = storageEngine.setFabric(id);
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  // M12 2N Power & 2U UPS hooks
+  setGridMains(on) {
+    const res = powerEngine.setGridMains(on);
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  setFeedA(on) {
+    const res = powerEngine.setFeedA(on);
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  setFeedB(on) {
+    const res = powerEngine.setFeedB(on);
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  setUpsSoc(soc) {
+    powerEngine.setBatterySoc(soc);
+    stepEngineeringEngines(0.016, true);
+    return latestPowerSnap.ups;
+  },
+  setUpsTimeWarp(mult) {
+    powerEngine.setTimeWarp(mult);
+    stepEngineeringEngines(0.016, true);
+    return powerEngine.state.timeWarp;
+  },
+  // M12 Thermal Physics & Audio hooks
+  setAmbientTemp(c) {
+    const res = physicsEngine.setAmbientTempC(c);
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  setMaintenanceMode(on) {
+    const res = physicsEngine.setMaintenanceMode(on);
+    stepEngineeringEngines(0.016, true);
+    return res;
+  },
+  toggleAudioMute() {
+    const muted = audioCtrl.toggleMute();
+    syncAudioButton();
+    return muted;
+  },
 };
 
 // ==================== BOOTSTRAP & PWA SERVICE WORKER ====================
 applyDomTranslations();
+syncQualityButton();
+syncAudioButton();
 buildPartsUI();
 renderSelectedPartCard();
 schematicCtrl.build();
 schematicCtrl.syncRefToggleText();
 buildGalleryUI();
 proxmoxCtrl.renderUI();
+stepEngineeringEngines(0.016, true);
 updateContextPill();
 
 if ("serviceWorker" in navigator) {

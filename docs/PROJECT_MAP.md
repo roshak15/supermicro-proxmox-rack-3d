@@ -1,12 +1,12 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T21:45:49+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 532 | Edges: 780_
+_Updated: 2026-12-30T21:54:53+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 542 | Edges: 796_
 
 ## 1. Repository Files & Modules
-- `.github/workflows/ci.yml` (2.2 KB)
+- `.github/workflows/ci.yml` (2.8 KB)
 - `.github/workflows/pages.yml` (0.7 KB)
 - `.gitignore` (0.1 KB)
 - `README.md` (7.2 KB)
-- `app.js` (48.7 KB)
+- `app.js` (76.9 KB)
 - `assets/app-icon.svg` (1.3 KB)
 - `assets/render_proxmox_vms.webp` (97.8 KB)
 - `assets/render_rack_overview.webp` (60.1 KB)
@@ -15,8 +15,8 @@ _Updated: 2026-12-30T21:45:49+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
 - `docs/spec.json` (49.4 KB)
-- `hardware_data.js` (53.9 KB)
-- `index.html` (28.7 KB)
+- `hardware_data.js` (62.0 KB)
+- `index.html` (39.3 KB)
 - `manifest.webmanifest` (0.5 KB)
 - `scripts/build_master_scene.py` (9.8 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
@@ -87,7 +87,7 @@ _Updated: 2026-12-30T21:45:49+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
-- `fd07433` (2026-12-30): M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests
+- `fbf764a` (2026-12-30): M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests
 - `944bf59` (2026-12-30): M10: 2N PDU-A/B, 2U UPS, U4-U5 2U 12-Bay JBOD, exploded WD SN861 & HC590, ALL-UASTC KTX2+Meshopt GLB & q90 AgX renders
 - `97ef3c7` (2026-12-30): M9: MikkTSpace tangents in KTX2+Meshopt GLB, v1.1 Colab Model QA & Playwright 3/3 PASS
 - `de01cfd` (2026-12-30): M8: KTX2+Meshopt frontend, modular src/, CZ/EN, tour, airflow, HA/Ceph/ZFS, quiz, PWA & CI

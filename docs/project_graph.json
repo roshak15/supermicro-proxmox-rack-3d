@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T21:45:49+00:00",
+  "updated_at": "2026-12-30T21:54:53+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -1622,7 +1622,7 @@
       "label": "File",
       "props": {
         "path": "app.js",
-        "size_kb": 48.7
+        "size_kb": 76.9
       }
     },
     "module:app.js": {
@@ -2022,7 +2022,7 @@
       "label": "File",
       "props": {
         "path": "hardware_data.js",
-        "size_kb": 53.9
+        "size_kb": 62.0
       }
     },
     "module:hardware_data.js": {
@@ -2038,7 +2038,7 @@
       "label": "File",
       "props": {
         "path": "index.html",
-        "size_kb": 28.7
+        "size_kb": 39.3
       }
     },
     "file:scripts/colab_model_qa.py": {
@@ -2197,7 +2197,7 @@
       "label": "File",
       "props": {
         "path": "styles.css",
-        "size_kb": 48.8
+        "size_kb": 67.7
       }
     },
     "file:tests/model_test_results.json": {
@@ -2834,7 +2834,7 @@
       "label": "File",
       "props": {
         "path": "src/i18n.js",
-        "size_kb": 19.0
+        "size_kb": 21.7
       }
     },
     "module:src/i18n.js": {
@@ -3026,7 +3026,7 @@
       "label": "File",
       "props": {
         "path": "src/proxmox-sim.js",
-        "size_kb": 40.5
+        "size_kb": 42.8
       }
     },
     "module:src/proxmox-sim.js": {
@@ -3578,7 +3578,7 @@
       "label": "File",
       "props": {
         "path": "sw.js",
-        "size_kb": 2.5
+        "size_kb": 2.6
       }
     },
     "module:sw.js": {
@@ -3594,7 +3594,7 @@
       "label": "File",
       "props": {
         "path": ".github/workflows/ci.yml",
-        "size_kb": 2.2
+        "size_kb": 2.8
       }
     },
     "asset:assets/app-icon.svg": {
@@ -4567,11 +4567,91 @@
         "status": "built"
       }
     },
-    "commit:fd07433": {
-      "id": "commit:fd07433",
+    "fn:app.js:syncQualityButton": {
+      "id": "fn:app.js:syncQualityButton",
+      "label": "Function",
+      "props": {
+        "name": "syncQualityButton",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:syncOsButton": {
+      "id": "fn:app.js:syncOsButton",
+      "label": "Function",
+      "props": {
+        "name": "syncOsButton",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:syncAudioButton": {
+      "id": "fn:app.js:syncAudioButton",
+      "label": "Function",
+      "props": {
+        "name": "syncAudioButton",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:renderDriveInspectorUI": {
+      "id": "fn:app.js:renderDriveInspectorUI",
+      "label": "Function",
+      "props": {
+        "name": "renderDriveInspectorUI",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:syncDriveHotSwapAndUi": {
+      "id": "fn:app.js:syncDriveHotSwapAndUi",
+      "label": "Function",
+      "props": {
+        "name": "syncDriveHotSwapAndUi",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:renderStorageMatrixUI": {
+      "id": "fn:app.js:renderStorageMatrixUI",
+      "label": "Function",
+      "props": {
+        "name": "renderStorageMatrixUI",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:renderPhysicsUI": {
+      "id": "fn:app.js:renderPhysicsUI",
+      "label": "Function",
+      "props": {
+        "name": "renderPhysicsUI",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:stepEngineeringEngines": {
+      "id": "fn:app.js:stepEngineeringEngines",
+      "label": "Function",
+      "props": {
+        "name": "stepEngineeringEngines",
+        "file": "app.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:applyLivePhysicsTelemetry": {
+      "id": "fn:src/proxmox-sim.js:applyLivePhysicsTelemetry",
+      "label": "Function",
+      "props": {
+        "name": "applyLivePhysicsTelemetry",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:gracefulShutdownAllVms": {
+      "id": "fn:src/proxmox-sim.js:gracefulShutdownAllVms",
+      "label": "Function",
+      "props": {
+        "name": "gracefulShutdownAllVms",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "commit:fbf764a": {
+      "id": "commit:fbf764a",
       "label": "Commit",
       "props": {
-        "sha": "fd07433",
+        "sha": "fbf764a",
         "date": "2026-12-30",
         "message": "M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests"
       }
@@ -8636,33 +8716,129 @@
       }
     },
     {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:syncQualityButton",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:syncOsButton",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:syncAudioButton",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:renderDriveInspectorUI",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:syncDriveHotSwapAndUi",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:renderStorageMatrixUI",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:renderPhysicsUI",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:stepEngineeringEngines",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/power-ups.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/storage-engine.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/physics-engine.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/audio-fx.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/drive-inspector.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/os-cockpit.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:applyLivePhysicsTelemetry",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:gracefulShutdownAllVms",
+      "props": {}
+    },
+    {
       "src": "file:src/audio-fx.js",
       "label": "CHANGED_IN",
-      "dst": "commit:fd07433",
+      "dst": "commit:fbf764a",
       "props": {}
     },
     {
       "src": "file:src/physics-engine.js",
       "label": "CHANGED_IN",
-      "dst": "commit:fd07433",
+      "dst": "commit:fbf764a",
       "props": {}
     },
     {
       "src": "file:src/power-ups.js",
       "label": "CHANGED_IN",
-      "dst": "commit:fd07433",
+      "dst": "commit:fbf764a",
       "props": {}
     },
     {
       "src": "file:src/storage-engine.js",
       "label": "CHANGED_IN",
-      "dst": "commit:fd07433",
+      "dst": "commit:fbf764a",
       "props": {}
     },
     {
       "src": "file:tests/test_physics_storage.mjs",
       "label": "CHANGED_IN",
-      "dst": "commit:fd07433",
+      "dst": "commit:fbf764a",
       "props": {}
     },
     {
