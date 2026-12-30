@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T18:53:14+00:00",
+  "updated_at": "2026-12-30T19:05:53+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -94,7 +94,7 @@
       "label": "File",
       "props": {
         "path": "scripts/project_graph.py",
-        "size_kb": 12.7
+        "size_kb": 13.0
       }
     },
     "module:scripts.project_graph": {
@@ -173,7 +173,7 @@
       "label": "Function",
       "props": {
         "name": "render_project_map",
-        "line": 179,
+        "line": 184,
         "file": "scripts/project_graph.py"
       }
     },
@@ -182,7 +182,7 @@
       "label": "Function",
       "props": {
         "name": "save_graph",
-        "line": 238,
+        "line": 243,
         "file": "scripts/project_graph.py"
       }
     },
@@ -191,17 +191,8 @@
       "label": "Function",
       "props": {
         "name": "main",
-        "line": 246,
+        "line": 251,
         "file": "scripts/project_graph.py"
-      }
-    },
-    "commit:85f60de": {
-      "id": "commit:85f60de",
-      "label": "Commit",
-      "props": {
-        "sha": "85f60de",
-        "date": "2026-12-30",
-        "message": "M0: init repo, Spanner-compatible project graph, and Colab task runner"
       }
     },
     "file:docs/references/extracted_facts.json": {
@@ -784,15 +775,6 @@
         "status": "built"
       }
     },
-    "commit:76742ad": {
-      "id": "commit:76742ad",
-      "label": "Commit",
-      "props": {
-        "sha": "76742ad",
-        "date": "2026-12-30",
-        "message": "M0: init repo, Spanner-compatible project graph, and Colab task runner"
-      }
-    },
     "test:m2_geometry_qa": {
       "id": "test:m2_geometry_qa",
       "label": "Test",
@@ -1303,15 +1285,6 @@
         "file": "scripts/sm_materials.py"
       }
     },
-    "commit:232dcb0": {
-      "id": "commit:232dcb0",
-      "label": "Commit",
-      "props": {
-        "sha": "232dcb0",
-        "date": "2026-12-30",
-        "message": "M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json"
-      }
-    },
     "asset:assets/proxmox_supermicro_showcase.mp4": {
       "id": "asset:assets/proxmox_supermicro_showcase.mp4",
       "label": "Asset",
@@ -1626,15 +1599,6 @@
         "file": "scripts/render_turntable.py"
       }
     },
-    "commit:4985e1c": {
-      "id": "commit:4985e1c",
-      "label": "Commit",
-      "props": {
-        "sha": "4985e1c",
-        "date": "2026-12-30",
-        "message": "M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json"
-      }
-    },
     "test:m3_assets_qa": {
       "id": "test:m3_assets_qa",
       "label": "Test",
@@ -1658,7 +1622,7 @@
       "label": "File",
       "props": {
         "path": "app.js",
-        "size_kb": 86.0
+        "size_kb": 48.7
       }
     },
     "module:app.js": {
@@ -2058,7 +2022,7 @@
       "label": "File",
       "props": {
         "path": "hardware_data.js",
-        "size_kb": 34.7
+        "size_kb": 53.9
       }
     },
     "module:hardware_data.js": {
@@ -2074,7 +2038,7 @@
       "label": "File",
       "props": {
         "path": "index.html",
-        "size_kb": 23.5
+        "size_kb": 28.7
       }
     },
     "file:scripts/colab_model_qa.py": {
@@ -2233,7 +2197,7 @@
       "label": "File",
       "props": {
         "path": "styles.css",
-        "size_kb": 39.2
+        "size_kb": 48.8
       }
     },
     "file:tests/model_test_results.json": {
@@ -2242,24 +2206,6 @@
       "props": {
         "path": "tests/model_test_results.json",
         "size_kb": 19.2
-      }
-    },
-    "commit:e31884a": {
-      "id": "commit:e31884a",
-      "label": "Commit",
-      "props": {
-        "sha": "e31884a",
-        "date": "2026-12-30",
-        "message": "M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s"
-      }
-    },
-    "commit:1467542": {
-      "id": "commit:1467542",
-      "label": "Commit",
-      "props": {
-        "sha": "1467542",
-        "date": "2026-12-30",
-        "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
       }
     },
     "asset:docs/qa_screenshots/desktop_exploded.png": {
@@ -2493,15 +2439,6 @@
         "size_kb": 11.2
       }
     },
-    "commit:5eba323": {
-      "id": "commit:5eba323",
-      "label": "Commit",
-      "props": {
-        "sha": "5eba323",
-        "date": "2026-12-30",
-        "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
-      }
-    },
     "test:colab_playwright_e2e": {
       "id": "test:colab_playwright_e2e",
       "label": "Test",
@@ -2511,39 +2448,12 @@
         "ran_at": "2026-12-30T17:34:08+00:00"
       }
     },
-    "commit:8c6ce70": {
-      "id": "commit:8c6ce70",
-      "label": "Commit",
-      "props": {
-        "sha": "8c6ce70",
-        "date": "2026-12-30",
-        "message": "M4.1: polish exploded board camera framing below raised SM_Top_Cover"
-      }
-    },
-    "commit:4f66b48": {
-      "id": "commit:4f66b48",
-      "label": "Commit",
-      "props": {
-        "sha": "4f66b48",
-        "date": "2026-12-30",
-        "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
-      }
-    },
     "file:.github/workflows/pages.yml": {
       "id": "file:.github/workflows/pages.yml",
       "label": "File",
       "props": {
         "path": ".github/workflows/pages.yml",
         "size_kb": 0.7
-      }
-    },
-    "commit:decf922": {
-      "id": "commit:decf922",
-      "label": "Commit",
-      "props": {
-        "sha": "decf922",
-        "date": "2026-12-30",
-        "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
       }
     },
     "fn:scripts/parts_rack_chassis.py:build_rack_cabling": {
@@ -2704,15 +2614,6 @@
         "status": "built"
       }
     },
-    "commit:bdd65ac": {
-      "id": "commit:bdd65ac",
-      "label": "Commit",
-      "props": {
-        "sha": "bdd65ac",
-        "date": "2026-12-30",
-        "message": "M6: switch GitHub Pages to Actions workflow and add .nojekyll"
-      }
-    },
     "file:assets/render_proxmox_vms.webp": {
       "id": "file:assets/render_proxmox_vms.webp",
       "label": "File",
@@ -2808,13 +2709,1018 @@
         "file": "scripts/export_glb.py"
       }
     },
-    "commit:c8d5630": {
-      "id": "commit:c8d5630",
+    "fn:app.js:renderSelectedPartCard": {
+      "id": "fn:app.js:renderSelectedPartCard",
+      "label": "Function",
+      "props": {
+        "name": "renderSelectedPartCard",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setCablingVisible": {
+      "id": "fn:app.js:setCablingVisible",
+      "label": "Function",
+      "props": {
+        "name": "setCablingVisible",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setAirflow": {
+      "id": "fn:app.js:setAirflow",
+      "label": "Function",
+      "props": {
+        "name": "setAirflow",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:collectPickables": {
+      "id": "fn:app.js:collectPickables",
+      "label": "Function",
+      "props": {
+        "name": "collectPickables",
+        "file": "app.js"
+      }
+    },
+    "file:assets/app-icon.svg": {
+      "id": "file:assets/app-icon.svg",
+      "label": "File",
+      "props": {
+        "path": "assets/app-icon.svg",
+        "size_kb": 1.3
+      }
+    },
+    "fn:hardware_data.js:getLocalizedPart": {
+      "id": "fn:hardware_data.js:getLocalizedPart",
+      "label": "Function",
+      "props": {
+        "name": "getLocalizedPart",
+        "file": "hardware_data.js"
+      }
+    },
+    "file:manifest.webmanifest": {
+      "id": "file:manifest.webmanifest",
+      "label": "File",
+      "props": {
+        "path": "manifest.webmanifest",
+        "size_kb": 0.5
+      }
+    },
+    "file:src/airflow.js": {
+      "id": "file:src/airflow.js",
+      "label": "File",
+      "props": {
+        "path": "src/airflow.js",
+        "size_kb": 7.0
+      }
+    },
+    "module:src/airflow.js": {
+      "id": "module:src/airflow.js",
+      "label": "Module",
+      "props": {
+        "path": "src/airflow.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/airflow.js:createSoftParticleTexture": {
+      "id": "fn:src/airflow.js:createSoftParticleTexture",
+      "label": "Function",
+      "props": {
+        "name": "createSoftParticleTexture",
+        "file": "src/airflow.js"
+      }
+    },
+    "fn:src/airflow.js:createAirflowSystem": {
+      "id": "fn:src/airflow.js:createAirflowSystem",
+      "label": "Function",
+      "props": {
+        "name": "createAirflowSystem",
+        "file": "src/airflow.js"
+      }
+    },
+    "fn:src/airflow.js:buildGeometry": {
+      "id": "fn:src/airflow.js:buildGeometry",
+      "label": "Function",
+      "props": {
+        "name": "buildGeometry",
+        "file": "src/airflow.js"
+      }
+    },
+    "fn:src/airflow.js:setEnabled": {
+      "id": "fn:src/airflow.js:setEnabled",
+      "label": "Function",
+      "props": {
+        "name": "setEnabled",
+        "file": "src/airflow.js"
+      }
+    },
+    "fn:src/airflow.js:setParticleCount": {
+      "id": "fn:src/airflow.js:setParticleCount",
+      "label": "Function",
+      "props": {
+        "name": "setParticleCount",
+        "file": "src/airflow.js"
+      }
+    },
+    "fn:src/airflow.js:update": {
+      "id": "fn:src/airflow.js:update",
+      "label": "Function",
+      "props": {
+        "name": "update",
+        "file": "src/airflow.js"
+      }
+    },
+    "file:src/i18n.js": {
+      "id": "file:src/i18n.js",
+      "label": "File",
+      "props": {
+        "path": "src/i18n.js",
+        "size_kb": 19.0
+      }
+    },
+    "module:src/i18n.js": {
+      "id": "module:src/i18n.js",
+      "label": "Module",
+      "props": {
+        "path": "src/i18n.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/i18n.js:detectInitialLang": {
+      "id": "fn:src/i18n.js:detectInitialLang",
+      "label": "Function",
+      "props": {
+        "name": "detectInitialLang",
+        "file": "src/i18n.js"
+      }
+    },
+    "fn:src/i18n.js:getLang": {
+      "id": "fn:src/i18n.js:getLang",
+      "label": "Function",
+      "props": {
+        "name": "getLang",
+        "file": "src/i18n.js"
+      }
+    },
+    "fn:src/i18n.js:t": {
+      "id": "fn:src/i18n.js:t",
+      "label": "Function",
+      "props": {
+        "name": "t",
+        "file": "src/i18n.js"
+      }
+    },
+    "fn:src/i18n.js:applyDomTranslations": {
+      "id": "fn:src/i18n.js:applyDomTranslations",
+      "label": "Function",
+      "props": {
+        "name": "applyDomTranslations",
+        "file": "src/i18n.js"
+      }
+    },
+    "fn:src/i18n.js:setLang": {
+      "id": "fn:src/i18n.js:setLang",
+      "label": "Function",
+      "props": {
+        "name": "setLang",
+        "file": "src/i18n.js"
+      }
+    },
+    "fn:src/i18n.js:onLangChange": {
+      "id": "fn:src/i18n.js:onLangChange",
+      "label": "Function",
+      "props": {
+        "name": "onLangChange",
+        "file": "src/i18n.js"
+      }
+    },
+    "file:src/model.js": {
+      "id": "file:src/model.js",
+      "label": "File",
+      "props": {
+        "path": "src/model.js",
+        "size_kb": 13.7
+      }
+    },
+    "module:src/model.js": {
+      "id": "module:src/model.js",
+      "label": "Module",
+      "props": {
+        "path": "src/model.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/model.js:collectOwnMeshes": {
+      "id": "fn:src/model.js:collectOwnMeshes",
+      "label": "Function",
+      "props": {
+        "name": "collectOwnMeshes",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:getWorldBox": {
+      "id": "fn:src/model.js:getWorldBox",
+      "label": "Function",
+      "props": {
+        "name": "getWorldBox",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:createModelController": {
+      "id": "fn:src/model.js:createModelController",
+      "label": "Function",
+      "props": {
+        "name": "createModelController",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:applyMeshEmissive": {
+      "id": "fn:src/model.js:applyMeshEmissive",
+      "label": "Function",
+      "props": {
+        "name": "applyMeshEmissive",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:updateAllPartHighlights": {
+      "id": "fn:src/model.js:updateAllPartHighlights",
+      "label": "Function",
+      "props": {
+        "name": "updateAllPartHighlights",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:applyExplodeNorm": {
+      "id": "fn:src/model.js:applyExplodeNorm",
+      "label": "Function",
+      "props": {
+        "name": "applyExplodeNorm",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:getPartWorldCenter": {
+      "id": "fn:src/model.js:getPartWorldCenter",
+      "label": "Function",
+      "props": {
+        "name": "getPartWorldCenter",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:getPve1LiveBox": {
+      "id": "fn:src/model.js:getPve1LiveBox",
+      "label": "Function",
+      "props": {
+        "name": "getPve1LiveBox",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:setPartVisibility": {
+      "id": "fn:src/model.js:setPartVisibility",
+      "label": "Function",
+      "props": {
+        "name": "setPartVisibility",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:setCablingVisible": {
+      "id": "fn:src/model.js:setCablingVisible",
+      "label": "Function",
+      "props": {
+        "name": "setCablingVisible",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:isPartHidden": {
+      "id": "fn:src/model.js:isPartHidden",
+      "label": "Function",
+      "props": {
+        "name": "isPartHidden",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:isCablingVisible": {
+      "id": "fn:src/model.js:isCablingVisible",
+      "label": "Function",
+      "props": {
+        "name": "isCablingVisible",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:animateLEDs": {
+      "id": "fn:src/model.js:animateLEDs",
+      "label": "Function",
+      "props": {
+        "name": "animateLEDs",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:load": {
+      "id": "fn:src/model.js:load",
+      "label": "Function",
+      "props": {
+        "name": "load",
+        "file": "src/model.js"
+      }
+    },
+    "file:src/proxmox-sim.js": {
+      "id": "file:src/proxmox-sim.js",
+      "label": "File",
+      "props": {
+        "path": "src/proxmox-sim.js",
+        "size_kb": 40.5
+      }
+    },
+    "module:src/proxmox-sim.js": {
+      "id": "module:src/proxmox-sim.js",
+      "label": "Module",
+      "props": {
+        "path": "src/proxmox-sim.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/proxmox-sim.js:easeOutCubic": {
+      "id": "fn:src/proxmox-sim.js:easeOutCubic",
+      "label": "Function",
+      "props": {
+        "name": "easeOutCubic",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:createProxmoxController": {
+      "id": "fn:src/proxmox-sim.js:createProxmoxController",
+      "label": "Function",
+      "props": {
+        "name": "createProxmoxController",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:makePlaqueTexture": {
+      "id": "fn:src/proxmox-sim.js:makePlaqueTexture",
+      "label": "Function",
+      "props": {
+        "name": "makePlaqueTexture",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:drawVmScreenCanvas": {
+      "id": "fn:src/proxmox-sim.js:drawVmScreenCanvas",
+      "label": "Function",
+      "props": {
+        "name": "drawVmScreenCanvas",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:refreshVmScreenTexture": {
+      "id": "fn:src/proxmox-sim.js:refreshVmScreenTexture",
+      "label": "Function",
+      "props": {
+        "name": "refreshVmScreenTexture",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:build3DLayer": {
+      "id": "fn:src/proxmox-sim.js:build3DLayer",
+      "label": "Function",
+      "props": {
+        "name": "build3DLayer",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:buildPeerCurve": {
+      "id": "fn:src/proxmox-sim.js:buildPeerCurve",
+      "label": "Function",
+      "props": {
+        "name": "buildPeerCurve",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:rebuildMigrationCurve": {
+      "id": "fn:src/proxmox-sim.js:rebuildMigrationCurve",
+      "label": "Function",
+      "props": {
+        "name": "rebuildMigrationCurve",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:rebuildDualPeerFX": {
+      "id": "fn:src/proxmox-sim.js:rebuildDualPeerFX",
+      "label": "Function",
+      "props": {
+        "name": "rebuildDualPeerFX",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:renderUI": {
+      "id": "fn:src/proxmox-sim.js:renderUI",
+      "label": "Function",
+      "props": {
+        "name": "renderUI",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:syncScenarioButtons": {
+      "id": "fn:src/proxmox-sim.js:syncScenarioButtons",
+      "label": "Function",
+      "props": {
+        "name": "syncScenarioButtons",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:updateTelemetry": {
+      "id": "fn:src/proxmox-sim.js:updateTelemetry",
+      "label": "Function",
+      "props": {
+        "name": "updateTelemetry",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:toggleVm": {
+      "id": "fn:src/proxmox-sim.js:toggleVm",
+      "label": "Function",
+      "props": {
+        "name": "toggleVm",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:toggleAllVms": {
+      "id": "fn:src/proxmox-sim.js:toggleAllVms",
+      "label": "Function",
+      "props": {
+        "name": "toggleAllVms",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:setPsuFailover": {
+      "id": "fn:src/proxmox-sim.js:setPsuFailover",
+      "label": "Function",
+      "props": {
+        "name": "setPsuFailover",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:triggerLiveMigration": {
+      "id": "fn:src/proxmox-sim.js:triggerLiveMigration",
+      "label": "Function",
+      "props": {
+        "name": "triggerLiveMigration",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:finishLiveMigration": {
+      "id": "fn:src/proxmox-sim.js:finishLiveMigration",
+      "label": "Function",
+      "props": {
+        "name": "finishLiveMigration",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:triggerHA": {
+      "id": "fn:src/proxmox-sim.js:triggerHA",
+      "label": "Function",
+      "props": {
+        "name": "triggerHA",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:triggerCeph": {
+      "id": "fn:src/proxmox-sim.js:triggerCeph",
+      "label": "Function",
+      "props": {
+        "name": "triggerCeph",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:triggerZfs": {
+      "id": "fn:src/proxmox-sim.js:triggerZfs",
+      "label": "Function",
+      "props": {
+        "name": "triggerZfs",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:resetAll": {
+      "id": "fn:src/proxmox-sim.js:resetAll",
+      "label": "Function",
+      "props": {
+        "name": "resetAll",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "fn:src/proxmox-sim.js:update": {
+      "id": "fn:src/proxmox-sim.js:update",
+      "label": "Function",
+      "props": {
+        "name": "update",
+        "file": "src/proxmox-sim.js"
+      }
+    },
+    "file:src/quiz.js": {
+      "id": "file:src/quiz.js",
+      "label": "File",
+      "props": {
+        "path": "src/quiz.js",
+        "size_kb": 15.6
+      }
+    },
+    "module:src/quiz.js": {
+      "id": "module:src/quiz.js",
+      "label": "Module",
+      "props": {
+        "path": "src/quiz.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/quiz.js:createQuizController": {
+      "id": "fn:src/quiz.js:createQuizController",
+      "label": "Function",
+      "props": {
+        "name": "createQuizController",
+        "file": "src/quiz.js"
+      }
+    },
+    "fn:src/quiz.js:getBestScore": {
+      "id": "fn:src/quiz.js:getBestScore",
+      "label": "Function",
+      "props": {
+        "name": "getBestScore",
+        "file": "src/quiz.js"
+      }
+    },
+    "fn:src/quiz.js:saveBestScore": {
+      "id": "fn:src/quiz.js:saveBestScore",
+      "label": "Function",
+      "props": {
+        "name": "saveBestScore",
+        "file": "src/quiz.js"
+      }
+    },
+    "fn:src/quiz.js:render": {
+      "id": "fn:src/quiz.js:render",
+      "label": "Function",
+      "props": {
+        "name": "render",
+        "file": "src/quiz.js"
+      }
+    },
+    "fn:src/quiz.js:restart": {
+      "id": "fn:src/quiz.js:restart",
+      "label": "Function",
+      "props": {
+        "name": "restart",
+        "file": "src/quiz.js"
+      }
+    },
+    "fn:src/quiz.js:open": {
+      "id": "fn:src/quiz.js:open",
+      "label": "Function",
+      "props": {
+        "name": "open",
+        "file": "src/quiz.js"
+      }
+    },
+    "fn:src/quiz.js:close": {
+      "id": "fn:src/quiz.js:close",
+      "label": "Function",
+      "props": {
+        "name": "close",
+        "file": "src/quiz.js"
+      }
+    },
+    "fn:src/quiz.js:isOpen": {
+      "id": "fn:src/quiz.js:isOpen",
+      "label": "Function",
+      "props": {
+        "name": "isOpen",
+        "file": "src/quiz.js"
+      }
+    },
+    "file:src/scene.js": {
+      "id": "file:src/scene.js",
+      "label": "File",
+      "props": {
+        "path": "src/scene.js",
+        "size_kb": 13.6
+      }
+    },
+    "module:src/scene.js": {
+      "id": "module:src/scene.js",
+      "label": "Module",
+      "props": {
+        "path": "src/scene.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/scene.js:detectDefaultQuality": {
+      "id": "fn:src/scene.js:detectDefaultQuality",
+      "label": "Function",
+      "props": {
+        "name": "detectDefaultQuality",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:easeOutCubic": {
+      "id": "fn:src/scene.js:easeOutCubic",
+      "label": "Function",
+      "props": {
+        "name": "easeOutCubic",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:makeContactShadowTexture": {
+      "id": "fn:src/scene.js:makeContactShadowTexture",
+      "label": "Function",
+      "props": {
+        "name": "makeContactShadowTexture",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:createSceneController": {
+      "id": "fn:src/scene.js:createSceneController",
+      "label": "Function",
+      "props": {
+        "name": "createSceneController",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:requestRender": {
+      "id": "fn:src/scene.js:requestRender",
+      "label": "Function",
+      "props": {
+        "name": "requestRender",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:applyQualityTier": {
+      "id": "fn:src/scene.js:applyQualityTier",
+      "label": "Function",
+      "props": {
+        "name": "applyQualityTier",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:updateHudDom": {
+      "id": "fn:src/scene.js:updateHudDom",
+      "label": "Function",
+      "props": {
+        "name": "updateHudDom",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:toggleHud": {
+      "id": "fn:src/scene.js:toggleHud",
+      "label": "Function",
+      "props": {
+        "name": "toggleHud",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:setLoaderSummary": {
+      "id": "fn:src/scene.js:setLoaderSummary",
+      "label": "Function",
+      "props": {
+        "name": "setLoaderSummary",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:adjustPresetForViewport": {
+      "id": "fn:src/scene.js:adjustPresetForViewport",
+      "label": "Function",
+      "props": {
+        "name": "adjustPresetForViewport",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:tweenCamera": {
+      "id": "fn:src/scene.js:tweenCamera",
+      "label": "Function",
+      "props": {
+        "name": "tweenCamera",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:cancelCameraTween": {
+      "id": "fn:src/scene.js:cancelCameraTween",
+      "label": "Function",
+      "props": {
+        "name": "cancelCameraTween",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:handleResize": {
+      "id": "fn:src/scene.js:handleResize",
+      "label": "Function",
+      "props": {
+        "name": "handleResize",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:startLoop": {
+      "id": "fn:src/scene.js:startLoop",
+      "label": "Function",
+      "props": {
+        "name": "startLoop",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:frame": {
+      "id": "fn:src/scene.js:frame",
+      "label": "Function",
+      "props": {
+        "name": "frame",
+        "file": "src/scene.js"
+      }
+    },
+    "file:src/schematic.js": {
+      "id": "file:src/schematic.js",
+      "label": "File",
+      "props": {
+        "path": "src/schematic.js",
+        "size_kb": 12.4
+      }
+    },
+    "module:src/schematic.js": {
+      "id": "module:src/schematic.js",
+      "label": "Module",
+      "props": {
+        "path": "src/schematic.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/schematic.js:createSchematicController": {
+      "id": "fn:src/schematic.js:createSchematicController",
+      "label": "Function",
+      "props": {
+        "name": "createSchematicController",
+        "file": "src/schematic.js"
+      }
+    },
+    "fn:src/schematic.js:build": {
+      "id": "fn:src/schematic.js:build",
+      "label": "Function",
+      "props": {
+        "name": "build",
+        "file": "src/schematic.js"
+      }
+    },
+    "fn:src/schematic.js:syncHighlight": {
+      "id": "fn:src/schematic.js:syncHighlight",
+      "label": "Function",
+      "props": {
+        "name": "syncHighlight",
+        "file": "src/schematic.js"
+      }
+    },
+    "fn:src/schematic.js:syncRefToggleText": {
+      "id": "fn:src/schematic.js:syncRefToggleText",
+      "label": "Function",
+      "props": {
+        "name": "syncRefToggleText",
+        "file": "src/schematic.js"
+      }
+    },
+    "fn:src/schematic.js:open": {
+      "id": "fn:src/schematic.js:open",
+      "label": "Function",
+      "props": {
+        "name": "open",
+        "file": "src/schematic.js"
+      }
+    },
+    "fn:src/schematic.js:close": {
+      "id": "fn:src/schematic.js:close",
+      "label": "Function",
+      "props": {
+        "name": "close",
+        "file": "src/schematic.js"
+      }
+    },
+    "fn:src/schematic.js:isOpen": {
+      "id": "fn:src/schematic.js:isOpen",
+      "label": "Function",
+      "props": {
+        "name": "isOpen",
+        "file": "src/schematic.js"
+      }
+    },
+    "file:src/tour.js": {
+      "id": "file:src/tour.js",
+      "label": "File",
+      "props": {
+        "path": "src/tour.js",
+        "size_kb": 10.2
+      }
+    },
+    "module:src/tour.js": {
+      "id": "module:src/tour.js",
+      "label": "Module",
+      "props": {
+        "path": "src/tour.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/tour.js:createTourController": {
+      "id": "fn:src/tour.js:createTourController",
+      "label": "Function",
+      "props": {
+        "name": "createTourController",
+        "file": "src/tour.js"
+      }
+    },
+    "fn:src/tour.js:render": {
+      "id": "fn:src/tour.js:render",
+      "label": "Function",
+      "props": {
+        "name": "render",
+        "file": "src/tour.js"
+      }
+    },
+    "fn:src/tour.js:goTo": {
+      "id": "fn:src/tour.js:goTo",
+      "label": "Function",
+      "props": {
+        "name": "goTo",
+        "file": "src/tour.js"
+      }
+    },
+    "fn:src/tour.js:start": {
+      "id": "fn:src/tour.js:start",
+      "label": "Function",
+      "props": {
+        "name": "start",
+        "file": "src/tour.js"
+      }
+    },
+    "fn:src/tour.js:next": {
+      "id": "fn:src/tour.js:next",
+      "label": "Function",
+      "props": {
+        "name": "next",
+        "file": "src/tour.js"
+      }
+    },
+    "fn:src/tour.js:prev": {
+      "id": "fn:src/tour.js:prev",
+      "label": "Function",
+      "props": {
+        "name": "prev",
+        "file": "src/tour.js"
+      }
+    },
+    "fn:src/tour.js:stop": {
+      "id": "fn:src/tour.js:stop",
+      "label": "Function",
+      "props": {
+        "name": "stop",
+        "file": "src/tour.js"
+      }
+    },
+    "file:sw.js": {
+      "id": "file:sw.js",
+      "label": "File",
+      "props": {
+        "path": "sw.js",
+        "size_kb": 2.5
+      }
+    },
+    "module:sw.js": {
+      "id": "module:sw.js",
+      "label": "Module",
+      "props": {
+        "path": "sw.js",
+        "lang": "javascript"
+      }
+    },
+    "file:.github/workflows/ci.yml": {
+      "id": "file:.github/workflows/ci.yml",
+      "label": "File",
+      "props": {
+        "path": ".github/workflows/ci.yml",
+        "size_kb": 2.2
+      }
+    },
+    "asset:assets/app-icon.svg": {
+      "id": "asset:assets/app-icon.svg",
+      "label": "Asset",
+      "props": {
+        "path": "assets/app-icon.svg",
+        "ext": "svg",
+        "size_kb": 1.3
+      }
+    },
+    "asset:assets/render_proxmox_vms.webp": {
+      "id": "asset:assets/render_proxmox_vms.webp",
+      "label": "Asset",
+      "props": {
+        "path": "assets/render_proxmox_vms.webp",
+        "ext": "webp",
+        "size_kb": 97.8
+      }
+    },
+    "asset:assets/render_rack_overview.webp": {
+      "id": "asset:assets/render_rack_overview.webp",
+      "label": "Asset",
+      "props": {
+        "path": "assets/render_rack_overview.webp",
+        "ext": "webp",
+        "size_kb": 60.1
+      }
+    },
+    "asset:assets/render_server_assembled.webp": {
+      "id": "asset:assets/render_server_assembled.webp",
+      "label": "Asset",
+      "props": {
+        "path": "assets/render_server_assembled.webp",
+        "ext": "webp",
+        "size_kb": 91.5
+      }
+    },
+    "asset:assets/render_server_exploded.webp": {
+      "id": "asset:assets/render_server_exploded.webp",
+      "label": "Asset",
+      "props": {
+        "path": "assets/render_server_exploded.webp",
+        "ext": "webp",
+        "size_kb": 93.6
+      }
+    },
+    "commit:877cc5e": {
+      "id": "commit:877cc5e",
       "label": "Commit",
       "props": {
-        "sha": "c8d5630",
+        "sha": "877cc5e",
         "date": "2026-12-30",
         "message": "M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB"
+      }
+    },
+    "commit:bdd65ac": {
+      "id": "commit:bdd65ac",
+      "label": "Commit",
+      "props": {
+        "sha": "bdd65ac",
+        "date": "2026-12-30",
+        "message": "M6: switch GitHub Pages to Actions workflow and add .nojekyll"
+      }
+    },
+    "commit:decf922": {
+      "id": "commit:decf922",
+      "label": "Commit",
+      "props": {
+        "sha": "decf922",
+        "date": "2026-12-30",
+        "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
+      }
+    },
+    "commit:8c6ce70": {
+      "id": "commit:8c6ce70",
+      "label": "Commit",
+      "props": {
+        "sha": "8c6ce70",
+        "date": "2026-12-30",
+        "message": "M4.1: polish exploded board camera framing below raised SM_Top_Cover"
+      }
+    },
+    "commit:5eba323": {
+      "id": "commit:5eba323",
+      "label": "Commit",
+      "props": {
+        "sha": "5eba323",
+        "date": "2026-12-30",
+        "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
+      }
+    },
+    "commit:e31884a": {
+      "id": "commit:e31884a",
+      "label": "Commit",
+      "props": {
+        "sha": "e31884a",
+        "date": "2026-12-30",
+        "message": "M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s"
+      }
+    },
+    "commit:4985e1c": {
+      "id": "commit:4985e1c",
+      "label": "Commit",
+      "props": {
+        "sha": "4985e1c",
+        "date": "2026-12-30",
+        "message": "M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json"
+      }
+    },
+    "commit:232dcb0": {
+      "id": "commit:232dcb0",
+      "label": "Commit",
+      "props": {
+        "sha": "232dcb0",
+        "date": "2026-12-30",
+        "message": "M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json"
+      }
+    },
+    "commit:76742ad": {
+      "id": "commit:76742ad",
+      "label": "Commit",
+      "props": {
+        "sha": "76742ad",
+        "date": "2026-12-30",
+        "message": "M0: init repo, Spanner-compatible project graph, and Colab task runner"
       }
     }
   },
@@ -3882,66 +4788,6 @@
       "props": {}
     },
     {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "file:docs/references/extracted_facts.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_block_diagram.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_front_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_h13ssw_layout.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_rear_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/references/ref_top_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "file:docs/references/status.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "file:docs/spec.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/colab_extract_spec.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:232dcb0",
-      "props": {}
-    },
-    {
       "src": "file:scripts/export_glb.py",
       "label": "DEFINES",
       "dst": "module:scripts.export_glb",
@@ -4383,60 +5229,6 @@
       "src": "module:scripts.render_turntable",
       "label": "DEFINES",
       "dst": "fn:scripts/render_turntable.py:run_turntable_chunk",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:docs/spec.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/build_master_scene.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_compute_mb.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_io_power.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_rack_chassis.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_storage_cooling.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/sm_materials.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
       "props": {}
     },
     {
@@ -5058,132 +5850,6 @@
       "props": {}
     },
     {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/proxmox_supermicro_showcase.mp4",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_proxmox_vms.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_rack_overview.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_server_assembled.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_server_exploded.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/supermicro_rack_as1115cs.glb",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/turntable_360.mp4",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/export_glb.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/m3_studio_fx.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/render_showcase_mp4.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/render_stills.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/render_turntable.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/sm_materials.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:1467542",
-      "props": {}
-    },
-    {
-      "src": "file:app.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:1467542",
-      "props": {}
-    },
-    {
-      "src": "file:hardware_data.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:1467542",
-      "props": {}
-    },
-    {
-      "src": "file:index.html",
-      "label": "CHANGED_IN",
-      "dst": "commit:1467542",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/colab_model_qa.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:1467542",
-      "props": {}
-    },
-    {
-      "src": "file:styles.css",
-      "label": "CHANGED_IN",
-      "dst": "commit:1467542",
-      "props": {}
-    },
-    {
-      "src": "file:tests/model_test_results.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:1467542",
-      "props": {}
-    },
-    {
       "src": "file:scripts/colab_playwright_qa.py",
       "label": "DEFINES",
       "dst": "module:scripts.colab_playwright_qa",
@@ -5358,48 +6024,6 @@
       "props": {}
     },
     {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:app.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:hardware_data.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:index.html",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/colab_model_qa.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:styles.css",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:tests/model_test_results.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
       "src": "test:colab_playwright_e2e",
       "label": "VALIDATES",
       "dst": "file:index.html",
@@ -5421,108 +6045,6 @@
       "src": "test:colab_playwright_e2e",
       "label": "VALIDATES",
       "dst": "file:hardware_data.js",
-      "props": {}
-    },
-    {
-      "src": "file:app.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:8c6ce70",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:4f66b48",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:4f66b48",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:4f66b48",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:4f66b48",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/iphone13_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:4f66b48",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/pixel7_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:4f66b48",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/colab_playwright_qa.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4f66b48",
-      "props": {}
-    },
-    {
-      "src": "file:tests/playwright_test_results.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:4f66b48",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/iphone13_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/pixel7_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/colab_playwright_qa.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "file:tests/playwright_test_results.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
       "props": {}
     },
     {
@@ -5660,12 +6182,6 @@
       }
     },
     {
-      "src": "file:.github/workflows/pages.yml",
-      "label": "CHANGED_IN",
-      "dst": "commit:bdd65ac",
-      "props": {}
-    },
-    {
       "src": "module:scripts.export_glb",
       "label": "IMPORTS",
       "dst": "ext:os",
@@ -5744,141 +6260,1191 @@
       "props": {}
     },
     {
-      "src": "asset:assets/render_proxmox_vms.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:renderSelectedPartCard",
       "props": {}
     },
     {
-      "src": "file:assets/render_proxmox_vms.webp",
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setCablingVisible",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setAirflow",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:collectPickables",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/i18n.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/scene.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/model.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/airflow.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/proxmox-sim.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/schematic.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/tour.js",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/quiz.js",
+      "props": {}
+    },
+    {
+      "src": "module:hardware_data.js",
+      "label": "DEFINES",
+      "dst": "fn:hardware_data.js:getLocalizedPart",
+      "props": {}
+    },
+    {
+      "src": "file:src/airflow.js",
+      "label": "DEFINES",
+      "dst": "module:src/airflow.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/airflow.js",
+      "label": "DEFINES",
+      "dst": "fn:src/airflow.js:createSoftParticleTexture",
+      "props": {}
+    },
+    {
+      "src": "module:src/airflow.js",
+      "label": "DEFINES",
+      "dst": "fn:src/airflow.js:createAirflowSystem",
+      "props": {}
+    },
+    {
+      "src": "module:src/airflow.js",
+      "label": "DEFINES",
+      "dst": "fn:src/airflow.js:buildGeometry",
+      "props": {}
+    },
+    {
+      "src": "module:src/airflow.js",
+      "label": "DEFINES",
+      "dst": "fn:src/airflow.js:setEnabled",
+      "props": {}
+    },
+    {
+      "src": "module:src/airflow.js",
+      "label": "DEFINES",
+      "dst": "fn:src/airflow.js:setParticleCount",
+      "props": {}
+    },
+    {
+      "src": "module:src/airflow.js",
+      "label": "DEFINES",
+      "dst": "fn:src/airflow.js:update",
+      "props": {}
+    },
+    {
+      "src": "module:src/airflow.js",
+      "label": "IMPORTS",
+      "dst": "ext:three",
+      "props": {}
+    },
+    {
+      "src": "file:src/i18n.js",
+      "label": "DEFINES",
+      "dst": "module:src/i18n.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/i18n.js",
+      "label": "DEFINES",
+      "dst": "fn:src/i18n.js:detectInitialLang",
+      "props": {}
+    },
+    {
+      "src": "module:src/i18n.js",
+      "label": "DEFINES",
+      "dst": "fn:src/i18n.js:getLang",
+      "props": {}
+    },
+    {
+      "src": "module:src/i18n.js",
+      "label": "DEFINES",
+      "dst": "fn:src/i18n.js:t",
+      "props": {}
+    },
+    {
+      "src": "module:src/i18n.js",
+      "label": "DEFINES",
+      "dst": "fn:src/i18n.js:applyDomTranslations",
+      "props": {}
+    },
+    {
+      "src": "module:src/i18n.js",
+      "label": "DEFINES",
+      "dst": "fn:src/i18n.js:setLang",
+      "props": {}
+    },
+    {
+      "src": "module:src/i18n.js",
+      "label": "DEFINES",
+      "dst": "fn:src/i18n.js:onLangChange",
+      "props": {}
+    },
+    {
+      "src": "file:src/model.js",
+      "label": "DEFINES",
+      "dst": "module:src/model.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:collectOwnMeshes",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:getWorldBox",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:createModelController",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:applyMeshEmissive",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:updateAllPartHighlights",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:applyExplodeNorm",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:getPartWorldCenter",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:getPve1LiveBox",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:setPartVisibility",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:setCablingVisible",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:isPartHidden",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:isCablingVisible",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:animateLEDs",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:load",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "IMPORTS",
+      "dst": "ext:three",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/loaders/GLTFLoader.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/loaders/KTX2Loader.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/libs/meshopt_decoder.module.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "IMPORTS",
+      "dst": "ext:../hardware_data.js",
+      "props": {}
+    },
+    {
+      "src": "file:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "module:src/proxmox-sim.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:easeOutCubic",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:createProxmoxController",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:makePlaqueTexture",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:drawVmScreenCanvas",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:refreshVmScreenTexture",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:build3DLayer",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:buildPeerCurve",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:rebuildMigrationCurve",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:rebuildDualPeerFX",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:renderUI",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:syncScenarioButtons",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:updateTelemetry",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:toggleVm",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:toggleAllVms",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:setPsuFailover",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:triggerLiveMigration",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:finishLiveMigration",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:triggerHA",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:triggerCeph",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:triggerZfs",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:resetAll",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "DEFINES",
+      "dst": "fn:src/proxmox-sim.js:update",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "IMPORTS",
+      "dst": "ext:three",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "IMPORTS",
+      "dst": "ext:../hardware_data.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "IMPORTS",
+      "dst": "ext:./i18n.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/proxmox-sim.js",
+      "label": "IMPORTS",
+      "dst": "ext:./model.js",
+      "props": {}
+    },
+    {
+      "src": "file:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "module:src/quiz.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "fn:src/quiz.js:createQuizController",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "fn:src/quiz.js:getBestScore",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "fn:src/quiz.js:saveBestScore",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "fn:src/quiz.js:render",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "fn:src/quiz.js:restart",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "fn:src/quiz.js:open",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "fn:src/quiz.js:close",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "DEFINES",
+      "dst": "fn:src/quiz.js:isOpen",
+      "props": {}
+    },
+    {
+      "src": "module:src/quiz.js",
+      "label": "IMPORTS",
+      "dst": "ext:./i18n.js",
+      "props": {}
+    },
+    {
+      "src": "file:src/scene.js",
+      "label": "DEFINES",
+      "dst": "module:src/scene.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:detectDefaultQuality",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:easeOutCubic",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:makeContactShadowTexture",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:createSceneController",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:requestRender",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:applyQualityTier",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:updateHudDom",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:toggleHud",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:setLoaderSummary",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:adjustPresetForViewport",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:tweenCamera",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:cancelCameraTween",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:handleResize",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:startLoop",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:frame",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "IMPORTS",
+      "dst": "ext:three",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/controls/OrbitControls.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/environments/RoomEnvironment.js",
+      "props": {}
+    },
+    {
+      "src": "file:src/schematic.js",
+      "label": "DEFINES",
+      "dst": "module:src/schematic.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "DEFINES",
+      "dst": "fn:src/schematic.js:createSchematicController",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "DEFINES",
+      "dst": "fn:src/schematic.js:build",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "DEFINES",
+      "dst": "fn:src/schematic.js:syncHighlight",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "DEFINES",
+      "dst": "fn:src/schematic.js:syncRefToggleText",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "DEFINES",
+      "dst": "fn:src/schematic.js:open",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "DEFINES",
+      "dst": "fn:src/schematic.js:close",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "DEFINES",
+      "dst": "fn:src/schematic.js:isOpen",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "IMPORTS",
+      "dst": "ext:../hardware_data.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/schematic.js",
+      "label": "IMPORTS",
+      "dst": "ext:./i18n.js",
+      "props": {}
+    },
+    {
+      "src": "file:src/tour.js",
+      "label": "DEFINES",
+      "dst": "module:src/tour.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "DEFINES",
+      "dst": "fn:src/tour.js:createTourController",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "DEFINES",
+      "dst": "fn:src/tour.js:render",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "DEFINES",
+      "dst": "fn:src/tour.js:goTo",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "DEFINES",
+      "dst": "fn:src/tour.js:start",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "DEFINES",
+      "dst": "fn:src/tour.js:next",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "DEFINES",
+      "dst": "fn:src/tour.js:prev",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "DEFINES",
+      "dst": "fn:src/tour.js:stop",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "IMPORTS",
+      "dst": "ext:./i18n.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/tour.js",
+      "label": "IMPORTS",
+      "dst": "ext:./model.js",
+      "props": {}
+    },
+    {
+      "src": "file:sw.js",
+      "label": "DEFINES",
+      "dst": "module:sw.js",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.png",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "asset:assets/render_rack_overview.png",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
-      "src": "file:assets/render_rack_overview.webp",
+      "src": "asset:assets/render_rack_overview.webp",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "asset:assets/render_server_assembled.png",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
-      "src": "file:assets/render_server_assembled.webp",
+      "src": "asset:assets/render_server_assembled.webp",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "asset:assets/render_server_exploded.png",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
-      "src": "file:assets/render_server_exploded.webp",
+      "src": "asset:assets/render_server_exploded.webp",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "asset:assets/supermicro_rack_as1115cs.glb",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "asset:assets/turntable_360.mp4",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:docs/spec.json",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/build_master_scene.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/export_glb.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/m3_studio_fx.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/parts_compute_mb.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/parts_io_power.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/parts_rack_chassis.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/parts_storage_cooling.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/render_stills.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/render_turntable.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/sm_materials.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
       "props": {}
     },
     {
       "src": "file:scripts/textures_pbr.py",
       "label": "CHANGED_IN",
-      "dst": "commit:c8d5630",
+      "dst": "commit:877cc5e",
+      "props": {}
+    },
+    {
+      "src": "file:.github/workflows/pages.yml",
+      "label": "CHANGED_IN",
+      "dst": "commit:bdd65ac",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/iphone13_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/pixel7_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_playwright_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "file:tests/playwright_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:8c6ce70",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:hardware_data.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:index.html",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_model_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:styles.css",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:tests/model_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:5eba323",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/proxmox_supermicro_showcase.mp4",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_rack_overview.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_assembled.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/supermicro_rack_as1115cs.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/turntable_360.mp4",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/export_glb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/m3_studio_fx.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_showcase_mp4.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_turntable.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/sm_materials.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:e31884a",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:docs/spec.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/build_master_scene.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_compute_mb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_io_power.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_rack_chassis.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_storage_cooling.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/sm_materials.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:docs/references/extracted_facts.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_block_diagram.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_front_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_h13ssw_layout.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_rear_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/references/ref_top_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:docs/references/status.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:docs/spec.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_extract_spec.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:232dcb0",
       "props": {}
     }
   ]

@@ -80,7 +80,7 @@ def scan_codebase(g: dict[str, Any]) -> None:
         suffix = path.suffix.lower()
         size_kb = round(path.stat().st_size / 1024, 1)
 
-        if suffix in (".glb", ".mp4", ".png", ".jpg", ".jpeg", ".blend", ".pdf"):
+        if suffix in (".glb", ".mp4", ".png", ".webp", ".svg", ".jpg", ".jpeg", ".blend", ".pdf"):
             aid = f"asset:{rel}"
             upsert_node(g, aid, "Asset", {"path": rel, "ext": suffix.lstrip("."), "size_kb": size_kb})
             continue
@@ -154,6 +154,11 @@ def sync_git_commits(g: dict[str, Any], limit: int = 12) -> None:
         ).strip()
     except Exception:
         return
+    # Prune stale/amended Commit nodes and CHANGED_IN edges before re-ingesting current HEAD history
+    for nid in [k for k, v in g["nodes"].items() if v.get("label") == "Commit"]:
+        del g["nodes"][nid]
+    g["edges"] = [e for e in g["edges"] if e.get("label") != "CHANGED_IN"]
+
     for line in out.splitlines():
         if not line:
             continue
@@ -169,7 +174,7 @@ def sync_git_commits(g: dict[str, Any], limit: int = 12) -> None:
             for f in files:
                 if f in ("docs/project_graph.json", "docs/PROJECT_MAP.md"):
                     continue
-                target = f"asset:{f}" if Path(f).suffix.lower() in (".glb", ".mp4", ".png", ".jpg", ".blend", ".pdf") else f"file:{f}"
+                target = f"asset:{f}" if Path(f).suffix.lower() in (".glb", ".mp4", ".png", ".webp", ".svg", ".jpg", ".blend", ".pdf") else f"file:{f}"
                 if target in g["nodes"]:
                     upsert_edge(g, target, "CHANGED_IN", cid)
         except Exception:

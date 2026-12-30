@@ -2248,3 +2248,555 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== W1b + W3 ENHANCEMENTS (LANG, HUD, TOUR, SCENARIOS, SVG FLOW, QUIZ) ==================== */
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* CZ | EN Language Pill */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 999px;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--text);
+}
+
+.lang-btn.active {
+  background: var(--accent-soft);
+  color: #e0f2fe;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.55);
+}
+
+.mode-btn.mode-tour.active {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.6);
+  color: #d1fae5;
+}
+
+.mode-btn.mode-quiz.active {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: rgba(167, 139, 250, 0.6);
+  color: #ede9fe;
+}
+
+.btn-chip.chip-airflow.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(249, 115, 22, 0.26));
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #f0f9ff;
+}
+
+/* ?debug=1 Real-Time Performance HUD */
+.fps-hud {
+  position: fixed;
+  top: 76px;
+  left: 14px;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #cbd5e1;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.fps-hud strong {
+  color: #34d399;
+}
+
+.hud-sep {
+  color: rgba(148, 163, 184, 0.45);
+}
+
+.hud-tier-btn {
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hud-tag {
+  color: #fdba74;
+  font-weight: 700;
+}
+
+/* Proxmox Cluster Scenarios Card (HA, Ceph, ZFS) */
+.quorum-pill.degraded {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
+.scenarios-card {
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scenario-btns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.btn-scenario {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.btn-scenario:hover {
+  border-color: var(--border-bright);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.btn-scenario.scenario-ha.active {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.7);
+  color: #fee2e2;
+}
+
+.btn-scenario.scenario-ceph.active {
+  background: rgba(34, 211, 238, 0.2);
+  border-color: rgba(34, 211, 238, 0.7);
+  color: #cffafe;
+}
+
+.btn-scenario.scenario-zfs.active {
+  background: rgba(52, 211, 153, 0.2);
+  border-color: rgba(52, 211, 153, 0.7);
+  color: #d1fae5;
+}
+
+.scenario-status {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(6, 10, 17, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.scenario-status strong {
+  color: var(--text);
+}
+
+/* Guided Tour Floating Card */
+.tour-overlay {
+  position: fixed;
+  top: 76px;
+  left: 16px;
+  z-index: 44;
+  width: min(372px, calc(100vw - 32px));
+  pointer-events: auto;
+}
+
+.tour-card {
+  padding: 13px 15px;
+  border-radius: 15px;
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(9, 15, 26, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tour-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tour-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #34d399;
+}
+
+.tour-close {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.tour-close:hover {
+  color: var(--text);
+  border-color: var(--border-bright);
+}
+
+.tour-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.tour-desc {
+  font-size: 12.2px;
+  line-height: 1.48;
+  color: #cbd5e1;
+}
+
+.tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+}
+
+.tour-dot {
+  flex: 1;
+  height: 6px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  transition: all 0.2s ease;
+}
+
+.tour-dot.done {
+  background: rgba(52, 211, 153, 0.55);
+}
+
+.tour-dot.active {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tour-actions .btn-small[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tour-swipe-hint {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  flex: 1;
+}
+
+/* Animated H13SSW SVG Data-Flow Dashes (128 PCIe 5.0 Lanes & 12 DDR5 Channels) */
+@keyframes svgFlowDash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-flow-edge {
+  stroke-dasharray: 7 11;
+  animation: svgFlowDash 1.35s linear infinite;
+  pointer-events: none;
+}
+
+.svg-flow-memory {
+  stroke-dasharray: 5 9;
+  animation-duration: 1.05s;
+}
+
+.svg-flow-nvme {
+  stroke-dasharray: 6 10;
+  animation-duration: 1.15s;
+}
+
+.svg-flow-network {
+  stroke-dasharray: 8 12;
+  animation-duration: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-flow-edge {
+    animation: none;
+  }
+}
+
+/* Technical Quiz Modal */
+.modal-quiz {
+  width: min(660px, 100%);
+}
+
+.quiz-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.quiz-counter {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.quiz-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa, #f97316);
+  transition: width 0.25s ease;
+}
+
+.quiz-question {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.35;
+  transition: all 0.15s ease;
+}
+
+.quiz-opt:hover:not([disabled]) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quiz-opt-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(148, 163, 184, 0.14);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.quiz-opt.correct {
+  border-color: rgba(52, 211, 153, 0.8);
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.quiz-opt.correct .quiz-opt-letter {
+  background: #10b981;
+  color: #052e16;
+}
+
+.quiz-opt.wrong {
+  border-color: rgba(248, 113, 113, 0.8);
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.quiz-opt.wrong .quiz-opt-letter {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.quiz-explanation {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.48;
+}
+
+.quiz-explanation.ok {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #d1fae5;
+}
+
+.quiz-explanation.bad {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fef3c7;
+}
+
+.quiz-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.quiz-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 12px 6px;
+}
+
+.quiz-score-ring {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18), rgba(7, 11, 18, 0.8));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.quiz-score-num {
+  font-size: 34px;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1;
+}
+
+.quiz-score-den {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.quiz-verdict {
+  font-size: 13.5px;
+  color: #cbd5e1;
+  max-width: 46ch;
+  line-height: 1.5;
+}
+
+.quiz-best-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #ddd6fe;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quiz-restart-btn {
+  max-width: 240px;
+}
+
+/* WebP <picture> inside gallery */
+.render-preview-wrap picture,
+.render-thumb picture {
+  display: block;
+  width: 100%;
+}
+
+/* Mobile Adjustments for New Controls */
+@media (max-width: 768px) {
+  .lang-btn {
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+
+  .btn-scenario {
+    min-height: 44px;
+  }
+
+  .tour-overlay {
+    top: calc(max(8px, env(safe-area-inset-top)) + 114px);
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+
+  .tour-card {
+    padding: 10px 12px;
+  }
+
+  .tour-close {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .tour-swipe-hint {
+    display: none;
+  }
+
+  .fps-hud {
+    top: auto;
+    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 118px);
+    left: 8px;
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+}
+

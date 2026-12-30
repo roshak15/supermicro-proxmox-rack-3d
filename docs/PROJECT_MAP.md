@@ -1,11 +1,13 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T18:53:14+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 307 | Edges: 504_
+_Updated: 2026-12-30T19:05:53+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 420 | Edges: 614_
 
 ## 1. Repository Files & Modules
+- `.github/workflows/ci.yml` (2.2 KB)
 - `.github/workflows/pages.yml` (0.7 KB)
 - `.gitignore` (0.1 KB)
 - `README.md` (7.2 KB)
-- `app.js` (86.0 KB)
+- `app.js` (48.7 KB)
+- `assets/app-icon.svg` (1.3 KB)
 - `assets/render_proxmox_vms.webp` (97.8 KB)
 - `assets/render_rack_overview.webp` (60.1 KB)
 - `assets/render_server_assembled.webp` (91.5 KB)
@@ -13,8 +15,9 @@ _Updated: 2026-12-30T18:53:14+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
 - `docs/spec.json` (42.4 KB)
-- `hardware_data.js` (34.7 KB)
-- `index.html` (23.5 KB)
+- `hardware_data.js` (53.9 KB)
+- `index.html` (28.7 KB)
+- `manifest.webmanifest` (0.5 KB)
 - `scripts/build_master_scene.py` (8.9 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
 - `scripts/colab_model_qa.py` (52.1 KB)
@@ -26,17 +29,19 @@ _Updated: 2026-12-30T18:53:14+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/parts_io_power.py` (12.9 KB)
 - `scripts/parts_rack_chassis.py` (29.2 KB)
 - `scripts/parts_storage_cooling.py` (12.4 KB)
-- `scripts/project_graph.py` (12.7 KB)
-- `scripts/render_showcase_mp4.py` (17.7 KB)
-- `scripts/render_stills.py` (6.1 KB)
-- `scripts/render_turntable.py` (4.7 KB)
+- `scripts/project_graph.py` (13.0 KB)
 
 ## 2. 3D Assets, Renders & Videos
+- `assets/app-icon.svg` [svg] (1.3 KB)
 - `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
 - `assets/render_proxmox_vms.png` [png] (2339.6 KB)
+- `assets/render_proxmox_vms.webp` [webp] (97.8 KB)
 - `assets/render_rack_overview.png` [png] (2099.8 KB)
+- `assets/render_rack_overview.webp` [webp] (60.1 KB)
 - `assets/render_server_assembled.png` [png] (2282.1 KB)
+- `assets/render_server_assembled.webp` [webp] (91.5 KB)
 - `assets/render_server_exploded.png` [png] (2332.9 KB)
+- `assets/render_server_exploded.webp` [webp] (93.6 KB)
 - `assets/supermicro_rack_as1115cs.glb` [glb] (4812.8 KB)
 - `assets/turntable_360.mp4` [mp4] (1256.4 KB)
 - `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (8646.0 KB)
@@ -49,7 +54,6 @@ _Updated: 2026-12-30T18:53:14+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `docs/references/ref_front_view.png` [png] (199.8 KB)
 - `docs/references/ref_h13ssw_layout.png` [png] (269.1 KB)
 - `docs/references/ref_rear_view.png` [png] (281.7 KB)
-- `docs/references/ref_top_view.png` [png] (522.0 KB)
 
 ## 3. Server & Rack Components ↔ SpecItem ↔ GLB Nodes
 - `Rack_Cabinet_18U` (18U 19" Server Rack Cabinet (+ EIA-310-D Rails)) → `EIA-310-D-18U / MCP-290-00063-0N` [600.0, 950.0, 1000.0] [built]
@@ -79,13 +83,12 @@ _Updated: 2026-12-30T18:53:14+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
-- `85f60de` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner
-- `76742ad` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner
-- `232dcb0` (2026-12-30): M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json
-- `4985e1c` (2026-12-30): M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json
-- `e31884a` (2026-12-30): M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s
-- `1467542` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
-- `5eba323` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
-- `8c6ce70` (2026-12-30): M4.1: polish exploded board camera framing below raised SM_Top_Cover
-- `4f66b48` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
+- `877cc5e` (2026-12-30): M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB
+- `bdd65ac` (2026-12-30): M6: switch GitHub Pages to Actions workflow and add .nojekyll
 - `decf922` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
+- `8c6ce70` (2026-12-30): M4.1: polish exploded board camera framing below raised SM_Top_Cover
+- `5eba323` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA
+- `e31884a` (2026-12-30): M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s
+- `4985e1c` (2026-12-30): M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json
+- `232dcb0` (2026-12-30): M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json
+- `76742ad` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner

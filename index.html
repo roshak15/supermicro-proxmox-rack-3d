@@ -7,9 +7,11 @@
   <title>Supermicro AS-1115CS-TNR — 19" Rack, H13SSW &amp; Proxmox VE 3D</title>
   <meta
     name="description"
-    content="Interaktivní 3D vizualizace 18U 19&quot; serverového racku se serverem Supermicro A+ CloudDC AS-1115CS-TNR (deska H13SSW, AMD EPYC SP5, 10× NVMe Gen5), schématem a simulátorem Proxmox VE včetně Live Migration."
+    content="Interaktivní 3D vizualizace 18U 19&quot; serverového racku se serverem Supermicro A+ CloudDC AS-1115CS-TNR (deska H13SSW, AMD EPYC SP5, 10× NVMe Gen5), schématem, airflow, řízenou prohlídkou a simulátorem Proxmox VE."
   />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="stylesheet" href="styles.css?v=2" />
   <script type="importmap">
     {
       "imports": {
@@ -26,12 +28,15 @@
     <!-- 3D Projected Hotspots Layer -->
     <div id="hotspots-layer" aria-label="Popisky dílů ve 3D"></div>
 
+    <!-- Optional ?debug=1 Real-Time Performance HUD -->
+    <div id="fps-hud" class="fps-hud glass hidden" role="status" aria-live="off"></div>
+
     <!-- Loading Overlay -->
     <div id="loading-overlay" role="status" aria-live="polite">
       <div class="loader-card">
         <div class="spinner" aria-hidden="true"></div>
-        <div class="loader-title" id="loader-title">Načítám 3D datacentrový rack…</div>
-        <div class="loader-sub">Supermicro AS-1115CS-TNR • H13SSW • Proxmox VE 8.3</div>
+        <div class="loader-title" id="loader-title" data-i18n="loaderTitle">Načítám 3D datacentrový rack…</div>
+        <div class="loader-sub">Supermicro AS-1115CS-TNR • H13SSW • KTX2 + Meshopt</div>
         <div class="progress-track">
           <div id="progress-fill" class="progress-fill"></div>
         </div>
@@ -42,13 +47,13 @@
     <!-- WebGL Fallback Error Banner -->
     <div id="webgl-error" class="webgl-error hidden" role="alert">
       <div class="error-card glass">
-        <h2>3D WebGL akcelerace není k dispozici</h2>
-        <p id="webgl-error-msg">
+        <h2 data-i18n="webglErrTitle">3D WebGL akcelerace není k dispozici</h2>
+        <p id="webgl-error-msg" data-i18n="webglErrDesc">
           Váš prohlížeč nebo zařízení nepodporuje WebGL kontext. Stále si můžete prohlédnout předrenderované 1080p Cycles snímky, 360° video a blokové schéma desky H13SSW.
         </p>
         <div class="error-actions">
-          <button id="btn-error-gallery" class="btn-small" type="button">🎬 Otevřít Videa &amp; Rendery</button>
-          <button id="btn-error-schematic" class="btn-small btn-secondary" type="button">📐 Schéma H13SSW</button>
+          <button id="btn-error-gallery" class="btn-small" type="button" data-i18n="btnErrGallery">🎬 Otevřít Videa &amp; Rendery</button>
+          <button id="btn-error-schematic" class="btn-small btn-secondary" type="button" data-i18n="btnErrSchematic">📐 Schéma H13SSW</button>
         </div>
       </div>
     </div>
@@ -65,30 +70,43 @@
         </div>
       </div>
 
-      <nav class="topbar-modes" aria-label="Režimy aplikace">
+      <nav class="topbar-modes" data-i18n-aria="ariaModes" aria-label="Režimy aplikace">
         <button id="btn-mode-hardware" class="mode-btn active" type="button" data-mode="hardware">
           <span class="mode-ico" aria-hidden="true">🗄️</span>
-          <span class="mode-lbl">Rack &amp; Díly</span>
+          <span class="mode-lbl" data-i18n="modeHardware">Rack &amp; Díly</span>
         </button>
         <button id="btn-mode-proxmox" class="mode-btn mode-proxmox" type="button" data-mode="proxmox">
           <span class="mode-ico" aria-hidden="true">⚡</span>
-          <span class="mode-lbl">Proxmox &amp; VM</span>
+          <span class="mode-lbl" data-i18n="modeProxmox">Proxmox &amp; VM</span>
         </button>
         <button id="btn-mode-schematic" class="mode-btn" type="button">
           <span class="mode-ico" aria-hidden="true">📐</span>
-          <span class="mode-lbl">Schéma H13SSW</span>
+          <span class="mode-lbl" data-i18n="modeSchematic">Schéma H13SSW</span>
         </button>
         <button id="btn-mode-gallery" class="mode-btn" type="button">
           <span class="mode-ico" aria-hidden="true">🎬</span>
-          <span class="mode-lbl">Videa &amp; Rendery</span>
+          <span class="mode-lbl" data-i18n="modeGallery">Videa &amp; Rendery</span>
+        </button>
+        <button id="btn-mode-tour" class="mode-btn mode-tour" type="button">
+          <span class="mode-ico" aria-hidden="true">🧭</span>
+          <span class="mode-lbl" data-i18n="modeTour">Prohlídka</span>
+        </button>
+        <button id="btn-mode-quiz" class="mode-btn mode-quiz" type="button">
+          <span class="mode-ico" aria-hidden="true">🎓</span>
+          <span class="mode-lbl" data-i18n="modeQuiz">Kvíz</span>
         </button>
       </nav>
 
       <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language CZ / EN">
+          <button type="button" class="lang-btn active" data-lang-btn="cs" aria-pressed="true">CZ</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
         <button
           id="btn-sidebar-toggle"
           class="btn-icon"
           type="button"
+          data-i18n-aria="ariaSidebarToggle"
           aria-label="Zobrazit nebo skrýt boční panel"
           title="Detail &amp; Proxmox panel"
         >
@@ -97,16 +115,19 @@
       </div>
     </header>
 
-    <!-- Contextual Interactive Pill (e.g. click pve1 to slide out / live migration status) -->
+    <!-- Contextual Interactive Pill -->
     <button id="context-pill" class="context-pill glass" type="button" title="Kliknutím vysunete server pve1 po kolejnicích">
       <span class="context-dot" aria-hidden="true"></span>
       <span id="context-pill-text">Klikněte na server <strong>pve1 (U11)</strong> pro vysunutí z racku</span>
     </button>
 
+    <!-- Guided Tour Floating Overlay -->
+    <div id="tour-overlay" class="tour-overlay hidden" aria-live="polite"></div>
+
     <!-- Mobile Bottom Sheet Trigger Pill (shown only <= 768px when sheet collapsed) -->
     <button id="btn-mobile-sheet" class="mobile-sheet-trigger glass" type="button" aria-label="Otevřít panel Detail a Proxmox VM">
       <span class="sheet-trigger-dot" aria-hidden="true"></span>
-      <span id="mobile-sheet-label">Detail &amp; VM</span>
+      <span id="mobile-sheet-label" data-i18n="mobileSheetDefault">Detail &amp; VM</span>
       <span class="sheet-trigger-chev" aria-hidden="true">▲</span>
     </button>
 
@@ -115,8 +136,8 @@
       <div class="sidebar-mobile-header">
         <div class="sheet-handle" aria-hidden="true"></div>
         <div class="sidebar-mobile-bar">
-          <span class="sidebar-mobile-title">Supermicro H13SSW &amp; Proxmox VE</span>
-          <button id="btn-sidebar-close" class="btn-icon" type="button" aria-label="Zavřít panel">✕</button>
+          <span class="sidebar-mobile-title" data-i18n="mobileSheetTitle">Supermicro H13SSW &amp; Proxmox VE</span>
+          <button id="btn-sidebar-close" class="btn-icon" type="button" data-i18n-aria="ariaSidebarClose" aria-label="Zavřít panel">✕</button>
         </div>
       </div>
 
@@ -131,7 +152,7 @@
           aria-controls="panel-hardware"
           data-sidebar-tab="hardware"
         >
-          Díly &amp; Popis <span class="tab-count">18</span>
+          <span data-i18n="tabHardware">Díly &amp; Popis</span> <span class="tab-count">19</span>
         </button>
         <button
           id="tab-btn-proxmox"
@@ -142,11 +163,11 @@
           aria-controls="panel-proxmox"
           data-sidebar-tab="proxmox"
         >
-          Proxmox VE &amp; VM <span id="tab-vm-count" class="tab-count tab-count-orange">2/4</span>
+          <span data-i18n="tabProxmox">Proxmox VE &amp; VM</span> <span id="tab-vm-count" class="tab-count tab-count-orange">2/4</span>
         </button>
       </div>
 
-      <!-- TAB 1: Hardware Detail & 18 Components -->
+      <!-- TAB 1: Hardware Detail & 19 Components -->
       <div id="panel-hardware" class="sidebar-panel active" role="tabpanel" aria-labelledby="tab-btn-hardware">
         <section class="detail-card" id="detail-card">
           <div class="detail-badge-row">
@@ -155,26 +176,26 @@
             <span id="detail-dims" class="detail-dims">437×600×43 mm</span>
           </div>
           <div id="detail-pn" class="detail-pn">AS-1115CS-TNR / H13SSW</div>
-          <h2 id="detail-title">18U Rack &amp; Server pve1</h2>
-          <p id="detail-desc" class="detail-desc">
+          <h2 id="detail-title" data-i18n="defaultTitle">18U Rack &amp; Server pve1</h2>
+          <p id="detail-desc" class="detail-desc" data-i18n="defaultDesc" data-i18n-html="true">
             Klikněte přímo na server <strong>pve1</strong> v pozici U11 pro vysunutí po teleskopických kolejnicích <code>MCP-290-00063-0N</code>, nebo použijte posuvník dole pro plynulý Exploded View všech 15 komponent desky <strong>H13SSW</strong>.
           </p>
           <ul id="detail-specs" class="detail-specs"></ul>
-          <div id="detail-source-ref" class="detail-source-ref">Dokumentace: MNL-2579 Rev 1.0c • MNL-2564 Rev 1.0d</div>
+          <div id="detail-source-ref" class="detail-source-ref" data-i18n="defaultSourceRef">Dokumentace: MNL-2579 Rev 1.0c • MNL-2564 Rev 1.0d</div>
 
           <div id="detail-actions" class="detail-actions hidden">
-            <button id="btn-focus-part" class="btn-small" type="button">Zaměřit kamerou</button>
-            <button id="btn-toggle-part" class="btn-small btn-secondary" type="button">Skrýt díl</button>
-            <button id="btn-open-schematic-part" class="btn-small btn-accent-outline" type="button">Zobrazit ve schématu</button>
+            <button id="btn-focus-part" class="btn-small" type="button" data-i18n="btnFocusPart">Zaměřit kamerou</button>
+            <button id="btn-toggle-part" class="btn-small btn-secondary" type="button" data-i18n="btnHidePart">Skrýt díl</button>
+            <button id="btn-open-schematic-part" class="btn-small btn-accent-outline" type="button" data-i18n="btnOpenSchematicPart">Zobrazit ve schématu</button>
           </div>
         </section>
 
         <section class="parts-section">
           <div class="section-header">
-            <h3>Komponenty (18)</h3>
+            <h3 data-i18n="partsHeading">Komponenty (19)</h3>
             <div class="section-header-actions">
-              <button id="btn-hide-rack-sidebar" class="btn-link" type="button">Skrýt rám racku</button>
-              <button id="btn-show-all" class="btn-link" type="button">Zobrazit vše</button>
+              <button id="btn-hide-rack-sidebar" class="btn-link" type="button" data-i18n="btnHideRack">Skrýt rám racku</button>
+              <button id="btn-show-all" class="btn-link" type="button" data-i18n="btnShowAll">Zobrazit vše</button>
             </div>
           </div>
 
@@ -188,17 +209,17 @@
         <section class="pve-cluster-card">
           <div class="pve-cluster-head">
             <div>
-              <div class="pve-node-title">Proxmox VE 8.3 • Cluster</div>
-              <div class="pve-node-sub">Host: <strong>pve1</strong> (U11) • Peers: pve2 (U9), pve3 (U7)</div>
+              <div class="pve-node-title" data-i18n="pveClusterTitle">Proxmox VE 8.3 • Cluster</div>
+              <div class="pve-node-sub" data-i18n="pveClusterSub" data-i18n-html="true">Host: <strong>pve1</strong> (U11) • Peers: pve2 (U9), pve3 (U7)</div>
             </div>
-            <span class="quorum-pill">Quorum 3/3</span>
+            <span id="quorum-pill" class="quorum-pill" data-i18n="quorumOk">Quorum 3/3</span>
           </div>
 
           <!-- Live Hardware Telemetry Meters -->
           <div class="telemetry-grid">
             <div class="tel-meter">
               <div class="tel-row">
-                <span class="tel-label">EPYC SP5 vCPU</span>
+                <span class="tel-label" data-i18n="telVcpu">EPYC SP5 vCPU</span>
                 <span id="tel-vcpu-val" class="tel-val">12 / 64 vCPU</span>
               </div>
               <div class="tel-track"><div id="tel-vcpu-bar" class="tel-fill fill-blue" style="width: 19%"></div></div>
@@ -206,7 +227,7 @@
 
             <div class="tel-meter">
               <div class="tel-row">
-                <span class="tel-label">DDR5 ECC RAM (12-Ch)</span>
+                <span class="tel-label" data-i18n="telRam">DDR5 ECC RAM (12-Ch)</span>
                 <span id="tel-ram-val" class="tel-val">40 / 512 GB</span>
               </div>
               <div class="tel-track"><div id="tel-ram-bar" class="tel-fill fill-purple" style="width: 8%"></div></div>
@@ -214,19 +235,19 @@
 
             <div class="tel-mini-stats">
               <div class="mini-stat">
-                <span class="mini-lbl">NVMe Gen5 IOPS</span>
+                <span class="mini-lbl" data-i18n="telIops">NVMe Gen5 IOPS</span>
                 <strong id="tel-iops-val">114k IOPS</strong>
               </div>
               <div class="mini-stat">
-                <span class="mini-lbl">AIOM 25GbE</span>
+                <span class="mini-lbl" data-i18n="telNet">AIOM 25GbE</span>
                 <strong id="tel-net-val">9,6 Gbps</strong>
               </div>
               <div class="mini-stat">
-                <span class="mini-lbl">6× FAN-0163L4</span>
+                <span class="mini-lbl" data-i18n="telFan">6× FAN-0163L4</span>
                 <strong id="tel-fan-val">6 850 RPM</strong>
               </div>
               <div class="mini-stat">
-                <span class="mini-lbl">Teplota CPU</span>
+                <span class="mini-lbl" data-i18n="telTemp">Teplota CPU</span>
                 <strong id="tel-temp-val">47 °C</strong>
               </div>
             </div>
@@ -235,7 +256,7 @@
           <!-- Redundant 1+1 PSU Telemetry & Failover Test -->
           <div class="psu-card" id="psu-card">
             <div class="psu-head">
-              <span class="psu-title">Napájení 1+1 • 2× 860W PWS-861A-1R</span>
+              <span class="psu-title" data-i18n="psuTitle">Napájení 1+1 • 2× 860W PWS-861A-1R</span>
               <span id="tel-psu-total" class="psu-total">261 W</span>
             </div>
             <div class="psu-bars">
@@ -254,8 +275,8 @@
               <input id="psu-failover-toggle" type="checkbox" />
               <span class="switch-slider" aria-hidden="true"></span>
               <span class="switch-text">
-                <strong>PSU 1 Failover Test</strong>
-                <small id="psu-failover-note">1+1 aktivní sdílení zátěže (50 / 50 %)</small>
+                <strong data-i18n="psuFailoverLabel">PSU 1 Failover Test</strong>
+                <small id="psu-failover-note" data-i18n="psuNormalNote">1+1 aktivní sdílení zátěže (50 / 50 %)</small>
               </span>
             </label>
           </div>
@@ -264,8 +285,8 @@
         <!-- Virtual Machines & LXC Containers -->
         <section class="vm-section">
           <div class="section-header">
-            <h3>KVM Virtuální stroje &amp; LXC (4)</h3>
-            <button id="btn-all-vms" class="btn-link" type="button">Zapnout vše</button>
+            <h3 data-i18n="vmHeading">KVM Virtuální stroje &amp; LXC (4)</h3>
+            <button id="btn-all-vms" class="btn-link" type="button" data-i18n="btnAllVmsOn">Zapnout vše</button>
           </div>
           <div id="vm-list" class="vm-list"></div>
         </section>
@@ -274,14 +295,29 @@
         <section class="migration-card">
           <button id="btn-live-migration" class="btn-migration" type="button">
             <span class="mig-icon" aria-hidden="true">⇄</span>
-            <span id="btn-live-migration-text">Live Migration (pve1 → pve2)</span>
+            <span id="btn-live-migration-text" data-i18n="btnMigToPve2">Live Migration (pve1 → pve2)</span>
           </button>
-          <div id="migration-status" class="migration-status">
+          <div id="migration-status" class="migration-status" data-i18n="migDescToPve2" data-i18n-html="true">
             Přenese běžící <strong>VM 101 • docker-host</strong> přes 25GbE ToR switch (U16) na uzel <strong>pve2 (U9)</strong> bez výpadku.
           </div>
           <div id="migration-progress-wrap" class="migration-progress-wrap hidden">
             <div class="tel-track"><div id="migration-progress-bar" class="tel-fill fill-orange" style="width: 0%"></div></div>
             <div id="migration-progress-label" class="migration-progress-label">Inicializace přenosu RAM…</div>
+          </div>
+        </section>
+
+        <!-- Extra Proxmox Cluster Scenarios: HA Failover, Ceph 3x Replication, ZFS Mirror Boot -->
+        <section class="scenarios-card">
+          <div class="section-header">
+            <h3 data-i18n="scenariosHeading">Clusterové scénáře (HA • Ceph • ZFS)</h3>
+          </div>
+          <div class="scenario-btns">
+            <button id="btn-ha-failover" class="btn-scenario scenario-ha" type="button" data-i18n="btnHaFailover">HA Failover (pád pve1)</button>
+            <button id="btn-ceph-rep" class="btn-scenario scenario-ceph" type="button" data-i18n="btnCephRep">Ceph 3× Replikace</button>
+            <button id="btn-zfs-mirror" class="btn-scenario scenario-zfs" type="button" data-i18n="btnZfsMirror">ZFS Mirror Boot (M.2)</button>
+          </div>
+          <div id="scenario-status" class="scenario-status" role="status" aria-live="polite" data-i18n="scenarioIdleNote">
+            Spusťte výukovou simulaci HA failoveru, Ceph 3× NVMe replikace nebo ZFS M.2 mirroru.
           </div>
         </section>
       </div>
@@ -291,9 +327,9 @@
     <div class="dock glass">
       <div class="dock-row explode-row">
         <div class="stage-presets">
-          <button id="btn-stage-rack" class="btn-preset active" type="button" data-stage="0">V racku</button>
-          <button id="btn-stage-slide" class="btn-preset" type="button" data-stage="32.2">Vysunout</button>
-          <button id="btn-stage-explode" class="btn-preset" type="button" data-stage="100">Rozložit</button>
+          <button id="btn-stage-rack" class="btn-preset active" type="button" data-stage="0" data-i18n="stageRack">V racku</button>
+          <button id="btn-stage-slide" class="btn-preset" type="button" data-stage="32.2" data-i18n="stageSlide">Vysunout</button>
+          <button id="btn-stage-explode" class="btn-preset" type="button" data-stage="100" data-i18n="stageExplode">Rozložit</button>
         </div>
         <div class="slider-wrap">
           <label for="explode-slider" class="sr-only">Míra vysunutí a rozložení serveru</label>
@@ -304,26 +340,28 @@
 
       <div class="dock-row controls-row">
         <div class="btn-group" role="group" aria-label="Předvolby kamery">
-          <button class="btn-chip active" type="button" data-cam="rack">Celý Rack</button>
-          <button class="btn-chip" type="button" data-cam="pve1">Server pve1</button>
-          <button class="btn-chip" type="button" data-cam="front">Čelo NVMe</button>
-          <button class="btn-chip" type="button" data-cam="board">Deska H13SSW</button>
-          <button class="btn-chip" type="button" data-cam="rear">Zadní I/O &amp; PSU</button>
-          <button class="btn-chip" type="button" data-cam="top">Shora</button>
-          <button class="btn-chip chip-proxmox" type="button" data-cam="proxmox">Proxmox VM</button>
+          <button class="btn-chip active" type="button" data-cam="rack" data-i18n="camRack">Celý Rack</button>
+          <button class="btn-chip" type="button" data-cam="pve1" data-i18n="camPve1">Server pve1</button>
+          <button class="btn-chip" type="button" data-cam="front" data-i18n="camFront">Čelo NVMe</button>
+          <button class="btn-chip" type="button" data-cam="board" data-i18n="camBoard">Deska H13SSW</button>
+          <button class="btn-chip" type="button" data-cam="rear" data-i18n="camRear">Zadní I/O &amp; PSU</button>
+          <button class="btn-chip" type="button" data-cam="top" data-i18n="camTop">Shora</button>
+          <button class="btn-chip chip-proxmox" type="button" data-cam="proxmox" data-i18n="camProxmox">Proxmox VM</button>
         </div>
         <span class="dock-divider" aria-hidden="true"></span>
         <div class="btn-group" role="group" aria-label="Rychlé volby scény">
-          <button id="btn-labels" class="btn-chip active" type="button" aria-pressed="true">Popisky</button>
-          <button id="btn-rack-frame" class="btn-chip active" type="button" aria-pressed="true">Rám racku</button>
-          <button id="btn-autorotate" class="btn-chip" type="button" aria-pressed="false">Rotace</button>
-          <button id="btn-reset" class="btn-chip" type="button" title="Resetovat pohled, stav a viditelnost">Reset</button>
+          <button id="btn-labels" class="btn-chip active" type="button" aria-pressed="true" data-i18n="btnLabels">Popisky</button>
+          <button id="btn-rack-frame" class="btn-chip active" type="button" aria-pressed="true" data-i18n="btnRackFrame">Rám racku</button>
+          <button id="btn-cabling" class="btn-chip active" type="button" aria-pressed="true" data-i18n="btnCabling">Kabeláž</button>
+          <button id="btn-airflow" class="btn-chip chip-airflow" type="button" aria-pressed="false" data-i18n="btnAirflow">Airflow</button>
+          <button id="btn-autorotate" class="btn-chip" type="button" aria-pressed="false" data-i18n="btnAutorotate">Rotace</button>
+          <button id="btn-reset" class="btn-chip" type="button" title="Reset" data-i18n="btnReset">Reset</button>
         </div>
       </div>
     </div>
 
     <!-- Desktop Hint Pill -->
-    <div class="hint-pill">Klik na pve1 vysune server • Tažením otáčet • Kolečkem přiblížit • Dvojklik reset</div>
+    <div class="hint-pill" data-i18n="hintDesktop">Klik na pve1 vysune server • Tažením otáčet • Kolečkem přiblížit • Dvojklik reset</div>
 
     <!-- MODAL 1: Interactive SVG H13SSW Block Diagram -->
     <div id="schematic-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="schematic-title">
@@ -331,11 +369,11 @@
       <div class="modal-content modal-schematic glass">
         <div class="modal-header">
           <div>
-            <h2 id="schematic-title">Interaktivní blokové schéma Supermicro H13SSW</h2>
-            <p class="modal-sub">Podle MNL-2564 (Obr. 1-3) &amp; MNL-2579 • Kliknutím na libovolný blok jej zaměříte a zvýrazníte ve 3D modelu</p>
+            <h2 id="schematic-title" data-i18n="schematicTitle">Interaktivní blokové schéma Supermicro H13SSW</h2>
+            <p class="modal-sub" data-i18n="schematicSub">Podle MNL-2564 (Obr. 1-3) &amp; MNL-2579 • Animovaný tok 128× PCIe 5.0 linek &amp; 12× DDR5 kanálů • Kliknutím zaměříte blok ve 3D</p>
           </div>
           <div class="modal-header-actions">
-            <button id="btn-schematic-ref-toggle" class="btn-chip" type="button">Originální PNG z manuálu</button>
+            <button id="btn-schematic-ref-toggle" class="btn-chip" type="button" data-i18n="btnSchematicPng">Originální PNG z manuálu</button>
             <button id="btn-schematic-close" class="btn-icon" type="button" aria-label="Zavřít blokové schéma">✕</button>
           </div>
         </div>
@@ -355,61 +393,64 @@
       </div>
     </div>
 
-    <!-- MODAL 2: Showcase Video (4 Chapters), 360° Turntable, 4× Cycles Renders & PDF Manuals -->
+    <!-- MODAL 2: Showcase Video (4 Chapters), 360° Turntable, 4× Cycles WebP Renders & PDF Manuals -->
     <div id="gallery-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
       <div class="modal-backdrop" data-close-modal="gallery"></div>
       <div class="modal-content modal-gallery glass">
         <div class="modal-header">
           <div>
-            <h2 id="gallery-title">Videa, Cycles FullHD rendery &amp; oficiální dokumentace</h2>
-            <p class="modal-sub">Renderováno v Blender 4.5 LTS (Cycles OPTIX + AgX) přímo ze zdroje <code>Supermicro_AS1115CS_Proxmox_Rack.blend</code></p>
+            <h2 id="gallery-title" data-i18n="galleryTitle">Videa, Cycles FullHD rendery &amp; oficiální dokumentace</h2>
+            <p class="modal-sub" data-i18n="gallerySub" data-i18n-html="true">Renderováno v Blender 4.5 LTS (Cycles OPTIX + AgX) přímo ze zdroje <code>Supermicro_AS1115CS_Proxmox_Rack.blend</code></p>
           </div>
           <button id="btn-gallery-close" class="btn-icon" type="button" aria-label="Zavřít galerii">✕</button>
         </div>
 
         <div class="modal-tabs" role="tablist">
-          <button class="tab-btn active" type="button" data-gallery-tab="showcase">🎬 Výukové video (4 akty)</button>
-          <button class="tab-btn" type="button" data-gallery-tab="turntable">🔄 360° Turntable</button>
-          <button class="tab-btn" type="button" data-gallery-tab="renders">🖼️ Cycles Rendery (4×)</button>
-          <button class="tab-btn" type="button" data-gallery-tab="docs">📄 Manuály &amp; .blend</button>
+          <button class="tab-btn active" type="button" data-gallery-tab="showcase" data-i18n="tabShowcase">🎬 Výukové video (4 akty)</button>
+          <button class="tab-btn" type="button" data-gallery-tab="turntable" data-i18n="tabTurntable">🔄 360° Turntable</button>
+          <button class="tab-btn" type="button" data-gallery-tab="renders" data-i18n="tabRenders">🖼️ Cycles Rendery (4× WebP)</button>
+          <button class="tab-btn" type="button" data-gallery-tab="docs" data-i18n="tabDocs">📄 Manuály &amp; .blend</button>
         </div>
 
         <div class="modal-body gallery-body">
-          <!-- Tab 1: Showcase MP4 + 4 Chapters -->
+          <!-- Tab 1: Showcase MP4 + 4 Chapters (lazy preload="none" + WebP poster) -->
           <div class="tab-panel active" data-gallery-panel="showcase">
             <div class="video-stage">
               <video
                 id="showcase-video"
                 src="assets/proxmox_supermicro_showcase.mp4"
-                poster="assets/render_proxmox_vms.png"
+                poster="assets/render_proxmox_vms.webp"
                 controls
                 playsinline
-                preload="metadata"
+                preload="none"
               ></video>
             </div>
             <div id="video-chapters" class="chapters-grid"></div>
           </div>
 
-          <!-- Tab 2: 360° Turntable MP4 -->
+          <!-- Tab 2: 360° Turntable MP4 (lazy preload="none" + WebP poster) -->
           <div class="tab-panel" data-gallery-panel="turntable">
             <div class="video-stage">
               <video
                 id="turntable-video"
                 src="assets/turntable_360.mp4"
-                poster="assets/render_server_exploded.png"
+                poster="assets/render_rack_overview.webp"
                 controls
                 loop
                 playsinline
-                preload="metadata"
+                preload="none"
               ></video>
             </div>
-            <p class="media-caption">360° plynulá orbitální animace vysunutého a rozloženého serveru Supermicro AS-1115CS-TNR před 18U rackem.</p>
+            <p class="media-caption" data-i18n="turntableCaption">360° plynulá orbitální animace vysunutého a rozloženého serveru Supermicro AS-1115CS-TNR před 18U rackem.</p>
           </div>
 
-          <!-- Tab 3: 4x FullHD Cycles PNG Renders -->
+          <!-- Tab 3: 4x FullHD Cycles WebP/PNG Renders -->
           <div class="tab-panel" data-gallery-panel="renders">
             <div class="render-preview-wrap">
-              <img id="render-preview-img" src="assets/render_rack_overview.png" alt="FullHD Cycles render" />
+              <picture id="render-preview-picture">
+                <source srcset="assets/render_rack_overview.webp" type="image/webp" />
+                <img id="render-preview-img" src="assets/render_rack_overview.png" alt="FullHD Cycles render" loading="lazy" />
+              </picture>
               <div id="render-preview-caption" class="media-caption"></div>
             </div>
             <div id="render-thumbs" class="render-thumbs"></div>
@@ -424,7 +465,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span class="doc-badge">PDF • 115 s.</span>
+                <span class="doc-badge">PDF • 115 pp.</span>
                 <strong>Supermicro MNL-2579.pdf (Rev 1.0c)</strong>
                 <span>Oficiální manuál serveru A+ AS-1115CS-TNR / AS-1115CS-TNR-EU (šasi CSE-LB16TS-R860AWP-A, kabeláž MCIO, chlazení, kolejnice).</span>
               </a>
@@ -435,7 +476,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span class="doc-badge">PDF • 95 s.</span>
+                <span class="doc-badge">PDF • 95 pp.</span>
                 <strong>Supermicro MNL-2564.pdf (Rev 1.0d)</strong>
                 <span>Oficiální manuál základní desky H13SSW (Socket SP5, 12× DDR5, rozložení konektorů a blokové schéma).</span>
               </a>
@@ -445,9 +486,9 @@
                 href="blend/Supermicro_AS1115CS_Proxmox_Rack.blend"
                 download="Supermicro_AS1115CS_Proxmox_Rack.blend"
               >
-                <span class="doc-badge badge-orange">Blender 4.5 • 631 KB</span>
+                <span class="doc-badge badge-orange">Blender 4.5 • 8.6 MB</span>
                 <strong>Stáhnout zdrojový 3D model (.blend)</strong>
-                <span>Kompletní parametrický model 18U racku a všech 15 podsestav AS-1115CS-TNR s animací výsuvu a Exploded View.</span>
+                <span>Kompletní parametrický PBR model 18U racku, strukturované kabeláže a všech 15 podsestav AS-1115CS-TNR.</span>
               </a>
 
               <a
@@ -455,30 +496,30 @@
                 href="assets/supermicro_rack_as1115cs.glb"
                 download="supermicro_rack_as1115cs.glb"
               >
-                <span class="doc-badge badge-cyan">glTF Draco • 541 KB</span>
+                <span class="doc-badge badge-cyan">KTX2 + Meshopt • 4.8 MB</span>
                 <strong>Stáhnout webový 3D model (.glb)</strong>
-                <span>Optimalizovaný Draco L6 glTF 2.0 soubor s 19 pojmenovanými uzly a plynulou 60snímkovou animací.</span>
+                <span>Optimalizovaný glTF 2.0 (24× KTX2 PBR + Meshopt) s 19 interaktivními uzly a 60snímkovou animací.</span>
               </a>
             </div>
 
             <div class="ref-drawings-strip">
-              <div class="ref-strip-title">Referenční výkresy extrahované z oficiálních PDF manuálů:</div>
+              <div class="ref-strip-title" data-i18n="refStripTitle">Referenční výkresy extrahované z oficiálních PDF manuálů:</div>
               <div class="ref-thumbs">
                 <a href="docs/references/ref_front_view.png" target="_blank" rel="noopener noreferrer">
                   <img src="docs/references/ref_front_view.png" alt="MNL-2579 Front View" loading="lazy" />
-                  <span>Čelní pohled (Obr. 1-1)</span>
+                  <span data-i18n="refFront">Čelní pohled (Obr. 1-1)</span>
                 </a>
                 <a href="docs/references/ref_rear_view.png" target="_blank" rel="noopener noreferrer">
                   <img src="docs/references/ref_rear_view.png" alt="MNL-2579 Rear View" loading="lazy" />
-                  <span>Zadní pohled (Obr. 1-3)</span>
+                  <span data-i18n="refRear">Zadní pohled (Obr. 1-3)</span>
                 </a>
                 <a href="docs/references/ref_top_view.png" target="_blank" rel="noopener noreferrer">
                   <img src="docs/references/ref_top_view.png" alt="MNL-2579 Top View" loading="lazy" />
-                  <span>Pohled shora (Obr. 1-4)</span>
+                  <span data-i18n="refTop">Pohled shora (Obr. 1-4)</span>
                 </a>
                 <a href="docs/references/ref_h13ssw_layout.png" target="_blank" rel="noopener noreferrer">
                   <img src="docs/references/ref_h13ssw_layout.png" alt="MNL-2579 H13SSW Layout" loading="lazy" />
-                  <span>Deska H13SSW (Obr. 1-6)</span>
+                  <span data-i18n="refLayout">Deska H13SSW (Obr. 1-6)</span>
                 </a>
               </div>
             </div>
@@ -486,8 +527,23 @@
         </div>
       </div>
     </div>
+
+    <!-- MODAL 3: 10-Question Technical Quiz -->
+    <div id="quiz-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+      <div class="modal-backdrop" data-close-modal="quiz"></div>
+      <div class="modal-content modal-quiz glass">
+        <div class="modal-header">
+          <div>
+            <h2 id="quiz-title" data-i18n="quizTitle">Technický kvíz — Supermicro AS-1115CS-TNR &amp; Proxmox VE</h2>
+            <p class="modal-sub" data-i18n="quizSub">10 ověřených otázek přímo z manuálů MNL-2579, MNL-2564 a architektury Proxmox VE</p>
+          </div>
+          <button id="btn-quiz-close" class="btn-icon" type="button" aria-label="Zavřít kvíz">✕</button>
+        </div>
+        <div id="quiz-body" class="quiz-body"></div>
+      </div>
+    </div>
   </div>
 
-  <script type="module" src="app.js?v=1"></script>
+  <script type="module" src="app.js?v=2"></script>
 </body>
 </html>
