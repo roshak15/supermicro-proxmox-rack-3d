@@ -40,6 +40,8 @@ def run_turntable_chunk(
 ) -> dict:
     t0 = time.time()
     job_dir = sm.get_job_dir()
+    if start_idx == 0 and FRAMES_DIR.exists():
+        shutil.rmtree(FRAMES_DIR, ignore_errors=True)
     FRAMES_DIR.mkdir(parents=True, exist_ok=True)
 
     fx.load_master_blend()
@@ -61,7 +63,7 @@ def run_turntable_chunk(
     rendered = 0
     for i in range(start_idx, end_idx):
         out_frame = FRAMES_DIR / f"frame_{i:04d}.jpg"
-        if out_frame.exists() and out_frame.stat().st_size > 2000:
+        if start_idx > 0 and out_frame.exists() and out_frame.stat().st_size > 2000:
             continue
         ang = base_angle + (2.0 * math.pi * i / total_frames)
         cam_pos = Vector((

@@ -161,7 +161,7 @@ def build_master_scene() -> None:
 
     spec_by_node = {c["glb_node"]: c for c in spec["components"]}
     sm_objs = [o for o in all_built if o.parent == pve1_root]
-    rack_neighbors = [o for o in all_built if o.name in ("Rack_ToR_Switch_1U", "Rack_Cluster_Nodes")]
+    rack_neighbors = [o for o in all_built if o.name in ("Rack_ToR_Switch_1U", "Rack_Cluster_Nodes", "Rack_Cabling")]
 
     for obj in sm_objs:
         sp = spec_by_node[obj.name]
@@ -213,7 +213,7 @@ def build_master_scene() -> None:
         "status": "ok" if (not qa["warnings"] and not missing_nodes and not duplicate_nodes and not overlaps) else "warn",
         "duration_sec": round(time.time() - t0, 2),
         "expected_node_count": len(expected_nodes),
-        "unique_nodes_verified": len(actual_names) == 18 and not missing_nodes and not duplicate_nodes,
+        "unique_nodes_verified": len(actual_names) == len(expected_nodes) and not missing_nodes and not duplicate_nodes,
         "animation_frames": {"start": 1, "slide_out_end": 20, "explode_end": 60, "fps": 24, "slide_out_mm": slide_out_mm},
         "exploded_overlaps_frame60": overlaps,
         "master_blend_colab": str(master_blend),

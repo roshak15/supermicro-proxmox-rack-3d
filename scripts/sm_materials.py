@@ -104,191 +104,24 @@ def _get_font(ImageFont, size: int):
 
 
 def _generate_procedural_textures() -> dict:
-    """Generate crisp <=1024px PNG textures using PIL and pack into Blender."""
-    TEX_DIR.mkdir(parents=True, exist_ok=True)
-    Image, ImageDraw, ImageFont = _ensure_pil()
-    paths = {}
-    if Image is None:
-        return paths
+    """Generate full paired PBR textures (Albedo + Roughness/RM + Normal <=2048px) via textures_pbr."""
+    import textures_pbr as tpbr
+    return tpbr.generate_all_pbr_textures(TEX_DIR)
 
-    # 1. H13SSW Motherboard Dark-Green PCB + Silkscreen (1024x1024)
-    # UV mapping: u=0..1 maps left (-X) -> right (+X), v=0..1 maps front (-Y) -> rear (+Y)
-    # PIL y=0 is TOP (v=1, rear +Y), PIL y=H is BOTTOM (v=0, front -Y)
-    p_pcb = TEX_DIR / "h13ssw_pcb_silk.png"
-    W, H = 1024, 1024
-    img = Image.new("RGB", (W, H), (14, 72, 44))
-    dr = ImageDraw.Draw(img)
-    # Subtle fiberglass weave + copper bus traces
-    for i in range(0, W, 16):
-        dr.line([(i, 0), (i, H)], fill=(17, 82, 50), width=1)
-    for j in range(0, H, 16):
-        dr.line([(0, j), (W, j)], fill=(16, 78, 48), width=1)
-    # Copper trace bundles CPU -> DIMMs, CPU -> MCIO, CPU -> WIO/AIOM
-    trace_c = (24, 106, 62)
-    for k in range(18):
-        y_t = 530 + k * 14
-        dr.line([(160, y_t), (860, y_t)], fill=trace_c, width=2)
-    for k in range(16):
-        x_t = 340 + k * 22
-        dr.line([(x_t, 120), (x_t, 920)], fill=trace_c, width=2)
-    # Mounting holes (gold annular rings)
-    f_lg = _get_font(ImageFont, 30)
-    f_md = _get_font(ImageFont, 20)
-    f_sm = _get_font(ImageFont, 15)
-    for mx, my in [(40, 40), (980, 40), (40, 980), (980, 980), (500, 40), (500, 980), (40, 520), (980, 520)]:
-        dr.ellipse([mx - 14, my - 14, mx + 14, my + 14], fill=(198, 162, 66), outline=(235, 205, 110), width=2)
-        dr.ellipse([mx - 6, my - 6, mx + 6, my + 6], fill=(12, 16, 18))
-    # Silkscreen boxes matching H13SSW Fig 1-6 layout (top=rear +Y, bottom=front -Y)
-    silk = (232, 240, 236)
-    # SP5 CPU outline
-    dr.rectangle([335, 550, 685, 830], outline=silk, width=3)
-    dr.text((405, 515), "AMD SOCKET SP5", fill=silk, font=f_md)
-    # DIMM banks
-    dr.rectangle([155, 510, 315, 905], outline=silk, width=2)
-    dr.text((165, 482), "DIMMA1-F1", fill=silk, font=f_sm)
-    dr.rectangle([705, 510, 865, 905], outline=silk, width=2)
-    dr.text((715, 482), "DIMMG1-L1", fill=silk, font=f_sm)
-    # Rear WIO & AIOM & AST2600 zones (top half of image = rear +Y)
-    dr.rectangle([35, 25, 245, 315], outline=silk, width=2)
-    dr.text((68, 322), "AIOM1 (A1)", fill=silk, font=f_sm)
-    dr.rectangle([285, 65, 365, 425], outline=silk, width=2)
-    dr.text((292, 430), "LWIO", fill=silk, font=f_sm)
-    dr.rectangle([660, 65, 740, 425], outline=silk, width=2)
-    dr.text((665, 430), "RWIO", fill=silk, font=f_sm)
-    dr.rectangle([765, 25, 985, 315], outline=silk, width=2)
-    dr.text((805, 322), "AIOM2 (A2)", fill=silk, font=f_sm)
-    dr.rectangle([420, 145, 600, 330], outline=silk, width=2)
-    dr.text((442, 336), "AST2600 BMC", fill=silk, font=f_sm)
-    # M.2-C1 & M.2-C2
-    dr.rectangle([38, 540, 115, 865], outline=silk, width=2)
-    dr.text((38, 515), "M.2-C1", fill=silk, font=f_sm)
-    dr.rectangle([230, 85, 278, 335], outline=silk, width=2)
-    dr.text((212, 342), "M.2-C2", fill=silk, font=f_sm)
-    # Front MCIO & FAN headers (bottom edge = front -Y)
-    dr.text((45, 945), "NVMe0-7 (JMCIO1-4)", fill=silk, font=f_sm)
-    dr.text((740, 945), "NVMe8-15 / JPWR2-3", fill=silk, font=f_sm)
-    dr.text((350, 962), "FAN6   FAN5   FAN4   FAN3   FAN2   FAN1", fill=silk, font=f_sm)
-    # Supermicro branding block on left side
-    dr.rectangle([26, 400, 146, 495], fill=(235, 240, 238), outline=silk, width=2)
-    dr.text((34, 412), "SUPERO", fill=(16, 22, 28), font=f_md)
-    dr.text((36, 440), "H13SSW", fill=(12, 76, 44), font=f_md)
-    dr.text((34, 468), "REV 2.01", fill=(30, 36, 42), font=f_sm)
-    img.save(p_pcb)
-    paths["h13ssw_pcb"] = str(p_pcb)
 
-    # 2. Top Cover Brushed Steel + Supermicro Service Diagram Decal (1024x1024)
-    p_cov = TEX_DIR / "top_cover_decal.png"
-    img = Image.new("RGB", (W, H), (176, 182, 190))
-    dr = ImageDraw.Draw(img)
-    for x in range(0, W, 3):
-        c = 172 + (x * 7) % 12
-        dr.line([(x, 0), (x, H)], fill=(c, c + 4, c + 8), width=1)
-    # Recessed service label sticker in center
-    dr.rectangle([170, 210, 854, 790], fill=(242, 245, 248), outline=(30, 42, 58), width=4)
-    dr.rectangle([170, 210, 854, 290], fill=(15, 76, 140))
-    dr.text((205, 228), "SUPERMICRO  A+ CloudDC  AS-1115CS-TNR", fill=(255, 255, 255), font=f_lg)
-    dr.text((205, 308), "Motherboard: H13SSW (AMD EPYC 9004/9005 SP5)  |  Chassis: CSE-LB16TS-R860AWP-A", fill=(20, 28, 38), font=f_sm)
-    dr.text((205, 336), "Backplane: BPN-NVME5-LB16A-S10 (10x 2.5\" NVMe/SATA)  |  PSU: 2x 860W PWS-861A-1R", fill=(20, 28, 38), font=f_sm)
-    # Mini schematic diagram on sticker
-    dr.rectangle([205, 375, 670, 695], outline=(35, 50, 70), width=3, fill=(230, 238, 245))
-    dr.rectangle([685, 375, 825, 695], outline=(35, 50, 70), width=3, fill=(215, 222, 230))
-    dr.text((712, 515), "2x PSU\n860W", fill=(25, 35, 48), font=f_md)
-    dr.rectangle([360, 480, 515, 600], fill=(180, 196, 212), outline=(15, 76, 140), width=3)
-    dr.text((385, 526), "EPYC SP5", fill=(15, 32, 52), font=f_md)
-    dr.text((228, 525), "6x DDR5\nA1-F1", fill=(20, 40, 65), font=f_sm)
-    dr.text((540, 525), "6x DDR5\nG1-L1", fill=(20, 40, 65), font=f_sm)
-    dr.rectangle([220, 625, 655, 678], fill=(32, 42, 56))
-    dr.text((285, 640), "6x FAN-0163L4  (4cm Counter-Rotating)", fill=(230, 240, 250), font=f_sm)
-    dr.text((225, 392), "LWIO/AIOM1      AST2600 BMC      RWIO/AIOM2", fill=(20, 40, 65), font=f_sm)
-    # Airflow arrows bottom -> top (front -> rear)
-    for ax in (270, 435, 600):
-        dr.line([(ax, 765), (ax, 712)], fill=(14, 118, 210), width=6)
-        dr.polygon([(ax, 702), (ax - 12, 722), (ax + 12, 722)], fill=(14, 118, 210))
-    dr.text((205, 745), "AIRFLOW: FRONT (-Y)  >>>  REAR (+Y)    |    TORX T20: 12.5-15.0 kgf-cm", fill=(14, 92, 168), font=f_sm)
-    img.save(p_cov)
-    paths["top_cover_decal"] = str(p_cov)
-
-    # 3. PSU Titanium Spec Label (1024x512)
-    p_psu = TEX_DIR / "psu_861a_label.png"
-    img = Image.new("RGB", (1024, 512), (186, 192, 198))
-    dr = ImageDraw.Draw(img)
-    dr.rectangle([48, 48, 976, 464], fill=(246, 248, 250), outline=(40, 48, 58), width=4)
-    dr.rectangle([48, 48, 976, 132], fill=(20, 56, 108))
-    dr.text((76, 72), "SUPERMICRO  SWITCHING POWER SUPPLY", fill=(255, 255, 255), font=f_lg)
-    dr.text((76, 155), "MODEL: PWS-861A-1R   |   860W REDUNDANT", fill=(18, 24, 32), font=f_lg)
-    dr.rectangle([720, 150, 945, 232], fill=(32, 38, 46), outline=(180, 192, 204), width=3)
-    dr.text((748, 162), "80 PLUS", fill=(240, 245, 250), font=f_md)
-    dr.text((742, 194), "TITANIUM", fill=(180, 215, 245), font=f_md)
-    dr.text((76, 240), "AC INPUT:  100-127Vac 800W  /  200-240Vac 860W  50-60Hz", fill=(32, 40, 50), font=f_md)
-    dr.text((76, 282), "DC OUTPUT: +12V === 71.67A MAX   |   +5Vsb === 4.0A", fill=(32, 40, 50), font=f_md)
-    dr.text((76, 328), "HOT-SWAP REDUNDANT CRPS  |  54.5 x 40.25 x 322 mm", fill=(55, 65, 78), font=f_md)
-    dr.rectangle([76, 384, 945, 434], fill=(235, 200, 52))
-    dr.text((100, 398), "CAUTION: HIGH ENERGY HAZARD  -  PULL GREEN LATCH TO REMOVE", fill=(24, 24, 24), font=f_md)
-    img = img.transpose(Image.ROTATE_90)
-    img.save(p_psu)
-    paths["psu_label"] = str(p_psu)
-
-    # 4. AMD EPYC SP5 Nickel IHS Texture (512x512)
-    p_cpu = TEX_DIR / "epyc_sp5_ihs.png"
-    img = Image.new("RGB", (512, 512), (192, 198, 205))
-    dr = ImageDraw.Draw(img)
-    for y in range(0, 512, 4):
-        c = 188 + (y % 8)
-        dr.line([(0, y), (512, y)], fill=(c, c + 3, c + 6), width=1)
-    dr.rectangle([28, 28, 484, 484], outline=(130, 138, 148), width=6)
-    dr.text((112, 118), "AMD EPYC", fill=(45, 52, 60), font=_get_font(ImageFont, 54))
-    dr.text((118, 194), "9004 / 9005 SERIES", fill=(58, 65, 74), font=_get_font(ImageFont, 26))
-    dr.text((146, 242), "SOCKET SP5 (LGA-6096)", fill=(72, 78, 86), font=_get_font(ImageFont, 20))
-    dr.text((166, 286), "DIFFUSED IN USA", fill=(84, 90, 98), font=_get_font(ImageFont, 18))
-    # Gold pin-1 triangle in corner
-    dr.polygon([(46, 466), (46, 412), (100, 466)], fill=(214, 174, 62))
-    img.save(p_cpu)
-    paths["epyc_ihs"] = str(p_cpu)
-
-    # 5. ToR 25GbE Switch Fascia (1024x256)
-    p_tor = TEX_DIR / "tor_switch_fascia.png"
-    img = Image.new("RGB", (1024, 256), (26, 30, 38))
-    dr = ImageDraw.Draw(img)
-    dr.rectangle([10, 10, 1014, 246], outline=(58, 68, 84), width=3)
-    dr.rectangle([16, 18, 215, 238], fill=(16, 42, 74))
-    dr.text((32, 46), "PROXMOX", fill=(245, 130, 42), font=_get_font(ImageFont, 32))
-    dr.text((32, 92), "ToR 25GbE", fill=(235, 244, 252), font=_get_font(ImageFont, 28))
-    dr.text((32, 136), "24x SFP28", fill=(120, 205, 248), font=_get_font(ImageFont, 22))
-    dr.text((32, 170), "4x 100G QSFP28", fill=(150, 220, 180), font=_get_font(ImageFont, 18))
-    for i in range(12):
-        px = 236 + i * 48
-        dr.text((px + 10, 26), f"{i*2+1:02d}", fill=(180, 195, 210), font=f_sm)
-        dr.text((px + 10, 212), f"{i*2+2:02d}", fill=(180, 195, 210), font=f_sm)
-    dr.text((836, 26), "100G UPLINKS", fill=(120, 210, 250), font=f_sm)
-    img.save(p_tor)
-    paths["tor_fascia"] = str(p_tor)
-
-    # 6. 2U UPS Backlit LCD (512x256)
-    p_ups = TEX_DIR / "ups_lcd.png"
-    img = Image.new("RGB", (512, 256), (10, 34, 62))
-    dr = ImageDraw.Draw(img)
-    dr.rectangle([8, 8, 504, 248], outline=(48, 182, 242), width=5)
-    dr.text((28, 28), "ONLINE UPS 3000VA  [OK]", fill=(96, 232, 255), font=_get_font(ImageFont, 30))
-    dr.text((28, 84), "OUT: 230.2V   50.0Hz", fill=(210, 246, 255), font=_get_font(ImageFont, 30))
-    dr.text((28, 138), "LOAD: 38% (1.14 kW)", fill=(116, 245, 168), font=_get_font(ImageFont, 28))
-    dr.text((28, 192), "BATT: 100%  RUNTIME: 28m", fill=(140, 224, 255), font=_get_font(ImageFont, 26))
-    img.save(p_ups)
-    paths["ups_lcd"] = str(p_ups)
-
-    # 7. NVMe Drive Caddy Label Strip (512x256)
-    p_nvme = TEX_DIR / "nvme_ssd_label.png"
-    img = Image.new("RGB", (512, 256), (236, 240, 244))
-    dr = ImageDraw.Draw(img)
-    dr.rectangle([12, 12, 500, 244], outline=(35, 45, 58), width=4)
-    dr.rectangle([12, 12, 500, 74], fill=(18, 86, 152))
-    dr.text((28, 28), "ENTERPRISE U.3 NVMe Gen5 SSD", fill=(255, 255, 255), font=_get_font(ImageFont, 26))
-    dr.text((28, 94), "CAPACITY: 3.84 TB  |  PCIe 5.0 x4", fill=(22, 28, 36), font=_get_font(ImageFont, 24))
-    dr.text((28, 136), "PROXMOX CEPH OSD / ZFS POOL", fill=(18, 94, 58), font=_get_font(ImageFont, 22))
-    dr.text((28, 184), "2.5\" 15mm  |  SFF-8639  |  HOT-SWAP", fill=(72, 82, 94), font=_get_font(ImageFont, 20))
-    img.save(p_nvme)
-    paths["nvme_ssd_label"] = str(p_nvme)
-
-    return paths
+def _load_packed_image(image_path: str, colorspace: str = "sRGB"):
+    if not image_path or not os.path.exists(image_path):
+        return None
+    img = bpy.data.images.load(image_path, check_existing=True)
+    try:
+        img.colorspace_settings.name = colorspace
+    except Exception:
+        pass
+    try:
+        img.pack()
+    except Exception:
+        pass
+    return img
 
 
 def _make_pbr(
@@ -301,6 +134,10 @@ def _make_pbr(
     emission_strength: float = 0.0,
     alpha: float = 1.0,
     image_path: str = "",
+    roughness_path: str = "",
+    rm_path: str = "",
+    normal_path: str = "",
+    normal_strength: float = 0.6,
 ):
     if name in bpy.data.materials:
         return bpy.data.materials[name]
@@ -316,6 +153,8 @@ def _make_pbr(
     bsdf.inputs["Roughness"].default_value = float(roughness)
     bsdf.inputs["Coat Weight"].default_value = float(coat_weight)
     bsdf.inputs["Alpha"].default_value = float(alpha)
+    if "Transmission Weight" in bsdf.inputs:
+        bsdf.inputs["Transmission Weight"].default_value = 0.0
     if emission_strength > 0.0:
         bsdf.inputs["Emission Strength"].default_value = float(emission_strength)
         if emission_color is not None:
@@ -329,98 +168,248 @@ def _make_pbr(
         if hasattr(mat, "use_backface_culling"):
             mat.use_backface_culling = False
 
-    if image_path and os.path.exists(image_path):
-        img = bpy.data.images.load(image_path, check_existing=True)
-        try:
-            img.pack()
-        except Exception:
-            pass
+    # Base Color (sRGB)
+    img_col = _load_packed_image(image_path, "sRGB")
+    if img_col is not None:
         tex = nt.nodes.new("ShaderNodeTexImage")
-        tex.image = img
-        tex.location = (-360, 260)
+        tex.image = img_col
+        tex.location = (-420, 320)
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
         if emission_strength > 0.0 and emission_color is None:
             nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+
+    # Packed RM map (G=Roughness, B=Metallic — glTF 2.0 native convention!)
+    img_rm = _load_packed_image(rm_path, "Non-Color")
+    if img_rm is not None:
+        tex_rm = nt.nodes.new("ShaderNodeTexImage")
+        tex_rm.image = img_rm
+        tex_rm.location = (-560, 20)
+        sep = nt.nodes.new("ShaderNodeSeparateColor")
+        sep.location = (-260, 20)
+        nt.links.new(tex_rm.outputs["Color"], sep.inputs["Color"])
+        nt.links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
+        nt.links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
+    else:
+        img_rgh = _load_packed_image(roughness_path, "Non-Color")
+        if img_rgh is not None:
+            tex_r = nt.nodes.new("ShaderNodeTexImage")
+            tex_r.image = img_rgh
+            tex_r.location = (-420, 20)
+            nt.links.new(tex_r.outputs["Color"], bsdf.inputs["Roughness"])
+
+    # Tangent-Space OpenGL Normal Map (Non-Color -> ShaderNodeNormalMap)
+    img_nrm = _load_packed_image(normal_path, "Non-Color")
+    if img_nrm is not None:
+        tex_n = nt.nodes.new("ShaderNodeTexImage")
+        tex_n.image = img_nrm
+        tex_n.location = (-560, -280)
+        nrm_node = nt.nodes.new("ShaderNodeNormalMap")
+        nrm_node.space = "TANGENT"
+        nrm_node.inputs["Strength"].default_value = float(normal_strength)
+        nrm_node.location = (-240, -280)
+        nt.links.new(tex_n.outputs["Color"], nrm_node.inputs["Color"])
+        nt.links.new(nrm_node.outputs["Normal"], bsdf.inputs["Normal"])
 
     return mat
 
 
 def build_materials(glb_safe: bool = True) -> dict:
-    """Build shared Blender 4.5 LTS PBR material library (glb_safe: zero transmission)."""
+    """Build photorealistic Blender 4.5 LTS PBR material library (glb_safe: zero transmission)."""
     tex = _generate_procedural_textures()
     m = {}
 
-    # Rack & Chassis metals
-    m["rack_frame"] = _make_pbr("Mat_Rack_Frame", (0.045, 0.052, 0.064, 1.0), metallic=0.72, roughness=0.44)
-    m["rack_rail"] = _make_pbr("Mat_Rack_Rail", (0.48, 0.51, 0.55, 1.0), metallic=0.88, roughness=0.34)
-    m["rack_glass"] = _make_pbr("Mat_Rack_Glass", (0.05, 0.09, 0.14, 1.0), metallic=0.05, roughness=0.14, coat_weight=0.5, alpha=0.22)
-    m["chassis_steel"] = _make_pbr("Mat_Chassis_Steel", (0.58, 0.61, 0.65, 1.0), metallic=0.88, roughness=0.30)
-    m["chassis_dark"] = _make_pbr("Mat_Chassis_Dark", (0.06, 0.068, 0.082, 1.0), metallic=0.48, roughness=0.42)
-    m["chassis_inner"] = _make_pbr("Mat_Chassis_Inner", (0.44, 0.47, 0.51, 1.0), metallic=0.86, roughness=0.36)
+    # Rack & Chassis powder-coated steel, brushed SECC aluminum, perforated honeycomb
+    m["rack_frame"] = _make_pbr(
+        "Mat_Rack_Frame", (0.022, 0.026, 0.034, 1.0), metallic=0.32, roughness=0.56,
+        image_path=tex.get("powder_albedo", ""),
+        roughness_path=tex.get("powder_roughness", ""),
+        normal_path=tex.get("powder_normal", ""),
+        normal_strength=0.45,
+    )
+    m["rack_rail"] = _make_pbr(
+        "Mat_Rack_Rail", (0.54, 0.57, 0.61, 1.0), metallic=0.88, roughness=0.32,
+        roughness_path=tex.get("brushed_roughness", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.30,
+    )
+    m["rack_eia_rail"] = _make_pbr(
+        "Mat_Rack_EIA_Rail", (0.58, 0.61, 0.65, 1.0), metallic=0.78, roughness=0.34,
+        image_path=tex.get("rack_eia_rail", ""),
+        roughness_path=tex.get("brushed_roughness", ""),
+        normal_path=tex.get("rack_eia_rail_normal", ""),
+        normal_strength=0.75,
+    )
+    m["hex_perf"] = _make_pbr(
+        "Mat_Hex_Perforation", (0.08, 0.09, 0.11, 1.0), metallic=0.55, roughness=0.50,
+        image_path=tex.get("hex_albedo", ""),
+        rm_path=tex.get("hex_rm", ""),
+        normal_path=tex.get("hex_normal", ""),
+        normal_strength=0.85,
+    )
+    # Smoked rack side inspection accent (Alpha + BLEND ONLY, zero KHR_materials_transmission)
+    m["rack_glass"] = _make_pbr(
+        "Mat_Rack_Glass", (0.025, 0.045, 0.075, 1.0), metallic=0.10, roughness=0.12,
+        coat_weight=0.55, alpha=0.22,
+    )
+    m["chassis_steel"] = _make_pbr(
+        "Mat_Chassis_Steel", (0.64, 0.67, 0.71, 1.0), metallic=0.88, roughness=0.28,
+        image_path=tex.get("brushed_albedo", ""),
+        roughness_path=tex.get("brushed_roughness", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.36,
+    )
+    m["chassis_dark"] = _make_pbr(
+        "Mat_Chassis_Dark", (0.032, 0.037, 0.046, 1.0), metallic=0.42, roughness=0.52,
+        image_path=tex.get("powder_albedo", ""),
+        roughness_path=tex.get("powder_roughness", ""),
+        normal_path=tex.get("powder_normal", ""),
+        normal_strength=0.34,
+    )
+    m["chassis_inner"] = _make_pbr(
+        "Mat_Chassis_Inner", (0.48, 0.51, 0.55, 1.0), metallic=0.86, roughness=0.34,
+        roughness_path=tex.get("brushed_roughness", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.28,
+    )
     m["top_cover_decal"] = _make_pbr(
-        "Mat_Top_Cover_Decal", (0.62, 0.65, 0.68, 1.0), metallic=0.45, roughness=0.32,
-        coat_weight=0.15, image_path=tex.get("top_cover_decal", "")
+        "Mat_Top_Cover_Decal", (0.64, 0.67, 0.70, 1.0), metallic=0.42, roughness=0.34,
+        coat_weight=0.12,
+        image_path=tex.get("top_cover_decal", ""),
+        roughness_path=tex.get("top_cover_roughness", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.18,
     )
 
-    # Supermicro hardware accents
-    m["sm_blue"] = _make_pbr("Mat_Supermicro_Blue", (0.03, 0.24, 0.62, 1.0), metallic=0.05, roughness=0.34)
-    m["caddy_red"] = _make_pbr("Mat_Caddy_Red", (0.58, 0.045, 0.055, 1.0), metallic=0.05, roughness=0.32)
-    m["psu_green_latch"] = _make_pbr("Mat_PSU_Green_Latch", (0.05, 0.45, 0.16, 1.0), metallic=0.05, roughness=0.35)
-    m["plastic_black"] = _make_pbr("Mat_Plastic_Black", (0.035, 0.038, 0.044, 1.0), metallic=0.02, roughness=0.48)
-    m["plastic_white"] = _make_pbr("Mat_Plastic_White", (0.76, 0.78, 0.82, 1.0), metallic=0.0, roughness=0.42)
-    m["rubber_black"] = _make_pbr("Mat_Rubber_Black", (0.022, 0.024, 0.028, 1.0), metallic=0.0, roughness=0.72)
+    # Supermicro hardware accents & plastics
+    m["sm_blue"] = _make_pbr("Mat_Supermicro_Blue", (0.025, 0.24, 0.66, 1.0), metallic=0.04, roughness=0.32, coat_weight=0.15)
+    m["caddy_red"] = _make_pbr("Mat_Caddy_Red", (0.58, 0.04, 0.05, 1.0), metallic=0.04, roughness=0.32, coat_weight=0.12)
+    m["psu_green_latch"] = _make_pbr("Mat_PSU_Green_Latch", (0.04, 0.46, 0.16, 1.0), metallic=0.04, roughness=0.34)
+    m["plastic_black"] = _make_pbr(
+        "Mat_Plastic_Black", (0.026, 0.029, 0.035, 1.0), metallic=0.02, roughness=0.48,
+        normal_path=tex.get("powder_normal", ""), normal_strength=0.18,
+    )
+    m["plastic_white"] = _make_pbr("Mat_Plastic_White", (0.78, 0.80, 0.84, 1.0), metallic=0.0, roughness=0.40)
+    m["rubber_black"] = _make_pbr("Mat_Rubber_Black", (0.018, 0.020, 0.024, 1.0), metallic=0.0, roughness=0.76)
 
     # Air shroud (dark smoke translucent polycarbonate, Alpha+BLEND, ZERO transmission!)
     m["air_shroud"] = _make_pbr(
-        "Mat_Air_Shroud", (0.04, 0.06, 0.09, 1.0), metallic=0.02, roughness=0.22, coat_weight=0.35, alpha=0.46
+        "Mat_Air_Shroud", (0.03, 0.048, 0.078, 1.0), metallic=0.02, roughness=0.20, coat_weight=0.38, alpha=0.44
     )
 
     # Electronics, PCBs, Metals
     m["pcb_h13ssw"] = _make_pbr(
-        "Mat_PCB_H13SSW", (0.03, 0.22, 0.10, 1.0), metallic=0.08, roughness=0.38,
-        coat_weight=0.25, image_path=tex.get("h13ssw_pcb", "")
+        "Mat_PCB_H13SSW", (0.025, 0.18, 0.085, 1.0), metallic=0.10, roughness=0.36,
+        coat_weight=0.26,
+        image_path=tex.get("h13ssw_pcb_albedo", ""),
+        rm_path=tex.get("h13ssw_pcb_rm", ""),
+        normal_path=tex.get("h13ssw_pcb_normal", ""),
+        normal_strength=0.62,
     )
-    m["pcb_green"] = _make_pbr("Mat_PCB_Green", (0.028, 0.20, 0.095, 1.0), metallic=0.08, roughness=0.40, coat_weight=0.22)
-    m["pcb_black"] = _make_pbr("Mat_PCB_Black", (0.03, 0.034, 0.042, 1.0), metallic=0.08, roughness=0.36, coat_weight=0.20)
-    m["gold"] = _make_pbr("Mat_Gold_Contact", (0.82, 0.58, 0.14, 1.0), metallic=0.98, roughness=0.20)
-    m["copper"] = _make_pbr("Mat_Copper_Heatpipe", (0.78, 0.34, 0.16, 1.0), metallic=0.96, roughness=0.22)
-    m["aluminum"] = _make_pbr("Mat_Aluminum_Fin", (0.70, 0.73, 0.77, 1.0), metallic=0.93, roughness=0.26)
+    m["pcb_green"] = _make_pbr("Mat_PCB_Green", (0.022, 0.18, 0.085, 1.0), metallic=0.08, roughness=0.38, coat_weight=0.22)
+    m["pcb_black"] = _make_pbr("Mat_PCB_Black", (0.024, 0.028, 0.036, 1.0), metallic=0.08, roughness=0.34, coat_weight=0.20)
+    m["gold"] = _make_pbr("Mat_Gold_Contact", (0.86, 0.62, 0.16, 1.0), metallic=0.98, roughness=0.18)
+    m["copper"] = _make_pbr(
+        "Mat_Copper_Heatpipe", (0.84, 0.36, 0.17, 1.0), metallic=0.96, roughness=0.22,
+        roughness_path=tex.get("brushed_roughness", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.22,
+    )
+    m["aluminum"] = _make_pbr(
+        "Mat_Aluminum_Fin", (0.74, 0.77, 0.81, 1.0), metallic=0.94, roughness=0.24,
+        roughness_path=tex.get("brushed_roughness", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.24,
+    )
     m["epyc_ihs"] = _make_pbr(
-        "Mat_EPYC_IHS", (0.68, 0.71, 0.75, 1.0), metallic=0.88, roughness=0.24,
-        image_path=tex.get("epyc_ihs", "")
+        "Mat_EPYC_IHS", (0.72, 0.75, 0.79, 1.0), metallic=0.90, roughness=0.24,
+        image_path=tex.get("epyc_ihs", ""),
+        roughness_path=tex.get("brushed_roughness", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.18,
     )
-    m["silicon_ic"] = _make_pbr("Mat_Silicon_IC", (0.045, 0.048, 0.056, 1.0), metallic=0.08, roughness=0.44)
+    m["silicon_ic"] = _make_pbr("Mat_Silicon_IC", (0.036, 0.039, 0.046, 1.0), metallic=0.08, roughness=0.42)
+    m["nvme_caddy_front"] = _make_pbr(
+        "Mat_NVMe_Caddy_Front", (0.14, 0.16, 0.19, 1.0), metallic=0.22, roughness=0.42,
+        image_path=tex.get("nvme_caddy_front", ""),
+        normal_path=tex.get("nvme_caddy_front_normal", ""),
+        normal_strength=0.68,
+    )
     m["nvme_label"] = _make_pbr(
-        "Mat_NVMe_Label", (0.82, 0.85, 0.88, 1.0), metallic=0.12, roughness=0.38,
-        image_path=tex.get("nvme_ssd_label", "")
+        "Mat_NVMe_Label", (0.82, 0.85, 0.88, 1.0), metallic=0.10, roughness=0.38,
+        image_path=tex.get("nvme_ssd_label", ""),
     )
     m["psu_label"] = _make_pbr(
-        "Mat_PSU_Label", (0.64, 0.67, 0.71, 1.0), metallic=0.35, roughness=0.34,
-        image_path=tex.get("psu_label", "")
+        "Mat_PSU_Label", (0.64, 0.67, 0.71, 1.0), metallic=0.28, roughness=0.36,
+        image_path=tex.get("psu_label", ""),
+    )
+    m["fan_hub"] = _make_pbr(
+        "Mat_Fan_Hub_Sticker", (0.68, 0.70, 0.74, 1.0), metallic=0.08, roughness=0.42,
+        image_path=tex.get("fan_hub_sticker", ""),
     )
     m["tor_fascia"] = _make_pbr(
-        "Mat_ToR_Fascia", (0.14, 0.16, 0.20, 1.0), metallic=0.35, roughness=0.38,
-        image_path=tex.get("tor_fascia", "")
+        "Mat_ToR_Fascia", (0.12, 0.14, 0.18, 1.0), metallic=0.32, roughness=0.38,
+        image_path=tex.get("tor_fascia", ""),
     )
     m["ups_lcd"] = _make_pbr(
         "Mat_UPS_LCD", (0.12, 0.45, 0.72, 1.0), metallic=0.0, roughness=0.18,
-        emission_strength=1.4, image_path=tex.get("ups_lcd", "")
+        emission_strength=1.5, image_path=tex.get("ups_lcd", ""),
     )
 
-    # Ports & cables
-    m["vga_blue"] = _make_pbr("Mat_VGA_Blue", (0.04, 0.22, 0.66, 1.0), metallic=0.04, roughness=0.38)
-    m["usb3_blue"] = _make_pbr("Mat_USB3_Blue", (0.02, 0.28, 0.78, 1.0), metallic=0.04, roughness=0.32)
-    m["cable_mcio"] = _make_pbr("Mat_Cable_MCIO", (0.05, 0.09, 0.15, 1.0), metallic=0.04, roughness=0.48)
-    m["cable_dac"] = _make_pbr("Mat_Cable_DAC", (0.02, 0.44, 0.72, 1.0), metallic=0.05, roughness=0.40)
-    m["cable_power"] = _make_pbr("Mat_Cable_Power", (0.028, 0.030, 0.034, 1.0), metallic=0.02, roughness=0.62)
+    # Ports & structured rack cables
+    m["vga_blue"] = _make_pbr("Mat_VGA_Blue", (0.04, 0.22, 0.68, 1.0), metallic=0.04, roughness=0.36)
+    m["usb3_blue"] = _make_pbr("Mat_USB3_Blue", (0.02, 0.28, 0.80, 1.0), metallic=0.04, roughness=0.30)
+    m["cable_mcio"] = _make_pbr("Mat_Cable_MCIO", (0.045, 0.08, 0.13, 1.0), metallic=0.04, roughness=0.46)
+    m["cable_dac"] = _make_pbr("Mat_Cable_DAC_Cyan", (0.02, 0.56, 0.86, 1.0), metallic=0.06, roughness=0.36, coat_weight=0.15)
+    m["cable_dac_amber"] = _make_pbr("Mat_Cable_DAC_Amber", (0.90, 0.38, 0.02, 1.0), metallic=0.06, roughness=0.36, coat_weight=0.15)
+    m["cable_ipmi_yellow"] = _make_pbr("Mat_Cable_IPMI_Yellow", (0.92, 0.72, 0.04, 1.0), metallic=0.02, roughness=0.42)
+    m["cable_power"] = _make_pbr("Mat_Cable_Power_Black", (0.022, 0.024, 0.028, 1.0), metallic=0.02, roughness=0.58)
+    m["cable_power_blue"] = _make_pbr("Mat_Cable_Power_Blue", (0.03, 0.20, 0.56, 1.0), metallic=0.02, roughness=0.52)
 
-    # Emissive status LEDs
-    m["led_green"] = _make_pbr("Mat_LED_Green", (0.08, 0.92, 0.25, 1.0), roughness=0.2, emission_color=(0.10, 1.0, 0.30, 1.0), emission_strength=4.5)
-    m["led_blue"] = _make_pbr("Mat_LED_Blue", (0.08, 0.48, 1.0, 1.0), roughness=0.2, emission_color=(0.10, 0.56, 1.0, 1.0), emission_strength=4.5)
-    m["led_amber"] = _make_pbr("Mat_LED_Amber", (1.0, 0.55, 0.05, 1.0), roughness=0.2, emission_color=(1.0, 0.58, 0.06, 1.0), emission_strength=4.0)
-    m["led_cyan"] = _make_pbr("Mat_LED_Cyan", (0.05, 0.82, 1.0, 1.0), roughness=0.2, emission_color=(0.08, 0.88, 1.0, 1.0), emission_strength=4.2)
+    # 5 Dedicated Emissive Status LED Materials (exact names for Three.js runtime animation!)
+    m["led_power_green"] = _make_pbr(
+        "SM_LED_Power_Green", (0.08, 0.94, 0.28, 1.0), roughness=0.18,
+        emission_color=(0.10, 1.0, 0.32, 1.0), emission_strength=4.8,
+    )
+    m["led_uid_blue"] = _make_pbr(
+        "SM_LED_UID_Blue", (0.08, 0.48, 1.0, 1.0), roughness=0.18,
+        emission_color=(0.10, 0.56, 1.0, 1.0), emission_strength=4.8,
+    )
+    m["led_nvme_act"] = _make_pbr(
+        "SM_LED_NVMe_Act", (0.05, 0.78, 1.0, 1.0), roughness=0.18,
+        emission_color=(0.06, 0.84, 1.0, 1.0), emission_strength=4.5,
+    )
+    m["led_psu_ok"] = _make_pbr(
+        "SM_LED_PSU_OK", (0.06, 0.92, 0.34, 1.0), roughness=0.18,
+        emission_color=(0.08, 1.0, 0.38, 1.0), emission_strength=4.6,
+    )
+    m["led_nic_link"] = _make_pbr(
+        "SM_LED_NIC_Link", (0.04, 0.86, 0.96, 1.0), roughness=0.18,
+        emission_color=(0.06, 0.92, 1.0, 1.0), emission_strength=4.6,
+    )
+    m["led_amber"] = _make_pbr(
+        "Mat_LED_Amber", (1.0, 0.52, 0.04, 1.0), roughness=0.20,
+        emission_color=(1.0, 0.55, 0.05, 1.0), emission_strength=4.2,
+    )
+    # Backward-compatible aliases
+    m["led_green"] = m["led_power_green"]
+    m["led_blue"] = m["led_uid_blue"]
+    m["led_cyan"] = m["led_nic_link"]
 
     return m
+
+
+# Metric UV tile sizes (in meters) for world-consistent tiling PBR materials
+_TILED_UV_SCALE_M = {
+    "rack_frame": 0.16,
+    "chassis_dark": 0.14,
+    "plastic_black": 0.12,
+    "chassis_steel": 0.18,
+    "chassis_inner": 0.18,
+    "rack_rail": 0.18,
+    "aluminum": 0.15,
+    "copper": 0.14,
+    "hex_perf": 0.15,
+}
 
 
 class MeshBuilder:
@@ -434,10 +423,13 @@ class MeshBuilder:
         self.uv_layer = self.bm.loops.layers.uv.new("UVMap")
         self._mat_order = []
         self._mat_idx = {}
+        self._idx_to_key = {}
 
     def _get_mat_index(self, mat_key: str) -> int:
         if mat_key not in self._mat_idx:
-            self._mat_idx[mat_key] = len(self._mat_order)
+            idx = len(self._mat_order)
+            self._mat_idx[mat_key] = idx
+            self._idx_to_key[idx] = mat_key
             self._mat_order.append(self.materials[mat_key])
         return self._mat_idx[mat_key]
 
@@ -450,21 +442,36 @@ class MeshBuilder:
         sz = max(size_v.z, 1e-6)
         for f in faces:
             n = f.normal
+            mkey = self._idx_to_key.get(f.material_index, "")
+            tile_m = _TILED_UV_SCALE_M.get(mkey, 0.0)
+            is_decal_face = (
+                (top_planar and n.z > 0.85)
+                or (front_planar and abs(n.y) > 0.85)
+                or tile_m <= 0.0
+            )
             for loop in f.loops:
                 co = loop.vert.co
-                u_x = (co.x - min_v.x) / sx
-                u_y = (co.y - min_v.y) / sy
-                u_z = (co.z - min_v.z) / sz
-                if top_planar and abs(n.z) > 0.6:
-                    loop[self.uv_layer].uv = (u_x, u_y)
-                elif front_planar and abs(n.y) > 0.6:
-                    loop[self.uv_layer].uv = (u_x, u_z)
-                elif abs(n.z) >= abs(n.x) and abs(n.z) >= abs(n.y):
-                    loop[self.uv_layer].uv = (u_x, u_y)
-                elif abs(n.y) >= abs(n.x):
-                    loop[self.uv_layer].uv = (u_x, u_z)
+                if not is_decal_face and tile_m > 0.0:
+                    if abs(n.z) >= abs(n.x) and abs(n.z) >= abs(n.y):
+                        loop[self.uv_layer].uv = (co.x / tile_m, co.y / tile_m)
+                    elif abs(n.y) >= abs(n.x):
+                        loop[self.uv_layer].uv = (co.x / tile_m, co.z / tile_m)
+                    else:
+                        loop[self.uv_layer].uv = (co.y / tile_m, co.z / tile_m)
                 else:
-                    loop[self.uv_layer].uv = (u_y, u_z)
+                    u_x = (co.x - min_v.x) / sx
+                    u_y = (co.y - min_v.y) / sy
+                    u_z = (co.z - min_v.z) / sz
+                    if top_planar and abs(n.z) > 0.6:
+                        loop[self.uv_layer].uv = (u_x, u_y)
+                    elif front_planar and abs(n.y) > 0.6:
+                        loop[self.uv_layer].uv = (u_x, u_z)
+                    elif abs(n.z) >= abs(n.x) and abs(n.z) >= abs(n.y):
+                        loop[self.uv_layer].uv = (u_x, u_y)
+                    elif abs(n.y) >= abs(n.x):
+                        loop[self.uv_layer].uv = (u_x, u_z)
+                    else:
+                        loop[self.uv_layer].uv = (u_y, u_z)
 
     def add_box(
         self,
@@ -557,11 +564,13 @@ class MeshBuilder:
         axis: str = "Z",
         segments: int = 16,
         smooth: bool = True,
+        cap_mat: str = "",
     ):
         c_m = self._to_local_m(center_mm)
-        r_m = radius_mm * MM
-        l_m = length_mm * MM
+        r_m = max(radius_mm * MM, 1e-6)
+        l_m = max(length_mm * MM, 1e-6)
         mat_i = self._get_mat_index(mat_key)
+        cap_i = self._get_mat_index(cap_mat) if cap_mat else mat_i
 
         ret = bmesh.ops.create_cone(
             self.bm,
@@ -583,16 +592,35 @@ class MeshBuilder:
 
         faces = list({f for v in verts for f in v.link_faces})
         for f in faces:
-            f.material_index = mat_i
-            # Keep end caps flat, cylinder wall smooth
             if axis == "Z":
-                f.smooth = smooth and abs(f.normal.z) < 0.7
+                is_cap = abs(f.normal.z) >= 0.7
             elif axis == "Y":
-                f.smooth = smooth and abs(f.normal.y) < 0.7
+                is_cap = abs(f.normal.y) >= 0.7
             else:
-                f.smooth = smooth and abs(f.normal.x) < 0.7
+                is_cap = abs(f.normal.x) >= 0.7
+
+            f.material_index = cap_i if (is_cap and cap_mat) else mat_i
+            f.smooth = smooth and (not is_cap)
+
             for loop in f.loops:
-                loop[self.uv_layer].uv = (0.5, 0.5)
+                d = loop.vert.co - c_m
+                if is_cap:
+                    if axis == "Y":
+                        loop[self.uv_layer].uv = (0.5 + d.x / (2.0 * r_m), 0.5 + d.z / (2.0 * r_m))
+                    elif axis == "X":
+                        loop[self.uv_layer].uv = (0.5 + d.y / (2.0 * r_m), 0.5 + d.z / (2.0 * r_m))
+                    else:
+                        loop[self.uv_layer].uv = (0.5 + d.x / (2.0 * r_m), 0.5 + d.y / (2.0 * r_m))
+                else:
+                    if axis == "Y":
+                        ang = math.atan2(d.z, d.x) / (2.0 * math.pi) + 0.5
+                        loop[self.uv_layer].uv = (ang, d.y / l_m + 0.5)
+                    elif axis == "X":
+                        ang = math.atan2(d.z, d.y) / (2.0 * math.pi) + 0.5
+                        loop[self.uv_layer].uv = (ang, d.x / l_m + 0.5)
+                    else:
+                        ang = math.atan2(d.y, d.x) / (2.0 * math.pi) + 0.5
+                        loop[self.uv_layer].uv = (ang, d.z / l_m + 0.5)
 
     def add_tube_path(
         self,
@@ -659,6 +687,42 @@ class MeshBuilder:
                     loop[self.uv_layer].uv = (0.5, 0.5)
             except ValueError:
                 pass
+
+    def add_smooth_cable(
+        self,
+        waypoints_mm: list,
+        radius_mm: float,
+        mat_key: str,
+        subdivs_per_seg: int = 5,
+        segments: int = 10,
+    ):
+        """Evaluate a smooth Catmull-Rom spline through 3D waypoints and sweep a clean tube."""
+        if len(waypoints_mm) < 2:
+            return
+        vecs = [Vector(p) for p in waypoints_mm]
+        if len(vecs) == 2:
+            self.add_tube_path(waypoints_mm, radius_mm=radius_mm, mat_key=mat_key, segments=segments)
+            return
+
+        # Clamp endpoints by extrapolating virtual start/end control points
+        ext = [vecs[0] + (vecs[0] - vecs[1]) * 0.35] + vecs + [vecs[-1] + (vecs[-1] - vecs[-2]) * 0.35]
+        sampled = []
+        n_segs = len(vecs) - 1
+        for i in range(n_segs):
+            p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
+            steps = subdivs_per_seg if i < n_segs - 1 else subdivs_per_seg + 1
+            for s in range(steps):
+                t = s / float(subdivs_per_seg)
+                t2 = t * t
+                t3 = t2 * t
+                pt = 0.5 * (
+                    (2.0 * p1)
+                    + (-p0 + p2) * t
+                    + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2
+                    + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3
+                )
+                sampled.append([pt.x, pt.y, pt.z])
+        self.add_tube_path(sampled, radius_mm=radius_mm, mat_key=mat_key, segments=segments)
 
     def finalize(self, parent=None, collection=None):
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)

@@ -44,30 +44,24 @@ def build_sm_nvme_caddies_10x(spec: dict, mats: dict, parent=None):
     bezel_w = 78.0
     for c_idx, cx in enumerate(col_xs):
         for r_idx, rz in enumerate(row_zs):
-            # 1. Front perforated carrier bezel (Y = 0.0 .. 14.0)
-            mb.add_box([cx, 7.0, rz], [bezel_w, 14.0, ch], "plastic_black", bevel_mm=0.6)
-            # Airflow intake ribs across center-left of bezel
-            for rx in (-26.0, -18.0, -10.0, -2.0, 6.0):
-                mb.add_box([cx + rx, 0.4, rz], [4.2, 1.4, ch - 4.5], "chassis_dark")
-            # Pivoting metal handle arm across bezel face
-            mb.add_box([cx - 6.0, 0.8, rz], [48.0, 1.8, 5.2], "chassis_dark", bevel_mm=0.3)
-            # Orange NVMe protocol indicator badge on left corner (per MNL-2579 p.45)
-            mb.add_box([cx - 33.5, 0.5, rz + 4.8], [6.5, 1.2, 3.8], "led_amber")
-            # Signature Supermicro maroon/red release latch button on right side
-            mb.add_box([cx + 25.5, 0.8, rz], [11.5, 2.2, 11.2], "caddy_red", bevel_mm=0.4)
-            # Dual drive LEDs (upper blue NVMe activity, lower green/off status per MNL-2579 p.12)
-            mb.add_box([cx + 35.0, 0.5, rz + 3.8], [2.4, 1.4, 2.4], "led_blue")
-            mb.add_box([cx + 35.0, 0.5, rz - 3.8], [2.4, 1.4, 2.4], "led_green")
+            # 1. Front perforated carrier bezel (Y = 0.0 .. 14.0) with photorealistic caddy decal & normal map
+            mb.add_box([cx, 7.0, rz], [bezel_w, 14.0, ch], "plastic_black", bevel_mm=0.7, front_mat="nvme_caddy_front")
+            # Sculpted 3D pivoting metal handle rail across bezel face
+            mb.add_box([cx - 6.0, 0.7, rz], [46.0, 1.5, 4.8], "chassis_dark", bevel_mm=0.4)
+            # Signature Supermicro 3D maroon/red release latch button on right side
+            mb.add_box([cx + 25.5, 0.8, rz], [11.5, 2.2, 11.2], "caddy_red", bevel_mm=0.5)
+            # Dual drive LEDs: upper SM_LED_NVMe_Act (animated blue/cyan), lower SM_LED_Power_Green
+            mb.add_box([cx + 35.0, 0.5, rz + 3.8], [2.4, 1.4, 2.4], "led_nvme_act")
+            mb.add_box([cx + 35.0, 0.5, rz - 3.8], [2.4, 1.4, 2.4], "led_power_green")
 
             # 2. Tool-less stainless steel carrier side rails (Y = 14.0 .. 124.5)
             for sx in (-1.0, 1.0):
-                mb.add_box([cx + sx * 36.2, 69.2, rz], [1.8, 110.5, 14.5], "chassis_steel")
-                # Spring locking clasp bumps along rail
-                mb.add_box([cx + sx * 37.2, 48.0, rz], [1.2, 12.0, 7.0], "aluminum")
-                mb.add_box([cx + sx * 37.2, 96.0, rz], [1.2, 12.0, 7.0], "aluminum")
+                mb.add_box([cx + sx * 36.2, 69.2, rz], [1.8, 110.5, 14.5], "chassis_steel", bevel_mm=0.3)
+                mb.add_box([cx + sx * 37.2, 48.0, rz], [1.2, 12.0, 7.0], "aluminum", bevel_mm=0.2)
+                mb.add_box([cx + sx * 37.2, 96.0, rz], [1.2, 12.0, 7.0], "aluminum", bevel_mm=0.2)
 
             # 3. Internal 2.5" 15mm Enterprise U.3 NVMe Gen5 SSD (70 x 100 x 14.2 mm)
-            mb.add_box([cx, 69.0, rz], [69.8, 100.0, 14.2], "aluminum", bevel_mm=0.6, top_mat="nvme_label")
+            mb.add_box([cx, 69.0, rz], [69.8, 100.0, 14.2], "aluminum", bevel_mm=0.7, top_mat="nvme_label")
             # Rear SFF-8639 U.2/U.3 NVMe connector block & gold contact edge at Y = 122..125
             mb.add_box([cx, 122.0, rz - 3.0], [38.0, 6.0, 5.0], "plastic_black")
             mb.add_box([cx, 124.2, rz - 3.0], [34.0, 1.6, 2.6], "gold")
@@ -79,7 +73,6 @@ def build_sm_nvme_backplane(spec: dict, mats: dict, parent=None):
     cs = sm.get_comp_spec(spec, "SM_NVMe_Backplane")
     W, D, H = cs["dimensions_mm"]    # [396.0, 38.0, 36.0]
     ox, oy, oz = cs["local_pos_mm"]  # [-16.0, 145.0, 21.5]
-    # Envelope: X in [-214.0, +182.0], Y in [126.0, 164.0], Z in [3.5, 39.5]
     grid = sm.get_comp_spec(spec, "SM_NVMe_Caddies_10x")["layout_grid"]
     col_xs = grid["col_x_centers_mm"]
     row_zs = grid["row_z_centers_mm"]
@@ -98,22 +91,17 @@ def build_sm_nvme_backplane(spec: dict, mats: dict, parent=None):
     # 3. Rear face (Y = 132.0..139.0): 5x MCIO x8 Gen5 headers + 3x SATA CN1-CN3 + Power + ICs
     mcio_xs = [-182.0, -104.0, -24.0, 56.0, 128.0]
     for mx in mcio_xs:
-        # MCIO x8 metallic shielded cage & connector plug
-        mb.add_box([mx, 135.5, 22.0], [28.0, 7.0, 11.0], "chassis_steel", bevel_mm=0.3)
+        mb.add_box([mx, 135.5, 22.0], [28.0, 7.0, 11.0], "chassis_steel", bevel_mm=0.4)
         mb.add_box([mx, 139.5, 22.0], [25.0, 5.0, 9.0], "plastic_black")
-    # 3x SATA/SAS hybrid headers (CN1-CN3) along lower edge
     for sx in (-144.0, -64.0, 18.0):
         mb.add_box([sx, 134.5, 9.5], [18.0, 5.0, 7.5], "plastic_black")
-    # 2x 8-pin backplane power connectors on right end (+X)
     for px in (156.0, 172.0):
         mb.add_box([px, 135.5, 26.0], [11.0, 7.0, 12.0], "plastic_white")
-    # Backplane controller IC & solid polymer capacitors
     mb.add_box([-62.0, 133.2, 31.0], [16.0, 2.4, 14.0], "silicon_ic")
     for cap_x in (-198.0, -124.0, -44.0, 36.0, 108.0, 144.0):
-        mb.add_cylinder([cap_x, 134.2, 33.0], 3.2, 4.5, "aluminum", axis="Y", segments=10)
+        mb.add_cylinder([cap_x, 134.2, 33.0], 3.2, 4.5, "aluminum", axis="Y", segments=12)
 
-    # 4. Five Routed MCIO x8 Gen5 Cables (CBL-MCIO-1218M5RE-J / 1228M5RE) curving cleanly
-    # within the backplane-to-fan cable channel (Y = 140..164, Z = 6..34)
+    # 4. Five Routed MCIO x8 Gen5 Cables curving cleanly in backplane-to-fan channel
     cable_targets = [
         (-182.0, -200.0, 9.0),
         (-104.0, -186.0, 14.0),
@@ -128,7 +116,7 @@ def build_sm_nvme_backplane(spec: dict, mats: dict, parent=None):
             [mx + (tx - mx) * 0.45, 160.5, (22.0 + tz) * 0.5],
             [tx, 161.2, tz],
         ]
-        mb.add_tube_path(pts, radius_mm=2.8, mat_key="cable_mcio", segments=8)
+        mb.add_smooth_cable(pts, radius_mm=2.8, mat_key="cable_mcio", subdivs_per_seg=3, segments=8)
 
     return mb.finalize(parent=parent)
 
@@ -137,52 +125,47 @@ def build_sm_fan_wall_6x(spec: dict, mats: dict, parent=None):
     cs = sm.get_comp_spec(spec, "SM_Fan_Wall_6x")
     W, D, H = cs["dimensions_mm"]    # [306.0, 56.0, 40.0]
     ox, oy, oz = cs["local_pos_mm"]  # [-59.0, 196.0, 21.5]
-    # Envelope: X in [-212.0, +94.0], Y in [168.0, 224.0], Z in [1.5, 41.5]
     row = cs["layout_row"]
-    fan_xs = row["fan_x_centers_mm"]  # 6 centers across MB width
-    fw, fd, fh = row["single_fan_mm"] # [40.0, 56.0, 40.0]
+    fan_xs = row["fan_x_centers_mm"]
+    fw, fd, fh = row["single_fan_mm"]
 
     mb = sm.MeshBuilder("SM_Fan_Wall_6x", [ox, oy, oz], mats)
 
-    # 1. Unified hot-swap fan carrier mounting rails (top & bottom + end caps spanning full W = 306.0 mm)
-    mb.add_box([ox, oy, 2.5], [W, D, 2.0], "chassis_dark")
-    mb.add_box([ox, oy, 40.5], [W, 14.0, 2.0], "chassis_dark")
+    # 1. Unified hot-swap fan carrier mounting rails
+    mb.add_box([ox, oy, 2.5], [W, D, 2.0], "chassis_dark", bevel_mm=0.3)
+    mb.add_box([ox, oy, 40.5], [W, 14.0, 2.0], "chassis_dark", bevel_mm=0.3)
     for sx in (-1.0, 1.0):
-        mb.add_box([ox + sx * (W * 0.5 - 2.0), oy, oz], [4.0, D, H], "chassis_dark")
+        mb.add_box([ox + sx * (W * 0.5 - 2.0), oy, oz], [4.0, D, H], "chassis_dark", bevel_mm=0.4)
 
-    # 2. Six 40x40x56 mm Counter-Rotating Dual-Rotor Fans (FAN-0163L4)
+    # 2. Six 40x40x56 mm Counter-Rotating Dual-Rotor Fans (FAN-0163L4) with circular hub stickers
     for fx in fan_xs:
         wall = 3.2
-        # Open hollow square shroud walls (top, bottom, left, right) so blades are visible inside!
-        mb.add_box([fx, oy, oz + fh * 0.5 - wall * 0.5], [fw, fd, wall], "plastic_black")
-        mb.add_box([fx, oy, oz - fh * 0.5 + wall * 0.5], [fw, fd, wall], "plastic_black")
-        mb.add_box([fx - fw * 0.5 + wall * 0.5, oy, oz], [wall, fd, fh - 2.0 * wall], "plastic_black")
-        mb.add_box([fx + fw * 0.5 - wall * 0.5, oy, oz], [wall, fd, fh - 2.0 * wall], "plastic_black")
+        mb.add_box([fx, oy, oz + fh * 0.5 - wall * 0.5], [fw, fd, wall], "plastic_black", bevel_mm=0.4)
+        mb.add_box([fx, oy, oz - fh * 0.5 + wall * 0.5], [fw, fd, wall], "plastic_black", bevel_mm=0.4)
+        mb.add_box([fx - fw * 0.5 + wall * 0.5, oy, oz], [wall, fd, fh - 2.0 * wall], "plastic_black", bevel_mm=0.4)
+        mb.add_box([fx + fw * 0.5 - wall * 0.5, oy, oz], [wall, fd, fh - 2.0 * wall], "plastic_black", bevel_mm=0.4)
 
-        # Anti-vibration rubber isolation blocks on left & right sides
         for sx in (-1.0, 1.0):
-            mb.add_box([fx + sx * (fw * 0.5 + 1.8), oy, oz], [3.6, 46.0, 32.0], "rubber_black")
-        # Supermicro blue tool-less pull tab on top of fan module
-        mb.add_box([fx, oy - 16.0, oz + fh * 0.5 - 0.8], [16.0, 10.0, 1.6], "sm_blue")
+            mb.add_box([fx + sx * (fw * 0.5 + 1.8), oy, oz], [3.6, 46.0, 32.0], "rubber_black", bevel_mm=0.4)
+        mb.add_box([fx, oy - 16.0, oz + fh * 0.5 - 0.8], [16.0, 10.0, 1.6], "sm_blue", bevel_mm=0.3)
 
-        # Front rotor (Y = oy - 13) + Rear counter-rotating rotor (Y = oy + 13)
         for rotor_idx, (ry, pitch_sign) in enumerate([(oy - 13.0, 1.0), (oy + 13.0, -1.0)]):
-            # Central motor hub
-            mb.add_cylinder([fx, ry, oz], 7.5, 16.0, "chassis_dark", axis="Y", segments=12)
-            # 7 pitched rotor blades per stage (opposite angle for counter-rotation!)
+            # Central motor hub with Supermicro FAN-0163L4 circular sticker on front/rear cap!
+            mb.add_cylinder(
+                [fx, ry, oz], 7.8, 16.0, "chassis_dark", axis="Y", segments=16,
+                cap_mat="fan_hub" if rotor_idx == 0 else "",
+            )
             n_blades = 7
             for b in range(n_blades):
                 ang = (2.0 * math.pi * b / n_blades) + (0.25 if rotor_idx else 0.0)
                 bx = fx + math.cos(ang) * 12.2
                 bz = oz + math.sin(ang) * 12.2
-                # Blade rotated radially around Y and pitched around radial axis
                 mb.add_box(
                     [bx, ry, bz],
                     [10.2, 8.5, 1.4],
                     "plastic_black",
                     rot_euler=(pitch_sign * 0.52, -ang, 0.0),
                 )
-        # Rear stator finger-guard cross struts at Y = oy + 26.5
         mb.add_box([fx, oy + 26.5, oz], [34.0, 2.0, 2.4], "plastic_black")
         mb.add_box([fx, oy + 26.5, oz], [2.4, 2.0, 34.0], "plastic_black")
 

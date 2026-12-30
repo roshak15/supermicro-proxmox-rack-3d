@@ -1,45 +1,45 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T18:24:35+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 277 | Edges: 445_
+_Updated: 2026-12-30T18:53:14+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 307 | Edges: 504_
 
 ## 1. Repository Files & Modules
 - `.github/workflows/pages.yml` (0.7 KB)
 - `.gitignore` (0.1 KB)
 - `README.md` (7.2 KB)
 - `app.js` (86.0 KB)
+- `assets/render_proxmox_vms.webp` (97.8 KB)
+- `assets/render_rack_overview.webp` (60.1 KB)
+- `assets/render_server_assembled.webp` (91.5 KB)
+- `assets/render_server_exploded.webp` (93.6 KB)
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
-- `docs/spec.json` (41.0 KB)
+- `docs/spec.json` (42.4 KB)
 - `hardware_data.js` (34.7 KB)
 - `index.html` (23.5 KB)
-- `scripts/build_master_scene.py` (8.8 KB)
+- `scripts/build_master_scene.py` (8.9 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
 - `scripts/colab_model_qa.py` (52.1 KB)
 - `scripts/colab_playwright_qa.py` (45.6 KB)
 - `scripts/colab_task.py` (6.0 KB)
-- `scripts/export_glb.py` (6.2 KB)
-- `scripts/m3_studio_fx.py` (21.2 KB)
-- `scripts/parts_compute_mb.py` (13.8 KB)
-- `scripts/parts_io_power.py` (13.8 KB)
-- `scripts/parts_rack_chassis.py` (24.8 KB)
-- `scripts/parts_storage_cooling.py` (13.4 KB)
+- `scripts/export_glb.py` (16.0 KB)
+- `scripts/m3_studio_fx.py` (21.7 KB)
+- `scripts/parts_compute_mb.py` (13.4 KB)
+- `scripts/parts_io_power.py` (12.9 KB)
+- `scripts/parts_rack_chassis.py` (29.2 KB)
+- `scripts/parts_storage_cooling.py` (12.4 KB)
 - `scripts/project_graph.py` (12.7 KB)
 - `scripts/render_showcase_mp4.py` (17.7 KB)
-- `scripts/render_stills.py` (5.1 KB)
-- `scripts/render_turntable.py` (4.6 KB)
-- `scripts/sm_materials.py` (37.0 KB)
-- `styles.css` (39.2 KB)
-- `tests/model_test_results.json` (19.2 KB)
-- `tests/playwright_test_results.json` (11.2 KB)
+- `scripts/render_stills.py` (6.1 KB)
+- `scripts/render_turntable.py` (4.7 KB)
 
 ## 2. 3D Assets, Renders & Videos
 - `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
-- `assets/render_proxmox_vms.png` [png] (2169.9 KB)
-- `assets/render_rack_overview.png` [png] (1967.3 KB)
-- `assets/render_server_assembled.png` [png] (1987.8 KB)
-- `assets/render_server_exploded.png` [png] (2172.3 KB)
-- `assets/supermicro_rack_as1115cs.glb` [glb] (540.6 KB)
-- `assets/turntable_360.mp4` [mp4] (1163.2 KB)
-- `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (631.0 KB)
+- `assets/render_proxmox_vms.png` [png] (2339.6 KB)
+- `assets/render_rack_overview.png` [png] (2099.8 KB)
+- `assets/render_server_assembled.png` [png] (2282.1 KB)
+- `assets/render_server_exploded.png` [png] (2332.9 KB)
+- `assets/supermicro_rack_as1115cs.glb` [glb] (4812.8 KB)
+- `assets/turntable_360.mp4` [mp4] (1256.4 KB)
+- `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (8646.0 KB)
 - `docs/qa_screenshots/desktop_exploded.png` [png] (495.4 KB)
 - `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (509.8 KB)
 - `docs/qa_screenshots/desktop_schematic.png` [png] (269.7 KB)
@@ -53,6 +53,7 @@ _Updated: 2026-12-30T18:24:35+00:00 | Backend: `local_json_fallback` (`docs/proj
 
 ## 3. Server & Rack Components ↔ SpecItem ↔ GLB Nodes
 - `Rack_Cabinet_18U` (18U 19" Server Rack Cabinet (+ EIA-310-D Rails)) → `EIA-310-D-18U / MCP-290-00063-0N` [600.0, 950.0, 1000.0] [built]
+- `Rack_Cabling` (Structured Rack Cabling (2× C13/C14 Power, 2× 25GbE DAC, 1× CAT6A IPMI)) → `2× IEC C13/C14 + 2× SFP28 DAC 25GbE + CAT6A IPMI` [496.4, 792.2, 251.0] [built]
 - `Rack_Cluster_Nodes` (Proxmox Cluster Peers pve2 (U9), pve3 (U7), 2U UPS (U1–U2) & 0U PDU) → `AS-1115CS-TNR (×2) + 2U UPS + 0U PDU` [517.3, 807.0, 780.0] [built]
 - `Rack_ToR_Switch_1U` (1U ToR 25GbE SFP28 Switch (U16)) → `TOR-25G-SFP28-24P-4Q` [482.6, 400.0, 43.5] [built]
 - `SM_Air_Shroud` (1U Molded Airflow Shroud) → `CSE-LB16TS-R860AWP-A (Molded Air Shroud)` [262.0, 220.0, 32.0] [built]

@@ -285,6 +285,28 @@
       ]
     },
     {
+      "id": "rack_cabling",
+      "glb_node": "Rack_Cabling",
+      "name": "Structured Rack Cabling (2× C13/C14 Power, 2× 25GbE DAC, 1× CAT6A IPMI)",
+      "category": "networking",
+      "part_number": "2× IEC C13/C14 + 2× SFP28 DAC 25GbE + CAT6A IPMI",
+      "count": 5,
+      "parent_frame": "rack",
+      "dimensions_mm": [496.4, 792.2, 251.0],
+      "local_pos_mm": [-28.2, -3.6, 679.7],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3 (Rear PSU/AIOM/IPMI ports), p.22 (Rack cabling & MCP-290-00152-0N)",
+      "schematic_block_id": "tor_switch",
+      "build_status": "built",
+      "description_cs": "Strukturovaná datacentrová kabeláž uzlu pve1 (U11): dva napájecí kabely IEC C13/C14 (černá A-větev a modrá B-větev) z redundantních 860W zdrojů do vertikální 0U PDU, dva 25GbE SFP28 DAC twinax kabely (azurový a oranžový) z AIOM1/AIOM2 do ToR přepínače (U16) a žlutý CAT6A kabel pro vzdálenou správu AST2600 IPMI.",
+      "specs_cs": [
+        "Napájení: 2× IEC C13/C14 (A-feed černý + B-feed modrý) z PWS1/PWS2 do 0U PDU",
+        "25GbE Fabric: 2× SFP28 DAC twinax (azurový vmbr0/LACP + oranžový Ceph/Corosync)",
+        "Out-of-Band správa: 1× žlutý CAT6A z IPMI LAN (AST2600) do Mgmt portu ToR (U16)",
+        "Vedení: oddělený levý datový žlab (-X) a pravá silová trasa (+X) s Velcro pásky"
+      ]
+    },
+    {
       "id": "sm_chassis_base",
       "glb_node": "SM_Chassis_Base",
       "name": "1U Chassis Base CSE-LB16TS-R860AWP-A",

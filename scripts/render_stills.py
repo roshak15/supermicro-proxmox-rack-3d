@@ -115,20 +115,35 @@ def render_single_still(still_id: str, width: int = 1920, height: int = 1080, sa
     scene.render.filepath = str(out_png)
     bpy.ops.render.render(write_still=True)
 
+    # Convert 1920x1080 PNG to mobile-fast WebP inside Colab (target <= 1.2 MB combined for 4 stills)
+    webp_name = Path(cfg["filename"]).with_suffix(".webp").name
+    out_webp = job_dir / webp_name
+    Image, _, _ = sm._ensure_pil()
+    webp_bytes = 0
+    if Image is not None:
+        im = Image.open(out_png).convert("RGB")
+        im.save(out_webp, format="WEBP", quality=82, method=6)
+        webp_bytes = out_webp.stat().st_size
+
     # Persist in Colab cache so final still stitches the 2x2 contact sheet across all 4 stills
     cached_png = RENDERS_CACHE / cfg["filename"]
     shutil.copy2(out_png, cached_png)
+    if out_webp.exists():
+        shutil.copy2(out_webp, RENDERS_CACHE / webp_name)
 
     status = {
         "stage": f"M3_B_Still_{still_id}",
         "status": "ok",
         "still_id": still_id,
         "filename": cfg["filename"],
+        "webp_filename": webp_name,
         "resolution": [width, height],
         "samples": samples,
         "backend": backend,
         "bytes": out_png.stat().st_size,
         "mb": round(out_png.stat().st_size / (1024 * 1024), 3),
+        "webp_bytes": webp_bytes,
+        "webp_kb": round(webp_bytes / 1024.0, 1),
         "duration_sec": round(time.time() - t0, 2),
         "warnings": [],
     }
@@ -138,6 +153,12 @@ def render_single_still(still_id: str, width: int = 1920, height: int = 1080, sa
     if all(os.path.exists(p) for _, p in all_items):
         sheet_info = fx.make_contact_sheet(all_items, job_dir / "m3_stills_512.jpg", cols=2, rows=2, max_width=512)
         status["contact_sheet"] = sheet_info
+        total_webp = sum(
+            (RENDERS_CACHE / Path(STILL_SPECS[k]["filename"]).with_suffix(".webp").name).stat().st_size
+            for k in STILL_SPECS
+            if (RENDERS_CACHE / Path(STILL_SPECS[k]["filename"]).with_suffix(".webp").name).exists()
+        )
+        status["combined_webp_mb"] = round(total_webp / (1024 * 1024), 3)
 
     (job_dir / "status.json").write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return status

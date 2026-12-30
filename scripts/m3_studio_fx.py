@@ -62,19 +62,19 @@ def configure_cycles_optix(width: int, height: int, samples: int, fmt: str = "PN
         scene.render.image_settings.color_mode = "RGB"
         scene.render.image_settings.compression = 15
 
-    # AgX Medium High Contrast (Blender 4.5 LTS standard)
+    # AgX Punchy / Medium High Contrast (Blender 4.5 LTS standard — crisp dark datacenter look)
     vs = scene.view_settings
     try:
         vs.view_transform = "AgX"
     except Exception:
         pass
-    for look_name in ("AgX - Medium High Contrast", "AgX - High Contrast", "None"):
+    for look_name in ("AgX - Punchy", "AgX - Medium High Contrast", "AgX - High Contrast", "None"):
         try:
             vs.look = look_name
             break
         except Exception:
             continue
-    vs.exposure = 0.30
+    vs.exposure = 0.28
     vs.gamma = 1.0
 
     backend = "CPU"
@@ -118,7 +118,7 @@ def setup_datacenter_studio(
     scale: float = 1.15,
     orange_accent: bool = False,
 ) -> None:
-    """Configure #090D16 dark datacenter studio backdrop, reflective floor, and 3-point lighting."""
+    """Configure dramatic dark datacenter studio backdrop, glossy floor, and crisp cool-key/cyan-rim lighting."""
     scene = bpy.context.scene
     fc = Vector(focus_center)
 
@@ -127,26 +127,26 @@ def setup_datacenter_studio(
         if nm.startswith(("KeyLight", "FillLight", "RimLight", "Studio_", "PreviewCam", "HeroCam")):
             bpy.data.objects.remove(bpy.data.objects[nm], do_unlink=True)
 
-    # Deep dark datacenter world (#090D16 sRGB ~ (0.0028, 0.0046, 0.0095) linear)
+    # Deep dramatic datacenter void (#060A12 linear) — eliminates any warm beige wash
     if scene.world is None:
         scene.world = bpy.data.worlds.new("DatacenterWorld")
     scene.world.use_nodes = True
     nt = scene.world.node_tree
     bg = nt.nodes.get("Background")
     if bg:
-        bg.inputs["Color"].default_value = (0.0032, 0.0054, 0.0115, 1.0)
-        bg.inputs["Strength"].default_value = 0.65
+        bg.inputs["Color"].default_value = (0.0018, 0.0036, 0.0085, 1.0)
+        bg.inputs["Strength"].default_value = 0.55
 
-    # Subtle glossy dark datacenter floor at Z = -0.001 m
+    # Glossy dark slate datacenter floor at Z = -0.001 m for crisp subtle reflections
     mat_floor = sm._make_pbr(
         "Mat_Studio_DarkFloor",
-        base_color=(0.011, 0.015, 0.024, 1.0),
-        metallic=0.22,
-        roughness=0.17,
-        coat_weight=0.45,
+        base_color=(0.007, 0.011, 0.019, 1.0),
+        metallic=0.28,
+        roughness=0.14,
+        coat_weight=0.55,
     )
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=7.5)
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=8.0)
     mesh = bpy.data.meshes.new("Studio_DarkFloor")
     bm.to_mesh(mesh)
     bm.free()
@@ -155,21 +155,23 @@ def setup_datacenter_studio(
     floor.location = (0.0, -0.35, -0.001)
     scene.collection.objects.link(floor)
 
-    # 3-Point Datacenter Lighting + Optional Proxmox Orange Accent
+    # Dramatic Dark Datacenter Studio Lighting (crisp steel key + cyan/blue rims + cold-aisle overhead)
     s = max(scale, 0.5)
     lights = [
-        # Warm-white soft hero key from front-left-high
-        ("Studio_Key", "AREA", fc + Vector((-1.65 * s, -2.05 * s, 1.55 * s)), 340.0 * s * s, 1.35 * s, (1.0, 0.96, 0.91)),
-        # Dramatic cool-blue rim light from rear-right carving crisp rack/metal edges
-        ("Studio_RimBlue", "AREA", fc + Vector((1.75 * s, 1.65 * s, 1.35 * s)), 420.0 * s * s, 1.25 * s, (0.28, 0.58, 1.0)),
-        # Soft cool front-right fill so interior PCB/DIMMs/fans stay crisp
-        ("Studio_Fill", "AREA", fc + Vector((1.80 * s, -1.55 * s, 0.95 * s)), 145.0 * s * s, 1.55 * s, (0.76, 0.86, 1.0)),
-        # Subtle overhead linear rack light
-        ("Studio_TopStrip", "AREA", fc + Vector((0.0, -0.55 * s, 2.05 * s)), 160.0 * s * s, 1.10 * s, (0.88, 0.93, 1.0)),
+        # Crisp cool-neutral hero key catching brushed aluminum streaks, bevels & copper heatpipes
+        ("Studio_Key", "AREA", fc + Vector((-1.55 * s, -1.95 * s, 1.48 * s)), 380.0 * s * s, 1.15 * s, (0.94, 0.97, 1.0)),
+        # Vibrant cool cyan-blue rim light from rear-right carving rack & chassis silhouettes
+        ("Studio_RimCyan", "AREA", fc + Vector((1.70 * s, 1.55 * s, 1.30 * s)), 520.0 * s * s, 1.10 * s, (0.14, 0.62, 1.0)),
+        # Secondary steel-blue edge kicker from rear-left illuminating Rack_Cabling DAC/IPMI bundle
+        ("Studio_RimLeft", "AREA", fc + Vector((-1.75 * s, 1.25 * s, 1.10 * s)), 260.0 * s * s, 1.00 * s, (0.32, 0.68, 1.0)),
+        # Controlled cool front-right fill keeping PCB/DIMMs/NVMe decals crisp without flattening shadows
+        ("Studio_Fill", "AREA", fc + Vector((1.85 * s, -1.50 * s, 0.85 * s)), 130.0 * s * s, 1.45 * s, (0.72, 0.85, 1.0)),
+        # Cold-aisle overhead linear LED softbox catching top cover & PCB normal detail
+        ("Studio_TopStrip", "AREA", fc + Vector((0.0, -0.50 * s, 2.00 * s)), 185.0 * s * s, 0.95 * s, (0.86, 0.94, 1.0)),
     ]
     if orange_accent:
         lights.append(
-            ("Studio_ProxmoxOrange", "AREA", fc + Vector((0.0, -0.55 * s, 0.05 * s)), 22.0 * s * s, 0.45 * s, (1.0, 0.34, 0.02))
+            ("Studio_ProxmoxOrange", "AREA", fc + Vector((0.0, -0.58 * s, 0.10 * s)), 32.0 * s * s, 0.45 * s, (1.0, 0.30, 0.01))
         )
 
     for lname, ltype, pos, energy, sz, col in lights:

@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T18:24:35+00:00",
+  "updated_at": "2026-12-30T18:53:14+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -270,7 +270,7 @@
       "label": "File",
       "props": {
         "path": "docs/spec.json",
-        "size_kb": 41.0
+        "size_kb": 42.4
       }
     },
     "file:scripts/colab_extract_spec.py": {
@@ -808,7 +808,7 @@
       "props": {
         "path": "blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
         "ext": "blend",
-        "size_kb": 631.0
+        "size_kb": 8646.0
       }
     },
     "file:scripts/build_master_scene.py": {
@@ -816,7 +816,7 @@
       "label": "File",
       "props": {
         "path": "scripts/build_master_scene.py",
-        "size_kb": 8.8
+        "size_kb": 8.9
       }
     },
     "module:scripts.build_master_scene": {
@@ -868,7 +868,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_compute_mb.py",
-        "size_kb": 13.8
+        "size_kb": 13.4
       }
     },
     "module:scripts.parts_compute_mb": {
@@ -911,7 +911,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_ddr5_dimms_12x",
-        "line": 183,
+        "line": 182,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -920,7 +920,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_m2_boot_ssds_2x",
-        "line": 215,
+        "line": 208,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -929,7 +929,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch3",
-        "line": 244,
+        "line": 237,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -938,7 +938,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 254,
+        "line": 247,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -947,7 +947,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_io_power.py",
-        "size_kb": 13.8
+        "size_kb": 12.9
       }
     },
     "module:scripts.parts_io_power": {
@@ -972,7 +972,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_bmc_ast2600_io",
-        "line": 102,
+        "line": 98,
         "file": "scripts/parts_io_power.py"
       }
     },
@@ -981,7 +981,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_psu_redundant_2x",
-        "line": 169,
+        "line": 157,
         "file": "scripts/parts_io_power.py"
       }
     },
@@ -990,7 +990,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch4",
-        "line": 227,
+        "line": 212,
         "file": "scripts/parts_io_power.py"
       }
     },
@@ -999,7 +999,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 235,
+        "line": 220,
         "file": "scripts/parts_io_power.py"
       }
     },
@@ -1008,7 +1008,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_rack_chassis.py",
-        "size_kb": 24.8
+        "size_kb": 29.2
       }
     },
     "module:scripts.parts_rack_chassis": {
@@ -1033,7 +1033,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_cabinet_18u",
-        "line": 76,
+        "line": 74,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1042,7 +1042,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_tor_switch_1u",
-        "line": 194,
+        "line": 181,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1051,7 +1051,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_cluster_nodes",
-        "line": 248,
+        "line": 235,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1060,7 +1060,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_chassis_base",
-        "line": 313,
+        "line": 389,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1069,7 +1069,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_top_cover",
-        "line": 372,
+        "line": 439,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1078,7 +1078,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_front_control_ears",
-        "line": 395,
+        "line": 462,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1087,7 +1087,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch1",
-        "line": 447,
+        "line": 509,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1096,7 +1096,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 459,
+        "line": 522,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1105,7 +1105,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_storage_cooling.py",
-        "size_kb": 13.4
+        "size_kb": 12.4
       }
     },
     "module:scripts.parts_storage_cooling": {
@@ -1130,7 +1130,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_nvme_backplane",
-        "line": 78,
+        "line": 72,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1139,7 +1139,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_fan_wall_6x",
-        "line": 136,
+        "line": 124,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1148,7 +1148,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_air_shroud",
-        "line": 204,
+        "line": 187,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1157,7 +1157,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch2",
-        "line": 244,
+        "line": 227,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1166,7 +1166,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 253,
+        "line": 236,
         "file": "scripts/parts_storage_cooling.py"
       }
     },
@@ -1175,7 +1175,7 @@
       "label": "File",
       "props": {
         "path": "scripts/sm_materials.py",
-        "size_kb": 37.0
+        "size_kb": 36.6
       }
     },
     "module:scripts.sm_materials": {
@@ -1254,7 +1254,7 @@
       "label": "Function",
       "props": {
         "name": "_make_pbr",
-        "line": 294,
+        "line": 127,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1263,7 +1263,7 @@
       "label": "Function",
       "props": {
         "name": "build_materials",
-        "line": 348,
+        "line": 216,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1272,7 +1272,7 @@
       "label": "Function",
       "props": {
         "name": "_configure_cycles_gpu",
-        "line": 681,
+        "line": 745,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1281,7 +1281,7 @@
       "label": "Function",
       "props": {
         "name": "setup_studio_world_and_lights",
-        "line": 716,
+        "line": 780,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1290,7 +1290,7 @@
       "label": "Function",
       "props": {
         "name": "render_batch_preview",
-        "line": 747,
+        "line": 811,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1299,7 +1299,7 @@
       "label": "Function",
       "props": {
         "name": "compute_batch_qa",
-        "line": 803,
+        "line": 867,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1327,7 +1327,7 @@
       "props": {
         "path": "assets/render_proxmox_vms.png",
         "ext": "png",
-        "size_kb": 2169.9
+        "size_kb": 2339.6
       }
     },
     "asset:assets/render_rack_overview.png": {
@@ -1336,7 +1336,7 @@
       "props": {
         "path": "assets/render_rack_overview.png",
         "ext": "png",
-        "size_kb": 1967.3
+        "size_kb": 2099.8
       }
     },
     "asset:assets/render_server_assembled.png": {
@@ -1345,7 +1345,7 @@
       "props": {
         "path": "assets/render_server_assembled.png",
         "ext": "png",
-        "size_kb": 1987.8
+        "size_kb": 2282.1
       }
     },
     "asset:assets/render_server_exploded.png": {
@@ -1354,7 +1354,7 @@
       "props": {
         "path": "assets/render_server_exploded.png",
         "ext": "png",
-        "size_kb": 2172.3
+        "size_kb": 2332.9
       }
     },
     "asset:assets/supermicro_rack_as1115cs.glb": {
@@ -1363,7 +1363,7 @@
       "props": {
         "path": "assets/supermicro_rack_as1115cs.glb",
         "ext": "glb",
-        "size_kb": 540.6
+        "size_kb": 4812.8
       }
     },
     "asset:assets/turntable_360.mp4": {
@@ -1372,7 +1372,7 @@
       "props": {
         "path": "assets/turntable_360.mp4",
         "ext": "mp4",
-        "size_kb": 1163.2
+        "size_kb": 1256.4
       }
     },
     "file:scripts/export_glb.py": {
@@ -1380,7 +1380,7 @@
       "label": "File",
       "props": {
         "path": "scripts/export_glb.py",
-        "size_kb": 6.2
+        "size_kb": 16.0
       }
     },
     "module:scripts.export_glb": {
@@ -1405,7 +1405,7 @@
       "label": "Function",
       "props": {
         "name": "export_glb",
-        "line": 42,
+        "line": 199,
         "file": "scripts/export_glb.py"
       }
     },
@@ -1414,7 +1414,7 @@
       "label": "File",
       "props": {
         "path": "scripts/m3_studio_fx.py",
-        "size_kb": 21.2
+        "size_kb": 21.7
       }
     },
     "module:scripts.m3_studio_fx": {
@@ -1466,7 +1466,7 @@
       "label": "Function",
       "props": {
         "name": "set_camera",
-        "line": 186,
+        "line": 188,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1475,7 +1475,7 @@
       "label": "Function",
       "props": {
         "name": "_make_vm_screen_textures",
-        "line": 204,
+        "line": 206,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1484,7 +1484,7 @@
       "label": "Function",
       "props": {
         "name": "build_proxmox_vm_stage",
-        "line": 340,
+        "line": 342,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1493,7 +1493,7 @@
       "label": "Function",
       "props": {
         "name": "make_contact_sheet",
-        "line": 463,
+        "line": 465,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1581,7 +1581,7 @@
       "label": "File",
       "props": {
         "path": "scripts/render_stills.py",
-        "size_kb": 5.1
+        "size_kb": 6.1
       }
     },
     "module:scripts.render_stills": {
@@ -1606,7 +1606,7 @@
       "label": "File",
       "props": {
         "path": "scripts/render_turntable.py",
-        "size_kb": 4.6
+        "size_kb": 4.7
       }
     },
     "module:scripts.render_turntable": {
@@ -2544,6 +2544,277 @@
         "sha": "decf922",
         "date": "2026-12-30",
         "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_cabling": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_cabling",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_cabling",
+        "line": 296,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:_load_packed_image": {
+      "id": "fn:scripts/sm_materials.py:_load_packed_image",
+      "label": "Function",
+      "props": {
+        "name": "_load_packed_image",
+        "line": 112,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "file:scripts/textures_pbr.py": {
+      "id": "file:scripts/textures_pbr.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/textures_pbr.py",
+        "size_kb": 38.5
+      }
+    },
+    "module:scripts.textures_pbr": {
+      "id": "module:scripts.textures_pbr",
+      "label": "Module",
+      "props": {
+        "path": "scripts/textures_pbr.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_ensure_pil": {
+      "id": "fn:scripts/textures_pbr.py:_ensure_pil",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_pil",
+        "line": 34,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_get_font": {
+      "id": "fn:scripts/textures_pbr.py:_get_font",
+      "label": "Function",
+      "props": {
+        "name": "_get_font",
+        "line": 57,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_height_to_normal_rgb": {
+      "id": "fn:scripts/textures_pbr.py:_height_to_normal_rgb",
+      "label": "Function",
+      "props": {
+        "name": "_height_to_normal_rgb",
+        "line": 79,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_tileable_fbm": {
+      "id": "fn:scripts/textures_pbr.py:_tileable_fbm",
+      "label": "Function",
+      "props": {
+        "name": "_tileable_fbm",
+        "line": 101,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_draw_barcode": {
+      "id": "fn:scripts/textures_pbr.py:_draw_barcode",
+      "label": "Function",
+      "props": {
+        "name": "_draw_barcode",
+        "line": 132,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_gen_brushed_aluminum": {
+      "id": "fn:scripts/textures_pbr.py:_gen_brushed_aluminum",
+      "label": "Function",
+      "props": {
+        "name": "_gen_brushed_aluminum",
+        "line": 146,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_gen_powder_coat_black": {
+      "id": "fn:scripts/textures_pbr.py:_gen_powder_coat_black",
+      "label": "Function",
+      "props": {
+        "name": "_gen_powder_coat_black",
+        "line": 195,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_gen_hex_perforation": {
+      "id": "fn:scripts/textures_pbr.py:_gen_hex_perforation",
+      "label": "Function",
+      "props": {
+        "name": "_gen_hex_perforation",
+        "line": 239,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_gen_h13ssw_pcb": {
+      "id": "fn:scripts/textures_pbr.py:_gen_h13ssw_pcb",
+      "label": "Function",
+      "props": {
+        "name": "_gen_h13ssw_pcb",
+        "line": 303,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_gen_decals": {
+      "id": "fn:scripts/textures_pbr.py:_gen_decals",
+      "label": "Function",
+      "props": {
+        "name": "_gen_decals",
+        "line": 553,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:generate_all_pbr_textures": {
+      "id": "fn:scripts/textures_pbr.py:generate_all_pbr_textures",
+      "label": "Function",
+      "props": {
+        "name": "generate_all_pbr_textures",
+        "line": 809,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "spec:rack_cabling": {
+      "id": "spec:rack_cabling",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_cabling",
+        "part_number": "2× IEC C13/C14 + 2× SFP28 DAC 25GbE + CAT6A IPMI",
+        "count": 5,
+        "dimensions_mm": [
+          496.4,
+          792.2,
+          251.0
+        ],
+        "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3 (Rear PSU/AIOM/IPMI ports), p.22 (Rack cabling & MCP-290-00152-0N)"
+      }
+    },
+    "comp:Rack_Cabling": {
+      "id": "comp:Rack_Cabling",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_Cabling",
+        "name": "Structured Rack Cabling (2× C13/C14 Power, 2× 25GbE DAC, 1× CAT6A IPMI)",
+        "category": "networking",
+        "status": "built"
+      }
+    },
+    "commit:bdd65ac": {
+      "id": "commit:bdd65ac",
+      "label": "Commit",
+      "props": {
+        "sha": "bdd65ac",
+        "date": "2026-12-30",
+        "message": "M6: switch GitHub Pages to Actions workflow and add .nojekyll"
+      }
+    },
+    "file:assets/render_proxmox_vms.webp": {
+      "id": "file:assets/render_proxmox_vms.webp",
+      "label": "File",
+      "props": {
+        "path": "assets/render_proxmox_vms.webp",
+        "size_kb": 97.8
+      }
+    },
+    "file:assets/render_rack_overview.webp": {
+      "id": "file:assets/render_rack_overview.webp",
+      "label": "File",
+      "props": {
+        "path": "assets/render_rack_overview.webp",
+        "size_kb": 60.1
+      }
+    },
+    "file:assets/render_server_assembled.webp": {
+      "id": "file:assets/render_server_assembled.webp",
+      "label": "File",
+      "props": {
+        "path": "assets/render_server_assembled.webp",
+        "size_kb": 91.5
+      }
+    },
+    "file:assets/render_server_exploded.webp": {
+      "id": "file:assets/render_server_exploded.webp",
+      "label": "File",
+      "props": {
+        "path": "assets/render_server_exploded.webp",
+        "size_kb": 93.6
+      }
+    },
+    "fn:scripts/export_glb.py:_run": {
+      "id": "fn:scripts/export_glb.py:_run",
+      "label": "Function",
+      "props": {
+        "name": "_run",
+        "line": 46,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "fn:scripts/export_glb.py:_resolve_latest_ktx_url": {
+      "id": "fn:scripts/export_glb.py:_resolve_latest_ktx_url",
+      "label": "Function",
+      "props": {
+        "name": "_resolve_latest_ktx_url",
+        "line": 54,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "fn:scripts/export_glb.py:_ensure_ktx_toktx": {
+      "id": "fn:scripts/export_glb.py:_ensure_ktx_toktx",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_ktx_toktx",
+        "line": 71,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "fn:scripts/export_glb.py:_ensure_gltf_transform": {
+      "id": "fn:scripts/export_glb.py:_ensure_gltf_transform",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_gltf_transform",
+        "line": 101,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "fn:scripts/export_glb.py:_ensure_gltf_validator": {
+      "id": "fn:scripts/export_glb.py:_ensure_gltf_validator",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_gltf_validator",
+        "line": 120,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "fn:scripts/export_glb.py:_parse_glb": {
+      "id": "fn:scripts/export_glb.py:_parse_glb",
+      "label": "Function",
+      "props": {
+        "name": "_parse_glb",
+        "line": 142,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "fn:scripts/export_glb.py:_inspect_ktx2_images": {
+      "id": "fn:scripts/export_glb.py:_inspect_ktx2_images",
+      "label": "Function",
+      "props": {
+        "name": "_inspect_ktx2_images",
+        "line": 164,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "commit:c8d5630": {
+      "id": "commit:c8d5630",
+      "label": "Commit",
+      "props": {
+        "sha": "c8d5630",
+        "date": "2026-12-30",
+        "message": "M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB"
       }
     }
   },
@@ -5252,6 +5523,362 @@
       "src": "file:tests/playwright_test_results.json",
       "label": "CHANGED_IN",
       "dst": "commit:decf922",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_cabling",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:_load_packed_image",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/textures_pbr.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.textures_pbr",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "IMPORTS",
+      "dst": "ext:__future__",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "IMPORTS",
+      "dst": "ext:math",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "IMPORTS",
+      "dst": "ext:numpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_ensure_pil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_get_font",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_height_to_normal_rgb",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_tileable_fbm",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_draw_barcode",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_gen_brushed_aluminum",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_gen_powder_coat_black",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_gen_hex_perforation",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_gen_h13ssw_pcb",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_gen_decals",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:generate_all_pbr_textures",
+      "props": {}
+    },
+    {
+      "src": "comp:Rack_Cabling",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_cabling",
+      "props": {
+        "glb_node": "Rack_Cabling"
+      }
+    },
+    {
+      "src": "file:.github/workflows/pages.yml",
+      "label": "CHANGED_IN",
+      "dst": "commit:bdd65ac",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:stat",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:tarfile",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:urllib.request",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:_run",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:_resolve_latest_ktx_url",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:_ensure_ktx_toktx",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:_ensure_gltf_transform",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:_ensure_gltf_validator",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:_parse_glb",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:_inspect_ktx2_images",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:assets/render_proxmox_vms.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_rack_overview.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:assets/render_rack_overview.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_assembled.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:assets/render_server_assembled.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:assets/render_server_exploded.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/supermicro_rack_as1115cs.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/turntable_360.mp4",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:docs/spec.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/build_master_scene.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/export_glb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/m3_studio_fx.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_compute_mb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_io_power.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_rack_chassis.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_storage_cooling.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_turntable.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/sm_materials.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/textures_pbr.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:c8d5630",
       "props": {}
     }
   ]

@@ -1,18 +1,29 @@
-"""M3 Deliverable A: Export mobile-optimized Draco-compressed GLB from master .blend.
+"""W1a / M3 Deliverable A: Export photorealistic KTX2 (<=2048px) + Meshopt GLB from master .blend.
 
-Runs exclusively in Google Colab Blender 4.5 LTS via scripts/colab_task.py.
-Verifies:
-- Zero KHR_materials_transmission extensions (glb_safe=True)
-- KHR_draco_mesh_compression enabled (level 6)
-- All 18 interactive GLB nodes + PVE1_SlideRoot present in exported glTF JSON chunk
-- Animations exported cleanly (Frame 1..60 slide-out + explode)
-- Total tris <= 300,000 and GLB size <= 8.0 MB
+Runs exclusively in Google Colab Blender 4.5 LTS via scripts/colab_task.py:
+1. Exports clean uncompressed GLB from Blender 4.5 LTS (no Draco so Meshopt compresses geometry).
+2. Post-processes in Colab using @gltf-transform/cli + official Khronos KTX-Software (toktx):
+   - UASTC KTX2 for tangent-space normal maps (--slots "*normal*")
+   - ETC1S KTX2 for albedo, metallic-roughness, and decal maps
+   - EXT_meshopt_compression (Meshopt) for geometry & animation tracks
+3. Validates with official Khronos gltf_validator:
+   - 0 errors (reports any warnings cleanly)
+   - All 20 nodes (PVE1_SlideRoot + 19 spec components incl. Rack_Cabling) preserved
+   - All 5 animated LED materials (SM_LED_*) preserved
+   - All 15+1 per-node animations (Frame 1..60 @ 24fps) intact
+   - All textures KTX2 <= 2048px, 0 KHR_materials_transmission, GLB <= 8.0 MB (target <= 3.5 MB)
 """
 
 import json
+import os
+import shutil
+import stat
 import struct
+import subprocess
 import sys
+import tarfile
 import time
+import urllib.request
 from pathlib import Path
 
 import bpy
@@ -27,16 +38,162 @@ if "__file__" in globals():
 import sm_materials as sm
 import m3_studio_fx as fx
 
+TOOLS_DIR = Path("/content/tools")
+KTX_FALLBACK_URL = "https://github.com/KhronosGroup/KTX-Software/releases/download/v4.4.0/KTX-Software-4.4.0-Linux-x86_64.tar.bz2"
+GLTF_VALIDATOR_URL = "https://github.com/KhronosGroup/glTF-Validator/releases/download/2.0.0-dev.3.10/gltf_validator-2.0.0-dev.3.10-linux64.tar.xz"
 
-def _inspect_glb_json(glb_path: Path) -> dict:
+
+def _run(cmd: list[str], env: dict[str, str] | None = None, timeout: int = 300) -> subprocess.CompletedProcess:
+    proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=timeout)
+    if proc.returncode != 0:
+        tail = "\n".join((proc.stdout + "\n" + proc.stderr).splitlines()[-40:])
+        raise RuntimeError(f"Command failed ({proc.returncode}): {' '.join(cmd)}\n{tail}")
+    return proc
+
+
+def _resolve_latest_ktx_url() -> str:
+    try:
+        req = urllib.request.Request(
+            "https://api.github.com/repos/KhronosGroup/KTX-Software/releases/latest",
+            headers={"User-Agent": "supermicro-glb/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            rel = json.loads(resp.read().decode("utf-8"))
+        for asset in rel.get("assets", []):
+            name = asset.get("name", "")
+            if "Linux-x86_64.tar.bz2" in name:
+                return asset["browser_download_url"]
+    except Exception:
+        pass
+    return KTX_FALLBACK_URL
+
+
+def _ensure_ktx_toktx() -> tuple[str, dict[str, str]]:
+    """Ensure Khronos KTX-Software >= 4.4.0 (`ktx` & `toktx`) is available in /content/tools/ktx44."""
+    env = os.environ.copy()
+    ktx_root = TOOLS_DIR / "ktx44"
+    ktx_candidates = [p for p in ktx_root.rglob("ktx") if p.is_file() and p.parent.name == "bin"] if ktx_root.exists() else []
+    if not ktx_candidates:
+        ktx_root.mkdir(parents=True, exist_ok=True)
+        archive = TOOLS_DIR / "ktx_software_44.tar.bz2"
+        if not archive.exists():
+            url = _resolve_latest_ktx_url()
+            urllib.request.urlretrieve(url, str(archive))
+        with tarfile.open(archive, "r:bz2") as tf:
+            tf.extractall(ktx_root)
+        ktx_candidates = [p for p in ktx_root.rglob("ktx") if p.is_file() and p.parent.name == "bin"]
+
+    if not ktx_candidates:
+        raise RuntimeError("ktx binary not found after extracting KTX-Software >= 4.4")
+
+    ktx_bin = ktx_candidates[0]
+    bin_dir = ktx_bin.parent
+    for tool_p in bin_dir.iterdir():
+        if tool_p.is_file():
+            tool_p.chmod(tool_p.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    lib_dirs = [str(p) for p in bin_dir.parent.glob("lib*") if p.is_dir()]
+    env["PATH"] = f"{bin_dir}:{env.get('PATH', '')}"
+    if lib_dirs:
+        env["LD_LIBRARY_PATH"] = f"{':'.join(lib_dirs)}:{env.get('LD_LIBRARY_PATH', '')}"
+    return str(ktx_bin), env
+
+
+def _ensure_gltf_transform(env: dict[str, str]) -> str:
+    """Ensure @gltf-transform/cli is installed in /content/tools/gtf."""
+    gtf_dir = TOOLS_DIR / "gtf"
+    cli_bin = gtf_dir / "node_modules" / ".bin" / "gltf-transform"
+    if not cli_bin.exists():
+        gtf_dir.mkdir(parents=True, exist_ok=True)
+        pkg_json = gtf_dir / "package.json"
+        if not pkg_json.exists():
+            pkg_json.write_text('{"name":"sm-gtf","private":true}\n', encoding="utf-8")
+        _run(
+            ["npm", "install", "--no-audit", "--no-fund", "--prefix", str(gtf_dir), "@gltf-transform/cli@4"],
+            env=env,
+            timeout=240,
+        )
+    if not cli_bin.exists():
+        raise RuntimeError(f"gltf-transform CLI not found at {cli_bin}")
+    return str(cli_bin)
+
+
+def _ensure_gltf_validator() -> str:
+    direct_bin = TOOLS_DIR / "gltf_validator"
+    if direct_bin.is_file():
+        direct_bin.chmod(direct_bin.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        return str(direct_bin)
+    val_dir = TOOLS_DIR / "gltf_validator_bin"
+    bins = [p for p in val_dir.rglob("gltf_validator") if p.is_file()] if val_dir.exists() else []
+    if not bins:
+        val_dir.mkdir(parents=True, exist_ok=True)
+        archive = TOOLS_DIR / "gltf_validator.tar.xz"
+        if not archive.exists():
+            urllib.request.urlretrieve(GLTF_VALIDATOR_URL, str(archive))
+        with tarfile.open(archive, "r:xz") as tf:
+            tf.extractall(val_dir)
+        bins = [p for p in val_dir.rglob("gltf_validator") if p.is_file()]
+    if not bins:
+        raise RuntimeError("gltf_validator binary not found")
+    vb = bins[0]
+    vb.chmod(vb.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    return str(vb)
+
+
+def _parse_glb(glb_path: Path) -> tuple[dict, bytes]:
     data = glb_path.read_bytes()
     magic, version, total_len = struct.unpack_from("<4sII", data, 0)
     if magic != b"glTF":
         raise RuntimeError(f"Invalid GLB magic: {magic!r}")
-    chunk_len, chunk_type = struct.unpack_from("<I4s", data, 12)
-    if chunk_type != b"JSON":
-        raise RuntimeError(f"Expected JSON chunk, got {chunk_type!r}")
-    return json.loads(data[20 : 20 + chunk_len].decode("utf-8"))
+    offset = 12
+    gltf_json = None
+    bin_chunk = b""
+    while offset + 8 <= len(data):
+        c_len, c_type = struct.unpack_from("<I4s", data, offset)
+        offset += 8
+        chunk = data[offset : offset + c_len]
+        offset += c_len
+        if c_type == b"JSON" and gltf_json is None:
+            gltf_json = json.loads(chunk.decode("utf-8"))
+        elif c_type == b"BIN\x00" and not bin_chunk:
+            bin_chunk = chunk
+    if gltf_json is None:
+        raise RuntimeError("GLB missing JSON chunk")
+    return gltf_json, bin_chunk
+
+
+def _inspect_ktx2_images(gltf: dict, bin_chunk: bytes) -> dict:
+    """Inspect all embedded images in GLB; decode KTX2 header pixel dimensions."""
+    bvs = gltf.get("bufferViews", [])
+    images = gltf.get("images", [])
+    ktx2_count = 0
+    non_ktx2 = []
+    max_px = 0
+    details = []
+    for idx, img in enumerate(images):
+        mime = img.get("mimeType", "")
+        name = img.get("name", f"img_{idx}")
+        w, h = 0, 0
+        if "bufferView" in img and bin_chunk:
+            bv = bvs[img["bufferView"]]
+            off = int(bv.get("byteOffset", 0))
+            ln = int(bv.get("byteLength", 0))
+            raw = bin_chunk[off : off + ln]
+            # KTX2 magic: 12 bytes, then vkFormat(4), typeSize(4), pixelWidth(4), pixelHeight(4)
+            if len(raw) >= 28 and raw[:12] == b"\xabKTX 20\xbb\r\n\x1a\n":
+                w, h = struct.unpack_from("<II", raw, 20)
+                max_px = max(max_px, w, h)
+        if mime == "image/ktx2":
+            ktx2_count += 1
+        else:
+            non_ktx2.append({"name": name, "mimeType": mime})
+        details.append({"name": name, "mimeType": mime, "w": w, "h": h})
+    return {
+        "total_images": len(images),
+        "ktx2_count": ktx2_count,
+        "non_ktx2": non_ktx2,
+        "max_ktx2_px": max_px,
+        "images": details,
+    }
 
 
 def export_glb() -> None:
@@ -44,7 +201,7 @@ def export_glb() -> None:
     job_dir = sm.get_job_dir()
     spec = fx.load_master_blend()
 
-    # Remove any preview/studio helper cameras, lights, floors so GLB contains ONLY rack + server nodes
+    # Keep ONLY PVE1_SlideRoot + all spec components (19+1 = 20 nodes)
     keep_names = {"PVE1_SlideRoot"} | {c["glb_node"] for c in spec["components"]}
     for obj in list(bpy.data.objects):
         if obj.name not in keep_names:
@@ -66,26 +223,30 @@ def export_glb() -> None:
         if w > 0 and h > 0:
             max_tex_px = max(max_tex_px, w, h)
 
-    # Count total triangles in exported meshes
     total_tris = 0
     for obj in bpy.data.objects:
         if obj.type == "MESH":
             obj.data.calc_loop_triangles()
             total_tris += len(obj.data.loop_triangles)
 
-    # Ensure Frame 1 is active for clean default resting pose in Three.js
+    # Reset to Frame 1 (assembled resting pose) before export
     scene = bpy.context.scene
     scene.frame_start = 1
     scene.frame_end = 60
     scene.frame_set(1)
     bpy.context.view_layer.update()
 
+    work_dir = Path("/content/sm_build/glb_work")
+    work_dir.mkdir(parents=True, exist_ok=True)
+    raw_glb = work_dir / "raw_uncompressed.glb"
+    uastc_glb = work_dir / "step1_uastc.glb"
+    ktx2_glb = work_dir / "step2_ktx2.glb"
     out_glb = job_dir / "supermicro_rack_as1115cs.glb"
     colab_glb = Path("/content/sm_build/supermicro_rack_as1115cs.glb")
 
-    # Export with Blender 4.5 LTS glTF 2.0 + Draco mesh compression
-    export_kwargs = dict(
-        filepath=str(out_glb),
+    # Step 1: Export clean UNCOMPRESSED GLB from Blender 4.5 LTS (no Draco)
+    bpy.ops.export_scene.gltf(
+        filepath=str(raw_glb),
         export_format="GLB",
         export_yup=True,
         export_apply=False,
@@ -97,64 +258,159 @@ def export_glb() -> None:
         export_image_format="AUTO",
         export_cameras=False,
         export_lights=False,
-        export_draco_mesh_compression_enable=True,
-        export_draco_mesh_compression_level=6,
-        export_draco_position_quantization=14,
-        export_draco_normal_quantization=10,
-        export_draco_texcoord_quantization=12,
+        export_draco_mesh_compression_enable=False,
     )
-    bpy.ops.export_scene.gltf(**export_kwargs)
+    raw_mb = round(raw_glb.stat().st_size / (1024 * 1024), 3)
 
-    colab_glb.write_bytes(out_glb.read_bytes())
+    # Step 2: KTX2 (UASTC normal maps + ETC1S color/roughness) + Meshopt in Colab
+    toktx_bin, env = _ensure_ktx_toktx()
+    gtf_bin = _ensure_gltf_transform(env)
+    val_bin = _ensure_gltf_validator()
+
+    # 2a. UASTC for normal maps (high-precision tangent-space normals + RDO + Zstd supercompression)
+    _run(
+        [
+            gtf_bin, "uastc", str(raw_glb), str(uastc_glb),
+            "--slots", "*normal*",
+            "--level", "2",
+            "--rdo",
+            "--rdo-lambda", "2.0",
+            "--zstd", "18",
+        ],
+        env=env,
+        timeout=300,
+    )
+
+    # 2b. ETC1S for all remaining color/roughness/metallic/decal textures (<=2048px)
+    _run(
+        [
+            gtf_bin, "etc1s", str(uastc_glb), str(ktx2_glb),
+            "--quality", "145",
+            "--rdo",
+        ],
+        env=env,
+        timeout=300,
+    )
+
+    # 2c. Meshopt geometry & animation compression (EXT_meshopt_compression)
+    _run(
+        [
+            gtf_bin, "meshopt", str(ktx2_glb), str(out_glb),
+            "--level", "medium",
+        ],
+        env=env,
+        timeout=180,
+    )
+
+    shutil.copy2(out_glb, colab_glb)
     glb_bytes = out_glb.stat().st_size
     glb_mb = round(glb_bytes / (1024 * 1024), 3)
 
-    # Parse exported GLB binary header + JSON chunk to hard-verify nodes, extensions, animations
-    gltf = _inspect_glb_json(out_glb)
+    # Step 3: Official Khronos gltf_validator verification
+    val_proc = subprocess.run(
+        [val_bin, "-o", str(out_glb)],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    val_report = {}
+    try:
+        val_report = json.loads(val_proc.stdout)
+    except Exception:
+        val_report = {"raw_stdout": val_proc.stdout[-800:], "raw_stderr": val_proc.stderr[-800:]}
+    val_issues = val_report.get("issues", {})
+    val_errors = int(val_issues.get("numErrors", -1))
+    val_warnings = int(val_issues.get("numWarnings", -1))
+    val_msgs = [
+        {"code": m.get("code"), "severity": m.get("severity"), "message": m.get("message")}
+        for m in val_issues.get("messages", [])[:15]
+    ]
+
+    # Step 4: Hard-verify GLB JSON chunk (nodes, LED materials, extensions, KTX2 images, animations)
+    gltf, bin_chunk = _parse_glb(out_glb)
     glb_node_names = [n.get("name", "") for n in gltf.get("nodes", [])]
     expected_nodes = ["PVE1_SlideRoot"] + [c["glb_node"] for c in spec["components"]]
     missing_nodes = [n for n in expected_nodes if n not in glb_node_names]
+
+    glb_mat_names = [m.get("name", "") for m in gltf.get("materials", [])]
+    expected_leds = [
+        "SM_LED_Power_Green",
+        "SM_LED_UID_Blue",
+        "SM_LED_NVMe_Act",
+        "SM_LED_PSU_OK",
+        "SM_LED_NIC_Link",
+    ]
+    missing_leds = [n for n in expected_leds if n not in glb_mat_names]
+
     ext_used = gltf.get("extensionsUsed", [])
+    ext_req = gltf.get("extensionsRequired", [])
     has_transmission = "KHR_materials_transmission" in ext_used
-    has_draco = "KHR_draco_mesh_compression" in ext_used
+    has_ktx2 = "KHR_texture_basisu" in ext_used
+    has_meshopt = "EXT_meshopt_compression" in ext_used
+
+    img_audit = _inspect_ktx2_images(gltf, bin_chunk)
     anim_names = [a.get("name", "") for a in gltf.get("animations", [])]
     anim_channels = sum(len(a.get("channels", [])) for a in gltf.get("animations", []))
 
     qa = spec.get("qa_limits", {})
     warnings = []
+    if val_errors != 0:
+        warnings.append(f"gltf-validator errors: {val_errors}")
     if missing_nodes:
         warnings.append(f"Missing GLB nodes: {missing_nodes}")
+    if missing_leds:
+        warnings.append(f"Missing animated LED materials: {missing_leds}")
     if has_transmission:
         warnings.append("KHR_materials_transmission present in GLB!")
-    if not has_draco:
-        warnings.append("KHR_draco_mesh_compression missing from GLB!")
+    if not has_ktx2:
+        warnings.append("KHR_texture_basisu missing from GLB!")
+    if not has_meshopt:
+        warnings.append("EXT_meshopt_compression missing from GLB!")
+    if img_audit["non_ktx2"]:
+        warnings.append(f"Non-KTX2 images remain: {img_audit['non_ktx2']}")
+    if img_audit["max_ktx2_px"] > int(qa.get("max_texture_px", 2048)):
+        warnings.append(f"max_ktx2_px {img_audit['max_ktx2_px']} > 2048")
     if glb_mb > float(qa.get("max_glb_mb", 8.0)):
         warnings.append(f"GLB size {glb_mb} MB > limit {qa.get('max_glb_mb', 8.0)} MB")
     if total_tris > int(qa.get("max_tris", 300000)):
         warnings.append(f"total_tris {total_tris} > limit {qa.get('max_tris', 300000)}")
-    if max_tex_px > int(qa.get("max_texture_px", 2048)):
-        warnings.append(f"max_tex_px {max_tex_px} > limit {qa.get('max_texture_px', 2048)}")
-    if anim_channels == 0:
-        warnings.append("No animation channels exported in GLB!")
+    if anim_channels < 15:
+        warnings.append(f"Expected >= 15 animation channels, got {anim_channels}")
 
     status = {
-        "stage": "M3_A_GLB_Export",
+        "stage": "W1a_KTX2_Meshopt_GLB_Export",
         "status": "ok" if not warnings else "err",
         "duration_sec": round(time.time() - t0, 2),
+        "raw_glb_mb": raw_mb,
         "glb_path": str(out_glb),
         "glb_bytes": glb_bytes,
         "glb_mb": glb_mb,
         "total_tris": total_tris,
-        "max_texture_px": max_tex_px,
+        "max_source_texture_px": max_tex_px,
+        "max_ktx2_px": img_audit["max_ktx2_px"],
+        "ktx2_image_count": img_audit["ktx2_count"],
+        "total_image_count": img_audit["total_images"],
         "expected_nodes_count": len(expected_nodes),
         "glb_nodes_count": len(glb_node_names),
         "missing_nodes": missing_nodes,
+        "animated_led_materials_present": [n for n in expected_leds if n in glb_mat_names],
         "extensions_used": ext_used,
-        "has_draco": has_draco,
+        "extensions_required": ext_req,
+        "has_ktx2": has_ktx2,
+        "has_meshopt": has_meshopt,
         "has_transmission": has_transmission,
         "animations_count": len(anim_names),
         "animation_channels": anim_channels,
-        "animation_names": anim_names,
+        "gltf_validator": {
+            "numErrors": val_errors,
+            "numWarnings": val_warnings,
+            "messages": val_msgs,
+        },
+        "tools": {
+            "toktx": toktx_bin,
+            "gltf_transform": gtf_bin,
+            "gltf_validator": val_bin,
+        },
         "warnings": warnings,
     }
     (job_dir / "status.json").write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

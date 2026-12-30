@@ -135,17 +135,17 @@ def build_sm_heatsink_1u(spec: dict, mats: dict, parent=None):
     mb = sm.MeshBuilder("SM_Heatsink_1U", [ox, oy, oz], mats)
 
     # 1. Machined Pure Copper Coldplate resting directly on EPYC IHS (Z = 18.2..21.6)
-    mb.add_box([ox, oy, z0 + 1.7], [78.0, 74.0, 3.4], "copper", bevel_mm=0.3)
+    mb.add_box([ox, oy, z0 + 1.7], [78.0, 74.0, 3.4], "copper", bevel_mm=0.5)
 
     # 2. Steel 6-Screw Retention Flange Bracket (Torx T20 pattern per MNL-2579 p.38 Fig 3-12)
-    mb.add_box([ox, oy, z0 + 3.2], [W - 4.0, 86.0, 2.0], "chassis_steel")
+    mb.add_box([ox, oy, z0 + 3.2], [W - 4.0, 86.0, 2.0], "chassis_steel", bevel_mm=0.4)
     screw_offsets = [
         (-52.0, -34.0), (0.0, -37.0), (52.0, -34.0),
         (-52.0, 34.0),  (0.0, 37.0),  (52.0, 34.0),
     ]
     for dx, dy in screw_offsets:
-        mb.add_cylinder([ox + dx, oy + dy, z0 + 8.5], 3.4, 13.0, "chassis_steel", axis="Z", segments=10)
-        mb.add_cylinder([ox + dx, oy + dy, z0 + 15.6], 4.4, 2.4, "aluminum", axis="Z", segments=12)
+        mb.add_cylinder([ox + dx, oy + dy, z0 + 8.5], 3.4, 13.0, "chassis_steel", axis="Z", segments=12)
+        mb.add_cylinder([ox + dx, oy + dy, z0 + 15.6], 4.4, 2.4, "aluminum", axis="Z", segments=14)
 
     # 3. Four Bent Copper Heatpipes sweeping from coldplate outward through aluminum fin wings
     for hp_idx, (dy_c, dy_w, z_top_hp) in enumerate([
@@ -160,10 +160,9 @@ def build_sm_heatsink_1u(spec: dict, mats: dict, parent=None):
             [ox + 34.0, oy + dy_c, z0 + 4.8],
             [ox + 54.0, oy + dy_w, z_top_hp],
         ]
-        mb.add_tube_path(pts, radius_mm=2.5, mat_key="copper", segments=10)
+        mb.add_smooth_cable(pts, radius_mm=2.5, mat_key="copper", subdivs_per_seg=4, segments=12)
 
-    # 4. 30 Densely Packed Aluminum Skived Cooling Fins running Front (-Y) -> Rear (+Y)
-    # Fin thickness 0.85 mm across X in [-115.0 .. +3.0], Z = 21.4 .. 40.0
+    # 4. 30 Densely Packed Aluminum Skived Cooling Fins running Front (-Y) -> Rear (+Y) with crisp beveled edges
     n_fins = 30
     fin_h = z1 - (z0 + 3.2)  # 18.6 mm
     fin_zc = z0 + 3.2 + fin_h * 0.5
@@ -171,11 +170,11 @@ def build_sm_heatsink_1u(spec: dict, mats: dict, parent=None):
     x_end = ox + W * 0.5 - 0.5
     for i in range(n_fins):
         fx = x_start + (x_end - x_start) * (i / (n_fins - 1))
-        mb.add_box([fx, oy, fin_zc], [0.85, D, fin_h], "aluminum")
+        mb.add_box([fx, oy, fin_zc], [0.85, D, fin_h], "aluminum", bevel_mm=0.20)
 
     # Top thin stamped retention tie-straps across fin tips (characteristic of 1U Supermicro sinks)
     for ty in (oy - 36.0, oy + 36.0):
-        mb.add_box([ox, ty, z1 - 0.4], [W, 6.0, 0.8], "aluminum")
+        mb.add_box([ox, ty, z1 - 0.4], [W, 6.0, 0.8], "aluminum", bevel_mm=0.20)
 
     return mb.finalize(parent=parent)
 
@@ -193,21 +192,15 @@ def build_sm_ddr5_dimms_12x(spec: dict, mats: dict, parent=None):
 
     # 12x DDR5-6400 ECC RDIMM Channels (6 left DIMMA1-F1, 6 right DIMMG1-L1)
     for dx in all_xs:
-        # 1. Black 288-pin DDR5 motherboard DIMM slot (4.0 x 142.0 x 6.8 mm, Z = 8.2..15.0)
-        mb.add_box([dx, dimm_y, z0 + 3.4], [4.0, 136.0, 6.8], "plastic_black")
-        # White snap-lock retention eject tabs at front (Y = dimm_y - 71) & rear (Y = dimm_y + 71)
+        mb.add_box([dx, dimm_y, z0 + 3.4], [4.0, 136.0, 6.8], "plastic_black", bevel_mm=0.25)
         for sy in (-1.0, 1.0):
-            mb.add_box([dx, dimm_y + sy * 69.0, z0 + 5.8], [4.0, 4.0, 11.6], "plastic_white")
-            mb.add_box([dx, dimm_y + sy * 68.5, z0 + 13.0], [4.0, 3.0, 4.5], "plastic_white")
+            mb.add_box([dx, dimm_y + sy * 69.0, z0 + 5.8], [4.0, 4.0, 11.6], "plastic_white", bevel_mm=0.25)
+            mb.add_box([dx, dimm_y + sy * 68.5, z0 + 13.0], [4.0, 3.0, 4.5], "plastic_white", bevel_mm=0.25)
 
-        # 2. Seated DDR5 ECC RDIMM Module (3.2 x 133.35 x 29.5 mm, top flush at Z = 39.5 mm)
-        # Gold edge-finger strip peeking just above slot
         mb.add_box([dx, dimm_y, z0 + 7.4], [2.4, 132.0, 2.2], "gold")
-        # Dark server PCB + matte black aluminum RDIMM heatspreader
-        mb.add_box([dx, dimm_y, z0 + 19.6], [3.4, 133.35, 22.8], "pcb_black", bevel_mm=0.2)
-        # Top silver thermal spine & central PMIC/RCD IC bump
-        mb.add_box([dx, dimm_y, z0 + 30.8], [3.6, 132.0, 1.0], "aluminum")
-        mb.add_box([dx, dimm_y, z0 + 20.0], [4.0, 16.0, 12.0], "chassis_dark")
+        mb.add_box([dx, dimm_y, z0 + 19.6], [3.4, 133.35, 22.8], "pcb_black", bevel_mm=0.35)
+        mb.add_box([dx, dimm_y, z0 + 30.8], [3.6, 132.0, 1.0], "aluminum", bevel_mm=0.22)
+        mb.add_box([dx, dimm_y, z0 + 20.0], [4.0, 16.0, 12.0], "chassis_dark", bevel_mm=0.30)
 
     return mb.finalize(parent=parent)
 
