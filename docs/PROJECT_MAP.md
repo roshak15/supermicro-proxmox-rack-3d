@@ -1,5 +1,5 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T16:28:18+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 132 | Edges: 181_
+_Updated: 2026-12-30T16:49:23+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 170 | Edges: 278_
 
 ## 1. Repository Files & Modules
 - `.gitignore` (0.1 KB)
@@ -10,14 +10,26 @@ _Updated: 2026-12-30T16:28:18+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/build_master_scene.py` (8.8 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
 - `scripts/colab_task.py` (6.0 KB)
+- `scripts/export_glb.py` (6.2 KB)
+- `scripts/m3_studio_fx.py` (21.2 KB)
 - `scripts/parts_compute_mb.py` (13.8 KB)
 - `scripts/parts_io_power.py` (13.8 KB)
 - `scripts/parts_rack_chassis.py` (24.8 KB)
 - `scripts/parts_storage_cooling.py` (13.4 KB)
 - `scripts/project_graph.py` (12.7 KB)
-- `scripts/sm_materials.py` (36.0 KB)
+- `scripts/render_showcase_mp4.py` (17.7 KB)
+- `scripts/render_stills.py` (5.1 KB)
+- `scripts/render_turntable.py` (4.6 KB)
+- `scripts/sm_materials.py` (37.0 KB)
 
 ## 2. 3D Assets, Renders & Videos
+- `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
+- `assets/render_proxmox_vms.png` [png] (2169.9 KB)
+- `assets/render_rack_overview.png` [png] (1967.3 KB)
+- `assets/render_server_assembled.png` [png] (1987.8 KB)
+- `assets/render_server_exploded.png` [png] (2172.3 KB)
+- `assets/supermicro_rack_as1115cs.glb` [glb] (540.6 KB)
+- `assets/turntable_360.mp4` [mp4] (1163.2 KB)
 - `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (631.0 KB)
 - `docs/references/ref_block_diagram.png` [png] (104.1 KB)
 - `docs/references/ref_front_view.png` [png] (199.8 KB)
@@ -47,8 +59,10 @@ _Updated: 2026-12-30T16:28:18+00:00 | Backend: `local_json_fallback` (`docs/proj
 
 ## 4. Automated Tests (Colab)
 - `test:m2_geometry_qa`: **PASS** — 18/18 unique nodes built in Colab L4 OPTIX, 28,516 tris, max dev 1.7mm <= 2.0mm, 0 overlaps at Frame 60, blend 0.616 MB
+- `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
 - `85f60de` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner
 - `76742ad` (2026-12-30): M0: init repo, Spanner-compatible project graph, and Colab task runner
 - `232dcb0` (2026-12-30): M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json
+- `4985e1c` (2026-12-30): M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json

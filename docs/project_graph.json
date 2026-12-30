@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T16:28:18+00:00",
+  "updated_at": "2026-12-30T16:49:23+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -1175,7 +1175,7 @@
       "label": "File",
       "props": {
         "path": "scripts/sm_materials.py",
-        "size_kb": 36.0
+        "size_kb": 37.0
       }
     },
     "module:scripts.sm_materials": {
@@ -1263,7 +1263,7 @@
       "label": "Function",
       "props": {
         "name": "build_materials",
-        "line": 347,
+        "line": 348,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1272,7 +1272,7 @@
       "label": "Function",
       "props": {
         "name": "_configure_cycles_gpu",
-        "line": 659,
+        "line": 681,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1281,7 +1281,7 @@
       "label": "Function",
       "props": {
         "name": "setup_studio_world_and_lights",
-        "line": 694,
+        "line": 716,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1290,7 +1290,7 @@
       "label": "Function",
       "props": {
         "name": "render_batch_preview",
-        "line": 725,
+        "line": 747,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1299,7 +1299,7 @@
       "label": "Function",
       "props": {
         "name": "compute_batch_qa",
-        "line": 781,
+        "line": 803,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1310,6 +1310,338 @@
         "sha": "232dcb0",
         "date": "2026-12-30",
         "message": "M1: extract Supermicro MNL-2579 & MNL-2564 diagrams and build spec.json"
+      }
+    },
+    "asset:assets/proxmox_supermicro_showcase.mp4": {
+      "id": "asset:assets/proxmox_supermicro_showcase.mp4",
+      "label": "Asset",
+      "props": {
+        "path": "assets/proxmox_supermicro_showcase.mp4",
+        "ext": "mp4",
+        "size_kb": 4660.8
+      }
+    },
+    "asset:assets/render_proxmox_vms.png": {
+      "id": "asset:assets/render_proxmox_vms.png",
+      "label": "Asset",
+      "props": {
+        "path": "assets/render_proxmox_vms.png",
+        "ext": "png",
+        "size_kb": 2169.9
+      }
+    },
+    "asset:assets/render_rack_overview.png": {
+      "id": "asset:assets/render_rack_overview.png",
+      "label": "Asset",
+      "props": {
+        "path": "assets/render_rack_overview.png",
+        "ext": "png",
+        "size_kb": 1967.3
+      }
+    },
+    "asset:assets/render_server_assembled.png": {
+      "id": "asset:assets/render_server_assembled.png",
+      "label": "Asset",
+      "props": {
+        "path": "assets/render_server_assembled.png",
+        "ext": "png",
+        "size_kb": 1987.8
+      }
+    },
+    "asset:assets/render_server_exploded.png": {
+      "id": "asset:assets/render_server_exploded.png",
+      "label": "Asset",
+      "props": {
+        "path": "assets/render_server_exploded.png",
+        "ext": "png",
+        "size_kb": 2172.3
+      }
+    },
+    "asset:assets/supermicro_rack_as1115cs.glb": {
+      "id": "asset:assets/supermicro_rack_as1115cs.glb",
+      "label": "Asset",
+      "props": {
+        "path": "assets/supermicro_rack_as1115cs.glb",
+        "ext": "glb",
+        "size_kb": 540.6
+      }
+    },
+    "asset:assets/turntable_360.mp4": {
+      "id": "asset:assets/turntable_360.mp4",
+      "label": "Asset",
+      "props": {
+        "path": "assets/turntable_360.mp4",
+        "ext": "mp4",
+        "size_kb": 1163.2
+      }
+    },
+    "file:scripts/export_glb.py": {
+      "id": "file:scripts/export_glb.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/export_glb.py",
+        "size_kb": 6.2
+      }
+    },
+    "module:scripts.export_glb": {
+      "id": "module:scripts.export_glb",
+      "label": "Module",
+      "props": {
+        "path": "scripts/export_glb.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/export_glb.py:_inspect_glb_json": {
+      "id": "fn:scripts/export_glb.py:_inspect_glb_json",
+      "label": "Function",
+      "props": {
+        "name": "_inspect_glb_json",
+        "line": 31,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "fn:scripts/export_glb.py:export_glb": {
+      "id": "fn:scripts/export_glb.py:export_glb",
+      "label": "Function",
+      "props": {
+        "name": "export_glb",
+        "line": 42,
+        "file": "scripts/export_glb.py"
+      }
+    },
+    "file:scripts/m3_studio_fx.py": {
+      "id": "file:scripts/m3_studio_fx.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/m3_studio_fx.py",
+        "size_kb": 21.2
+      }
+    },
+    "module:scripts.m3_studio_fx": {
+      "id": "module:scripts.m3_studio_fx",
+      "label": "Module",
+      "props": {
+        "path": "scripts/m3_studio_fx.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:load_master_blend": {
+      "id": "fn:scripts/m3_studio_fx.py:load_master_blend",
+      "label": "Function",
+      "props": {
+        "name": "load_master_blend",
+        "line": 30,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:configure_cycles_optix": {
+      "id": "fn:scripts/m3_studio_fx.py:configure_cycles_optix",
+      "label": "Function",
+      "props": {
+        "name": "configure_cycles_optix",
+        "line": 39,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:_remove_obj_if_exists": {
+      "id": "fn:scripts/m3_studio_fx.py:_remove_obj_if_exists",
+      "label": "Function",
+      "props": {
+        "name": "_remove_obj_if_exists",
+        "line": 111,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:setup_datacenter_studio": {
+      "id": "fn:scripts/m3_studio_fx.py:setup_datacenter_studio",
+      "label": "Function",
+      "props": {
+        "name": "setup_datacenter_studio",
+        "line": 116,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:set_camera": {
+      "id": "fn:scripts/m3_studio_fx.py:set_camera",
+      "label": "Function",
+      "props": {
+        "name": "set_camera",
+        "line": 186,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:_make_vm_screen_textures": {
+      "id": "fn:scripts/m3_studio_fx.py:_make_vm_screen_textures",
+      "label": "Function",
+      "props": {
+        "name": "_make_vm_screen_textures",
+        "line": 204,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:build_proxmox_vm_stage": {
+      "id": "fn:scripts/m3_studio_fx.py:build_proxmox_vm_stage",
+      "label": "Function",
+      "props": {
+        "name": "build_proxmox_vm_stage",
+        "line": 340,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:make_contact_sheet": {
+      "id": "fn:scripts/m3_studio_fx.py:make_contact_sheet",
+      "label": "Function",
+      "props": {
+        "name": "make_contact_sheet",
+        "line": 463,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "file:scripts/render_showcase_mp4.py": {
+      "id": "file:scripts/render_showcase_mp4.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/render_showcase_mp4.py",
+        "size_kb": 17.7
+      }
+    },
+    "module:scripts.render_showcase_mp4": {
+      "id": "module:scripts.render_showcase_mp4",
+      "label": "Module",
+      "props": {
+        "path": "scripts/render_showcase_mp4.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/render_showcase_mp4.py:_smoothstep": {
+      "id": "fn:scripts/render_showcase_mp4.py:_smoothstep",
+      "label": "Function",
+      "props": {
+        "name": "_smoothstep",
+        "line": 39,
+        "file": "scripts/render_showcase_mp4.py"
+      }
+    },
+    "fn:scripts/render_showcase_mp4.py:_lerp": {
+      "id": "fn:scripts/render_showcase_mp4.py:_lerp",
+      "label": "Function",
+      "props": {
+        "name": "_lerp",
+        "line": 44,
+        "file": "scripts/render_showcase_mp4.py"
+      }
+    },
+    "fn:scripts/render_showcase_mp4.py:_lerp_vec": {
+      "id": "fn:scripts/render_showcase_mp4.py:_lerp_vec",
+      "label": "Function",
+      "props": {
+        "name": "_lerp_vec",
+        "line": 48,
+        "file": "scripts/render_showcase_mp4.py"
+      }
+    },
+    "fn:scripts/render_showcase_mp4.py:_eval_polyline": {
+      "id": "fn:scripts/render_showcase_mp4.py:_eval_polyline",
+      "label": "Function",
+      "props": {
+        "name": "_eval_polyline",
+        "line": 53,
+        "file": "scripts/render_showcase_mp4.py"
+      }
+    },
+    "fn:scripts/render_showcase_mp4.py:_build_live_migration_fx": {
+      "id": "fn:scripts/render_showcase_mp4.py:_build_live_migration_fx",
+      "label": "Function",
+      "props": {
+        "name": "_build_live_migration_fx",
+        "line": 70,
+        "file": "scripts/render_showcase_mp4.py"
+      }
+    },
+    "fn:scripts/render_showcase_mp4.py:_apply_broadcast_caption": {
+      "id": "fn:scripts/render_showcase_mp4.py:_apply_broadcast_caption",
+      "label": "Function",
+      "props": {
+        "name": "_apply_broadcast_caption",
+        "line": 121,
+        "file": "scripts/render_showcase_mp4.py"
+      }
+    },
+    "fn:scripts/render_showcase_mp4.py:run_showcase_chunk": {
+      "id": "fn:scripts/render_showcase_mp4.py:run_showcase_chunk",
+      "label": "Function",
+      "props": {
+        "name": "run_showcase_chunk",
+        "line": 184,
+        "file": "scripts/render_showcase_mp4.py"
+      }
+    },
+    "file:scripts/render_stills.py": {
+      "id": "file:scripts/render_stills.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/render_stills.py",
+        "size_kb": 5.1
+      }
+    },
+    "module:scripts.render_stills": {
+      "id": "module:scripts.render_stills",
+      "label": "Module",
+      "props": {
+        "path": "scripts/render_stills.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/render_stills.py:render_single_still": {
+      "id": "fn:scripts/render_stills.py:render_single_still",
+      "label": "Function",
+      "props": {
+        "name": "render_single_still",
+        "line": 82,
+        "file": "scripts/render_stills.py"
+      }
+    },
+    "file:scripts/render_turntable.py": {
+      "id": "file:scripts/render_turntable.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/render_turntable.py",
+        "size_kb": 4.6
+      }
+    },
+    "module:scripts.render_turntable": {
+      "id": "module:scripts.render_turntable",
+      "label": "Module",
+      "props": {
+        "path": "scripts/render_turntable.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/render_turntable.py:run_turntable_chunk": {
+      "id": "fn:scripts/render_turntable.py:run_turntable_chunk",
+      "label": "Function",
+      "props": {
+        "name": "run_turntable_chunk",
+        "line": 31,
+        "file": "scripts/render_turntable.py"
+      }
+    },
+    "commit:4985e1c": {
+      "id": "commit:4985e1c",
+      "label": "Commit",
+      "props": {
+        "sha": "4985e1c",
+        "date": "2026-12-30",
+        "message": "M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json"
+      }
+    },
+    "test:m3_assets_qa": {
+      "id": "test:m3_assets_qa",
+      "label": "Test",
+      "props": {
+        "status": "PASS",
+        "summary": "Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB",
+        "ran_at": "2026-12-30T16:49:22+00:00"
       }
     }
   },
@@ -2434,6 +2766,588 @@
       "src": "file:scripts/colab_extract_spec.py",
       "label": "CHANGED_IN",
       "dst": "commit:232dcb0",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/export_glb.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.export_glb",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:struct",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:m3_studio_fx",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:_inspect_glb_json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "DEFINES",
+      "dst": "fn:scripts/export_glb.py:export_glb",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/m3_studio_fx.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.m3_studio_fx",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:math",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:bmesh",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:load_master_blend",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:configure_cycles_optix",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:_remove_obj_if_exists",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:setup_datacenter_studio",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:set_camera",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:_make_vm_screen_textures",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:build_proxmox_vm_stage",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:make_contact_sheet",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_showcase_mp4.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.render_showcase_mp4",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:math",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "IMPORTS",
+      "dst": "ext:m3_studio_fx",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_showcase_mp4.py:_smoothstep",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_showcase_mp4.py:_lerp",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_showcase_mp4.py:_lerp_vec",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_showcase_mp4.py:_eval_polyline",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_showcase_mp4.py:_build_live_migration_fx",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_showcase_mp4.py:_apply_broadcast_caption",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_showcase_mp4",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_showcase_mp4.py:run_showcase_chunk",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.render_stills",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "IMPORTS",
+      "dst": "ext:m3_studio_fx",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_stills",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_stills.py:render_single_still",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_turntable.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.render_turntable",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:math",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "IMPORTS",
+      "dst": "ext:m3_studio_fx",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.render_turntable",
+      "label": "DEFINES",
+      "dst": "fn:scripts/render_turntable.py:run_turntable_chunk",
+      "props": {}
+    },
+    {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:docs/spec.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/build_master_scene.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_compute_mb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_io_power.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_rack_chassis.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_storage_cooling.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/sm_materials.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:4985e1c",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/export_glb.py",
+      "label": "RENDERS",
+      "dst": "asset:assets/supermicro_rack_as1115cs.glb",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "RENDERS",
+      "dst": "asset:assets/render_rack_overview.png",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "RENDERS",
+      "dst": "asset:assets/render_server_assembled.png",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "RENDERS",
+      "dst": "asset:assets/render_server_exploded.png",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "RENDERS",
+      "dst": "asset:assets/render_proxmox_vms.png",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_turntable.py",
+      "label": "RENDERS",
+      "dst": "asset:assets/turntable_360.mp4",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_showcase_mp4.py",
+      "label": "RENDERS",
+      "dst": "asset:assets/proxmox_supermicro_showcase.mp4",
+      "props": {}
+    },
+    {
+      "src": "test:m3_assets_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/supermicro_rack_as1115cs.glb",
+      "props": {}
+    },
+    {
+      "src": "test:m3_assets_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/render_rack_overview.png",
+      "props": {}
+    },
+    {
+      "src": "test:m3_assets_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/render_server_assembled.png",
+      "props": {}
+    },
+    {
+      "src": "test:m3_assets_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/render_server_exploded.png",
+      "props": {}
+    },
+    {
+      "src": "test:m3_assets_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/render_proxmox_vms.png",
+      "props": {}
+    },
+    {
+      "src": "test:m3_assets_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/turntable_360.mp4",
+      "props": {}
+    },
+    {
+      "src": "test:m3_assets_qa",
+      "label": "VALIDATES",
+      "dst": "asset:assets/proxmox_supermicro_showcase.mp4",
       "props": {}
     }
   ]

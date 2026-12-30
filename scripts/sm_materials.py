@@ -316,9 +316,10 @@ def _make_pbr(
     bsdf.inputs["Roughness"].default_value = float(roughness)
     bsdf.inputs["Coat Weight"].default_value = float(coat_weight)
     bsdf.inputs["Alpha"].default_value = float(alpha)
-    if emission_color is not None and emission_strength > 0.0:
-        bsdf.inputs["Emission Color"].default_value = tuple(emission_color)
+    if emission_strength > 0.0:
         bsdf.inputs["Emission Strength"].default_value = float(emission_strength)
+        if emission_color is not None:
+            bsdf.inputs["Emission Color"].default_value = tuple(emission_color)
 
     if alpha < 0.999:
         if hasattr(mat, "blend_method"):
@@ -524,7 +525,28 @@ class MeshBuilder:
                 f.material_index = mat_i
 
         min_v = c_m - s_m * 0.5
-        self._assign_box_uvs(faces, min_v, s_m, top_planar=bool(top_mat), front_planar=bool(front_mat or rear_mat))
+        if rot_euler != (0.0, 0.0, 0.0):
+            inv_r = Euler(rot_euler, "XYZ").to_matrix().inverted()
+            sx, sy, sz = max(s_m.x, 1e-6), max(s_m.y, 1e-6), max(s_m.z, 1e-6)
+            for f in faces:
+                nl = inv_r @ f.normal
+                for loop in f.loops:
+                    cl = inv_r @ (loop.vert.co - c_m)
+                    u_x = (cl.x / sx) + 0.5
+                    u_y = (cl.y / sy) + 0.5
+                    u_z = (cl.z / sz) + 0.5
+                    if front_mat and abs(nl.y) > 0.6:
+                        loop[self.uv_layer].uv = (u_x, u_z)
+                    elif top_mat and abs(nl.z) > 0.6:
+                        loop[self.uv_layer].uv = (u_x, u_y)
+                    elif abs(nl.z) >= abs(nl.x) and abs(nl.z) >= abs(nl.y):
+                        loop[self.uv_layer].uv = (u_x, u_y)
+                    elif abs(nl.y) >= abs(nl.x):
+                        loop[self.uv_layer].uv = (u_x, u_z)
+                    else:
+                        loop[self.uv_layer].uv = (u_y, u_z)
+        else:
+            self._assign_box_uvs(faces, min_v, s_m, top_planar=bool(top_mat), front_planar=bool(front_mat or rear_mat))
 
     def add_cylinder(
         self,

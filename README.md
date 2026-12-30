@@ -10,6 +10,6 @@ Interaktivní 3D vizualizace 19" serverového racku s 1U serverem **Supermicro A
 - [x] **M0:** Založení repozitáře, Spanner-compatible grafu projektu (`docs/project_graph.json` + `docs/PROJECT_MAP.md`) a token-úsporného Colab orchestrátoru (`scripts/colab_task.py`)
 - [x] **M1:** Stažení PDF `MNL-2579` + `MNL-2564` v Colabu, extrakce PNG výkresů a vygenerování `docs/spec.json`
 - [x] **M2:** Iterativní generování podsestav racku a `AS-1115CS-TNR` v Colabu ze `spec.json`
-- [ ] **M3:** Export mobilního `.glb`, Cycles PNG renderů, `turntable_360.mp4` + výukového `proxmox_supermicro_showcase.mp4` + Colab model QA
+- [x] **M3:** Export mobilního `.glb`, Cycles PNG renderů, `turntable_360.mp4` + výukového `proxmox_supermicro_showcase.mp4` + Colab model QA
 - [ ] **M4:** Interaktivní Three.js WebGL aplikace, mobilní UI, schéma `H13SSW` a Proxmox VE simulátor
 - [ ] **M5:** Playwright E2E testy v Colabu (Desktop, iPhone 13, Pixel 7) a publikace na GitHub Pages
