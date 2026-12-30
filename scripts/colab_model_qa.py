@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Independent Colab Model & Media QA Validation Suite for roshak15/supermicro-proxmox-rack-3d.
+"""Independent Colab Model & Media QA Validation Suite (v1.1) for roshak15/supermicro-proxmox-rack-3d.
 
 Runs EXCLUSIVELY inside Google Colab (Blender 4.5 LTS) via scripts/colab_task.py.
 Validates the EXACT committed assets/supermicro_rack_as1115cs.glb (verified by SHA256)
-plus all M3 media deliverables (2x MP4 videos + 4x 1080p PNG renders):
-  a) Official KhronosGroup glTF-Validator (Linux x64 binary, numErrors == 0)
-  b) Independent fresh-scene Blender GLB import -> spec.json +/-2.0 mm dimensional &
-     positional compliance for all 18 interactive glb_node parts, geometric BOM part counts
-     decoded from GLB meshes, Frame 20 slide-out displacement (~630 mm), and Frame 60
-     exploded view zero inter-part overlaps
-  c) Mobile WebGL limits (<=300k tris, GLB <=8.0 MB, KHR_draco_mesh_compression present,
-     max texture <=2048 px with exact dims & formats, 0 KHR_materials_transmission,
-     18/18 unique interactive glb_node names)
-  d) Media validation (ffprobe + ISO BMFF faststart moov<mdat check on MP4s, Pillow
-     1920x1080 PNG verification on renders, with SHA256 verification vs local repo)
+plus all media deliverables (2x MP4 videos + 4x 1080p PNG renders + 4x 1080p WebP renders):
+  a) Official KhronosGroup glTF-Validator (0 real structural errors & 0 real warnings;
+     UNSUPPORTED_EXTENSION / VALUE_NOT_IN_LIST for KHR_texture_basisu / EXT_meshopt_compression /
+     image/ktx2 in older validator binary classified as informational)
+  b) Fresh-scene Blender 4.5 GLB import (decoding EXT_meshopt_compression via MeshoptDecoder
+     when needed) -> spec.json +/-2.0 mm dimensional & positional compliance for all 19
+     interactive glb_node parts (including Rack_Cabling), geometric BOM part counts decoded
+     from GLB meshes, Frame 20 slide-out displacement (~630 mm), and Frame 60 exploded view
+     zero inter-part overlaps
+  c) Mobile WebGL & v1.1 limits (<=300k tris, GLB <=8.0 MB, EXT_meshopt_compression +
+     KHR_texture_basisu present, all textures KTX2 <=2048 px, 0 KHR_materials_transmission,
+     19 spec components + PVE1_SlideRoot = 20 unique nodes, 5/5 dedicated SM_LED_* PBR materials)
+  d) Media validation (ffprobe + ISO BMFF faststart moov<mdat check on 2x MP4s, Pillow
+     1920x1080 verification on 4x PNGs and 4x WebPs with combined WebP <= 1.2 MB, SHA256 verified)
 
 Outputs ONE compact JSON report: <job_dir>/model_test_results.json
 """
@@ -49,11 +52,113 @@ JOB_DIR.mkdir(parents=True, exist_ok=True)
 
 QA_DIR = Path("/content/sm_qa")
 BUILD_DIR = Path("/content/sm_build")
+MIRROR_DIR = Path("/content/sm_repo_mirror")
 TOOLS_DIR = Path("/content/tools")
+
+EXPECTED_LED_MATERIALS = [
+    "SM_LED_Power_Green",
+    "SM_LED_UID_Blue",
+    "SM_LED_NVMe_Act",
+    "SM_LED_PSU_OK",
+    "SM_LED_NIC_Link",
+]
 
 GLTF_VALIDATOR_URLS = [
     "https://github.com/KhronosGroup/glTF-Validator/releases/download/2.0.0-dev.3.10/gltf_validator-2.0.0-dev.3.10-linux64.tar.xz",
 ]
+
+
+def _ensure_repo_mirror() -> Path | None:
+    """Clone or fast-update the exact committed repo in Colab so QA can read SHA256-verified assets."""
+    repo_url = "https://github.com/roshak15/supermicro-proxmox-rack-3d.git"
+    try:
+        if (MIRROR_DIR / ".git").exists():
+            subprocess.run(["git", "-C", str(MIRROR_DIR), "fetch", "--depth", "1", "origin", "main"], check=True, capture_output=True, timeout=30)
+            subprocess.run(["git", "-C", str(MIRROR_DIR), "reset", "--hard", "origin/main"], check=True, capture_output=True, timeout=30)
+        else:
+            subprocess.run(["git", "clone", "--depth", "1", repo_url, str(MIRROR_DIR)], check=True, capture_output=True, timeout=60)
+        return MIRROR_DIR
+    except Exception:
+        return MIRROR_DIR if MIRROR_DIR.exists() else None
+
+
+def _decode_glb_for_blender(glb_path: Path) -> tuple[Path, str]:
+    """Decode EXT_meshopt_compression & strip KTX2 textures into a temporary GLB for Blender 4.5 import.
+
+    Preserves all geometry vertices, node names, transforms, materials/slots, and animations 1:1.
+    """
+    gtf_dir = TOOLS_DIR / "gtf"
+    core_pkg = gtf_dir / "node_modules" / "@gltf-transform" / "core"
+    if not core_pkg.exists():
+        gtf_dir.mkdir(parents=True, exist_ok=True)
+        pkg_json = gtf_dir / "package.json"
+        if not pkg_json.exists():
+            pkg_json.write_text('{"name":"sm-gtf","private":true}\n', encoding="utf-8")
+        proc_npm = subprocess.run(
+            ["npm", "install", "--no-audit", "--no-fund", "--prefix", str(gtf_dir), "@gltf-transform/cli@4"],
+            capture_output=True,
+            text=True,
+            timeout=240,
+        )
+        if proc_npm.returncode != 0:
+            raise RuntimeError(f"npm install @gltf-transform/cli failed: {proc_npm.stderr[-600:]}")
+
+    out_decoded = QA_DIR / "decoded_for_blender.glb"
+    out_decoded.parent.mkdir(parents=True, exist_ok=True)
+    decoder_js = QA_DIR / "decode_for_blender.mjs"
+    decoder_js.write_text(
+        """
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { MeshoptDecoder } from 'meshoptimizer';
+
+const [inPath, outPath] = process.argv.slice(2);
+await MeshoptDecoder.ready;
+const io = new NodeIO()
+  .registerExtensions(ALL_EXTENSIONS)
+  .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const doc = await io.read(inPath);
+// Strip KTX2 textures (already audited directly on original GLB) & EXT_meshopt_compression
+// so Blender 4.5 imports all decoded geometry, node hierarchy, material slots & animations cleanly.
+for (const tex of doc.getRoot().listTextures()) {
+  tex.dispose();
+}
+for (const ext of doc.getRoot().listExtensionsUsed()) {
+  if (ext.extensionName === 'EXT_meshopt_compression' || ext.extensionName === 'KHR_texture_basisu') {
+    ext.dispose();
+  }
+}
+await io.write(outPath, doc);
+""".strip() + "\n",
+        encoding="utf-8",
+    )
+    env = os.environ.copy()
+    env["NODE_PATH"] = str(gtf_dir / "node_modules")
+    # Run with cwd=gtf_dir so ESM resolution finds @gltf-transform/* and meshoptimizer
+    proc = subprocess.run(
+        ["node", str(decoder_js), str(glb_path), str(out_decoded)],
+        cwd=str(gtf_dir),
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    if proc.returncode != 0 or not out_decoded.exists():
+        # Retry with script located inside gtf_dir so Node ESM resolution always resolves node_modules
+        local_mjs = gtf_dir / "_qa_decode.mjs"
+        local_mjs.write_text(decoder_js.read_text(encoding="utf-8"), encoding="utf-8")
+        proc2 = subprocess.run(
+            ["node", str(local_mjs), str(glb_path), str(out_decoded)],
+            cwd=str(gtf_dir),
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        if proc2.returncode != 0 or not out_decoded.exists():
+            tail = "\n".join((proc2.stdout + "\n" + proc2.stderr).splitlines()[-30:])
+            raise RuntimeError(f"Meshopt decode for Blender failed:\n{tail}")
+    return out_decoded, "meshopt_decoded_via_gltf_transform"
 
 
 def _sha256(path: Path) -> str:
@@ -231,34 +336,74 @@ def _run_gltf_validator(glb_path: Path, gltf_json: dict[str, Any], header_info: 
         if report is not None:
             issues = report.get("issues", {})
             msgs = issues.get("messages", [])
-            err_msgs = [
-                {"code": m.get("code"), "pointer": m.get("pointer"), "message": m.get("message")}
-                for m in msgs
-                if m.get("severity") == 0
-            ]
-            warn_msgs = [
-                {"code": m.get("code"), "pointer": m.get("pointer"), "message": m.get("message")}
-                for m in msgs
-                if m.get("severity") == 1
-            ]
+            images_list = gltf_json.get("images", [])
+
+            def _is_ktx2_meshopt_compat_msg(m: dict[str, Any]) -> bool:
+                code = str(m.get("code") or "")
+                text = str(m.get("message") or "")
+                ptr = str(m.get("pointer") or "")
+                if code in ("UNSUPPORTED_EXTENSION", "VALUE_NOT_IN_LIST"):
+                    return any(tok in text for tok in ("KHR_texture_basisu", "EXT_meshopt_compression", "image/ktx2"))
+                if code == "IMAGE_UNRECOGNIZED_FORMAT":
+                    parts = ptr.strip("/").split("/")
+                    if len(parts) >= 2 and parts[0] == "images" and parts[1].isdigit():
+                        idx = int(parts[1])
+                        if 0 <= idx < len(images_list) and images_list[idx].get("mimeType") == "image/ktx2":
+                            return True
+                return False
+
+            ext_compat_infos = []
+            real_errors = []
+            real_warnings = []
+            tangent_warnings = 0
+            for m in msgs:
+                item = {"code": m.get("code"), "pointer": m.get("pointer"), "message": m.get("message")}
+                sev = m.get("severity")
+                if m.get("code") == "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE":
+                    tangent_warnings += 1
+                if _is_ktx2_meshopt_compat_msg(m):
+                    ext_compat_infos.append(item)
+                elif sev == 0:
+                    real_errors.append(item)
+                elif sev == 1:
+                    real_warnings.append(item)
+
             info = report.get("info", {})
-            num_errors = int(issues.get("numErrors", len(err_msgs)))
+            raw_num_errors = int(issues.get("numErrors", 0))
+            raw_num_warnings = int(issues.get("numWarnings", 0))
+            num_errors = len(real_errors)
+            num_warnings = len(real_warnings)
+            warn_code_counts: dict[str, int] = {}
+            for w in real_warnings:
+                c = str(w.get("code") or "UNKNOWN")
+                warn_code_counts[c] = warn_code_counts.get(c, 0) + 1
+            err_code_counts: dict[str, int] = {}
+            for e in real_errors:
+                c = str(e.get("code") or "UNKNOWN")
+                err_code_counts[c] = err_code_counts.get(c, 0) + 1
             return {
                 "validator": "KhronosGroup/glTF-Validator",
                 "binary_source": source,
                 "validator_version": report.get("validatorVersion", "unknown"),
                 "returncode": proc.returncode,
                 "numErrors": num_errors,
-                "numWarnings": int(issues.get("numWarnings", len(warn_msgs))),
-                "numInfos": int(issues.get("numInfos", 0)),
+                "numWarnings": num_warnings,
+                "tangent_warnings": tangent_warnings,
+                "raw_numErrors": raw_num_errors,
+                "raw_numWarnings": raw_num_warnings,
+                "error_codes_summary": err_code_counts,
+                "warning_codes_summary": warn_code_counts,
+                "ext_compat_infos_count": len(ext_compat_infos),
+                "ext_compat_infos_sample": ext_compat_infos[:6],
+                "numInfos": int(issues.get("numInfos", 0)) + len(ext_compat_infos),
                 "numHints": int(issues.get("numHints", 0)),
-                "errors": err_msgs[:10],
-                "warnings_sample": warn_msgs[:5],
+                "errors": real_errors[:10],
+                "warnings_sample": real_warnings[:10],
                 "generator": info.get("generator"),
                 "gltf_version": info.get("version"),
                 "extensionsUsed": info.get("extensionsUsed", []),
                 "extensionsRequired": info.get("extensionsRequired", []),
-                "pass": num_errors == 0,
+                "pass": (num_errors == 0) and (num_warnings == 0) and (tangent_warnings == 0),
             }
 
     # Strict fallback structural validation (only if official binary unavailable)
@@ -349,13 +494,15 @@ def _read_glb_animation_times(gltf_json: dict[str, Any], bin_chunk: bytes) -> di
 
 
 def _inspect_glb_textures(gltf_json: dict[str, Any], bin_chunk: bytes, Image) -> dict[str, Any]:
-    """Decode every embedded GLB image directly from BIN chunk to measure exact dimensions & format."""
+    """Decode every embedded GLB image directly from BIN chunk (KTX2/PNG/JPEG/WebP) to measure dims & format."""
     images = gltf_json.get("images", [])
     bvs = gltf_json.get("bufferViews", [])
     details = []
     max_px = 0
     max_dims = [0, 0]
     formats = set()
+    ktx2_count = 0
+    non_ktx2 = []
 
     for idx, im in enumerate(images):
         bv_idx = im.get("bufferView")
@@ -368,13 +515,23 @@ def _inspect_glb_textures(gltf_json: dict[str, Any], bin_chunk: bytes, Image) ->
             length = int(bv.get("byteLength", 0))
             raw = bin_chunk[start : start + length]
             size_bytes = len(raw)
-            if Image is not None and raw:
-                with Image.open(io.BytesIO(raw)) as pil_im:
-                    w, h = pil_im.size
-                    fmt = str(pil_im.format or mime)
+            if len(raw) >= 28 and raw[:12] == b"\xabKTX 20\xbb\r\n\x1a\n":
+                w, h = struct.unpack_from("<II", raw, 20)
+                fmt = "KTX2"
             elif raw[:8] == b"\x89PNG\r\n\x1a\n" and len(raw) >= 24:
                 w, h = struct.unpack_from(">II", raw, 16)
                 fmt = "PNG"
+            elif Image is not None and raw:
+                try:
+                    with Image.open(io.BytesIO(raw)) as pil_im:
+                        w, h = pil_im.size
+                        fmt = str(pil_im.format or mime)
+                except Exception:
+                    fmt = mime or "unknown"
+        if mime == "image/ktx2" and fmt == "KTX2":
+            ktx2_count += 1
+        else:
+            non_ktx2.append({"name": name, "mime": mime, "format": fmt})
         formats.add(fmt)
         if max(w, h) > max_px:
             max_px = max(w, h)
@@ -390,6 +547,9 @@ def _inspect_glb_textures(gltf_json: dict[str, Any], bin_chunk: bytes, Image) ->
 
     return {
         "count": len(details),
+        "ktx2_count": ktx2_count,
+        "all_ktx2": len(details) > 0 and ktx2_count == len(details) and len(non_ktx2) == 0,
+        "non_ktx2": non_ktx2,
         "max_texture_px": max_px,
         "max_texture_dims": max_dims,
         "formats": sorted(formats),
@@ -433,20 +593,39 @@ def _collect_action_frames(obj) -> tuple[float | None, float | None]:
     return min(frames), max(frames)
 
 
-def _mesh_verts_bbox_mm(obj, ref_inv_matrix=None) -> tuple[list[float], list[float], tuple[float, float, float, float, float, float]]:
-    """Compute exact vertex-level AABB in millimeters in ref frame (or world frame if ref_inv_matrix is None)."""
-    mw = obj.matrix_world
-    mat = (ref_inv_matrix @ mw) if ref_inv_matrix is not None else mw
-    mesh = obj.data
-    if not mesh or not mesh.vertices:
+def _collect_own_meshes(obj, stop_names: set[str] | None = None) -> list[Any]:
+    """Collect MESH objects belonging to obj (handles both direct MESH nodes and quantized EMPTY->MESH wrappers)."""
+    if obj is None:
+        return []
+    out: list[Any] = []
+    if obj.type == "MESH" and obj.data and obj.data.vertices:
+        out.append(obj)
+    for ch in obj.children:
+        if stop_names and ch.name in stop_names:
+            continue
+        out.extend(_collect_own_meshes(ch, stop_names))
+    return out
+
+
+def _mesh_verts_bbox_mm(
+    obj,
+    ref_inv_matrix=None,
+    stop_names: set[str] | None = None,
+) -> tuple[list[float], list[float], tuple[float, float, float, float, float, float]]:
+    """Compute exact vertex-level AABB in millimeters in ref frame (supports direct MESH & wrapper hierarchies)."""
+    mesh_objs = _collect_own_meshes(obj, stop_names=stop_names)
+    if not mesh_objs:
         return [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 
     xs, ys, zs = [], [], []
-    for v in mesh.vertices:
-        p = (mat @ v.co) * 1000.0
-        xs.append(p.x)
-        ys.append(p.y)
-        zs.append(p.z)
+    for mo in mesh_objs:
+        mw = mo.matrix_world
+        mat = (ref_inv_matrix @ mw) if ref_inv_matrix is not None else mw
+        for v in mo.data.vertices:
+            p = (mat @ v.co) * 1000.0
+            xs.append(p.x)
+            ys.append(p.y)
+            zs.append(p.z)
 
     x0, x1 = min(xs), max(xs)
     y0, y1 = min(ys), max(ys)
@@ -459,7 +638,7 @@ def _mesh_verts_bbox_mm(obj, ref_inv_matrix=None) -> tuple[list[float], list[flo
 def _cluster_material_polygons_mm(
     obj,
     ref_inv_matrix,
-    mat_prefix: str,
+    mat_prefix: str | tuple[str, ...],
     gap_mm: float = 0.6,
     z_min_mm: float | None = None,
     z_max_mm: float | None = None,
@@ -468,48 +647,53 @@ def _cluster_material_polygons_mm(
     y_min_mm: float | None = None,
     y_max_mm: float | None = None,
 ) -> list[dict[str, Any]]:
-    """Geometrically cluster polygons of a given material in ref-frame mm into distinct 3D sub-parts."""
-    mesh = obj.data
-    if not mesh or not mesh.polygons:
+    """Geometrically cluster polygons of a given material prefix(es) in ref-frame mm into distinct 3D sub-parts."""
+    mesh_objs = _collect_own_meshes(obj)
+    if not mesh_objs:
         return []
-    mat_slots = obj.material_slots
-    valid_mat_indices = {
-        i
-        for i, sl in enumerate(mat_slots)
-        if sl.material and sl.material.name.startswith(mat_prefix)
-    }
-    if not valid_mat_indices:
-        return []
+    prefixes = (mat_prefix,) if isinstance(mat_prefix, str) else tuple(mat_prefix)
 
-    mat = (ref_inv_matrix @ obj.matrix_world) if ref_inv_matrix is not None else obj.matrix_world
-    verts_mm = [(mat @ v.co) * 1000.0 for v in mesh.vertices]
-
-    # Collect per-polygon AABBs matching material & optional spatial box filter
+    # Collect per-polygon AABBs matching material & optional spatial box filter across all owned meshes
     poly_boxes: list[tuple[float, float, float, float, float, float]] = []
-    for poly in mesh.polygons:
-        if poly.material_index not in valid_mat_indices:
+    for mo in mesh_objs:
+        mesh = mo.data
+        if not mesh or not mesh.polygons:
             continue
-        pts = [verts_mm[vi] for vi in poly.vertices]
-        x0 = min(p.x for p in pts)
-        x1 = max(p.x for p in pts)
-        y0 = min(p.y for p in pts)
-        y1 = max(p.y for p in pts)
-        z0 = min(p.z for p in pts)
-        z1 = max(p.z for p in pts)
-        cx, cy, cz = (x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5
-        if z_min_mm is not None and cz < z_min_mm:
+        mat_slots = mo.material_slots
+        valid_mat_indices = {
+            i
+            for i, sl in enumerate(mat_slots)
+            if sl.material and any(sl.material.name.startswith(pfx) for pfx in prefixes)
+        }
+        if not valid_mat_indices:
             continue
-        if z_max_mm is not None and cz > z_max_mm:
-            continue
-        if x_min_mm is not None and cx < x_min_mm:
-            continue
-        if x_max_mm is not None and cx > x_max_mm:
-            continue
-        if y_min_mm is not None and cy < y_min_mm:
-            continue
-        if y_max_mm is not None and cy > y_max_mm:
-            continue
-        poly_boxes.append((x0, x1, y0, y1, z0, z1))
+        mat = (ref_inv_matrix @ mo.matrix_world) if ref_inv_matrix is not None else mo.matrix_world
+        verts_mm = [(mat @ v.co) * 1000.0 for v in mesh.vertices]
+
+        for poly in mesh.polygons:
+            if poly.material_index not in valid_mat_indices:
+                continue
+            pts = [verts_mm[vi] for vi in poly.vertices]
+            x0 = min(p.x for p in pts)
+            x1 = max(p.x for p in pts)
+            y0 = min(p.y for p in pts)
+            y1 = max(p.y for p in pts)
+            z0 = min(p.z for p in pts)
+            z1 = max(p.z for p in pts)
+            cx, cy, cz = (x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5
+            if z_min_mm is not None and cz < z_min_mm:
+                continue
+            if z_max_mm is not None and cz > z_max_mm:
+                continue
+            if x_min_mm is not None and cx < x_min_mm:
+                continue
+            if x_max_mm is not None and cx > x_max_mm:
+                continue
+            if y_min_mm is not None and cy < y_min_mm:
+                continue
+            if y_max_mm is not None and cy > y_max_mm:
+                continue
+            poly_boxes.append((x0, x1, y0, y1, z0, z1))
 
     if not poly_boxes:
         return []
@@ -636,14 +820,14 @@ def _check_bom_counts(pve1_inv) -> dict[str, Any]:
         "pass": len(c_riser_pcb) == 2 and len(c_riser_tab) == 2,
     }
 
-    # 7. 2x OCP 3.0 AIOM modules (low-Z gold card-edge fingers + cyan SFP28 LED groups inside SM_PCIe_AIOM_Networking)
+    # 7. 2x OCP 3.0 AIOM modules (low-Z gold card-edge fingers + SM_LED_NIC_Link LED groups inside SM_PCIe_AIOM_Networking)
     c_aiom_gold = _cluster_material_polygons_mm(o_io, pve1_inv, "Mat_Gold_Contact", gap_mm=1.0, z_max_mm=18.0) if o_io else []
-    c_aiom_cyan = _cluster_material_polygons_mm(o_io, pve1_inv, "Mat_LED_Cyan", gap_mm=30.0) if o_io else []
+    c_aiom_nic = _cluster_material_polygons_mm(o_io, pve1_inv, ("SM_LED_NIC_Link", "Mat_LED_Cyan"), gap_mm=30.0) if o_io else []
     checks["aiom_ocp3_2x"] = {
         "expected": 2,
         "actual": len(c_aiom_gold),
-        "secondary_check": {"aiom_sfp28_led_groups": len(c_aiom_cyan)},
-        "pass": len(c_aiom_gold) == 2 and len(c_aiom_cyan) == 2,
+        "secondary_check": {"aiom_sfp28_led_groups": len(c_aiom_nic)},
+        "pass": len(c_aiom_gold) == 2 and len(c_aiom_nic) == 2,
     }
 
     # 8. 1x AMD EPYC SP5 CPU (IHS top decal + green organic substrate inside SM_CPU_EPYC_SP5)
@@ -657,7 +841,7 @@ def _check_bom_counts(pve1_inv) -> dict[str, Any]:
         "pass": len(c_cpu_ihs) == 1 and len(c_cpu_sub) == 1,
     }
 
-    # 9. 1x ASPEED AST2600 BMC & Rear I/O (AST2600 silicon IC at center [-56, 512], VGA blue port, UID blue LED)
+    # 9. 1x ASPEED AST2600 BMC & Rear I/O (AST2600 silicon IC at center [-56, 512], VGA blue port, SM_LED_UID_Blue LED)
     o_bmc = _get("SM_BMC_AST2600_IO")
     c_ast2600 = (
         _cluster_material_polygons_mm(
@@ -668,12 +852,33 @@ def _check_bom_counts(pve1_inv) -> dict[str, Any]:
         else []
     )
     c_vga = _cluster_material_polygons_mm(o_bmc, pve1_inv, "Mat_VGA_Blue", gap_mm=1.0) if o_bmc else []
-    c_uid = _cluster_material_polygons_mm(o_bmc, pve1_inv, "Mat_LED_Blue", gap_mm=1.0) if o_bmc else []
+    c_uid = _cluster_material_polygons_mm(o_bmc, pve1_inv, ("SM_LED_UID_Blue", "Mat_LED_Blue"), gap_mm=1.0) if o_bmc else []
     checks["bmc_ast2600_1x"] = {
         "expected": 1,
         "actual": len(c_ast2600),
         "secondary_check": {"vga_port": len(c_vga), "uid_led": len(c_uid)},
         "pass": len(c_ast2600) == 1 and len(c_vga) == 1 and len(c_uid) == 1,
+    }
+
+    # 10. 5x Structured Rack Cables (2x Power C13/C14 + 2x 25GbE DAC + 1x CAT6A IPMI inside Rack_Cabling)
+    o_cab = _get("Rack_Cabling")
+    cable_mats = (
+        "Mat_Cable_Power_Black",
+        "Mat_Cable_Power_Blue",
+        "Mat_Cable_DAC_Cyan",
+        "Mat_Cable_DAC_Amber",
+        "Mat_Cable_IPMI_Yellow",
+    )
+    cable_counts = {
+        m: len(_cluster_material_polygons_mm(o_cab, None, m, gap_mm=4.0)) if o_cab else 0
+        for m in cable_mats
+    }
+    cables_present = sum(1 for v in cable_counts.values() if v >= 1)
+    checks["rack_cabling_5x"] = {
+        "expected": 5,
+        "actual": cables_present,
+        "secondary_check": cable_counts,
+        "pass": cables_present == 5,
     }
 
     all_pass = all(v["pass"] for v in checks.values())
@@ -723,6 +928,7 @@ def _check_mp4_faststart(mp4_path: Path) -> dict[str, Any]:
 def _locate_media_file(filename: str, expected_hash: str | None) -> tuple[Path | None, str | None, bool]:
     candidates = [
         QA_DIR / filename,
+        MIRROR_DIR / "assets" / filename,
         BUILD_DIR / filename,
         BUILD_DIR / "renders" / filename,
     ]
@@ -732,13 +938,13 @@ def _locate_media_file(filename: str, expected_hash: str | None) -> tuple[Path |
         if cand.exists():
             h = _sha256(cand)
             if expected_hash is None or h == expected_hash:
-                return cand, h, (expected_hash is None or h == expected_hash)
+                return cand, h, True
             found_path, found_hash = cand, h
     return found_path, found_hash, False
 
 
 def _validate_media(expected_hashes: dict[str, str], Image) -> dict[str, Any]:
-    """Validate 2x MP4 videos via ffprobe + ISO BMFF parser and 4x PNG renders via Pillow."""
+    """Validate 2x MP4 videos via ffprobe + ISO BMFF parser, 4x 1080p PNGs & 4x 1080p WebPs (combined <= 1.2 MB)."""
     mp4_files = ["turntable_360.mp4", "proxmox_supermicro_showcase.mp4"]
     png_files = [
         "render_rack_overview.png",
@@ -746,10 +952,17 @@ def _validate_media(expected_hashes: dict[str, str], Image) -> dict[str, Any]:
         "render_server_exploded.png",
         "render_proxmox_vms.png",
     ]
+    webp_files = [
+        "render_rack_overview.webp",
+        "render_server_assembled.webp",
+        "render_server_exploded.webp",
+        "render_proxmox_vms.webp",
+    ]
 
     ffprobe_bin = shutil.which("ffprobe")
     mp4_results: dict[str, Any] = {}
     png_results: dict[str, Any] = {}
+    webp_results: dict[str, Any] = {}
     failures: list[str] = []
 
     for fname in mp4_files:
@@ -870,20 +1083,78 @@ def _validate_media(expected_hashes: dict[str, str], Image) -> dict[str, Any]:
                 f"PNG {fname} failed: hash_ok={hash_ok}, decode_ok={decode_ok}, fmt={fmt}, res={w}x{h}"
             )
 
+    webp_total_bytes = 0
+    for fname in webp_files:
+        exp_h = expected_hashes.get(fname)
+        path, act_h, hash_ok = _locate_media_file(fname, exp_h)
+        if path is None or not path.exists():
+            webp_results[fname] = {"present_in_colab": False, "sha256_match": False, "pass": False}
+            failures.append(f"WebP missing in Colab: {fname}")
+            continue
+
+        sz_bytes = path.stat().st_size
+        webp_total_bytes += sz_bytes
+        size_kb = round(sz_bytes / 1024.0, 1)
+        fmt = None
+        w, h = 0, 0
+        mode = None
+        decode_ok = False
+        if Image is not None:
+            try:
+                with Image.open(path) as im:
+                    fmt = im.format
+                    im.verify()
+                with Image.open(path) as im2:
+                    im2.load()
+                    w, h = im2.size
+                    mode = im2.mode
+                    decode_ok = True
+            except Exception:
+                decode_ok = False
+
+        ok = hash_ok and decode_ok and fmt == "WEBP" and w == 1920 and h == 1080
+        webp_results[fname] = {
+            "path": str(path),
+            "sha256": act_h,
+            "sha256_match": hash_ok,
+            "format": fmt,
+            "resolution": [w, h],
+            "mode": mode,
+            "size_kb": size_kb,
+            "decode_ok": decode_ok,
+            "pass": ok,
+        }
+        if not ok:
+            failures.append(
+                f"WebP {fname} failed: hash_ok={hash_ok}, decode_ok={decode_ok}, fmt={fmt}, res={w}x{h}"
+            )
+
+    webp_combined_mb = round(webp_total_bytes / (1024.0 * 1024.0), 3)
+    webp_combined_pass = (len(webp_results) == 4) and (webp_combined_mb <= 1.2)
+    if not webp_combined_pass:
+        failures.append(f"WebP combined size {webp_combined_mb} MB > 1.2 MB limit")
+
     return {
         "pass": len(failures) == 0,
         "ffprobe_available": bool(ffprobe_bin),
         "pillow_available": Image is not None,
         "mp4": mp4_results,
         "png": png_results,
+        "webp": webp_results,
+        "webp_combined_mb": webp_combined_mb,
+        "webp_combined_limit_mb": 1.2,
+        "webp_combined_pass": webp_combined_pass,
         "failures": failures,
     }
 
 
 def main() -> None:
     Image = _ensure_pil()
+    _ensure_repo_mirror()
 
     spec_path = QA_DIR / "spec.json"
+    if not spec_path.exists():
+        spec_path = MIRROR_DIR / "docs" / "spec.json"
     if not spec_path.exists():
         spec_path = BUILD_DIR / "spec.json"
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
@@ -894,36 +1165,37 @@ def main() -> None:
     )
 
     # 0. Verify EXACT committed GLB by SHA256
-    glb_path = QA_DIR / "supermicro_rack_as1115cs.glb"
-    if not glb_path.exists():
-        glb_path = BUILD_DIR / "supermicro_rack_as1115cs.glb"
-    glb_sha256 = _sha256(glb_path)
     expected_glb_sha256 = expected_hashes.get("supermicro_rack_as1115cs.glb")
-    glb_sha256_match = (expected_glb_sha256 is None) or (glb_sha256 == expected_glb_sha256)
+    glb_path, glb_sha256, glb_sha256_match = _locate_media_file("supermicro_rack_as1115cs.glb", expected_glb_sha256)
+    if glb_path is None or not glb_path.exists():
+        raise RuntimeError("Could not locate supermicro_rack_as1115cs.glb in Colab")
     build_glb = BUILD_DIR / "supermicro_rack_as1115cs.glb"
     build_glb_match = build_glb.exists() and (_sha256(build_glb) == glb_sha256)
 
     glb_bytes = glb_path.stat().st_size
     glb_size_mb = round(glb_bytes / (1024.0 * 1024.0), 3)
 
-    # Parse GLB JSON & BIN chunks directly
+    # Parse GLB JSON & BIN chunks directly on the EXACT committed KTX2+Meshopt GLB
     gltf_json, bin_chunk, header_info = _parse_glb(glb_path)
     anim_binary_info = _read_glb_animation_times(gltf_json, bin_chunk)
 
-    # a) Official gltf-validator
+    # a) Official gltf-validator on the EXACT committed KTX2+Meshopt GLB
     validator_res = _run_gltf_validator(glb_path, gltf_json, header_info)
 
-    # c) GLB binary/JSON-level mobile limit checks
+    # c) GLB binary/JSON-level v1.1 & mobile limit checks
     ext_used = gltf_json.get("extensionsUsed", [])
     ext_req = gltf_json.get("extensionsRequired", [])
-    has_draco = ("KHR_draco_mesh_compression" in ext_used)
-    draco_primitives = 0
-    total_primitives = 0
-    for mesh_def in gltf_json.get("meshes", []):
-        for prim in mesh_def.get("primitives", []):
-            total_primitives += 1
-            if "KHR_draco_mesh_compression" in prim.get("extensions", {}):
-                draco_primitives += 1
+    has_meshopt = "EXT_meshopt_compression" in ext_used
+    meshopt_bvs = sum(
+        1 for bv in gltf_json.get("bufferViews", [])
+        if "EXT_meshopt_compression" in bv.get("extensions", {})
+    )
+    has_ktx2 = "KHR_texture_basisu" in ext_used
+    ktx2_textures_ref = sum(
+        1 for tex in gltf_json.get("textures", [])
+        if "KHR_texture_basisu" in tex.get("extensions", {})
+    )
+    total_primitives = sum(len(m.get("primitives", [])) for m in gltf_json.get("meshes", []))
 
     khr_trans_materials = [
         m.get("name", f"mat_{i}")
@@ -934,24 +1206,34 @@ def main() -> None:
         1 if ("KHR_materials_transmission" in ext_used and not khr_trans_materials) else 0
     )
 
+    # 5/5 dedicated LED PBR materials
+    glb_mat_names = [m.get("name", "") for m in gltf_json.get("materials", [])]
+    led_present = [n for n in EXPECTED_LED_MATERIALS if n in glb_mat_names]
+    led_missing = [n for n in EXPECTED_LED_MATERIALS if n not in glb_mat_names]
+
     tex_info = _inspect_glb_textures(gltf_json, bin_chunk, Image)
 
     expected_interactive = [c["glb_node"] for c in spec["components"]]
+    expected_all_nodes = ["PVE1_SlideRoot"] + expected_interactive
     gltf_node_names = [n.get("name", "") for n in gltf_json.get("nodes", [])]
-    missing_in_gltf = [n for n in expected_interactive if n not in gltf_node_names]
-    dup_in_gltf = sorted({n for n in gltf_node_names if n and gltf_node_names.count(n) > 1})
+    named_gltf_nodes = [n for n in gltf_node_names if n]
+    missing_in_gltf = [n for n in expected_all_nodes if n not in gltf_node_names]
+    dup_in_gltf = sorted({n for n in named_gltf_nodes if named_gltf_nodes.count(n) > 1})
 
-    # b) Fresh Blender scene import of the EXACT GLB
+    # b) Fresh Blender scene import of the EXACT GLB (decode Meshopt/KTX2 via MeshoptDecoder for Blender 4.5)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
     scene.render.fps = 24
-    bpy.ops.import_scene.gltf(filepath=str(glb_path))
 
-    # Blender's glTF importer activates clip 0 and puts additional glTF animations[]
-    # onto muted NLA tracks/strips; promote each node's matching action+slot onto
-    # obj.animation_data.action so all 15 GLB clips evaluate simultaneously.
+    blender_import_path = glb_path
+    blender_import_mode = "direct_glb"
+    if has_meshopt or has_ktx2:
+        blender_import_path, blender_import_mode = _decode_glb_for_blender(glb_path)
+    bpy.ops.import_scene.gltf(filepath=str(blender_import_path))
+
+    # Promote each node's matching action+slot onto obj.animation_data.action so all 15 GLB clips evaluate simultaneously.
     activated_tracks = 0
     for obj in bpy.data.objects:
         ad = obj.animation_data
@@ -980,8 +1262,8 @@ def main() -> None:
 
     # Cross-check imported Blender objects & triangles
     imported_names = [o.name for o in bpy.data.objects]
-    missing_in_blender = [n for n in expected_interactive if n not in imported_names]
-    dup_in_blender = sorted({n for n in imported_names if imported_names.count(n) > 1})
+    missing_in_blender = [n for n in expected_all_nodes if n not in imported_names]
+    dup_in_blender = sorted({n for n in imported_names if n in expected_all_nodes and imported_names.count(n) > 1})
 
     total_tris = 0
     for obj in bpy.data.objects:
@@ -989,7 +1271,7 @@ def main() -> None:
             obj.data.calc_loop_triangles()
             total_tris += len(obj.data.loop_triangles)
 
-    # Cross-check Blender materials for transmission & image dimensions
+    # Cross-check Blender materials for transmission
     blender_trans_mats = []
     for mat in bpy.data.materials:
         if mat.use_nodes and mat.node_tree:
@@ -998,13 +1280,7 @@ def main() -> None:
                 if float(bsdf.inputs["Transmission Weight"].default_value) > 0.0:
                     blender_trans_mats.append(mat.name)
 
-    blender_max_tex_px = 0
-    for img in bpy.data.images:
-        w, h = img.size[0], img.size[1]
-        if w > 0 and h > 0:
-            blender_max_tex_px = max(blender_max_tex_px, w, h)
-
-    # Discover exact imported keyframe range on PVE1_SlideRoot / SM_Top_Cover
+    # Discover exact imported keyframe range
     pve1_root = bpy.data.objects.get("PVE1_SlideRoot")
     f_mins, f_maxs = [], []
     for o in bpy.data.objects:
@@ -1015,8 +1291,6 @@ def main() -> None:
     imported_f_start = int(round(min(f_mins))) if f_mins else 1
     imported_f_end = int(round(max(f_maxs))) if f_maxs else 60
 
-    # Determine canonical frames corresponding to Frame 1 (assembled), Frame 20 (slid-out), Frame 60 (exploded)
-    # Note: Blender glTF importer may map t=0.0 to frame 0 or frame 1; preserve exact frame 1/20/60 check too!
     f_offset = imported_f_start - 1  # 0 if imported 1..60, -1 if imported 0..59
     f_assembled = 1 + f_offset
     f_slide_out = 20 + f_offset
@@ -1035,6 +1309,7 @@ def main() -> None:
     max_glb_mb_limit = float(qa_limits.get("max_glb_mb", 8.0))
     max_tex_limit = int(qa_limits.get("max_texture_px", 2048))
 
+    stop_names = set(expected_all_nodes)
     comp_results: dict[str, Any] = {}
     dim_failures: list[str] = []
     max_dim_err_all = 0.0
@@ -1042,13 +1317,14 @@ def main() -> None:
     for comp in spec["components"]:
         node = comp["glb_node"]
         obj = bpy.data.objects.get(node)
-        if obj is None or obj.type != "MESH":
+        own_meshes = _collect_own_meshes(obj, stop_names=stop_names) if obj is not None else []
+        if obj is None or not own_meshes:
             comp_results[node] = {"present": False, "pass": False}
             dim_failures.append(f"Missing mesh object {node}")
             continue
 
         ref_inv = pve1_inv_f1 if comp.get("parent_frame") == "pve1" else None
-        actual_dim, actual_pos, _ = _mesh_verts_bbox_mm(obj, ref_inv_matrix=ref_inv)
+        actual_dim, actual_pos, _ = _mesh_verts_bbox_mm(obj, ref_inv_matrix=ref_inv, stop_names=stop_names)
         spec_dim = comp["dimensions_mm"]
         spec_pos = comp["local_pos_mm"]
         dim_err = [round(abs(actual_dim[i] - spec_dim[i]), 2) for i in range(3)]
@@ -1082,11 +1358,10 @@ def main() -> None:
     slide_disp_y_mm = round(-slide_vec_mm.y, 2)  # front slide-out is along -Y in Blender Z-up
     slide_err_mm = round(abs(slide_disp_y_mm - expected_slide_mm), 2)
 
-    # Verify top cover hasn't exploded yet at slide-out frame
     o_top = bpy.data.objects.get("SM_Top_Cover")
     top_f20_z_delta = 0.0
     if o_top and pve1_root:
-        _, top_pos_f20, _ = _mesh_verts_bbox_mm(o_top, ref_inv_matrix=pve1_root.matrix_world.inverted())
+        _, top_pos_f20, _ = _mesh_verts_bbox_mm(o_top, ref_inv_matrix=pve1_root.matrix_world.inverted(), stop_names=stop_names)
         top_spec_pos = next(c["local_pos_mm"] for c in spec["components"] if c["glb_node"] == "SM_Top_Cover")
         top_f20_z_delta = round(abs(top_pos_f20[2] - top_spec_pos[2]), 2)
 
@@ -1110,10 +1385,10 @@ def main() -> None:
             continue
         node = comp["glb_node"]
         obj = bpy.data.objects.get(node)
-        if obj is None or obj.type != "MESH":
+        if obj is None or not _collect_own_meshes(obj, stop_names=stop_names):
             continue
         sm_objs.append(obj)
-        _, pos_f60, _ = _mesh_verts_bbox_mm(obj, ref_inv_matrix=pve1_inv_f60)
+        _, pos_f60, _ = _mesh_verts_bbox_mm(obj, ref_inv_matrix=pve1_inv_f60, stop_names=stop_names)
         exp_pos = [comp["local_pos_mm"][i] + comp["explode_delta_mm"][i] for i in range(3)]
         e_err = [round(abs(pos_f60[i] - exp_pos[i]), 2) for i in range(3)]
         me = max(e_err)
@@ -1125,7 +1400,7 @@ def main() -> None:
         o for name in ("Rack_ToR_Switch_1U", "Rack_Cluster_Nodes")
         if (o := bpy.data.objects.get(name)) is not None
     ]
-    world_boxes = {o.name: _mesh_verts_bbox_mm(o, ref_inv_matrix=None)[2] for o in sm_objs + rack_neighbors}
+    world_boxes = {o.name: _mesh_verts_bbox_mm(o, ref_inv_matrix=None, stop_names=stop_names)[2] for o in sm_objs + rack_neighbors}
 
     overlaps = []
     margin_mm = 1.0
@@ -1152,8 +1427,8 @@ def main() -> None:
 
     exploded_pass = (len(overlaps) == 0) and (len(explode_delta_errors) == 0)
 
-    # Mobile limits summary
-    max_tex_px = max(tex_info["max_texture_px"], blender_max_tex_px)
+    # Mobile & v1.1 limits summary
+    max_tex_px = tex_info["max_texture_px"]
     mobile_limits = {
         "total_tris": total_tris,
         "max_tris_limit": max_tris_limit,
@@ -1162,40 +1437,62 @@ def main() -> None:
         "glb_size_mb": glb_size_mb,
         "max_glb_mb_limit": max_glb_mb_limit,
         "glb_size_pass": glb_size_mb <= max_glb_mb_limit,
-        "has_draco": has_draco,
-        "draco_required": "KHR_draco_mesh_compression" in ext_req,
-        "draco_compressed_primitives": draco_primitives,
+        "has_meshopt": has_meshopt,
+        "meshopt_required": "EXT_meshopt_compression" in ext_req,
+        "meshopt_buffer_views": meshopt_bvs,
         "total_primitives": total_primitives,
-        "draco_pass": has_draco and draco_primitives > 0,
+        "meshopt_pass": has_meshopt and meshopt_bvs > 0,
+        "has_ktx2": has_ktx2,
+        "ktx2_required": "KHR_texture_basisu" in ext_req,
+        "ktx2_textures_ref": ktx2_textures_ref,
+        "ktx2_image_count": tex_info["ktx2_count"],
+        "all_ktx2": tex_info["all_ktx2"],
         "max_texture_px": max_tex_px,
         "max_texture_dims": tex_info["max_texture_dims"],
         "texture_formats": tex_info["formats"],
         "texture_count": tex_info["count"],
         "max_texture_limit": max_tex_limit,
+        "ktx2_pass": has_ktx2 and tex_info["all_ktx2"] and (max_tex_px <= max_tex_limit) and (max_tex_px > 0),
         "texture_pass": max_tex_px <= max_tex_limit,
         "textures": tex_info["textures"],
         "khr_materials_transmission_count": khr_trans_count,
         "blender_transmission_materials": blender_trans_mats,
         "transmission_pass": (khr_trans_count == 0) and (len(blender_trans_mats) == 0),
-        "expected_interactive_nodes": len(expected_interactive),
-        "gltf_nodes_count": len(gltf_node_names),
-        "missing_interactive_nodes_gltf": missing_in_gltf,
+        "expected_spec_components": len(expected_interactive),
+        "expected_unique_nodes": len(expected_all_nodes),
+        "named_gltf_nodes_count": len(named_gltf_nodes),
+        "gltf_total_nodes_count": len(gltf_node_names),
+        "missing_nodes_gltf": missing_in_gltf,
         "duplicate_nodes_gltf": dup_in_gltf,
-        "missing_interactive_nodes_blender": missing_in_blender,
+        "missing_nodes_blender": missing_in_blender,
         "duplicate_nodes_blender": dup_in_blender,
         "nodes_unique_pass": (
-            not missing_in_gltf
+            len(expected_all_nodes) == 20
+            and not missing_in_gltf
             and not dup_in_gltf
             and not missing_in_blender
             and not dup_in_blender
         ),
+        "led_materials_expected": EXPECTED_LED_MATERIALS,
+        "led_materials_present": led_present,
+        "led_materials_missing": led_missing,
+        "led_materials_pass": len(led_missing) == 0 and len(led_present) == 5,
     }
     mobile_limits["pass"] = all(
         mobile_limits[k]
-        for k in ("tris_pass", "glb_size_pass", "draco_pass", "texture_pass", "transmission_pass", "nodes_unique_pass")
+        for k in (
+            "tris_pass",
+            "glb_size_pass",
+            "meshopt_pass",
+            "ktx2_pass",
+            "texture_pass",
+            "transmission_pass",
+            "nodes_unique_pass",
+            "led_materials_pass",
+        )
     )
 
-    # d) Media validation
+    # d) Media validation (2x MP4 + 4x PNG + 4x WebP <= 1.2 MB)
     media_res = _validate_media(expected_hashes, Image)
 
     # Aggregate failures & overall pass/fail
@@ -1203,7 +1500,9 @@ def main() -> None:
     if not glb_sha256_match:
         failures.append(f"GLB SHA256 mismatch: {glb_sha256} != {expected_glb_sha256}")
     if not validator_res["pass"]:
-        failures.append(f"glTF validator failed with {validator_res['numErrors']} errors")
+        failures.append(
+            f"glTF validator failed: {validator_res['numErrors']} real errors, {validator_res['numWarnings']} real warnings"
+        )
     failures.extend(dim_failures)
     if not bom_res["pass"]:
         for k, v in bom_res["items"].items():
@@ -1219,18 +1518,29 @@ def main() -> None:
     if explode_delta_errors:
         failures.append(f"Frame 60 explode delta mismatch on {list(explode_delta_errors.keys())}")
     if not mobile_limits["pass"]:
-        for k in ("tris_pass", "glb_size_pass", "draco_pass", "texture_pass", "transmission_pass", "nodes_unique_pass"):
+        for k in (
+            "tris_pass",
+            "glb_size_pass",
+            "meshopt_pass",
+            "ktx2_pass",
+            "texture_pass",
+            "transmission_pass",
+            "nodes_unique_pass",
+            "led_materials_pass",
+        ):
             if not mobile_limits[k]:
-                failures.append(f"Mobile limit failed: {k}")
+                failures.append(f"Mobile/v1.1 limit failed: {k}")
     failures.extend(media_res["failures"])
 
     overall_pass = len(failures) == 0
     results = {
         "suite": "colab_model_media_qa",
+        "version": "1.1",
         "status": "PASS" if overall_pass else "FAIL",
         "pass": overall_pass,
         "duration_sec": round(time.time() - T0, 2),
         "blender_version": bpy.app.version_string,
+        "blender_import_mode": blender_import_mode,
         "glb_identity": {
             "path": str(glb_path),
             "sha256": glb_sha256,
@@ -1252,12 +1562,6 @@ def main() -> None:
             "animation": {
                 "glb_binary": anim_binary_info,
                 "activated_nla_tracks": activated_tracks,
-                "playback_note": (
-                    "GLB exports 15 separate per-node animation clips (PVE1_SlideRoot + 14 SM_*); "
-                    "Blender/Three.js must play all clips simultaneously for full slide-out + explode."
-                    if anim_binary_info.get("animations_count", 0) > 1
-                    else "Single merged animation clip."
-                ),
                 "imported_frame_range": [imported_f_start, imported_f_end],
                 "evaluated_frames": {
                     "assembled": f_assembled,

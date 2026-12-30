@@ -27,6 +27,7 @@ import urllib.request
 from pathlib import Path
 
 import bpy
+import bmesh
 
 if "/content/sm_build" not in sys.path:
     sys.path.insert(0, "/content/sm_build")
@@ -226,6 +227,16 @@ def export_glb() -> None:
     total_tris = 0
     for obj in bpy.data.objects:
         if obj.type == "MESH":
+            # Ensure MikkTSpace tangent calculation works on 100% of primitives (triangulate >4-vert ngons such as cylinder caps)
+            if any(len(p.vertices) > 4 for p in obj.data.polygons):
+                bm = bmesh.new()
+                bm.from_mesh(obj.data)
+                ngons = [f for f in bm.faces if len(f.verts) > 4]
+                if ngons:
+                    bmesh.ops.triangulate(bm, faces=ngons)
+                    bm.to_mesh(obj.data)
+                    obj.data.update()
+                bm.free()
             obj.data.calc_loop_triangles()
             total_tris += len(obj.data.loop_triangles)
 
@@ -244,12 +255,14 @@ def export_glb() -> None:
     out_glb = job_dir / "supermicro_rack_as1115cs.glb"
     colab_glb = Path("/content/sm_build/supermicro_rack_as1115cs.glb")
 
-    # Step 1: Export clean UNCOMPRESSED GLB from Blender 4.5 LTS (no Draco)
+    # Step 1: Export clean UNCOMPRESSED GLB from Blender 4.5 LTS with MikkTSpace tangents (no Draco)
     bpy.ops.export_scene.gltf(
         filepath=str(raw_glb),
         export_format="GLB",
         export_yup=True,
         export_apply=False,
+        export_normals=True,
+        export_tangents=True,
         export_animations=True,
         export_animation_mode="SCENE",
         export_frame_range=True,
@@ -321,12 +334,18 @@ def export_glb() -> None:
     val_issues = val_report.get("issues", {})
     val_errors = int(val_issues.get("numErrors", -1))
     val_warnings = int(val_issues.get("numWarnings", -1))
+    all_val_msgs = val_issues.get("messages", [])
+    code_counts = {}
+    for m in all_val_msgs:
+        c = m.get("code", "UNKNOWN")
+        code_counts[c] = code_counts.get(c, 0) + 1
+    tangent_space_warnings = int(code_counts.get("MESH_PRIMITIVE_GENERATED_TANGENT_SPACE", 0))
     val_msgs = [
         {"code": m.get("code"), "severity": m.get("severity"), "message": m.get("message")}
-        for m in val_issues.get("messages", [])[:15]
+        for m in all_val_msgs[:10]
     ]
 
-    # Step 4: Hard-verify GLB JSON chunk (nodes, LED materials, extensions, KTX2 images, animations)
+    # Step 4: Hard-verify GLB JSON chunk (nodes, LED materials, tangents, extensions, KTX2 images, animations)
     gltf, bin_chunk = _parse_glb(out_glb)
     glb_node_names = [n.get("name", "") for n in gltf.get("nodes", [])]
     expected_nodes = ["PVE1_SlideRoot"] + [c["glb_node"] for c in spec["components"]]
@@ -342,6 +361,14 @@ def export_glb() -> None:
     ]
     missing_leds = [n for n in expected_leds if n not in glb_mat_names]
 
+    prims_total = 0
+    prims_with_tangent = 0
+    for mesh_j in gltf.get("meshes", []):
+        for prim in mesh_j.get("primitives", []):
+            prims_total += 1
+            if "TANGENT" in prim.get("attributes", {}):
+                prims_with_tangent += 1
+
     ext_used = gltf.get("extensionsUsed", [])
     ext_req = gltf.get("extensionsRequired", [])
     has_transmission = "KHR_materials_transmission" in ext_used
@@ -356,6 +383,8 @@ def export_glb() -> None:
     warnings = []
     if val_errors != 0:
         warnings.append(f"gltf-validator errors: {val_errors}")
+    if tangent_space_warnings != 0:
+        warnings.append(f"MESH_PRIMITIVE_GENERATED_TANGENT_SPACE warnings: {tangent_space_warnings}")
     if missing_nodes:
         warnings.append(f"Missing GLB nodes: {missing_nodes}")
     if missing_leds:
@@ -386,6 +415,8 @@ def export_glb() -> None:
         "glb_bytes": glb_bytes,
         "glb_mb": glb_mb,
         "total_tris": total_tris,
+        "primitives_total": prims_total,
+        "primitives_with_tangent": prims_with_tangent,
         "max_source_texture_px": max_tex_px,
         "max_ktx2_px": img_audit["max_ktx2_px"],
         "ktx2_image_count": img_audit["ktx2_count"],
@@ -404,6 +435,8 @@ def export_glb() -> None:
         "gltf_validator": {
             "numErrors": val_errors,
             "numWarnings": val_warnings,
+            "tangent_space_warnings": tangent_space_warnings,
+            "code_counts": code_counts,
             "messages": val_msgs,
         },
         "tools": {

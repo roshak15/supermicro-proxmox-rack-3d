@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T19:05:53+00:00",
+  "updated_at": "2026-12-30T19:40:46+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -1336,7 +1336,7 @@
       "props": {
         "path": "assets/supermicro_rack_as1115cs.glb",
         "ext": "glb",
-        "size_kb": 4812.8
+        "size_kb": 5051.6
       }
     },
     "asset:assets/turntable_360.mp4": {
@@ -1353,7 +1353,7 @@
       "label": "File",
       "props": {
         "path": "scripts/export_glb.py",
-        "size_kb": 16.0
+        "size_kb": 17.5
       }
     },
     "module:scripts.export_glb": {
@@ -1378,7 +1378,7 @@
       "label": "Function",
       "props": {
         "name": "export_glb",
-        "line": 199,
+        "line": 200,
         "file": "scripts/export_glb.py"
       }
     },
@@ -1613,8 +1613,8 @@
       "label": "Test",
       "props": {
         "status": "PASS",
-        "summary": "Khronos glTF-Validator 0 err/0 warn, 18/18 spec +/-2mm (max 1.7mm), 28.5k tris, 0.528MB Draco GLB, 2x H264 yuv420p MP4, 4x 1080p PNG",
-        "ran_at": "2026-12-30T17:01:02+00:00"
+        "summary": "v1.1 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (50 KTX2/Meshopt compat infos), 19/19 spec +/-2mm (max 1.7mm), 10/10 BOM, 20/20 unique nodes, 5/5 LED mats, 43.7k tris, 4.933MB KTX2+Meshopt GLB (24 KTX2 <=2048px, 0 transmission), 4x PNG, 4x WebP (0.335MB<=1.2MB), 2x H264 yuv420p MP4",
+        "ran_at": "2026-12-30T19:40:09+00:00"
       }
     },
     "file:app.js": {
@@ -2046,7 +2046,7 @@
       "label": "File",
       "props": {
         "path": "scripts/colab_model_qa.py",
-        "size_kb": 52.1
+        "size_kb": 64.8
       }
     },
     "module:scripts.colab_model_qa": {
@@ -2062,7 +2062,7 @@
       "label": "Function",
       "props": {
         "name": "_sha256",
-        "line": 59,
+        "line": 164,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2071,7 +2071,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_pil",
-        "line": 67,
+        "line": 172,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2080,7 +2080,7 @@
       "label": "Function",
       "props": {
         "name": "_parse_glb",
-        "line": 95,
+        "line": 200,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2089,7 +2089,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_gltf_validator",
-        "line": 132,
+        "line": 237,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2098,7 +2098,7 @@
       "label": "Function",
       "props": {
         "name": "_run_gltf_validator",
-        "line": 194,
+        "line": 299,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2107,7 +2107,7 @@
       "label": "Function",
       "props": {
         "name": "_read_glb_animation_times",
-        "line": 306,
+        "line": 451,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2116,7 +2116,7 @@
       "label": "Function",
       "props": {
         "name": "_inspect_glb_textures",
-        "line": 351,
+        "line": 496,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2125,7 +2125,7 @@
       "label": "Function",
       "props": {
         "name": "_collect_action_frames",
-        "line": 400,
+        "line": 560,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2134,7 +2134,7 @@
       "label": "Function",
       "props": {
         "name": "_mesh_verts_bbox_mm",
-        "line": 436,
+        "line": 610,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2143,7 +2143,7 @@
       "label": "Function",
       "props": {
         "name": "_cluster_material_polygons_mm",
-        "line": 459,
+        "line": 638,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2152,7 +2152,7 @@
       "label": "Function",
       "props": {
         "name": "_check_bom_counts",
-        "line": 564,
+        "line": 748,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2161,7 +2161,7 @@
       "label": "Function",
       "props": {
         "name": "_check_mp4_faststart",
-        "line": 683,
+        "line": 888,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2170,7 +2170,7 @@
       "label": "Function",
       "props": {
         "name": "_locate_media_file",
-        "line": 723,
+        "line": 928,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2179,7 +2179,7 @@
       "label": "Function",
       "props": {
         "name": "_validate_media",
-        "line": 740,
+        "line": 946,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2188,7 +2188,7 @@
       "label": "Function",
       "props": {
         "name": "main",
-        "line": 883,
+        "line": 1151,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2205,7 +2205,7 @@
       "label": "File",
       "props": {
         "path": "tests/model_test_results.json",
-        "size_kb": 19.2
+        "size_kb": 26.7
       }
     },
     "asset:docs/qa_screenshots/desktop_exploded.png": {
@@ -2214,7 +2214,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_exploded.png",
         "ext": "png",
-        "size_kb": 495.4
+        "size_kb": 588.6
       }
     },
     "asset:docs/qa_screenshots/desktop_proxmox_vm.png": {
@@ -2223,7 +2223,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_proxmox_vm.png",
         "ext": "png",
-        "size_kb": 509.8
+        "size_kb": 557.1
       }
     },
     "asset:docs/qa_screenshots/desktop_schematic.png": {
@@ -2232,7 +2232,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_schematic.png",
         "ext": "png",
-        "size_kb": 269.7
+        "size_kb": 286.1
       }
     },
     "asset:docs/qa_screenshots/iphone13_view.png": {
@@ -2241,7 +2241,7 @@
       "props": {
         "path": "docs/qa_screenshots/iphone13_view.png",
         "ext": "png",
-        "size_kb": 543.6
+        "size_kb": 255.0
       }
     },
     "asset:docs/qa_screenshots/pixel7_view.png": {
@@ -2250,7 +2250,7 @@
       "props": {
         "path": "docs/qa_screenshots/pixel7_view.png",
         "ext": "png",
-        "size_kb": 696.8
+        "size_kb": 300.5
       }
     },
     "file:scripts/colab_playwright_qa.py": {
@@ -2258,7 +2258,7 @@
       "label": "File",
       "props": {
         "path": "scripts/colab_playwright_qa.py",
-        "size_kb": 45.6
+        "size_kb": 67.8
       }
     },
     "module:scripts.colab_playwright_qa": {
@@ -2274,7 +2274,7 @@
       "label": "Function",
       "props": {
         "name": "_pick_webgl_args",
-        "line": 92,
+        "line": 95,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2283,7 +2283,7 @@
       "label": "Function",
       "props": {
         "name": "_wait_fn_safe",
-        "line": 135,
+        "line": 138,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2292,7 +2292,7 @@
       "label": "Function",
       "props": {
         "name": "_resolve_job_dir",
-        "line": 143,
+        "line": 146,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2301,7 +2301,7 @@
       "label": "Function",
       "props": {
         "name": "_bootstrap_via_system_python",
-        "line": 161,
+        "line": 164,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2310,7 +2310,7 @@
       "label": "Function",
       "props": {
         "name": "_http_get_text",
-        "line": 193,
+        "line": 205,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2319,7 +2319,7 @@
       "label": "Function",
       "props": {
         "name": "_http_head_or_range",
-        "line": 207,
+        "line": 219,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2328,7 +2328,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_playwright_and_chromium",
-        "line": 236,
+        "line": 248,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2337,7 +2337,7 @@
       "label": "Function",
       "props": {
         "name": "_run_install_phase",
-        "line": 303,
+        "line": 315,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2346,7 +2346,7 @@
       "label": "Function",
       "props": {
         "name": "_run_poll_phase",
-        "line": 316,
+        "line": 328,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2355,7 +2355,7 @@
       "label": "Function",
       "props": {
         "name": "_run_setup_phase",
-        "line": 372,
+        "line": 384,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2364,7 +2364,7 @@
       "label": "Function",
       "props": {
         "name": "_compute_image_diff",
-        "line": 377,
+        "line": 389,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2373,7 +2373,7 @@
       "label": "Function",
       "props": {
         "name": "_save_compact_png",
-        "line": 412,
+        "line": 424,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2382,7 +2382,7 @@
       "label": "Function",
       "props": {
         "name": "_parse_first_int",
-        "line": 425,
+        "line": 437,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2391,7 +2391,7 @@
       "label": "Function",
       "props": {
         "name": "_run_device_tests",
-        "line": 430,
+        "line": 466,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2400,7 +2400,7 @@
       "label": "Function",
       "props": {
         "name": "_build_contact_sheet",
-        "line": 966,
+        "line": 1421,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2409,7 +2409,7 @@
       "label": "Function",
       "props": {
         "name": "_run_finalize_phase",
-        "line": 1000,
+        "line": 1455,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2418,7 +2418,7 @@
       "label": "Function",
       "props": {
         "name": "_start_git_mirror_server",
-        "line": 1091,
+        "line": 1546,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2427,7 +2427,7 @@
       "label": "Function",
       "props": {
         "name": "main",
-        "line": 1120,
+        "line": 1586,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2436,7 +2436,7 @@
       "label": "File",
       "props": {
         "path": "tests/playwright_test_results.json",
-        "size_kb": 11.2
+        "size_kb": 25.0
       }
     },
     "test:colab_playwright_e2e": {
@@ -2444,8 +2444,8 @@
       "label": "Test",
       "props": {
         "status": "PASS",
-        "summary": "Colab Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844, Pixel 7 412x915): 0 errors, 0 overflow, diff 64-73%, H13SSW+VM+LiveMigration+SVG+MP4 PASS",
-        "ran_at": "2026-12-30T17:34:08+00:00"
+        "summary": "v1.1 Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844, Pixel 7 412x915, commit de01cfd): 0 errors, 0 overflow, 19/19 KTX2+Meshopt nodes, diff 61.9-68.1%, Cabling+CZ/EN+Tour10+Airflow+VM+Migration+HA+Ceph+ZFS+Quiz10+SVG20+HUD+WebP+MP4+PWA PASS",
+        "ran_at": "2026-12-30T19:36:26+00:00"
       }
     },
     "file:.github/workflows/pages.yml": {
@@ -2651,7 +2651,7 @@
       "label": "Function",
       "props": {
         "name": "_run",
-        "line": 46,
+        "line": 47,
         "file": "scripts/export_glb.py"
       }
     },
@@ -2660,7 +2660,7 @@
       "label": "Function",
       "props": {
         "name": "_resolve_latest_ktx_url",
-        "line": 54,
+        "line": 55,
         "file": "scripts/export_glb.py"
       }
     },
@@ -2669,7 +2669,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_ktx_toktx",
-        "line": 71,
+        "line": 72,
         "file": "scripts/export_glb.py"
       }
     },
@@ -2678,7 +2678,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_gltf_transform",
-        "line": 101,
+        "line": 102,
         "file": "scripts/export_glb.py"
       }
     },
@@ -2687,7 +2687,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_gltf_validator",
-        "line": 120,
+        "line": 121,
         "file": "scripts/export_glb.py"
       }
     },
@@ -2696,7 +2696,7 @@
       "label": "Function",
       "props": {
         "name": "_parse_glb",
-        "line": 142,
+        "line": 143,
         "file": "scripts/export_glb.py"
       }
     },
@@ -2705,7 +2705,7 @@
       "label": "Function",
       "props": {
         "name": "_inspect_ktx2_images",
-        "line": 164,
+        "line": 165,
         "file": "scripts/export_glb.py"
       }
     },
@@ -3640,6 +3640,60 @@
         "path": "assets/render_server_exploded.webp",
         "ext": "webp",
         "size_kb": 93.6
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_ensure_repo_mirror": {
+      "id": "fn:scripts/colab_model_qa.py:_ensure_repo_mirror",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_repo_mirror",
+        "line": 71,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_decode_glb_for_blender": {
+      "id": "fn:scripts/colab_model_qa.py:_decode_glb_for_blender",
+      "label": "Function",
+      "props": {
+        "name": "_decode_glb_for_blender",
+        "line": 85,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_collect_own_meshes": {
+      "id": "fn:scripts/colab_model_qa.py:_collect_own_meshes",
+      "label": "Function",
+      "props": {
+        "name": "_collect_own_meshes",
+        "line": 596,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_capture_png": {
+      "id": "fn:scripts/colab_playwright_qa.py:_capture_png",
+      "label": "Function",
+      "props": {
+        "name": "_capture_png",
+        "line": 442,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_fast_click": {
+      "id": "fn:scripts/colab_playwright_qa.py:_fast_click",
+      "label": "Function",
+      "props": {
+        "name": "_fast_click",
+        "line": 460,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "commit:de01cfd": {
+      "id": "commit:de01cfd",
+      "label": "Commit",
+      "props": {
+        "sha": "de01cfd",
+        "date": "2026-12-30",
+        "message": "M8: KTX2+Meshopt frontend, modular src/, CZ/EN, tour, airflow, HA/Ceph/ZFS, quiz, PWA & CI"
       }
     },
     "commit:877cc5e": {
@@ -7007,6 +7061,168 @@
       "src": "file:sw.js",
       "label": "DEFINES",
       "dst": "module:sw.js",
+      "props": {}
+    },
+    {
+      "src": "test:colab_model_media_qa",
+      "label": "VALIDATES",
+      "dst": "asset:supermicro_rack_as1115cs.glb",
+      "props": {}
+    },
+    {
+      "src": "test:colab_model_media_qa",
+      "label": "VALIDATES",
+      "dst": "asset:turntable_360.mp4",
+      "props": {}
+    },
+    {
+      "src": "test:colab_model_media_qa",
+      "label": "VALIDATES",
+      "dst": "asset:proxmox_supermicro_showcase.mp4",
+      "props": {}
+    },
+    {
+      "src": "test:colab_playwright_e2e",
+      "label": "VALIDATES",
+      "dst": "asset:supermicro_rack_as1115cs.glb",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_ensure_repo_mirror",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_decode_glb_for_blender",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_collect_own_meshes",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_capture_png",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_fast_click",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.export_glb",
+      "label": "IMPORTS",
+      "dst": "ext:bmesh",
+      "props": {}
+    },
+    {
+      "src": "file:.github/workflows/ci.yml",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/app-icon.svg",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:hardware_data.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:index.html",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:manifest.webmanifest",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/project_graph.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:src/airflow.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:src/i18n.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:src/model.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:src/proxmox-sim.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:src/quiz.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:src/scene.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:src/schematic.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:src/tour.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:styles.css",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
+      "props": {}
+    },
+    {
+      "src": "file:sw.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:de01cfd",
       "props": {}
     },
     {

@@ -5,7 +5,7 @@
   "e2e_devices_pass": true,
   "live_github_pages_status": "queued_on_github_actions_runner",
   "tested_against_live_pages": false,
-  "tested_commit": "8c6ce70",
+  "tested_commit": "de01cfd",
   "target_url": "https://roshak15.github.io/supermicro-proxmox-rack-3d/",
   "chromium_version": "161.0.8219.4",
   "live_github_pages": {
@@ -30,6 +30,24 @@
         "http_status": 404,
         "bytes": 0,
         "pass": false
+      },
+      "assets/render_rack_overview.webp": {
+        "url": "https://roshak15.github.io/supermicro-proxmox-rack-3d/assets/render_rack_overview.webp",
+        "http_status": 404,
+        "bytes": 0,
+        "pass": false
+      },
+      "manifest.webmanifest": {
+        "url": "https://roshak15.github.io/supermicro-proxmox-rack-3d/manifest.webmanifest",
+        "http_status": 404,
+        "bytes": 0,
+        "pass": false
+      },
+      "sw.js": {
+        "url": "https://roshak15.github.io/supermicro-proxmox-rack-3d/sw.js",
+        "http_status": 404,
+        "bytes": 0,
+        "pass": false
       }
     },
     "status": "queued_on_github_actions_runner",
@@ -38,20 +56,22 @@
   "devices": {
     "desktop": {
       "device": "desktop",
-      "tested_url": "http://127.0.0.1:41239/",
+      "tested_url": "http://127.0.0.1:34867/",
       "viewport": [
         1440,
         900
       ],
       "dpr": 1,
       "is_mobile": false,
-      "webgl_backend": "angle_egl_gpu",
-      "webgl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)",
+      "webgl_backend": "angle_swiftshader",
+      "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "pass": true,
-      "duration_sec": 57.8,
+      "duration_sec": 87.83,
       "load": {
-        "load_ms": 11321.3,
-        "loaded_nodes": 18,
+        "load_ms": 18745.1,
+        "loaded_nodes": 19,
+        "ktx2_enabled": true,
+        "meshopt_enabled": true,
         "webgl_ok": true,
         "no_horizontal_overflow": true,
         "console_errors_count": 0,
@@ -61,19 +81,39 @@
         "failed_4xx_5xx_count": 0,
         "failed_4xx_5xx": []
       },
+      "pwa": {
+        "manifest_status": 200,
+        "manifest_json_ok": true,
+        "sw_status": 200,
+        "sw_bytes": 2523,
+        "pass": true
+      },
       "fps": {
-        "raf_frames": 8,
-        "elapsed_ms": 1506,
-        "raf_fps": 5.3,
-        "app_fps": 5
+        "raf_frames": 4,
+        "elapsed_ms": 1157,
+        "raf_fps": 3.5,
+        "app_fps": 4
+      },
+      "fps_hud": {
+        "shown": {
+          "hudVisibleState": true,
+          "notHiddenClass": true,
+          "visibleBox": true,
+          "text": "4 FPS\n      ·\n      6.3 ms\n      ·\n      161 calls\n      ·\n      44.0k tris\n    "
+        },
+        "hidden": {
+          "hudVisibleState": false,
+          "hiddenClass": true
+        },
+        "pass": true
       },
       "rack_explode_inspect": {
         "slide_trigger": "context_pill",
-        "slide_out_pct": 26.6,
-        "exploded_pct": 96.5,
+        "slide_out_pct": 32.2,
+        "exploded_pct": 100,
         "diff_seated_vs_exploded": {
-          "mean_abs_diff": 34.65,
-          "pct_changed_pixels": 66.95,
+          "mean_abs_diff": 37.93,
+          "pct_changed_pixels": 68.12,
           "pass": true
         },
         "part_inspect_h13ssw": {
@@ -82,23 +122,75 @@
           "desc_len": 242,
           "specs_count": 4,
           "pass": true
+        },
+        "rack_cabling": {
+          "selectedPartId": "Rack_Cabling",
+          "title": "Strukturovaná kabeláž racku (Power / 25GbE / IPMI)",
+          "descLen": 312,
+          "specsCount": 4,
+          "offOk": true,
+          "onOk": true,
+          "pass": true
         }
       },
+      "i18n_cz_en": {
+        "csBefore": {
+          "lang": "cs",
+          "htmlLang": "cs",
+          "hw": "Rack & Díly",
+          "tour": "Prohlídka",
+          "quiz": "Kvíz"
+        },
+        "enAfter": {
+          "lang": "en",
+          "htmlLang": "en",
+          "hw": "Rack & Parts",
+          "tour": "Guided Tour",
+          "quiz": "Quiz"
+        },
+        "csRestored": {
+          "lang": "cs",
+          "htmlLang": "cs",
+          "hw": "Rack & Díly",
+          "tour": "Prohlídka",
+          "quiz": "Kvíz"
+        },
+        "pass": true
+      },
+      "airflow_3d": {
+        "on": {
+          "ret": true,
+          "state": true,
+          "pressed": "true"
+        },
+        "off": {
+          "ret": false,
+          "state": false,
+          "pressed": "false"
+        },
+        "pass": true
+      },
       "proxmox_vm_migration": {
-        "vm102_toggle": {
+        "vm102_start_stop": {
           "running_before": [
             "vm101",
             "ct103"
           ],
-          "running_after": [
+          "running_after_start": [
             "vm101",
             "vm102",
             "ct103"
           ],
+          "running_after_stop": [
+            "vm101",
+            "ct103"
+          ],
           "watts_before": 261,
-          "watts_after": 349,
+          "watts_after_start": 349,
+          "watts_after_stop": 261,
           "vcpu_before": 12,
-          "vcpu_after": 28,
+          "vcpu_after_start": 28,
+          "vcpu_after_stop": 12,
           "pass": true
         },
         "psu_failover": {
@@ -110,15 +202,35 @@
           "started": true,
           "vm101_final_host": "pve2",
           "diff_exploded_vs_proxmox": {
-            "mean_abs_diff": 36.15,
-            "pct_changed_pixels": 73.5,
+            "mean_abs_diff": 33.31,
+            "pct_changed_pixels": 70.68,
             "pass": true
           },
+          "pass": true
+        },
+        "ha_failover": {
+          "on": true,
+          "recovered": true,
+          "quorumHa": "Quorum 2/3 (HA)",
+          "quorumRec": "Quorum 3/3",
+          "pass": true
+        },
+        "ceph_3x": {
+          "active": true,
+          "statusHasCeph": true,
+          "pass": true
+        },
+        "zfs_mirror": {
+          "ret": "degraded",
+          "zfsState": "degraded",
+          "selectedPartId": "SM_M2_Boot_SSDs_2x",
+          "statusHasZfs": true,
           "pass": true
         }
       },
       "schematic_and_gallery": {
         "svg_block_count": 20,
+        "svg_flow_edge_count": 14,
         "clicked_block": "cpu_sp5",
         "selected_part_after_click": "SM_CPU_EPYC_SP5",
         "schematic_pass": true,
@@ -138,8 +250,78 @@
           "height": 720,
           "error": null
         },
-        "cycles_renders_loaded": 4,
+        "webp_renders_loaded": 4,
+        "webp_renders": [
+          {
+            "webpSource": "assets/render_rack_overview.webp",
+            "fallbackSrc": "assets/render_rack_overview.png",
+            "currentSrc": "http://127.0.0.1:34867/assets/render_rack_overview.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_server_assembled.webp",
+            "fallbackSrc": "assets/render_server_assembled.png",
+            "currentSrc": "http://127.0.0.1:34867/assets/render_server_assembled.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_server_exploded.webp",
+            "fallbackSrc": "assets/render_server_exploded.png",
+            "currentSrc": "http://127.0.0.1:34867/assets/render_server_exploded.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_proxmox_vms.webp",
+            "fallbackSrc": "assets/render_proxmox_vms.png",
+            "currentSrc": "http://127.0.0.1:34867/assets/render_proxmox_vms.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          }
+        ],
         "gallery_pass": true
+      },
+      "quiz_10q": {
+        "opened": true,
+        "modalVisible": true,
+        "uniqueQuestions": 10,
+        "renderedQuestions": 10,
+        "allHaveFourOpts": true,
+        "resultHas10": true,
+        "closedOk": true,
+        "overflowQuiz": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440
+        },
+        "pass": true
+      },
+      "guided_tour_10step": {
+        "stepsSeen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "uniqueTitles": 10,
+        "finishedStopped": true,
+        "maxOverflowDelta": 0,
+        "pass": true
       },
       "saved_screenshots": {
         "desktop_exploded.png": {
@@ -148,7 +330,7 @@
             960,
             600
           ],
-          "kb": 495.4
+          "kb": 588.6
         },
         "desktop_proxmox_vm.png": {
           "path": "/content/sm_pw/shots/desktop_proxmox_vm.png",
@@ -156,7 +338,7 @@
             960,
             600
           ],
-          "kb": 509.8
+          "kb": 557.1
         },
         "desktop_schematic.png": {
           "path": "/content/sm_pw/shots/desktop_schematic.png",
@@ -164,27 +346,29 @@
             960,
             600
           ],
-          "kb": 269.7
+          "kb": 286.1
         }
       },
       "failures": []
     },
     "iphone13": {
       "device": "iphone13",
-      "tested_url": "http://127.0.0.1:33407/",
+      "tested_url": "http://127.0.0.1:43963/",
       "viewport": [
         390,
         844
       ],
       "dpr": 2,
       "is_mobile": true,
-      "webgl_backend": "angle_egl_gpu",
-      "webgl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)",
+      "webgl_backend": "angle_swiftshader",
+      "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "pass": true,
-      "duration_sec": 52.7,
+      "duration_sec": 52.07,
       "load": {
-        "load_ms": 11330.4,
-        "loaded_nodes": 18,
+        "load_ms": 12979.8,
+        "loaded_nodes": 19,
+        "ktx2_enabled": true,
+        "meshopt_enabled": true,
         "webgl_ok": true,
         "no_horizontal_overflow": true,
         "console_errors_count": 0,
@@ -194,19 +378,39 @@
         "failed_4xx_5xx_count": 0,
         "failed_4xx_5xx": []
       },
+      "pwa": {
+        "manifest_status": 200,
+        "manifest_json_ok": true,
+        "sw_status": 200,
+        "sw_bytes": 2523,
+        "pass": true
+      },
       "fps": {
-        "raf_frames": 10,
-        "elapsed_ms": 1626,
-        "raf_fps": 6.1,
-        "app_fps": 6
+        "raf_frames": 4,
+        "elapsed_ms": 1089,
+        "raf_fps": 3.7,
+        "app_fps": 2
+      },
+      "fps_hud": {
+        "shown": {
+          "hudVisibleState": true,
+          "notHiddenClass": true,
+          "visibleBox": true,
+          "text": "2 FPS\n      ·\n      8.0 ms\n      ·\n      161 calls\n      ·\n      44.0k tris\n    "
+        },
+        "hidden": {
+          "hudVisibleState": false,
+          "hiddenClass": true
+        },
+        "pass": true
       },
       "rack_explode_inspect": {
         "slide_trigger": "context_pill",
-        "slide_out_pct": 26.6,
-        "exploded_pct": 96.9,
+        "slide_out_pct": 32.2,
+        "exploded_pct": 100,
         "diff_seated_vs_exploded": {
-          "mean_abs_diff": 37.03,
-          "pct_changed_pixels": 64.2,
+          "mean_abs_diff": 34.58,
+          "pct_changed_pixels": 61.88,
           "pass": true
         },
         "part_inspect_h13ssw": {
@@ -215,23 +419,75 @@
           "desc_len": 242,
           "specs_count": 4,
           "pass": true
+        },
+        "rack_cabling": {
+          "selectedPartId": "Rack_Cabling",
+          "title": "Strukturovaná kabeláž racku (Power / 25GbE / IPMI)",
+          "descLen": 312,
+          "specsCount": 4,
+          "offOk": true,
+          "onOk": true,
+          "pass": true
         }
       },
+      "i18n_cz_en": {
+        "csBefore": {
+          "lang": "cs",
+          "htmlLang": "cs",
+          "hw": "Rack & Díly",
+          "tour": "Prohlídka",
+          "quiz": "Kvíz"
+        },
+        "enAfter": {
+          "lang": "en",
+          "htmlLang": "en",
+          "hw": "Rack & Parts",
+          "tour": "Guided Tour",
+          "quiz": "Quiz"
+        },
+        "csRestored": {
+          "lang": "cs",
+          "htmlLang": "cs",
+          "hw": "Rack & Díly",
+          "tour": "Prohlídka",
+          "quiz": "Kvíz"
+        },
+        "pass": true
+      },
+      "airflow_3d": {
+        "on": {
+          "ret": true,
+          "state": true,
+          "pressed": "true"
+        },
+        "off": {
+          "ret": false,
+          "state": false,
+          "pressed": "false"
+        },
+        "pass": true
+      },
       "proxmox_vm_migration": {
-        "vm102_toggle": {
+        "vm102_start_stop": {
           "running_before": [
             "vm101",
             "ct103"
           ],
-          "running_after": [
+          "running_after_start": [
             "vm101",
             "vm102",
             "ct103"
           ],
+          "running_after_stop": [
+            "vm101",
+            "ct103"
+          ],
           "watts_before": 261,
-          "watts_after": 349,
+          "watts_after_start": 349,
+          "watts_after_stop": 261,
           "vcpu_before": 12,
-          "vcpu_after": 28,
+          "vcpu_after_start": 28,
+          "vcpu_after_stop": 12,
           "pass": true
         },
         "psu_failover": {
@@ -243,15 +499,35 @@
           "started": true,
           "vm101_final_host": "pve2",
           "diff_exploded_vs_proxmox": {
-            "mean_abs_diff": 38.49,
-            "pct_changed_pixels": 65.5,
+            "mean_abs_diff": 30.53,
+            "pct_changed_pixels": 65.59,
             "pass": true
           },
+          "pass": true
+        },
+        "ha_failover": {
+          "on": true,
+          "recovered": true,
+          "quorumHa": "Quorum 2/3 (HA)",
+          "quorumRec": "Quorum 3/3",
+          "pass": true
+        },
+        "ceph_3x": {
+          "active": true,
+          "statusHasCeph": true,
+          "pass": true
+        },
+        "zfs_mirror": {
+          "ret": "degraded",
+          "zfsState": "degraded",
+          "selectedPartId": "SM_M2_Boot_SSDs_2x",
+          "statusHasZfs": true,
           "pass": true
         }
       },
       "schematic_and_gallery": {
         "svg_block_count": 20,
+        "svg_flow_edge_count": 14,
         "clicked_block": "cpu_sp5",
         "selected_part_after_click": "SM_CPU_EPYC_SP5",
         "schematic_pass": true,
@@ -271,37 +547,109 @@
           "height": 720,
           "error": null
         },
-        "cycles_renders_loaded": 4,
+        "webp_renders_loaded": 4,
+        "webp_renders": [
+          {
+            "webpSource": "assets/render_rack_overview.webp",
+            "fallbackSrc": "assets/render_rack_overview.png",
+            "currentSrc": "http://127.0.0.1:43963/assets/render_rack_overview.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_server_assembled.webp",
+            "fallbackSrc": "assets/render_server_assembled.png",
+            "currentSrc": "http://127.0.0.1:43963/assets/render_server_assembled.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_server_exploded.webp",
+            "fallbackSrc": "assets/render_server_exploded.png",
+            "currentSrc": "http://127.0.0.1:43963/assets/render_server_exploded.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_proxmox_vms.webp",
+            "fallbackSrc": "assets/render_proxmox_vms.png",
+            "currentSrc": "http://127.0.0.1:43963/assets/render_proxmox_vms.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          }
+        ],
         "gallery_pass": true
+      },
+      "quiz_10q": {
+        "opened": true,
+        "modalVisible": true,
+        "uniqueQuestions": 10,
+        "renderedQuestions": 10,
+        "allHaveFourOpts": true,
+        "resultHas10": true,
+        "closedOk": true,
+        "overflowQuiz": {
+          "scrollWidth": 390,
+          "innerWidth": 390
+        },
+        "pass": true
+      },
+      "guided_tour_10step": {
+        "stepsSeen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "uniqueTitles": 10,
+        "finishedStopped": true,
+        "maxOverflowDelta": 0,
+        "pass": true
       },
       "saved_screenshots": {
         "iphone13_view.png": {
           "path": "/content/sm_pw/shots/iphone13_view.png",
           "size": [
-            780,
-            1688
+            390,
+            844
           ],
-          "kb": 543.6
+          "kb": 255.0
         }
       },
       "failures": []
     },
     "pixel7": {
       "device": "pixel7",
-      "tested_url": "http://127.0.0.1:40001/",
+      "tested_url": "http://127.0.0.1:34933/",
       "viewport": [
         412,
         915
       ],
       "dpr": 2,
       "is_mobile": true,
-      "webgl_backend": "angle_egl_gpu",
-      "webgl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)",
+      "webgl_backend": "angle_swiftshader",
+      "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "pass": true,
-      "duration_sec": 55.09,
+      "duration_sec": 56.17,
       "load": {
-        "load_ms": 11399.9,
-        "loaded_nodes": 18,
+        "load_ms": 12924.7,
+        "loaded_nodes": 19,
+        "ktx2_enabled": true,
+        "meshopt_enabled": true,
         "webgl_ok": true,
         "no_horizontal_overflow": true,
         "console_errors_count": 0,
@@ -311,19 +659,39 @@
         "failed_4xx_5xx_count": 0,
         "failed_4xx_5xx": []
       },
+      "pwa": {
+        "manifest_status": 200,
+        "manifest_json_ok": true,
+        "sw_status": 200,
+        "sw_bytes": 2523,
+        "pass": true
+      },
       "fps": {
-        "raf_frames": 9,
-        "elapsed_ms": 1625,
-        "raf_fps": 5.5,
-        "app_fps": 6
+        "raf_frames": 5,
+        "elapsed_ms": 1369,
+        "raf_fps": 3.7,
+        "app_fps": 2
+      },
+      "fps_hud": {
+        "shown": {
+          "hudVisibleState": true,
+          "notHiddenClass": true,
+          "visibleBox": true,
+          "text": "2 FPS\n      ·\n      7.0 ms\n      ·\n      161 calls\n      ·\n      44.0k tris\n    "
+        },
+        "hidden": {
+          "hudVisibleState": false,
+          "hiddenClass": true
+        },
+        "pass": true
       },
       "rack_explode_inspect": {
         "slide_trigger": "context_pill",
-        "slide_out_pct": 26.6,
-        "exploded_pct": 96.9,
+        "slide_out_pct": 32.2,
+        "exploded_pct": 100,
         "diff_seated_vs_exploded": {
-          "mean_abs_diff": 37.25,
-          "pct_changed_pixels": 64.44,
+          "mean_abs_diff": 35.26,
+          "pct_changed_pixels": 62.45,
           "pass": true
         },
         "part_inspect_h13ssw": {
@@ -332,23 +700,75 @@
           "desc_len": 242,
           "specs_count": 4,
           "pass": true
+        },
+        "rack_cabling": {
+          "selectedPartId": "Rack_Cabling",
+          "title": "Strukturovaná kabeláž racku (Power / 25GbE / IPMI)",
+          "descLen": 312,
+          "specsCount": 4,
+          "offOk": true,
+          "onOk": true,
+          "pass": true
         }
       },
+      "i18n_cz_en": {
+        "csBefore": {
+          "lang": "cs",
+          "htmlLang": "cs",
+          "hw": "Rack & Díly",
+          "tour": "Prohlídka",
+          "quiz": "Kvíz"
+        },
+        "enAfter": {
+          "lang": "en",
+          "htmlLang": "en",
+          "hw": "Rack & Parts",
+          "tour": "Guided Tour",
+          "quiz": "Quiz"
+        },
+        "csRestored": {
+          "lang": "cs",
+          "htmlLang": "cs",
+          "hw": "Rack & Díly",
+          "tour": "Prohlídka",
+          "quiz": "Kvíz"
+        },
+        "pass": true
+      },
+      "airflow_3d": {
+        "on": {
+          "ret": true,
+          "state": true,
+          "pressed": "true"
+        },
+        "off": {
+          "ret": false,
+          "state": false,
+          "pressed": "false"
+        },
+        "pass": true
+      },
       "proxmox_vm_migration": {
-        "vm102_toggle": {
+        "vm102_start_stop": {
           "running_before": [
             "vm101",
             "ct103"
           ],
-          "running_after": [
+          "running_after_start": [
             "vm101",
             "vm102",
             "ct103"
           ],
+          "running_after_stop": [
+            "vm101",
+            "ct103"
+          ],
           "watts_before": 261,
-          "watts_after": 349,
+          "watts_after_start": 349,
+          "watts_after_stop": 261,
           "vcpu_before": 12,
-          "vcpu_after": 28,
+          "vcpu_after_start": 28,
+          "vcpu_after_stop": 12,
           "pass": true
         },
         "psu_failover": {
@@ -360,21 +780,41 @@
           "started": true,
           "vm101_final_host": "pve2",
           "diff_exploded_vs_proxmox": {
-            "mean_abs_diff": 38.8,
-            "pct_changed_pixels": 65.98,
+            "mean_abs_diff": 30.91,
+            "pct_changed_pixels": 65.16,
             "pass": true
           },
+          "pass": true
+        },
+        "ha_failover": {
+          "on": true,
+          "recovered": true,
+          "quorumHa": "Quorum 2/3 (HA)",
+          "quorumRec": "Quorum 3/3",
+          "pass": true
+        },
+        "ceph_3x": {
+          "active": true,
+          "statusHasCeph": true,
+          "pass": true
+        },
+        "zfs_mirror": {
+          "ret": "degraded",
+          "zfsState": "degraded",
+          "selectedPartId": "SM_M2_Boot_SSDs_2x",
+          "statusHasZfs": true,
           "pass": true
         }
       },
       "schematic_and_gallery": {
         "svg_block_count": 20,
+        "svg_flow_edge_count": 14,
         "clicked_block": "cpu_sp5",
         "selected_part_after_click": "SM_CPU_EPYC_SP5",
         "schematic_pass": true,
         "showcase_video": {
           "src": "assets/proxmox_supermicro_showcase.mp4",
-          "readyState": 4,
+          "readyState": 1,
           "duration": 20,
           "width": 1280,
           "height": 720,
@@ -388,17 +828,87 @@
           "height": 720,
           "error": null
         },
-        "cycles_renders_loaded": 4,
+        "webp_renders_loaded": 4,
+        "webp_renders": [
+          {
+            "webpSource": "assets/render_rack_overview.webp",
+            "fallbackSrc": "assets/render_rack_overview.png",
+            "currentSrc": "http://127.0.0.1:34933/assets/render_rack_overview.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_server_assembled.webp",
+            "fallbackSrc": "assets/render_server_assembled.png",
+            "currentSrc": "http://127.0.0.1:34933/assets/render_server_assembled.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_server_exploded.webp",
+            "fallbackSrc": "assets/render_server_exploded.png",
+            "currentSrc": "http://127.0.0.1:34933/assets/render_server_exploded.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          },
+          {
+            "webpSource": "assets/render_proxmox_vms.webp",
+            "fallbackSrc": "assets/render_proxmox_vms.png",
+            "currentSrc": "http://127.0.0.1:34933/assets/render_proxmox_vms.webp",
+            "usedWebp": true,
+            "w": 1920,
+            "h": 1080,
+            "ok": true
+          }
+        ],
         "gallery_pass": true
+      },
+      "quiz_10q": {
+        "opened": true,
+        "modalVisible": true,
+        "uniqueQuestions": 10,
+        "renderedQuestions": 10,
+        "allHaveFourOpts": true,
+        "resultHas10": true,
+        "closedOk": true,
+        "overflowQuiz": {
+          "scrollWidth": 412,
+          "innerWidth": 412
+        },
+        "pass": true
+      },
+      "guided_tour_10step": {
+        "stepsSeen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "uniqueTitles": 10,
+        "finishedStopped": true,
+        "maxOverflowDelta": 0,
+        "pass": true
       },
       "saved_screenshots": {
         "pixel7_view.png": {
           "path": "/content/sm_pw/shots/pixel7_view.png",
           "size": [
-            824,
-            1830
+            412,
+            915
           ],
-          "kb": 696.8
+          "kb": 300.5
         }
       },
       "failures": []
@@ -406,19 +916,19 @@
   },
   "screenshots": {
     "desktop_exploded.png": {
-      "kb": 495.4
+      "kb": 588.6
     },
     "desktop_proxmox_vm.png": {
-      "kb": 509.8
+      "kb": 557.1
     },
     "desktop_schematic.png": {
-      "kb": 269.7
+      "kb": 286.1
     },
     "iphone13_view.png": {
-      "kb": 543.6
+      "kb": 255.0
     },
     "pixel7_view.png": {
-      "kb": 696.8
+      "kb": 300.5
     }
   },
   "contact_sheet": {

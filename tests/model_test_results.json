@@ -1,13 +1,15 @@
 {
   "suite": "colab_model_media_qa",
+  "version": "1.1",
   "status": "PASS",
   "pass": true,
-  "duration_sec": 1.33,
+  "duration_sec": 2.88,
   "blender_version": "4.5.18 LTS",
+  "blender_import_mode": "meshopt_decoded_via_gltf_transform",
   "glb_identity": {
-    "path": "/content/sm_qa/supermicro_rack_as1115cs.glb",
-    "sha256": "d2c4cb5fcafc175c828894e7a0038adac3cb512c7efb1cac2fc952a4096d53c9",
-    "expected_sha256": "d2c4cb5fcafc175c828894e7a0038adac3cb512c7efb1cac2fc952a4096d53c9",
+    "path": "/content/sm_build/supermicro_rack_as1115cs.glb",
+    "sha256": "366317ca707fcfab1e31b64247fd3a74ffef5c34d0cd7b0480c681fd6f40b3e5",
+    "expected_sha256": "366317ca707fcfab1e31b64247fd3a74ffef5c34d0cd7b0480c681fd6f40b3e5",
     "sha256_match": true,
     "colab_sm_build_sha256_match": true
   },
@@ -18,19 +20,61 @@
     "returncode": 0,
     "numErrors": 0,
     "numWarnings": 0,
-    "numInfos": 270,
+    "tangent_warnings": 0,
+    "raw_numErrors": 0,
+    "raw_numWarnings": 48,
+    "error_codes_summary": {},
+    "warning_codes_summary": {},
+    "ext_compat_infos_count": 50,
+    "ext_compat_infos_sample": [
+      {
+        "code": "UNSUPPORTED_EXTENSION",
+        "pointer": "/extensionsUsed/0",
+        "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'."
+      },
+      {
+        "code": "UNSUPPORTED_EXTENSION",
+        "pointer": "/extensionsUsed/4",
+        "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_texture_basisu'."
+      },
+      {
+        "code": "VALUE_NOT_IN_LIST",
+        "pointer": "/images/0/mimeType",
+        "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png')."
+      },
+      {
+        "code": "VALUE_NOT_IN_LIST",
+        "pointer": "/images/1/mimeType",
+        "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png')."
+      },
+      {
+        "code": "VALUE_NOT_IN_LIST",
+        "pointer": "/images/2/mimeType",
+        "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png')."
+      },
+      {
+        "code": "VALUE_NOT_IN_LIST",
+        "pointer": "/images/3/mimeType",
+        "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png')."
+      }
+    ],
+    "numInfos": 237,
     "numHints": 0,
     "errors": [],
     "warnings_sample": [],
-    "generator": "Khronos glTF Blender I/O v4.5.51",
+    "generator": "glTF-Transform v4.5.1",
     "gltf_version": "2.0",
     "extensionsUsed": [
-      "KHR_draco_mesh_compression",
+      "EXT_meshopt_compression",
       "KHR_materials_clearcoat",
-      "KHR_materials_emissive_strength"
+      "KHR_materials_emissive_strength",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
     ],
     "extensionsRequired": [
-      "KHR_draco_mesh_compression"
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
     ],
     "pass": true
   },
@@ -40,8 +84,8 @@
     "max_dim_deviation_mm": 1.7,
     "max_pos_deviation_mm": 0.85,
     "max_deviation_mm": 1.7,
-    "components_checked": 18,
-    "components_passed": 18,
+    "components_checked": 19,
+    "components_passed": 19,
     "per_component": {
       "Rack_Cabinet_18U": {
         "spec_dim_mm": [
@@ -50,21 +94,21 @@
           1000.0
         ],
         "actual_dim_mm": [
-          600.0,
-          950.02,
+          600.05,
+          949.95,
           1000.0
         ],
         "dim_err_mm": [
-          0.0,
-          0.02,
+          0.05,
+          0.05,
           0.0
         ],
         "pos_err_mm": [
           0.0,
-          0.01,
+          0.0,
           0.0
         ],
-        "max_err_mm": 0.02,
+        "max_err_mm": 0.05,
         "pass": true
       },
       "Rack_ToR_Switch_1U": {
@@ -75,20 +119,20 @@
         ],
         "actual_dim_mm": [
           482.6,
-          401.25,
-          43.51
+          401.24,
+          43.48
         ],
         "dim_err_mm": [
           0.0,
-          1.25,
-          0.01
+          1.24,
+          0.02
         ],
         "pos_err_mm": [
           0.0,
-          0.37,
+          0.38,
           0.0
         ],
-        "max_err_mm": 1.25,
+        "max_err_mm": 1.24,
         "pass": true
       },
       "Rack_Cluster_Nodes": {
@@ -98,12 +142,12 @@
           780.0
         ],
         "actual_dim_mm": [
-          517.3,
+          517.34,
           807.0,
           780.01
         ],
         "dim_err_mm": [
-          0.0,
+          0.04,
           0.0,
           0.01
         ],
@@ -112,7 +156,31 @@
           0.0,
           0.0
         ],
-        "max_err_mm": 0.01,
+        "max_err_mm": 0.04,
+        "pass": true
+      },
+      "Rack_Cabling": {
+        "spec_dim_mm": [
+          496.4,
+          792.2,
+          251.0
+        ],
+        "actual_dim_mm": [
+          496.33,
+          792.18,
+          251.07
+        ],
+        "dim_err_mm": [
+          0.07,
+          0.02,
+          0.07
+        ],
+        "pos_err_mm": [
+          0.02,
+          0.01,
+          0.01
+        ],
+        "max_err_mm": 0.07,
         "pass": true
       },
       "SM_Chassis_Base": {
@@ -122,21 +190,21 @@
           41.5
         ],
         "actual_dim_mm": [
-          437.0,
+          437.01,
           600.0,
-          41.49
+          41.53
         ],
         "dim_err_mm": [
+          0.01,
           0.0,
-          0.0,
-          0.01
+          0.03
         ],
         "pos_err_mm": [
           0.0,
           0.0,
           0.0
         ],
-        "max_err_mm": 0.01,
+        "max_err_mm": 0.03,
         "pass": true
       },
       "SM_Top_Cover": {
@@ -146,21 +214,21 @@
           3.0
         ],
         "actual_dim_mm": [
-          437.01,
+          437.02,
           560.0,
           3.01
         ],
         "dim_err_mm": [
-          0.01,
+          0.02,
           0.0,
           0.01
         ],
         "pos_err_mm": [
-          0.01,
+          0.0,
           0.0,
           0.0
         ],
-        "max_err_mm": 0.01,
+        "max_err_mm": 0.02,
         "pass": true
       },
       "SM_Front_Control_Ears": {
@@ -171,17 +239,17 @@
         ],
         "actual_dim_mm": [
           482.6,
-          40.01,
+          40.0,
           43.01
         ],
         "dim_err_mm": [
           0.0,
-          0.01,
+          0.0,
           0.01
         ],
         "pos_err_mm": [
           0.0,
-          0.01,
+          0.0,
           0.0
         ],
         "max_err_mm": 0.01,
@@ -195,13 +263,13 @@
         ],
         "actual_dim_mm": [
           394.0,
-          125.3,
-          36.0
+          125.31,
+          35.98
         ],
         "dim_err_mm": [
           1.0,
-          0.3,
-          0.0
+          0.31,
+          0.02
         ],
         "pos_err_mm": [
           0.0,
@@ -219,12 +287,12 @@
         ],
         "actual_dim_mm": [
           396.0,
-          38.01,
-          35.99
+          38.0,
+          36.01
         ],
         "dim_err_mm": [
           0.0,
-          0.01,
+          0.0,
           0.01
         ],
         "pos_err_mm": [
@@ -243,12 +311,12 @@
         ],
         "actual_dim_mm": [
           306.0,
-          56.19,
+          56.18,
           40.01
         ],
         "dim_err_mm": [
           0.0,
-          0.19,
+          0.18,
           0.01
         ],
         "pos_err_mm": [
@@ -256,7 +324,7 @@
           0.09,
           0.0
         ],
-        "max_err_mm": 0.19,
+        "max_err_mm": 0.18,
         "pass": true
       },
       "SM_Air_Shroud": {
@@ -267,20 +335,20 @@
         ],
         "actual_dim_mm": [
           262.0,
-          220.0,
-          32.0
+          220.01,
+          31.98
         ],
         "dim_err_mm": [
           0.0,
-          0.0,
-          0.0
+          0.01,
+          0.02
         ],
         "pos_err_mm": [
           0.0,
           0.0,
           0.0
         ],
-        "max_err_mm": 0.0,
+        "max_err_mm": 0.02,
         "pass": true
       },
       "SM_Motherboard_H13SSW": {
@@ -290,7 +358,7 @@
           16.0
         ],
         "actual_dim_mm": [
-          312.17,
+          312.15,
           340.36,
           16.0
         ],
@@ -316,19 +384,19 @@
         "actual_dim_mm": [
           108.0,
           86.0,
-          10.0
+          9.99
         ],
         "dim_err_mm": [
           0.0,
           0.0,
-          0.0
+          0.01
         ],
         "pos_err_mm": [
           0.0,
           0.0,
           0.0
         ],
-        "max_err_mm": 0.0,
+        "max_err_mm": 0.01,
         "pass": true
       },
       "SM_Heatsink_1U": {
@@ -340,19 +408,19 @@
         "actual_dim_mm": [
           118.0,
           92.0,
-          21.8
+          21.79
         ],
         "dim_err_mm": [
           0.0,
           0.0,
-          0.0
+          0.01
         ],
         "pos_err_mm": [
           0.0,
           0.0,
           0.0
         ],
-        "max_err_mm": 0.0,
+        "max_err_mm": 0.01,
         "pass": true
       },
       "SM_DDR5_DIMMs_12x": {
@@ -363,20 +431,20 @@
         ],
         "actual_dim_mm": [
           224.0,
-          142.0,
-          31.3
+          142.01,
+          31.31
         ],
         "dim_err_mm": [
           0.0,
-          0.0,
-          0.0
+          0.01,
+          0.01
         ],
         "pos_err_mm": [
           0.0,
           0.0,
           0.0
         ],
-        "max_err_mm": 0.0,
+        "max_err_mm": 0.01,
         "pass": true
       },
       "SM_M2_Boot_SSDs_2x": {
@@ -386,14 +454,14 @@
           6.0
         ],
         "actual_dim_mm": [
-          95.0,
+          95.01,
           266.7,
-          6.0
+          5.99
         ],
         "dim_err_mm": [
-          0.0,
+          0.01,
           1.7,
-          0.0
+          0.01
         ],
         "pos_err_mm": [
           0.0,
@@ -412,7 +480,7 @@
         "actual_dim_mm": [
           308.0,
           160.11,
-          32.51
+          32.49
         ],
         "dim_err_mm": [
           0.0,
@@ -553,6 +621,18 @@
             "uid_led": 1
           },
           "pass": true
+        },
+        "rack_cabling_5x": {
+          "expected": 5,
+          "actual": 5,
+          "secondary_check": {
+            "Mat_Cable_Power_Black": 1,
+            "Mat_Cable_Power_Blue": 1,
+            "Mat_Cable_DAC_Cyan": 1,
+            "Mat_Cable_DAC_Amber": 1,
+            "Mat_Cable_IPMI_Yellow": 1
+          },
+          "pass": true
         }
       }
     },
@@ -560,8 +640,8 @@
       "glb_binary": {
         "animations_count": 15,
         "total_channels": 15,
-        "t_min_sec": 0.0417,
-        "t_max_sec": 2.5,
+        "t_min_sec": -0.0027,
+        "t_max_sec": 933685826158592.0,
         "animations": [
           {
             "name": "PVE1_SlideRoot",
@@ -671,7 +751,6 @@
         ]
       },
       "activated_nla_tracks": 14,
-      "playback_note": "GLB exports 15 separate per-node animation clips (PVE1_SlideRoot + 14 SM_*); Blender/Three.js must play all clips simultaneously for full slide-out + explode.",
       "imported_frame_range": [
         1,
         60
@@ -703,97 +782,257 @@
     }
   },
   "mobile_limits": {
-    "total_tris": 28516,
+    "total_tris": 43692,
     "max_tris_limit": 300000,
     "tris_pass": true,
-    "glb_bytes": 553588,
-    "glb_size_mb": 0.528,
+    "glb_bytes": 5172820,
+    "glb_size_mb": 4.933,
     "max_glb_mb_limit": 8.0,
     "glb_size_pass": true,
-    "has_draco": true,
-    "draco_required": true,
-    "draco_compressed_primitives": 138,
-    "total_primitives": 138,
-    "draco_pass": true,
-    "max_texture_px": 1024,
+    "has_meshopt": true,
+    "meshopt_required": true,
+    "meshopt_buffer_views": 577,
+    "total_primitives": 156,
+    "meshopt_pass": true,
+    "has_ktx2": true,
+    "ktx2_required": true,
+    "ktx2_textures_ref": 24,
+    "ktx2_image_count": 24,
+    "all_ktx2": true,
+    "max_texture_px": 2048,
     "max_texture_dims": [
-      1024,
-      1024
+      2048,
+      2048
     ],
     "texture_formats": [
-      "PNG"
+      "KTX2"
     ],
-    "texture_count": 7,
+    "texture_count": 24,
     "max_texture_limit": 2048,
+    "ktx2_pass": true,
     "texture_pass": true,
     "textures": [
+      {
+        "name": "brushed_aluminum_normal",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 1002.55
+      },
+      {
+        "name": "brushed_aluminum_roughness",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 59.7
+      },
+      {
+        "name": "brushed_aluminum_albedo",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 133.05
+      },
+      {
+        "name": "powder_coat_black_normal",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 1091.67
+      },
+      {
+        "name": "powder_coat_black_albedo",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 75.16
+      },
+      {
+        "name": "powder_coat_black_roughness",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 136.62
+      },
       {
         "name": "epyc_sp5_ihs",
         "width": 512,
         "height": 512,
-        "format": "PNG",
-        "mime": "image/png",
-        "kb": 18.22
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 13.41
       },
       {
-        "name": "h13ssw_pcb_silk",
+        "name": "fan_0163l4_hub",
+        "width": 512,
+        "height": 512,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 20.83
+      },
+      {
+        "name": "h13ssw_pcb_normal",
+        "width": 2048,
+        "height": 2048,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 300.33
+      },
+      {
+        "name": "h13ssw_pcb_albedo",
+        "width": 2048,
+        "height": 2048,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 271.79
+      },
+      {
+        "name": "h13ssw_pcb_rm",
+        "width": 2048,
+        "height": 2048,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 115.11
+      },
+      {
+        "name": "nvme_caddy_front_normal",
         "width": 1024,
-        "height": 1024,
-        "format": "PNG",
-        "mime": "image/png",
-        "kb": 44.26
+        "height": 256,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 11.57
+      },
+      {
+        "name": "nvme_caddy_front",
+        "width": 1024,
+        "height": 256,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 18.39
       },
       {
         "name": "nvme_ssd_label",
         "width": 512,
         "height": 256,
-        "format": "PNG",
-        "mime": "image/png",
-        "kb": 20.25
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 12.96
       },
       {
-        "name": "psu_861a_label",
+        "name": "psu_860p_label",
         "width": 512,
         "height": 1024,
-        "format": "PNG",
-        "mime": "image/png",
-        "kb": 70.76
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 37.15
+      },
+      {
+        "name": "hex_perf_normal",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 81.63
+      },
+      {
+        "name": "hex_perf_albedo",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 41.27
+      },
+      {
+        "name": "hex_perf_rm",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 33.99
       },
       {
         "name": "top_cover_decal",
         "width": 1024,
         "height": 1024,
-        "format": "PNG",
-        "mime": "image/png",
-        "kb": 48.97
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 90.32
+      },
+      {
+        "name": "top_cover_roughness",
+        "width": 1024,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 7.54
+      },
+      {
+        "name": "rack_eia_rail_normal",
+        "width": 256,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 6.81
+      },
+      {
+        "name": "rack_eia_rail",
+        "width": 256,
+        "height": 1024,
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 19.82
       },
       {
         "name": "tor_switch_fascia",
         "width": 1024,
         "height": 256,
-        "format": "PNG",
-        "mime": "image/png",
-        "kb": 17.91
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 11.72
       },
       {
         "name": "ups_lcd",
         "width": 512,
         "height": 256,
-        "format": "PNG",
-        "mime": "image/png",
-        "kb": 20.74
+        "format": "KTX2",
+        "mime": "image/ktx2",
+        "kb": 11.88
       }
     ],
     "khr_materials_transmission_count": 0,
     "blender_transmission_materials": [],
     "transmission_pass": true,
-    "expected_interactive_nodes": 18,
-    "gltf_nodes_count": 19,
-    "missing_interactive_nodes_gltf": [],
+    "expected_spec_components": 19,
+    "expected_unique_nodes": 20,
+    "named_gltf_nodes_count": 20,
+    "gltf_total_nodes_count": 34,
+    "missing_nodes_gltf": [],
     "duplicate_nodes_gltf": [],
-    "missing_interactive_nodes_blender": [],
+    "missing_nodes_blender": [],
     "duplicate_nodes_blender": [],
     "nodes_unique_pass": true,
+    "led_materials_expected": [
+      "SM_LED_Power_Green",
+      "SM_LED_UID_Blue",
+      "SM_LED_NVMe_Act",
+      "SM_LED_PSU_OK",
+      "SM_LED_NIC_Link"
+    ],
+    "led_materials_present": [
+      "SM_LED_Power_Green",
+      "SM_LED_UID_Blue",
+      "SM_LED_NVMe_Act",
+      "SM_LED_PSU_OK",
+      "SM_LED_NIC_Link"
+    ],
+    "led_materials_missing": [],
+    "led_materials_pass": true,
     "pass": true
   },
   "media_validation": {
@@ -802,10 +1041,10 @@
     "pillow_available": true,
     "mp4": {
       "turntable_360.mp4": {
-        "path": "/content/sm_build/turntable_360.mp4",
-        "sha256": "4c76302929403ff05a4f1575252c8ab6aeca0776ed97e21bcb32e188c84c2e62",
+        "path": "/content/sm_repo_mirror/assets/turntable_360.mp4",
+        "sha256": "922348d1779c56561ed505edf1412a89d73ac4d255e89db952862d71c0fa185c",
         "sha256_match": true,
-        "size_mb": 1.136,
+        "size_mb": 1.227,
         "codec": "h264",
         "pix_fmt": "yuv420p",
         "resolution": [
@@ -824,7 +1063,7 @@
         "pass": true
       },
       "proxmox_supermicro_showcase.mp4": {
-        "path": "/content/sm_build/proxmox_supermicro_showcase.mp4",
+        "path": "/content/sm_repo_mirror/assets/proxmox_supermicro_showcase.mp4",
         "sha256": "53f9b9831163892b756e8ec1bec8af3a8ea00be3f646abe4bb06a0004a1bf20a",
         "sha256_match": true,
         "size_mb": 4.552,
@@ -848,8 +1087,8 @@
     },
     "png": {
       "render_rack_overview.png": {
-        "path": "/content/sm_build/renders/render_rack_overview.png",
-        "sha256": "db5aa9c2abc8a22375bb070f8bad8e298619550e55f6ddd5d864080330c9a1a6",
+        "path": "/content/sm_repo_mirror/assets/render_rack_overview.png",
+        "sha256": "001cd86b85f81f130e14eb22af9caa7e4b34a513d464b451e68cb1861ba842a3",
         "sha256_match": true,
         "format": "PNG",
         "resolution": [
@@ -857,13 +1096,13 @@
           1080
         ],
         "mode": "RGB",
-        "size_kb": 1967.3,
+        "size_kb": 2099.8,
         "decode_ok": true,
         "pass": true
       },
       "render_server_assembled.png": {
-        "path": "/content/sm_build/renders/render_server_assembled.png",
-        "sha256": "d3d7ac472a80d35f66e4702f4ab60d52a84294da52e5c08afe5dc065db49baca",
+        "path": "/content/sm_repo_mirror/assets/render_server_assembled.png",
+        "sha256": "4130bc6ee5846b678de27c28dfe824bffebb6a4d91e1f5b9dae3700a84847375",
         "sha256_match": true,
         "format": "PNG",
         "resolution": [
@@ -871,13 +1110,13 @@
           1080
         ],
         "mode": "RGB",
-        "size_kb": 1987.8,
+        "size_kb": 2282.1,
         "decode_ok": true,
         "pass": true
       },
       "render_server_exploded.png": {
-        "path": "/content/sm_build/renders/render_server_exploded.png",
-        "sha256": "06ec62f0a826c3ed7089b41ee5a0dfad9afe752db88636e56580523b9dfc9aea",
+        "path": "/content/sm_repo_mirror/assets/render_server_exploded.png",
+        "sha256": "7b7a9c72b4bdf61cf1441a774154bee80d26f7dc8906fdea00827684e8b63b4e",
         "sha256_match": true,
         "format": "PNG",
         "resolution": [
@@ -885,13 +1124,13 @@
           1080
         ],
         "mode": "RGB",
-        "size_kb": 2172.3,
+        "size_kb": 2332.9,
         "decode_ok": true,
         "pass": true
       },
       "render_proxmox_vms.png": {
-        "path": "/content/sm_build/renders/render_proxmox_vms.png",
-        "sha256": "a5a02f5ae8e3ed3e04a97784ad6a6d92041e64d7fd536687f090c1c92df1c159",
+        "path": "/content/sm_repo_mirror/assets/render_proxmox_vms.png",
+        "sha256": "493c30fc8672ad1dc3ff775b2d90864ef1100f9ed05f15b4a34a45199a029aad",
         "sha256_match": true,
         "format": "PNG",
         "resolution": [
@@ -899,11 +1138,72 @@
           1080
         ],
         "mode": "RGB",
-        "size_kb": 2169.9,
+        "size_kb": 2339.6,
         "decode_ok": true,
         "pass": true
       }
     },
+    "webp": {
+      "render_rack_overview.webp": {
+        "path": "/content/sm_repo_mirror/assets/render_rack_overview.webp",
+        "sha256": "109e27c7b28c02be90020e09021620db83425ed2c8bdf34b9deb72b9ba601560",
+        "sha256_match": true,
+        "format": "WEBP",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "size_kb": 60.1,
+        "decode_ok": true,
+        "pass": true
+      },
+      "render_server_assembled.webp": {
+        "path": "/content/sm_repo_mirror/assets/render_server_assembled.webp",
+        "sha256": "0bdcfc794c75fcbbbd2f40a67d4f0e55bbec61f769e7f02ab2cc2eca3fd0a520",
+        "sha256_match": true,
+        "format": "WEBP",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "size_kb": 91.5,
+        "decode_ok": true,
+        "pass": true
+      },
+      "render_server_exploded.webp": {
+        "path": "/content/sm_repo_mirror/assets/render_server_exploded.webp",
+        "sha256": "88346fb8ce3f0a1e7bcf0cb23a8134d46d8d668177f8cab0009f95d22a0f8ad1",
+        "sha256_match": true,
+        "format": "WEBP",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "size_kb": 93.6,
+        "decode_ok": true,
+        "pass": true
+      },
+      "render_proxmox_vms.webp": {
+        "path": "/content/sm_repo_mirror/assets/render_proxmox_vms.webp",
+        "sha256": "4911ccee9987f1a8c21f9f87205eb9211f38f95d8921c6c97b2af14f49a91065",
+        "sha256_match": true,
+        "format": "WEBP",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "size_kb": 97.8,
+        "decode_ok": true,
+        "pass": true
+      }
+    },
+    "webp_combined_mb": 0.335,
+    "webp_combined_limit_mb": 1.2,
+    "webp_combined_pass": true,
     "failures": []
   },
   "failures": []

@@ -1,5 +1,5 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T19:05:53+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 420 | Edges: 614_
+_Updated: 2026-12-30T19:40:46+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 426 | Edges: 641_
 
 ## 1. Repository Files & Modules
 - `.github/workflows/ci.yml` (2.2 KB)
@@ -20,10 +20,10 @@ _Updated: 2026-12-30T19:05:53+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `manifest.webmanifest` (0.5 KB)
 - `scripts/build_master_scene.py` (8.9 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
-- `scripts/colab_model_qa.py` (52.1 KB)
-- `scripts/colab_playwright_qa.py` (45.6 KB)
+- `scripts/colab_model_qa.py` (64.8 KB)
+- `scripts/colab_playwright_qa.py` (67.8 KB)
 - `scripts/colab_task.py` (6.0 KB)
-- `scripts/export_glb.py` (16.0 KB)
+- `scripts/export_glb.py` (17.5 KB)
 - `scripts/m3_studio_fx.py` (21.7 KB)
 - `scripts/parts_compute_mb.py` (13.4 KB)
 - `scripts/parts_io_power.py` (12.9 KB)
@@ -42,14 +42,14 @@ _Updated: 2026-12-30T19:05:53+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/render_server_assembled.webp` [webp] (91.5 KB)
 - `assets/render_server_exploded.png` [png] (2332.9 KB)
 - `assets/render_server_exploded.webp` [webp] (93.6 KB)
-- `assets/supermicro_rack_as1115cs.glb` [glb] (4812.8 KB)
+- `assets/supermicro_rack_as1115cs.glb` [glb] (5051.6 KB)
 - `assets/turntable_360.mp4` [mp4] (1256.4 KB)
 - `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (8646.0 KB)
-- `docs/qa_screenshots/desktop_exploded.png` [png] (495.4 KB)
-- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (509.8 KB)
-- `docs/qa_screenshots/desktop_schematic.png` [png] (269.7 KB)
-- `docs/qa_screenshots/iphone13_view.png` [png] (543.6 KB)
-- `docs/qa_screenshots/pixel7_view.png` [png] (696.8 KB)
+- `docs/qa_screenshots/desktop_exploded.png` [png] (588.6 KB)
+- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (557.1 KB)
+- `docs/qa_screenshots/desktop_schematic.png` [png] (286.1 KB)
+- `docs/qa_screenshots/iphone13_view.png` [png] (255.0 KB)
+- `docs/qa_screenshots/pixel7_view.png` [png] (300.5 KB)
 - `docs/references/ref_block_diagram.png` [png] (104.1 KB)
 - `docs/references/ref_front_view.png` [png] (199.8 KB)
 - `docs/references/ref_h13ssw_layout.png` [png] (269.1 KB)
@@ -77,12 +77,13 @@ _Updated: 2026-12-30T19:05:53+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `SM_Top_Cover` (Tool-less 1U Chassis Top Cover) → `CSE-LB16TS-R860AWP-A (Top Cover)` [437.0, 560.0, 3.0] [built]
 
 ## 4. Automated Tests (Colab)
-- `test:colab_model_media_qa`: **PASS** — Khronos glTF-Validator 0 err/0 warn, 18/18 spec +/-2mm (max 1.7mm), 28.5k tris, 0.528MB Draco GLB, 2x H264 yuv420p MP4, 4x 1080p PNG
-- `test:colab_playwright_e2e`: **PASS** — Colab Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844, Pixel 7 412x915): 0 errors, 0 overflow, diff 64-73%, H13SSW+VM+LiveMigration+SVG+MP4 PASS
+- `test:colab_model_media_qa`: **PASS** — v1.1 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (50 KTX2/Meshopt compat infos), 19/19 spec +/-2mm (max 1.7mm), 10/10 BOM, 20/20 unique nodes, 5/5 LED mats, 43.7k tris, 4.933MB KTX2+Meshopt GLB (24 KTX2 <=2048px, 0 transmission), 4x PNG, 4x WebP (0.335MB<=1.2MB), 2x H264 yuv420p MP4
+- `test:colab_playwright_e2e`: **PASS** — v1.1 Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844, Pixel 7 412x915, commit de01cfd): 0 errors, 0 overflow, 19/19 KTX2+Meshopt nodes, diff 61.9-68.1%, Cabling+CZ/EN+Tour10+Airflow+VM+Migration+HA+Ceph+ZFS+Quiz10+SVG20+HUD+WebP+MP4+PWA PASS
 - `test:m2_geometry_qa`: **PASS** — 18/18 unique nodes built in Colab L4 OPTIX, 28,516 tris, max dev 1.7mm <= 2.0mm, 0 overlaps at Frame 60, blend 0.616 MB
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
+- `de01cfd` (2026-12-30): M8: KTX2+Meshopt frontend, modular src/, CZ/EN, tour, airflow, HA/Ceph/ZFS, quiz, PWA & CI
 - `877cc5e` (2026-12-30): M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB
 - `bdd65ac` (2026-12-30): M6: switch GitHub Pages to Actions workflow and add .nojekyll
 - `decf922` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
