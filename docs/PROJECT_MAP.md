@@ -1,5 +1,5 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-30T22:21:51+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 545 | Edges: 800_
+_Updated: 2026-12-31T08:30:51+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 550 | Edges: 803_
 
 ## 1. Repository Files & Modules
 - `.github/workflows/ci.yml` (2.8 KB)
@@ -12,6 +12,7 @@ _Updated: 2026-12-30T22:21:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/render_rack_overview.webp` (60.1 KB)
 - `assets/render_server_assembled.webp` (91.5 KB)
 - `assets/render_server_exploded.webp` (93.6 KB)
+- `docs/audit_racku_server.md` (10.2 KB)
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
 - `docs/spec.json` (49.4 KB)
@@ -29,10 +30,13 @@ _Updated: 2026-12-30T22:21:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/parts_io_power.py` (12.9 KB)
 - `scripts/parts_jbod_drives.py` (24.8 KB)
 - `scripts/parts_rack_chassis.py` (34.7 KB)
-- `scripts/parts_storage_cooling.py` (9.5 KB)
 
 ## 2. 3D Assets, Renders & Videos
 - `assets/app-icon.svg` [svg] (1.3 KB)
+- `assets/gear/fortigate_200g.glb` [glb] (1803.9 KB)
+- `assets/gear/mikrotik_ccr2216.glb` [glb] (3524.3 KB)
+- `assets/gear/mikrotik_crs518.glb` [glb] (3052.7 KB)
+- `assets/gear/paloalto_pa3410.glb` [glb] (1192.2 KB)
 - `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
 - `assets/render_proxmox_vms.png` [png] (2326.2 KB)
 - `assets/render_proxmox_vms.webp` [webp] (146.4 KB)
@@ -50,10 +54,6 @@ _Updated: 2026-12-30T22:21:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (545.7 KB)
 - `docs/qa_screenshots/desktop_schematic.png` [png] (277.5 KB)
 - `docs/qa_screenshots/desktop_wd_anatomy.png` [png] (583.0 KB)
-- `docs/qa_screenshots/iphone13_view.png` [png] (294.0 KB)
-- `docs/qa_screenshots/pixel7_view.png` [png] (286.8 KB)
-- `docs/references/ref_block_diagram.png` [png] (104.1 KB)
-- `docs/references/ref_front_view.png` [png] (199.8 KB)
 
 ## 3. Server & Rack Components ↔ SpecItem ↔ GLB Nodes
 - `Rack_Cabinet_18U` (18U 19" Server Rack Cabinet (+ EIA-310-D Rails)) → `EIA-310-D-18U / MCP-290-00063-0N` [600.0, 950.0, 1000.0] [built]
@@ -87,6 +87,7 @@ _Updated: 2026-12-30T22:21:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
+- `fd85013` (2026-12-30): M13: v1.2.0 Colab Model & Playwright 3/3 QA PASS, QA screenshots, README & project graph
 - `2810ca8` (2026-12-30): M12: Dual-Stack Proxmox/AlmaLinux Cockpit UI, WD SN861/HC590 Drive Anatomy, 2N Power/UPS/Storage lab & Crisp 2x WebGL
 - `fbf764a` (2026-12-30): M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests
 - `944bf59` (2026-12-30): M10: 2N PDU-A/B, 2U UPS, U4-U5 2U 12-Bay JBOD, exploded WD SN861 & HC590, ALL-UASTC KTX2+Meshopt GLB & q90 AgX renders
@@ -96,4 +97,3 @@ _Updated: 2026-12-30T22:21:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `bdd65ac` (2026-12-30): M6: switch GitHub Pages to Actions workflow and add .nojekyll
 - `decf922` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
 - `8c6ce70` (2026-12-30): M4.1: polish exploded board camera framing below raised SM_Top_Cover
-- `5eba323` (2026-12-30): M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA

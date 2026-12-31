@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-30T22:21:51+00:00",
+  "updated_at": "2026-12-31T08:30:51+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -4674,6 +4674,59 @@
         "file": "scripts/colab_playwright_qa.py"
       }
     },
+    "asset:assets/gear/fortigate_200g.glb": {
+      "id": "asset:assets/gear/fortigate_200g.glb",
+      "label": "Asset",
+      "props": {
+        "path": "assets/gear/fortigate_200g.glb",
+        "ext": "glb",
+        "size_kb": 1803.9
+      }
+    },
+    "asset:assets/gear/mikrotik_ccr2216.glb": {
+      "id": "asset:assets/gear/mikrotik_ccr2216.glb",
+      "label": "Asset",
+      "props": {
+        "path": "assets/gear/mikrotik_ccr2216.glb",
+        "ext": "glb",
+        "size_kb": 3524.3
+      }
+    },
+    "asset:assets/gear/mikrotik_crs518.glb": {
+      "id": "asset:assets/gear/mikrotik_crs518.glb",
+      "label": "Asset",
+      "props": {
+        "path": "assets/gear/mikrotik_crs518.glb",
+        "ext": "glb",
+        "size_kb": 3052.7
+      }
+    },
+    "asset:assets/gear/paloalto_pa3410.glb": {
+      "id": "asset:assets/gear/paloalto_pa3410.glb",
+      "label": "Asset",
+      "props": {
+        "path": "assets/gear/paloalto_pa3410.glb",
+        "ext": "glb",
+        "size_kb": 1192.2
+      }
+    },
+    "file:docs/audit_racku_server.md": {
+      "id": "file:docs/audit_racku_server.md",
+      "label": "File",
+      "props": {
+        "path": "docs/audit_racku_server.md",
+        "size_kb": 10.2
+      }
+    },
+    "commit:fd85013": {
+      "id": "commit:fd85013",
+      "label": "Commit",
+      "props": {
+        "sha": "fd85013",
+        "date": "2026-12-30",
+        "message": "M13: v1.2.0 Colab Model & Playwright 3/3 QA PASS, QA screenshots, README & project graph"
+      }
+    },
     "commit:2810ca8": {
       "id": "commit:2810ca8",
       "label": "Commit",
@@ -4771,15 +4824,6 @@
         "sha": "e31884a",
         "date": "2026-12-30",
         "message": "M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s"
-      }
-    },
-    "commit:4985e1c": {
-      "id": "commit:4985e1c",
-      "label": "Commit",
-      "props": {
-        "sha": "4985e1c",
-        "date": "2026-12-30",
-        "message": "M2: build Supermicro AS-1115CS-TNR and 18U rack subassemblies in Colab from spec.json"
       }
     }
   },
@@ -8845,6 +8889,78 @@
       "props": {}
     },
     {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_almalinux_cockpit.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_wd_anatomy.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/iphone13_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/pixel7_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_model_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_playwright_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "file:tests/model_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
+      "src": "file:tests/playwright_test_results.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:fd85013",
+      "props": {}
+    },
+    {
       "src": "file:.github/workflows/ci.yml",
       "label": "CHANGED_IN",
       "dst": "commit:2810ca8",
@@ -9574,60 +9690,6 @@
       "src": "file:scripts/sm_materials.py",
       "label": "CHANGED_IN",
       "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:docs/spec.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/build_master_scene.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_compute_mb.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_io_power.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_rack_chassis.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_storage_cooling.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/sm_materials.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:4985e1c",
       "props": {}
     }
   ]
