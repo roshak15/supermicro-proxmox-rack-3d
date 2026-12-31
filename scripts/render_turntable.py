@@ -45,6 +45,7 @@ def run_turntable_chunk(
     FRAMES_DIR.mkdir(parents=True, exist_ok=True)
 
     fx.load_master_blend()
+    fx.import_calibrated_sister_gear("mikrotik_paloalto")
     scene = bpy.context.scene
     # Set exploded slid-out pose (Frame 60) so 360 orbit showcases full rack + exploded AS-1115CS-TNR
     scene.frame_set(60)

@@ -1,0 +1,457 @@
+{
+  "schema_version": "1.0",
+  "rack_front_rail_y_bl_mm": -380.0,
+  "rack_front_rail_z_gltf_m": 0.38,
+  "rack_inner_width_mm": 450.0,
+  "rack_ear_width_mm": 482.6,
+  "u_pitch_mm": 44.45,
+  "gear": {
+    "mikrotik_ccr2216": {
+      "glb_file": "assets/gear/mikrotik_ccr2216.glb",
+      "u_slot": 18,
+      "z_bottom_mm": 855.65,
+      "role": "Core 100G/25G Border Router (CCR2216-1G-12XS-2XQ)",
+      "variants": [
+        "mikrotik_only",
+        "mikrotik_fortigate",
+        "mikrotik_paloalto"
+      ],
+      "extensions_used": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "tris": 12594,
+      "mesh_count": 26,
+      "node_count": 49,
+      "animations": [
+        "Top_Cover_Lid",
+        "Front_Bezel_Panel",
+        "Rack_Mount_Ears_And_Brackets",
+        "Port_Cages_QSFP28_2x",
+        "Port_Cages_SFP28_12x",
+        "Port_MGMT_Console_RJ45",
+        "CPU_Heatsink_AL73400",
+        "Switch_Heatsink_98DX8525",
+        "Main_Chips_CPU_Switch",
+        "Storage_M2_SATA_Dual",
+        "PCB_Mainboard",
+        "Cooling_Fans_4x",
+        "Fan_1_Rotor",
+        "Fan_2_Rotor",
+        "Fan_3_Rotor",
+        "Fan_4_Rotor",
+        "PSU_HotSwap_1",
+        "PSU_HotSwap_2",
+        "Chassis_Bottom_Base"
+      ],
+      "top_cover_nodes": [
+        "Top_Cover_Lid"
+      ],
+      "raw_dim_bl_mm": [
+        482.6,
+        369.89,
+        44.02
+      ],
+      "placed_dim_mm": [
+        482.6,
+        369.89,
+        44.02
+      ],
+      "placed_aabb_bl_mm": {
+        "min": [
+          -241.3,
+          -384.0,
+          855.65
+        ],
+        "max": [
+          241.3,
+          -14.11,
+          899.67
+        ]
+      },
+      "orientation_diag": {
+        "ear_count": 1,
+        "front_hints": 4,
+        "rear_hints": 2
+      },
+      "gltf_transform": {
+        "position_m": [
+          -0.0,
+          0.85566,
+          0.19792
+        ],
+        "rotation_y_rad": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "blender_transform": {
+        "location_m": [
+          -0.0,
+          -0.19792,
+          0.85566
+        ],
+        "rotation_z_rad": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "anchors_rack_bl_mm": {
+        "front_y": -384.0,
+        "rear_y": -14.11,
+        "z_mid": 877.66,
+        "psu1_rear": [
+          145.0,
+          -14.11,
+          877.66
+        ],
+        "psu2_rear": [
+          -145.0,
+          -14.11,
+          877.66
+        ],
+        "oob_mgmt_rear": [
+          -60.0,
+          -14.11,
+          877.66
+        ]
+      }
+    },
+    "fortigate_200g": {
+      "glb_file": "assets/gear/fortigate_200g.glb",
+      "u_slot": 17,
+      "z_bottom_mm": 811.2,
+      "role": "Next-Gen Firewall \u2014 Fortinet FortiGate 200G (Variant B)",
+      "variants": [
+        "mikrotik_fortigate"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "tris": 16140,
+      "mesh_count": 1033,
+      "node_count": 1054,
+      "animations": [
+        "Chassis_BaseAction",
+        "Top_CoverAction",
+        "Front_BezelAction",
+        "Rear_PanelAction",
+        "Rack_Ear_LAction",
+        "Rack_Ear_RAction",
+        "MainboardAction",
+        "Console_USBAction",
+        "CP10_ProcessorAction",
+        "DDR4_MemoryAction",
+        "Heatsink_CP10Action",
+        "Heatsink_SP5Action",
+        "PHY_MagneticsAction",
+        "Port_Block_RJ45Action",
+        "Port_Block_SFPAction",
+        "SoC_SP5_NP7LiteAction",
+        "SSD_480GBAction",
+        "TPM_BLE_SecurityAction",
+        "PSU_1Action",
+        "PSU_2Action",
+        "Fan_ArrayAction"
+      ],
+      "top_cover_nodes": [
+        "Top_Cover_Plate",
+        "Top_Cover",
+        "CP10_Lid_Rim",
+        "SP5_Lid_Rim"
+      ],
+      "raw_dim_bl_mm": [
+        482.0,
+        385.0,
+        47.45
+      ],
+      "placed_dim_mm": [
+        482.0,
+        385.0,
+        44.0
+      ],
+      "placed_aabb_bl_mm": {
+        "min": [
+          -241.0,
+          -385.0,
+          811.2
+        ],
+        "max": [
+          241.0,
+          0.0,
+          855.2
+        ]
+      },
+      "orientation_diag": {
+        "ear_count": 5,
+        "front_hints": 92,
+        "rear_hints": 15
+      },
+      "gltf_transform": {
+        "position_m": [
+          -0.0,
+          0.8112,
+          0.193
+        ],
+        "rotation_y_rad": 0.0,
+        "scale": [
+          1.0,
+          0.92729,
+          1.0
+        ]
+      },
+      "blender_transform": {
+        "location_m": [
+          -0.0,
+          -0.193,
+          0.8112
+        ],
+        "rotation_z_rad": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          0.92729
+        ]
+      },
+      "anchors_rack_bl_mm": {
+        "front_y": -385.0,
+        "rear_y": 0.0,
+        "z_mid": 833.2,
+        "psu1_rear": [
+          145.0,
+          0.0,
+          833.2
+        ],
+        "psu2_rear": [
+          -145.0,
+          0.0,
+          833.2
+        ],
+        "oob_mgmt_rear": [
+          -60.0,
+          0.0,
+          833.2
+        ]
+      }
+    },
+    "paloalto_pa3410": {
+      "glb_file": "assets/gear/paloalto_pa3410.glb",
+      "u_slot": 17,
+      "z_bottom_mm": 811.2,
+      "role": "Next-Gen Firewall \u2014 Palo Alto PA-3410 (Variant C)",
+      "variants": [
+        "mikrotik_paloalto"
+      ],
+      "extensions_used": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "tris": 24318,
+      "mesh_count": 30,
+      "node_count": 43,
+      "animations": [
+        "PA_Front_Bezel_Faceplate",
+        "PA_Front_IO_PortCages",
+        "PA_Pluggable_Modules",
+        "PA_System_SSD_Carrier",
+        "PA_Top_Cover_Lid",
+        "PA_Heatsinks_Thermal",
+        "PA_Switch_Packet_ASIC",
+        "PA_Security_SoC_CPU",
+        "PA_Cooling_Fans_3x",
+        "PA_PSU1_450W_Right",
+        "PA_PSU2_450W_Left",
+        "PA_Chassis_Base_RackEars"
+      ],
+      "top_cover_nodes": [
+        "PA_Top_Cover_Mesh",
+        "PA_Top_Cover_Lid"
+      ],
+      "raw_dim_bl_mm": [
+        482.6,
+        413.51,
+        43.5
+      ],
+      "placed_dim_mm": [
+        482.6,
+        413.51,
+        43.5
+      ],
+      "placed_aabb_bl_mm": {
+        "min": [
+          -241.3,
+          -386.0,
+          811.2
+        ],
+        "max": [
+          241.3,
+          27.51,
+          854.7
+        ]
+      },
+      "orientation_diag": {
+        "ear_count": 1,
+        "front_hints": 12,
+        "rear_hints": 5
+      },
+      "gltf_transform": {
+        "position_m": [
+          -0.0,
+          0.81121,
+          0.16869
+        ],
+        "rotation_y_rad": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "blender_transform": {
+        "location_m": [
+          -0.0,
+          -0.16869,
+          0.81121
+        ],
+        "rotation_z_rad": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "anchors_rack_bl_mm": {
+        "front_y": -386.0,
+        "rear_y": 27.51,
+        "z_mid": 832.95,
+        "psu1_rear": [
+          145.0,
+          27.51,
+          832.95
+        ],
+        "psu2_rear": [
+          -145.0,
+          27.51,
+          832.95
+        ],
+        "oob_mgmt_rear": [
+          -60.0,
+          27.51,
+          832.95
+        ]
+      }
+    },
+    "mikrotik_crs518": {
+      "glb_file": "assets/gear/mikrotik_crs518.glb",
+      "u_slot": 16,
+      "z_bottom_mm": 766.75,
+      "role": "ToR 25G/100G Switch (CRS518-16XS-2XQ-RM)",
+      "variants": [
+        "mikrotik_only",
+        "mikrotik_fortigate",
+        "mikrotik_paloalto"
+      ],
+      "extensions_used": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "tris": 48138,
+      "mesh_count": 24,
+      "node_count": 43,
+      "animations": [
+        "ExplodedView"
+      ],
+      "top_cover_nodes": [
+        "Chassis_Top_Cover_Mesh",
+        "Chassis_Top_Cover"
+      ],
+      "raw_dim_bl_mm": [
+        482.6,
+        287.5,
+        44.88
+      ],
+      "placed_dim_mm": [
+        482.6,
+        287.5,
+        44.88
+      ],
+      "placed_aabb_bl_mm": {
+        "min": [
+          -241.3,
+          -394.0,
+          766.75
+        ],
+        "max": [
+          241.3,
+          -106.5,
+          811.63
+        ]
+      },
+      "orientation_diag": {
+        "ear_count": 2,
+        "front_hints": 8,
+        "rear_hints": 3
+      },
+      "gltf_transform": {
+        "position_m": [
+          -0.0,
+          0.76675,
+          0.247
+        ],
+        "rotation_y_rad": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "blender_transform": {
+        "location_m": [
+          -0.0,
+          -0.247,
+          0.76675
+        ],
+        "rotation_z_rad": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "anchors_rack_bl_mm": {
+        "front_y": -394.0,
+        "rear_y": -106.5,
+        "z_mid": 789.19,
+        "psu1_rear": [
+          145.0,
+          -106.5,
+          789.19
+        ],
+        "psu2_rear": [
+          -145.0,
+          -106.5,
+          789.19
+        ],
+        "oob_mgmt_rear": [
+          -60.0,
+          -106.5,
+          789.19
+        ]
+      }
+    }
+  }
+}

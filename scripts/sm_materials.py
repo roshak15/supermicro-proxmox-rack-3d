@@ -408,6 +408,20 @@ def build_materials(glb_safe: bool = True) -> dict:
     m["tim_pad_blue"] = _make_pbr("Mat_TIM_Pad_Blue", (0.20, 0.56, 0.86, 1.0), metallic=0.0, roughness=0.68)
     m["plp_cap_yellow"] = _make_pbr("Mat_PLP_Cap_Yellow", (0.94, 0.72, 0.06, 1.0), metallic=0.06, roughness=0.34, coat_weight=0.15)
     m["ramp_orange"] = _make_pbr("Mat_HSA_Ramp_Orange", (0.96, 0.34, 0.02, 1.0), metallic=0.0, roughness=0.32)
+    m["silicon_die_irid"] = _make_pbr(
+        "Mat_Silicon_Die_Iridescent", (0.14, 0.22, 0.36, 1.0), metallic=0.88, roughness=0.08,
+        coat_weight=0.68, image_path=tex.get("silicon_die_irid", ""),
+    )
+    m["acoustic_foam_white"] = _make_pbr("Mat_Acoustic_Foam_White", (0.86, 0.87, 0.88, 1.0), metallic=0.0, roughness=0.84)
+    m["desiccant_white"] = _make_pbr("Mat_Helio_Filter_White", (0.90, 0.91, 0.93, 1.0), metallic=0.0, roughness=0.62)
+    m["patch_panel_front"] = _make_pbr(
+        "Mat_Patch_Panel_Front", (0.14, 0.16, 0.19, 1.0), metallic=0.32, roughness=0.38,
+        image_path=tex.get("patch_panel_front", ""),
+    )
+    m["oob_switch_front"] = _make_pbr(
+        "Mat_OOB_Switch_Front", (0.14, 0.16, 0.20, 1.0), metallic=0.30, roughness=0.38,
+        image_path=tex.get("oob_switch_front", ""),
+    )
 
     # Ports & structured rack cables
     m["vga_blue"] = _make_pbr("Mat_VGA_Blue", (0.04, 0.22, 0.68, 1.0), metallic=0.04, roughness=0.36)
@@ -417,8 +431,14 @@ def build_materials(glb_safe: bool = True) -> dict:
     m["cable_dac_amber"] = _make_pbr("Mat_Cable_DAC_Amber", (0.90, 0.38, 0.02, 1.0), metallic=0.06, roughness=0.36, coat_weight=0.15)
     m["cable_sas_violet"] = _make_pbr("Mat_Cable_SAS4_Violet", (0.36, 0.12, 0.72, 1.0), metallic=0.08, roughness=0.40, coat_weight=0.12)
     m["cable_ipmi_yellow"] = _make_pbr("Mat_Cable_IPMI_Yellow", (0.92, 0.72, 0.04, 1.0), metallic=0.02, roughness=0.42)
+    m["cable_fiber_aqua"] = _make_pbr("Mat_Cable_Fiber_OM4_Aqua", (0.04, 0.78, 0.86, 1.0), metallic=0.02, roughness=0.30, coat_weight=0.20)
+    m["cable_patch_blue"] = _make_pbr("Mat_Cable_Patch_Blue", (0.05, 0.34, 0.84, 1.0), metallic=0.02, roughness=0.42)
     m["cable_power"] = _make_pbr("Mat_Cable_Power_Black", (0.022, 0.024, 0.028, 1.0), metallic=0.02, roughness=0.58)
     m["cable_power_blue"] = _make_pbr("Mat_Cable_Power_Blue", (0.03, 0.20, 0.56, 1.0), metallic=0.02, roughness=0.52)
+    m["cable_pe_ground"] = _make_pbr(
+        "Mat_Cable_PE_Ground", (0.55, 0.72, 0.12, 1.0), metallic=0.02, roughness=0.44,
+        image_path=tex.get("cable_pe_ground", ""),
+    )
 
     # 6 Dedicated Emissive Status LED Materials (exact names for Three.js runtime animation!)
     m["led_power_green"] = _make_pbr(

@@ -289,7 +289,7 @@ def export_glb() -> None:
     qa = spec.get("qa_limits", {})
     max_glb_mb = float(qa.get("max_glb_mb", 10.0))
     used_rdo_lambda = 1.4
-    for rdo_lam in (1.4, 2.2, 3.2):
+    for rdo_lam in (1.4, 1.8, 2.2, 2.8):
         used_rdo_lambda = rdo_lam
         _run(
             [
@@ -310,7 +310,7 @@ def export_glb() -> None:
             env=env,
             timeout=180,
         )
-        if out_glb.stat().st_size / (1024 * 1024) <= (max_glb_mb - 0.35):
+        if out_glb.stat().st_size / (1024 * 1024) <= min(9.5, max_glb_mb - 0.35):
             break
 
     shutil.copy2(out_glb, colab_glb)
@@ -343,18 +343,33 @@ def export_glb() -> None:
         for m in all_val_msgs[:10]
     ]
 
-    # Step 4: Hard-verify GLB JSON chunk (23 canonical + 30 child drive nodes, 6 LEDs, tangents, UASTC KTX2, Meshopt)
+    # Step 4: Hard-verify GLB JSON chunk (25 canonical + 9 SN861 + 10 HC590 + 22 bays/slots + JBOD_Top_Cover + Blanking_U17 + 7 Cables)
     gltf, bin_chunk = _parse_glb(out_glb)
     glb_node_names = [n.get("name", "") for n in gltf.get("nodes", [])]
     glb_node_set = set(glb_node_names)
 
     expected_canonical = ["PVE1_SlideRoot"] + [c["glb_node"] for c in spec["components"]]
     expected_nvme_bays = [f"SM_NVMe_Bay_{i}" for i in range(10)]
-    expected_sn861 = ["WD_SN861_Caddy", "WD_SN861_TopCover_TIM", "WD_SN861_PCB_PLP", "WD_SN861_BaseTray"]
+    expected_sn861 = [
+        "WD_SN861_Caddy", "WD_SN861_BaseTray", "WD_SN861_PCB_Core", "WD_SN861_Controller_IHS",
+        "WD_SN861_NAND_Cutaway", "WD_SN861_PLP_Bank", "WD_SN861_TIM_Pads", "WD_SN861_TopCover", "WD_SN861_Screws_4x",
+    ]
     expected_jbod_slots = [f"JBOD_LFF_Slot_{i}" for i in range(12)]
-    expected_hc590 = ["WD_HC590_Caddy_PCB", "WD_HC590_HelioCover", "WD_HC590_Platters_11x", "WD_HC590_HSA_VCM"]
+    expected_hc590 = [
+        "WD_HC590_Caddy", "WD_HC590_Bottom_PCB", "WD_HC590_HDA_BaseDeck", "WD_HC590_PlatterStack_10x",
+        "WD_HC590_TopPlatter_Single", "WD_HC590_Spindle_Clamp", "WD_HC590_HSA_Actuator",
+        "WD_HC590_VCM_TopMagnet", "WD_HC590_ParkingRamp", "WD_HC590_HelioCover",
+    ]
+    expected_cables = [
+        "Cables_Patchcords_Front", "Cables_Var_MikroTik", "Cables_Var_NGFW",
+        "Cables_DAC_25G_100G", "Cables_OOB_IPMI_Rear", "Cables_SAS4_Multipath", "Cables_Power_2N_PE",
+    ]
+    expected_extras = ["JBOD_Top_Cover", "Rack_Blanking_U17"]
 
-    all_expected = expected_canonical + expected_nvme_bays + expected_sn861 + expected_jbod_slots + expected_hc590
+    all_expected = (
+        expected_canonical + expected_nvme_bays + expected_sn861
+        + expected_jbod_slots + expected_hc590 + expected_cables + expected_extras
+    )
     missing_nodes = [n for n in all_expected if n not in glb_node_set]
 
     glb_mat_names = [m.get("name", "") for m in gltf.get("materials", [])]
@@ -413,7 +428,7 @@ def export_glb() -> None:
         warnings.append(f"Expected >= 15 animation channels, got {anim_channels}")
 
     status = {
-        "stage": "M10_UASTC_KTX2_Meshopt_GLB_Export",
+        "stage": "M15_UASTC_KTX2_Meshopt_GLB_Export",
         "status": "ok" if not warnings else "err",
         "duration_sec": round(time.time() - t0, 2),
         "raw_glb_mb": raw_mb,
@@ -432,11 +447,13 @@ def export_glb() -> None:
         "expected_total_verified_nodes": len(all_expected),
         "glb_nodes_count": len(glb_node_names),
         "missing_nodes": missing_nodes,
-        "verified_drive_nodes": {
-            "nvme_bays": [n for n in expected_nvme_bays if n in glb_node_set],
-            "wd_sn861_layers": [n for n in expected_sn861 if n in glb_node_set],
-            "jbod_slots": [n for n in expected_jbod_slots if n in glb_node_set],
-            "wd_hc590_layers": [n for n in expected_hc590 if n in glb_node_set],
+        "verified_hierarchy": {
+            "nvme_bays": len([n for n in expected_nvme_bays if n in glb_node_set]),
+            "wd_sn861_layers": len([n for n in expected_sn861 if n in glb_node_set]),
+            "jbod_slots": len([n for n in expected_jbod_slots if n in glb_node_set]),
+            "wd_hc590_layers": len([n for n in expected_hc590 if n in glb_node_set]),
+            "cable_layers": [n for n in expected_cables if n in glb_node_set],
+            "extras": [n for n in expected_extras if n in glb_node_set],
         },
         "animated_led_materials_present": [n for n in expected_leds if n in glb_mat_names],
         "extensions_used": ext_used,

@@ -5,6 +5,7 @@ VM/LXC 3D Screens), and PIL Broadcast Typography Overlay helpers.
 Runs exclusively in Google Colab Blender 4.5 LTS (Cycles OPTIX + OpenImageDenoise).
 """
 
+import json
 import math
 import os
 import sys
@@ -34,6 +35,73 @@ def load_master_blend() -> dict:
         bms.build_master_scene()
     bpy.ops.wm.open_mainfile(filepath=str(MASTER_BLEND))
     return sm.load_spec()
+
+
+def import_calibrated_sister_gear(variant: str = "mikrotik_paloalto") -> list[str]:
+    """Import calibrated real sister-repo GLBs into the active Cycles render scene using
+    /content/sm_build/gear_alignment.json, and toggle variant blanking/cable layers cleanly.
+    Variants: 'mikrotik_only', 'mikrotik_fortigate', 'mikrotik_paloalto'.
+    """
+    align_path = Path("/content/sm_build/gear_alignment.json")
+    if not align_path.exists():
+        return []
+    align = json.loads(align_path.read_text(encoding="utf-8"))
+    gear_map = align.get("gear", {})
+
+    # Toggle U17 blanking & variant front jumper layers
+    is_ngfw = variant in ("mikrotik_fortigate", "mikrotik_paloalto")
+    for nm, hide in [
+        ("Rack_Blanking_U17", is_ngfw),
+        ("Cables_Var_MikroTik", is_ngfw),
+        ("Cables_Var_NGFW", not is_ngfw),
+    ]:
+        if nm in bpy.data.objects:
+            bpy.data.objects[nm].hide_render = hide
+            bpy.data.objects[nm].hide_viewport = hide
+
+    # Remove any previously mounted sister gear
+    for obj in list(bpy.data.objects):
+        if obj.name.startswith("GearMount_"):
+            for ch in list(obj.children_recursive):
+                bpy.data.objects.remove(ch, do_unlink=True)
+            bpy.data.objects.remove(obj, do_unlink=True)
+
+    loaded = []
+    scene = bpy.context.scene
+    cur_frame = scene.frame_current
+    for gid, ginfo in gear_map.items():
+        if variant not in ginfo.get("variants", []):
+            continue
+        dec_glb = Path(f"/content/sm_build/gear_decoded/{gid}_decoded.glb")
+        raw_glb = Path(f"/content/sm_build/gear/{gid}.glb")
+        src = dec_glb if dec_glb.exists() else raw_glb
+        if not src.exists():
+            continue
+
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(src))
+        new_objs = [o for o in bpy.data.objects if o not in before]
+        # Pin sister gear in resting assembled Frame 1 pose so pve1 Frame 60 explode doesn't explode U16-U18 gear!
+        scene.frame_set(1)
+        bpy.context.view_layer.update()
+        for o in new_objs:
+            if o.animation_data:
+                o.animation_data_clear()
+
+        mount = bpy.data.objects.new(f"GearMount_{gid}", None)
+        scene.collection.objects.link(mount)
+        bt = ginfo["blender_transform"]
+        mount.location = Vector(bt["location_m"])
+        mount.rotation_euler = (0.0, 0.0, float(bt["rotation_z_rad"]))
+        mount.scale = Vector(bt["scale"])
+        for o in new_objs:
+            if o.parent is None:
+                o.parent = mount
+        loaded.append(gid)
+
+    scene.frame_set(cur_frame)
+    bpy.context.view_layer.update()
+    return loaded
 
 
 def configure_cycles_optix(width: int, height: int, samples: int, fmt: str = "PNG", quality: int = 90) -> str:

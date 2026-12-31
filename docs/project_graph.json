@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-31T08:30:51+00:00",
+  "updated_at": "2026-12-31T08:57:18+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -261,7 +261,7 @@
       "label": "File",
       "props": {
         "path": "docs/spec.json",
-        "size_kb": 49.4
+        "size_kb": 53.7
       }
     },
     "file:scripts/colab_extract_spec.py": {
@@ -790,7 +790,7 @@
       "props": {
         "path": "blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
         "ext": "blend",
-        "size_kb": 9182.2
+        "size_kb": 9449.6
       }
     },
     "file:scripts/build_master_scene.py": {
@@ -798,7 +798,7 @@
       "label": "File",
       "props": {
         "path": "scripts/build_master_scene.py",
-        "size_kb": 9.8
+        "size_kb": 10.3
       }
     },
     "module:scripts.build_master_scene": {
@@ -990,7 +990,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_rack_chassis.py",
-        "size_kb": 34.7
+        "size_kb": 46.8
       }
     },
     "module:scripts.parts_rack_chassis": {
@@ -1033,7 +1033,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_cluster_nodes",
-        "line": 234,
+        "line": 304,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1042,7 +1042,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_chassis_base",
-        "line": 489,
+        "line": 703,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1051,7 +1051,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_top_cover",
-        "line": 539,
+        "line": 753,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1060,7 +1060,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_front_control_ears",
-        "line": 562,
+        "line": 776,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1069,7 +1069,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch1",
-        "line": 609,
+        "line": 823,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1078,7 +1078,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 626,
+        "line": 842,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1157,7 +1157,7 @@
       "label": "File",
       "props": {
         "path": "scripts/sm_materials.py",
-        "size_kb": 40.4
+        "size_kb": 41.6
       }
     },
     "module:scripts.sm_materials": {
@@ -1254,7 +1254,7 @@
       "label": "Function",
       "props": {
         "name": "_configure_cycles_gpu",
-        "line": 804,
+        "line": 824,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1263,7 +1263,7 @@
       "label": "Function",
       "props": {
         "name": "setup_studio_world_and_lights",
-        "line": 839,
+        "line": 859,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1272,7 +1272,7 @@
       "label": "Function",
       "props": {
         "name": "render_batch_preview",
-        "line": 881,
+        "line": 901,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1281,7 +1281,7 @@
       "label": "Function",
       "props": {
         "name": "compute_batch_qa",
-        "line": 936,
+        "line": 956,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1300,7 +1300,7 @@
       "props": {
         "path": "assets/render_proxmox_vms.png",
         "ext": "png",
-        "size_kb": 2326.2
+        "size_kb": 2340.2
       }
     },
     "asset:assets/render_rack_overview.png": {
@@ -1309,7 +1309,7 @@
       "props": {
         "path": "assets/render_rack_overview.png",
         "ext": "png",
-        "size_kb": 2231.0
+        "size_kb": 2350.5
       }
     },
     "asset:assets/render_server_assembled.png": {
@@ -1318,7 +1318,7 @@
       "props": {
         "path": "assets/render_server_assembled.png",
         "ext": "png",
-        "size_kb": 2397.4
+        "size_kb": 2514.5
       }
     },
     "asset:assets/render_server_exploded.png": {
@@ -1327,7 +1327,7 @@
       "props": {
         "path": "assets/render_server_exploded.png",
         "ext": "png",
-        "size_kb": 2396.2
+        "size_kb": 2494.5
       }
     },
     "asset:assets/supermicro_rack_as1115cs.glb": {
@@ -1336,7 +1336,7 @@
       "props": {
         "path": "assets/supermicro_rack_as1115cs.glb",
         "ext": "glb",
-        "size_kb": 7955.0
+        "size_kb": 8587.0
       }
     },
     "asset:assets/turntable_360.mp4": {
@@ -1345,7 +1345,7 @@
       "props": {
         "path": "assets/turntable_360.mp4",
         "ext": "mp4",
-        "size_kb": 1994.8
+        "size_kb": 2280.5
       }
     },
     "file:scripts/export_glb.py": {
@@ -1353,7 +1353,7 @@
       "label": "File",
       "props": {
         "path": "scripts/export_glb.py",
-        "size_kb": 18.6
+        "size_kb": 19.4
       }
     },
     "module:scripts.export_glb": {
@@ -1387,7 +1387,7 @@
       "label": "File",
       "props": {
         "path": "scripts/m3_studio_fx.py",
-        "size_kb": 21.7
+        "size_kb": 24.4
       }
     },
     "module:scripts.m3_studio_fx": {
@@ -1403,7 +1403,7 @@
       "label": "Function",
       "props": {
         "name": "load_master_blend",
-        "line": 30,
+        "line": 31,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1412,7 +1412,7 @@
       "label": "Function",
       "props": {
         "name": "configure_cycles_optix",
-        "line": 39,
+        "line": 107,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1421,7 +1421,7 @@
       "label": "Function",
       "props": {
         "name": "_remove_obj_if_exists",
-        "line": 111,
+        "line": 179,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1430,7 +1430,7 @@
       "label": "Function",
       "props": {
         "name": "setup_datacenter_studio",
-        "line": 116,
+        "line": 184,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1439,7 +1439,7 @@
       "label": "Function",
       "props": {
         "name": "set_camera",
-        "line": 188,
+        "line": 256,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1448,7 +1448,7 @@
       "label": "Function",
       "props": {
         "name": "_make_vm_screen_textures",
-        "line": 206,
+        "line": 274,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1457,7 +1457,7 @@
       "label": "Function",
       "props": {
         "name": "build_proxmox_vm_stage",
-        "line": 342,
+        "line": 410,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1466,7 +1466,7 @@
       "label": "Function",
       "props": {
         "name": "make_contact_sheet",
-        "line": 465,
+        "line": 533,
         "file": "scripts/m3_studio_fx.py"
       }
     },
@@ -1579,7 +1579,7 @@
       "label": "File",
       "props": {
         "path": "scripts/render_turntable.py",
-        "size_kb": 4.7
+        "size_kb": 4.8
       }
     },
     "module:scripts.render_turntable": {
@@ -2461,7 +2461,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_cabling",
-        "line": 341,
+        "line": 411,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -2479,7 +2479,7 @@
       "label": "File",
       "props": {
         "path": "scripts/textures_pbr.py",
-        "size_kb": 51.8
+        "size_kb": 56.2
       }
     },
     "module:scripts.textures_pbr": {
@@ -2585,7 +2585,7 @@
       "label": "Function",
       "props": {
         "name": "generate_all_pbr_textures",
-        "line": 1012,
+        "line": 1087,
         "file": "scripts/textures_pbr.py"
       }
     },
@@ -2594,14 +2594,14 @@
       "label": "SpecItem",
       "props": {
         "id": "rack_cabling",
-        "part_number": "True 2N C13/C14 + C19/C20 UPS + 2× SAS4 SFF-8644 + 2× SFP28 DAC + CAT6A IPMI",
-        "count": 16,
+        "part_number": "7 Hideable Cable Layers: Power 2N+PE + 4× SAS4 + 6× 25G DAC + Variant Jumpers + OOB/Patch",
+        "count": 7,
         "dimensions_mm": [
-          496.4,
-          793.7,
-          659.1
+          538.5,
+          869.1,
+          839.7
         ],
-        "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3; True 2N A+B Datacenter Power & SAS4 SFF-8644 JBOD Multipath"
+        "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3; True 2N A+B + PE Grounding + Dual-Host SAS4 Multipath + 3-Variant U16–U18 Front Jumpers"
       }
     },
     "comp:Rack_Cabling": {
@@ -2609,7 +2609,7 @@
       "label": "Component",
       "props": {
         "glb_node": "Rack_Cabling",
-        "name": "True 2N Power (PDU-A/B), Dual SAS4 Multipath, 25GbE DAC & IPMI Cabling",
+        "name": "Structured 7-Layer Rack Cabling (True 2N Power/PE, SAS4, 25G/100G DAC, OOB/IPMI, Front Patch)",
         "category": "networking",
         "status": "built"
       }
@@ -3612,7 +3612,7 @@
       "props": {
         "path": "assets/render_proxmox_vms.webp",
         "ext": "webp",
-        "size_kb": 146.4
+        "size_kb": 150.3
       }
     },
     "asset:assets/render_rack_overview.webp": {
@@ -3621,7 +3621,7 @@
       "props": {
         "path": "assets/render_rack_overview.webp",
         "ext": "webp",
-        "size_kb": 110.3
+        "size_kb": 137.1
       }
     },
     "asset:assets/render_server_assembled.webp": {
@@ -3630,7 +3630,7 @@
       "props": {
         "path": "assets/render_server_assembled.webp",
         "ext": "webp",
-        "size_kb": 173.5
+        "size_kb": 205.0
       }
     },
     "asset:assets/render_server_exploded.webp": {
@@ -3639,7 +3639,7 @@
       "props": {
         "path": "assets/render_server_exploded.webp",
         "ext": "webp",
-        "size_kb": 150.9
+        "size_kb": 169.3
       }
     },
     "fn:scripts/colab_model_qa.py:_ensure_repo_mirror": {
@@ -3692,7 +3692,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_jbod_drives.py",
-        "size_kb": 24.8
+        "size_kb": 32.3
       }
     },
     "module:scripts.parts_jbod_drives": {
@@ -3708,7 +3708,7 @@
       "label": "Function",
       "props": {
         "name": "_make_empty",
-        "line": 38,
+        "line": 51,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3717,7 +3717,7 @@
       "label": "Function",
       "props": {
         "name": "_build_wd_sn861_layers",
-        "line": 53,
+        "line": 66,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3726,7 +3726,7 @@
       "label": "Function",
       "props": {
         "name": "_build_nvme_bay_simple",
-        "line": 134,
+        "line": 200,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3735,7 +3735,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_nvme_caddies_10x",
-        "line": 160,
+        "line": 223,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3744,7 +3744,7 @@
       "label": "Function",
       "props": {
         "name": "_build_wd_hc590_layers",
-        "line": 187,
+        "line": 250,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3753,7 +3753,7 @@
       "label": "Function",
       "props": {
         "name": "_build_jbod_slot_simple",
-        "line": 294,
+        "line": 401,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3762,7 +3762,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_jbod_2u_12bay",
-        "line": 316,
+        "line": 420,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3771,7 +3771,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_ups_2u",
-        "line": 251,
+        "line": 321,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -3780,7 +3780,7 @@
       "label": "Function",
       "props": {
         "name": "_build_pdu_0u",
-        "line": 305,
+        "line": 375,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -3789,7 +3789,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_pdu_a_0u",
-        "line": 331,
+        "line": 401,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -3798,7 +3798,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_pdu_b_0u",
-        "line": 336,
+        "line": 406,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -3807,7 +3807,7 @@
       "label": "Function",
       "props": {
         "name": "_collect_mesh_descendants",
-        "line": 870,
+        "line": 890,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -4160,7 +4160,7 @@
       "label": "File",
       "props": {
         "path": "src/physics-engine.js",
-        "size_kb": 8.3
+        "size_kb": 8.7
       }
     },
     "module:src/physics-engine.js": {
@@ -4192,7 +4192,7 @@
       "label": "File",
       "props": {
         "path": "src/power-ups.js",
-        "size_kb": 16.7
+        "size_kb": 17.9
       }
     },
     "module:src/power-ups.js": {
@@ -4718,6 +4718,316 @@
         "size_kb": 10.2
       }
     },
+    "file:docs/gear_alignment.json": {
+      "id": "file:docs/gear_alignment.json",
+      "label": "File",
+      "props": {
+        "path": "docs/gear_alignment.json",
+        "size_kb": 9.4
+      }
+    },
+    "file:scripts/calibrate_external_gear.py": {
+      "id": "file:scripts/calibrate_external_gear.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/calibrate_external_gear.py",
+        "size_kb": 18.0
+      }
+    },
+    "module:scripts.calibrate_external_gear": {
+      "id": "module:scripts.calibrate_external_gear",
+      "label": "Module",
+      "props": {
+        "path": "scripts/calibrate_external_gear.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/calibrate_external_gear.py:_parse_glb_json": {
+      "id": "fn:scripts/calibrate_external_gear.py:_parse_glb_json",
+      "label": "Function",
+      "props": {
+        "name": "_parse_glb_json",
+        "line": 85,
+        "file": "scripts/calibrate_external_gear.py"
+      }
+    },
+    "fn:scripts/calibrate_external_gear.py:_ensure_ktx44": {
+      "id": "fn:scripts/calibrate_external_gear.py:_ensure_ktx44",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_ktx44",
+        "line": 98,
+        "file": "scripts/calibrate_external_gear.py"
+      }
+    },
+    "fn:scripts/calibrate_external_gear.py:_ensure_gltf_transform_deps": {
+      "id": "fn:scripts/calibrate_external_gear.py:_ensure_gltf_transform_deps",
+      "label": "Function",
+      "props": {
+        "name": "_ensure_gltf_transform_deps",
+        "line": 138,
+        "file": "scripts/calibrate_external_gear.py"
+      }
+    },
+    "fn:scripts/calibrate_external_gear.py:_decode_glb_for_blender": {
+      "id": "fn:scripts/calibrate_external_gear.py:_decode_glb_for_blender",
+      "label": "Function",
+      "props": {
+        "name": "_decode_glb_for_blender",
+        "line": 156,
+        "file": "scripts/calibrate_external_gear.py"
+      }
+    },
+    "fn:scripts/calibrate_external_gear.py:_detect_front_and_ears": {
+      "id": "fn:scripts/calibrate_external_gear.py:_detect_front_and_ears",
+      "label": "Function",
+      "props": {
+        "name": "_detect_front_and_ears",
+        "line": 239,
+        "file": "scripts/calibrate_external_gear.py"
+      }
+    },
+    "fn:scripts/calibrate_external_gear.py:calibrate_all": {
+      "id": "fn:scripts/calibrate_external_gear.py:calibrate_all",
+      "label": "Function",
+      "props": {
+        "name": "calibrate_all",
+        "line": 288,
+        "file": "scripts/calibrate_external_gear.py"
+      }
+    },
+    "fn:scripts/m3_studio_fx.py:import_calibrated_sister_gear": {
+      "id": "fn:scripts/m3_studio_fx.py:import_calibrated_sister_gear",
+      "label": "Function",
+      "props": {
+        "name": "import_calibrated_sister_gear",
+        "line": 40,
+        "file": "scripts/m3_studio_fx.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_patch_panel_1u": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_patch_panel_1u",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_patch_panel_1u",
+        "line": 180,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_oob_switch_1u": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_oob_switch_1u",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_oob_switch_1u",
+        "line": 221,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "fn:scripts/parts_rack_chassis.py:build_rack_blanking_panels": {
+      "id": "fn:scripts/parts_rack_chassis.py:build_rack_blanking_panels",
+      "label": "Function",
+      "props": {
+        "name": "build_rack_blanking_panels",
+        "line": 266,
+        "file": "scripts/parts_rack_chassis.py"
+      }
+    },
+    "file:src/network-variants.js": {
+      "id": "file:src/network-variants.js",
+      "label": "File",
+      "props": {
+        "path": "src/network-variants.js",
+        "size_kb": 11.7
+      }
+    },
+    "module:src/network-variants.js": {
+      "id": "module:src/network-variants.js",
+      "label": "Module",
+      "props": {
+        "path": "src/network-variants.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/network-variants.js:createNetworkVariantController": {
+      "id": "fn:src/network-variants.js:createNetworkVariantController",
+      "label": "Function",
+      "props": {
+        "name": "createNetworkVariantController",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:getVariant": {
+      "id": "fn:src/network-variants.js:getVariant",
+      "label": "Function",
+      "props": {
+        "name": "getVariant",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:setVariant": {
+      "id": "fn:src/network-variants.js:setVariant",
+      "label": "Function",
+      "props": {
+        "name": "setVariant",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:setLayerVisible": {
+      "id": "fn:src/network-variants.js:setLayerVisible",
+      "label": "Function",
+      "props": {
+        "name": "setLayerVisible",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:toggleLayer": {
+      "id": "fn:src/network-variants.js:toggleLayer",
+      "label": "Function",
+      "props": {
+        "name": "toggleLayer",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:setAllCablesVisible": {
+      "id": "fn:src/network-variants.js:setAllCablesVisible",
+      "label": "Function",
+      "props": {
+        "name": "setAllCablesVisible",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:toggleGearExplode": {
+      "id": "fn:src/network-variants.js:toggleGearExplode",
+      "label": "Function",
+      "props": {
+        "name": "toggleGearExplode",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:computeNetworkPowerLoads": {
+      "id": "fn:src/network-variants.js:computeNetworkPowerLoads",
+      "label": "Function",
+      "props": {
+        "name": "computeNetworkPowerLoads",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:getNodeVisibilityMap": {
+      "id": "fn:src/network-variants.js:getNodeVisibilityMap",
+      "label": "Function",
+      "props": {
+        "name": "getNodeVisibilityMap",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:formatCliOutput": {
+      "id": "fn:src/network-variants.js:formatCliOutput",
+      "label": "Function",
+      "props": {
+        "name": "formatCliOutput",
+        "file": "src/network-variants.js"
+      }
+    },
+    "fn:src/network-variants.js:getSnapshot": {
+      "id": "fn:src/network-variants.js:getSnapshot",
+      "label": "Function",
+      "props": {
+        "name": "getSnapshot",
+        "file": "src/network-variants.js"
+      }
+    },
+    "file:tests/test_network_variants.mjs": {
+      "id": "file:tests/test_network_variants.mjs",
+      "label": "File",
+      "props": {
+        "path": "tests/test_network_variants.mjs",
+        "size_kb": 3.5
+      }
+    },
+    "spec:rack_patch_panel_1u": {
+      "id": "spec:rack_patch_panel_1u",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_patch_panel_1u",
+        "part_number": "PP-24C6A-6OM4-1U",
+        "count": 1,
+        "dimensions_mm": [
+          482.6,
+          160.0,
+          43.5
+        ],
+        "source_ref": "EIA-310-D 1U 24-port CAT6A Shielded Keystone + OM4 LC-Duplex Fiber Cassette + Front Finger-Duct Organizer"
+      }
+    },
+    "comp:Rack_Patch_Panel_1U": {
+      "id": "comp:Rack_Patch_Panel_1U",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_Patch_Panel_1U",
+        "name": "1U 24-Port CAT6A + 6-Port OM4 Fiber Patch Panel (U15)",
+        "category": "networking",
+        "status": "built"
+      }
+    },
+    "spec:rack_oob_switch_1u": {
+      "id": "spec:rack_oob_switch_1u",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_oob_switch_1u",
+        "part_number": "CSS326-24G-2S+RM (OOB Mgmt)",
+        "count": 1,
+        "dimensions_mm": [
+          482.6,
+          240.0,
+          43.5
+        ],
+        "source_ref": "EIA-310-D 1U 24x 1GbE RJ45 + 2x 10G SFP+ Dedicated Out-of-Band Management Switch"
+      }
+    },
+    "comp:Rack_OOB_Switch_1U": {
+      "id": "comp:Rack_OOB_Switch_1U",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_OOB_Switch_1U",
+        "name": "1U 24-Port 1GbE Out-of-Band Management Switch (U14)",
+        "category": "networking",
+        "status": "built"
+      }
+    },
+    "spec:rack_blanking_panels": {
+      "id": "spec:rack_blanking_panels",
+      "label": "SpecItem",
+      "props": {
+        "id": "rack_blanking_panels",
+        "part_number": "MCP-210-00084-0B (×7)",
+        "count": 7,
+        "dimensions_mm": [
+          482.6,
+          14.0,
+          666.1
+        ],
+        "source_ref": "Supermicro MCP-210-00084-0B 1U Tool-less Cold-Aisle Containment Blanking Panels"
+      }
+    },
+    "comp:Rack_Blanking_Panels": {
+      "id": "comp:Rack_Blanking_Panels",
+      "label": "Component",
+      "props": {
+        "glb_node": "Rack_Blanking_Panels",
+        "name": "1U EIA-310-D Blanking Panels (U03, U06, U08, U10, U12, U13 + Toggleable U17)",
+        "category": "rack",
+        "status": "built"
+      }
+    },
+    "commit:3c52f13": {
+      "id": "commit:3c52f13",
+      "label": "Commit",
+      "props": {
+        "sha": "3c52f13",
+        "date": "2026-12-31",
+        "message": "M14-pre: add rack/drive audit and import 4 sister-project network GLBs (CCR2216, CRS518, FG-200G, PA-3410)"
+      }
+    },
     "commit:fd85013": {
       "id": "commit:fd85013",
       "label": "Commit",
@@ -4815,15 +5125,6 @@
         "sha": "5eba323",
         "date": "2026-12-30",
         "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
-      }
-    },
-    "commit:e31884a": {
-      "id": "commit:e31884a",
-      "label": "Commit",
-      "props": {
-        "sha": "e31884a",
-        "date": "2026-12-30",
-        "message": "M3: export Draco GLB, 4x FullHD Cycles renders, turntable & Proxmox showcase MP4s"
       }
     }
   },
@@ -8889,6 +9190,276 @@
       "props": {}
     },
     {
+      "src": "file:scripts/calibrate_external_gear.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.calibrate_external_gear",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:math",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:shutil",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:struct",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:subprocess",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:sys",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:bpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:mathutils",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "IMPORTS",
+      "dst": "ext:sm_materials",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "DEFINES",
+      "dst": "fn:scripts/calibrate_external_gear.py:_parse_glb_json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "DEFINES",
+      "dst": "fn:scripts/calibrate_external_gear.py:_ensure_ktx44",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "DEFINES",
+      "dst": "fn:scripts/calibrate_external_gear.py:_ensure_gltf_transform_deps",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "DEFINES",
+      "dst": "fn:scripts/calibrate_external_gear.py:_decode_glb_for_blender",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "DEFINES",
+      "dst": "fn:scripts/calibrate_external_gear.py:_detect_front_and_ears",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.calibrate_external_gear",
+      "label": "DEFINES",
+      "dst": "fn:scripts/calibrate_external_gear.py:calibrate_all",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "IMPORTS",
+      "dst": "ext:json",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.m3_studio_fx",
+      "label": "DEFINES",
+      "dst": "fn:scripts/m3_studio_fx.py:import_calibrated_sister_gear",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_patch_panel_1u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_oob_switch_1u",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.parts_rack_chassis",
+      "label": "DEFINES",
+      "dst": "fn:scripts/parts_rack_chassis.py:build_rack_blanking_panels",
+      "props": {}
+    },
+    {
+      "src": "file:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "module:src/network-variants.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:createNetworkVariantController",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:getVariant",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:setVariant",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:setLayerVisible",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:toggleLayer",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:setAllCablesVisible",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:toggleGearExplode",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:computeNetworkPowerLoads",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:getNodeVisibilityMap",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:formatCliOutput",
+      "props": {}
+    },
+    {
+      "src": "module:src/network-variants.js",
+      "label": "DEFINES",
+      "dst": "fn:src/network-variants.js:getSnapshot",
+      "props": {}
+    },
+    {
+      "src": "comp:Rack_Patch_Panel_1U",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_patch_panel_1u",
+      "props": {
+        "glb_node": "Rack_Patch_Panel_1U"
+      }
+    },
+    {
+      "src": "comp:Rack_OOB_Switch_1U",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_oob_switch_1u",
+      "props": {
+        "glb_node": "Rack_OOB_Switch_1U"
+      }
+    },
+    {
+      "src": "comp:Rack_Blanking_Panels",
+      "label": "MAPS_TO",
+      "dst": "spec:rack_blanking_panels",
+      "props": {
+        "glb_node": "Rack_Blanking_Panels"
+      }
+    },
+    {
+      "src": "asset:assets/gear/fortigate_200g.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:3c52f13",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/gear/mikrotik_ccr2216.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:3c52f13",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/gear/mikrotik_crs518.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:3c52f13",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/gear/paloalto_pa3410.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:3c52f13",
+      "props": {}
+    },
+    {
+      "src": "file:docs/audit_racku_server.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:3c52f13",
+      "props": {}
+    },
+    {
       "src": "file:README.md",
       "label": "CHANGED_IN",
       "dst": "commit:fd85013",
@@ -9606,90 +10177,6 @@
       "src": "file:tests/model_test_results.json",
       "label": "CHANGED_IN",
       "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/proxmox_supermicro_showcase.mp4",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_proxmox_vms.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_rack_overview.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_server_assembled.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_server_exploded.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/supermicro_rack_as1115cs.glb",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/turntable_360.mp4",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/export_glb.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/m3_studio_fx.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/render_showcase_mp4.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/render_stills.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/render_turntable.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/sm_materials.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:e31884a",
       "props": {}
     }
   ]

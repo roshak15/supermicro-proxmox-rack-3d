@@ -142,12 +142,44 @@
     "rear_rail_y_mm": 320.0,
     "u_slots": [
       {
+        "u_range": [18, 18],
+        "z_bottom_mm": 855.65,
+        "height_mm": 44.45,
+        "device": "MikroTik CCR2216-1G-12XS-2XQ Core Border Router (External Sister GLB)",
+        "glb_node": "External_CCR2216_U18",
+        "role": "100GbE/25GbE Core Border Router & BGP/VLAN Gateway"
+      },
+      {
+        "u_range": [17, 17],
+        "z_bottom_mm": 811.2,
+        "height_mm": 44.45,
+        "device": "Next-Gen Firewall Slot (FortiGate 200G / Palo Alto PA-3410 / Rack_Blanking_U17)",
+        "glb_node": "Rack_Blanking_U17",
+        "role": "Selectable Enterprise NGFW variant slot (U17)"
+      },
+      {
         "u_range": [16, 16],
         "z_bottom_mm": 766.75,
         "height_mm": 44.45,
-        "device": "ToR 25GbE SFP28 Switch (24x 25GbE + 4x 100GbE QSFP28)",
-        "glb_node": "Rack_ToR_Switch_1U",
-        "role": "Cluster Corosync, Ceph Storage, VM Bridge & IPMI Mgmt"
+        "device": "MikroTik CRS518-16XS-2XQ-RM ToR 25G/100G Switch (External Sister GLB)",
+        "glb_node": "External_CRS518_U16",
+        "role": "Cluster Corosync, Ceph Storage, VM Bridge 25GbE/100GbE Switch"
+      },
+      {
+        "u_range": [15, 15],
+        "z_bottom_mm": 722.3,
+        "height_mm": 44.45,
+        "device": "1U 24-Port CAT6A Shielded + 6-Port OM4 Fiber Patch Panel",
+        "glb_node": "Rack_Patch_Panel_1U",
+        "role": "Structured copper OOB/IPMI & OM4 LC-duplex optical demarcation"
+      },
+      {
+        "u_range": [14, 14],
+        "z_bottom_mm": 677.85,
+        "height_mm": 44.45,
+        "device": "1U 24-Port 1GbE Out-of-Band Management Switch (CSS326-24G-2S+RM)",
+        "glb_node": "Rack_OOB_Switch_1U",
+        "role": "Dedicated Out-of-Band IPMI/BMC, UPS SNMP/NUT & PDU telemetry network"
       },
       {
         "u_range": [11, 11],
@@ -235,25 +267,68 @@
       ]
     },
     {
-      "id": "rack_tor_switch_1u",
-      "glb_node": "Rack_ToR_Switch_1U",
-      "name": "1U ToR 25GbE SFP28 Switch (U16)",
+      "id": "rack_patch_panel_1u",
+      "glb_node": "Rack_Patch_Panel_1U",
+      "name": "1U 24-Port CAT6A + 6-Port OM4 Fiber Patch Panel (U15)",
       "category": "networking",
-      "part_number": "TOR-25G-SFP28-24P-4Q",
+      "part_number": "PP-24C6A-6OM4-1U",
       "count": 1,
       "parent_frame": "rack",
-      "dimensions_mm": [482.6, 400.0, 43.5],
-      "local_pos_mm": [0.0, -180.0, 788.5],
-      "explode_delta_mm": [0.0, -60.0, 0.0],
-      "source_ref": "Rack U16 architecture; MNL-2579 Rev 1.0c p.10 (1/10/25/100GbE AIOM uplinks)",
+      "dimensions_mm": [482.6, 160.0, 43.5],
+      "local_pos_mm": [0.0, -312.0, 744.05],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "source_ref": "EIA-310-D 1U 24-port CAT6A Shielded Keystone + OM4 LC-Duplex Fiber Cassette + Front Finger-Duct Organizer",
       "schematic_block_id": "tor_switch",
       "build_status": "built",
-      "description_cs": "Top-of-Rack 1U přepínač na pozici U16 zajišťující vysokorychlostní 25GbE SFP28 propojení všech uzlů Proxmox VE clusteru (VM VLAN, Ceph replikace, Live Migration, Corosync) i samostatný 1GbE management pro IPMI/BMC.",
+      "description_cs": "1U strukturovaný patch panel na pozici U15 s 18 stíněnými CAT6A Keystone porty pro OOB/IPMI správu, 6 aqua OM4 LC-Duplex optickými spojkami, předním vyvazovacím hřebenem a zadní 110/Keystone lištou.",
       "specs_cs": [
-        "Pozice v racku: U16 (Z = 766,75–810,25 mm)",
-        "Porty: 24× 25GbE SFP28 + 4× 100GbE QSFP28 + 1× Mgmt RJ45",
-        "Propojení: LACP bondy do AIOM1/AIOM2 uzlů pve1–pve3",
-        "Oddělené VLAN: vmbr0 (produkce), Ceph public/cluster, Corosync, IPMI"
+        "Pozice v racku: U15 (Z = 722,30–765,80 mm, 482,6 × 160 × 43,5 mm)",
+        "Porty 01–18: stíněné CAT6A RJ45 (pve1–3 IPMI, JBOD, UPS, PDU-A/B, CCR, CRS, NGFW)",
+        "Porty 19–24: 6× OM4 aqua LC-Duplex optické spojky (ISP WAN & trunk)",
+        "Přední hřebenový kabelový organizér + zadní vyvazovací lišta"
+      ]
+    },
+    {
+      "id": "rack_oob_switch_1u",
+      "glb_node": "Rack_OOB_Switch_1U",
+      "name": "1U 24-Port 1GbE Out-of-Band Management Switch (U14)",
+      "category": "networking",
+      "part_number": "CSS326-24G-2S+RM (OOB Mgmt)",
+      "count": 1,
+      "parent_frame": "rack",
+      "dimensions_mm": [482.6, 240.0, 43.5],
+      "local_pos_mm": [0.0, -260.0, 699.6],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "source_ref": "EIA-310-D 1U 24x 1GbE RJ45 + 2x 10G SFP+ Dedicated Out-of-Band Management Switch",
+      "schematic_block_id": "bmc_ast2600",
+      "build_status": "built",
+      "description_cs": "Vyhrazený 1U Out-of-Band management přepínač na pozici U14 oddělující správu IPMI/BMC, SNMP/NUT UPS a měření PDU-A/B od produkčního 25GbE/100GbE provozu.",
+      "specs_cs": [
+        "Pozice v racku: U14 (Z = 677,85–721,35 mm, 482,6 × 240 × 43,5 mm)",
+        "Porty: 24× 1GbE RJ45 + 2× 10GbE SFP+ uplink",
+        "Připojení: přední patchcordy z U15 Patch Panelu (porty 01–10)",
+        "Napájení: zadní IEC C14 vstup z PDU-A (+X)"
+      ]
+    },
+    {
+      "id": "rack_blanking_panels",
+      "glb_node": "Rack_Blanking_Panels",
+      "name": "1U EIA-310-D Blanking Panels (U03, U06, U08, U10, U12, U13 + Toggleable U17)",
+      "category": "rack",
+      "part_number": "MCP-210-00084-0B (×7)",
+      "count": 7,
+      "parent_frame": "rack",
+      "dimensions_mm": [482.6, 14.0, 666.1],
+      "local_pos_mm": [0.0, -375.0, 521.95],
+      "explode_delta_mm": [0.0, 0.0, 0.0],
+      "source_ref": "Supermicro MCP-210-00084-0B 1U Tool-less Cold-Aisle Containment Blanking Panels",
+      "schematic_block_id": "cooling_thermal",
+      "build_status": "built",
+      "description_cs": "Záslepky prázdných 1U pozic (U03, U06, U08, U10, U12, U13 a přepínatelná záslepka Rack_Blanking_U17 pro variantu bez NGFW) zabraňující recirkulaci horkého vzduchu zpět do studené uličky.",
+      "specs_cs": [
+        "Osazené pozice: U03, U06, U08, U10, U12, U13 (+ přepínatelná Rack_Blanking_U17)",
+        "Typ: Supermicro MCP-210-00084-0B matně černý ocelový plech s žebrováním",
+        "Funkce: oddělení studené (-Y) a teplé (+Y) uličky pro efektivní chlazení"
       ]
     },
     {
@@ -389,23 +464,32 @@
     {
       "id": "rack_cabling",
       "glb_node": "Rack_Cabling",
-      "name": "True 2N Power (PDU-A/B), Dual SAS4 Multipath, 25GbE DAC & IPMI Cabling",
+      "name": "Structured 7-Layer Rack Cabling (True 2N Power/PE, SAS4, 25G/100G DAC, OOB/IPMI, Front Patch)",
       "category": "networking",
-      "part_number": "True 2N C13/C14 + C19/C20 UPS + 2× SAS4 SFF-8644 + 2× SFP28 DAC + CAT6A IPMI",
-      "count": 16,
+      "part_number": "7 Hideable Cable Layers: Power 2N+PE + 4× SAS4 + 6× 25G DAC + Variant Jumpers + OOB/Patch",
+      "count": 7,
       "parent_frame": "rack",
-      "dimensions_mm": [496.4, 793.7, 659.1],
-      "local_pos_mm": [-28.2, -2.9, 475.6],
+      "dimensions_mm": [538.5, 869.1, 839.7],
+      "local_pos_mm": [-13.3, 25.5, 469.9],
       "explode_delta_mm": [0.0, 0.0, 0.0],
-      "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3; True 2N A+B Datacenter Power & SAS4 SFF-8644 JBOD Multipath",
+      "cable_layers": [
+        "Cables_Patchcords_Front",
+        "Cables_Var_MikroTik",
+        "Cables_Var_NGFW",
+        "Cables_DAC_25G_100G",
+        "Cables_OOB_IPMI_Rear",
+        "Cables_SAS4_Multipath",
+        "Cables_Power_2N_PE"
+      ],
+      "source_ref": "MNL-2579 Rev 1.0c p.14 Fig 1-3; True 2N A+B + PE Grounding + Dual-Host SAS4 Multipath + 3-Variant U16–U18 Front Jumpers",
       "schematic_block_id": "tor_switch",
       "build_status": "built",
-      "description_cs": "Kompletní strukturovaná datacentrová kabeláž True 2N: černé napájecí větve PSU1 -> PDU-A (+X) a modré větve PSU2 -> PDU-B (-X) pro všechna zařízení, silový C19/C20 přívod UPS -> PDU-A, 2× opletené kabely SAS4 (SFF-8644) z 2U JBOD do pve1, 2× 25GbE SFP28 DAC a žlutý CAT6A IPMI do ToR (U16).",
+      "description_cs": "7 nezávisle vypínatelných vrstev datacentrové kabeláže: přední RJ45/OM4 patchcordy (U15↔U14/U18), variantní propojky U18↔U16 / U18↔U17↔U16, 6× 25GbE SFP28 DAC pro všechny uzly pve1–pve3, zadní žlutý IPMI/OOB svazek do U15, 4× SAS4 multipath JBOD→pve1/pve2 a True 2N napájení včetně CEE 16A přívodu a zeleno-žlutého PE uzemnění.",
       "specs_cs": [
-        "True 2N napájení: 5× černý C13/C14 (PSU1 -> PDU-A) + 5× modrý C13/C14 (PSU2 -> PDU-B) + UPS C19/C20",
-        "SAS4 Multipath: 2× External Mini-SAS HD (SFF-8644) z JBOD (U4–U5) do pve1 RWIO HBA",
-        "25GbE Fabric: 2× SFP28 DAC twinax (azurový vmbr0/LACP + oranžový Ceph/Corosync)",
-        "Out-of-Band správa: 1× žlutý CAT6A z IPMI LAN (AST2600) do Mgmt portu ToR (U16)"
+        "Přední vrstvy: Cables_Patchcords_Front, Cables_Var_MikroTik (100G), Cables_Var_NGFW (25G/10G)",
+        "Datová páteř: 6× 25GbE SFP28 DAC (pve1, pve2, pve3 → U16 CRS518) + 4× SAS4 (JBOD → pve1/pve2)",
+        "OOB / IPMI: žlutý CAT6A svazek ze všech zařízení do zadní lišty U15 Patch Panelu",
+        "True 2N + PE: černá větev A (PDU-A) + modrá větev B (PDU-B) + CEE 16A UPS přívod + zeleno-žluté PE"
       ]
     },
     {
@@ -1047,9 +1131,14 @@
       ],
       "layers": [
         "WD_SN861_Caddy",
-        "WD_SN861_TopCover_TIM",
-        "WD_SN861_PCB_PLP",
-        "WD_SN861_BaseTray"
+        "WD_SN861_BaseTray",
+        "WD_SN861_PCB_Core",
+        "WD_SN861_Controller_IHS",
+        "WD_SN861_NAND_Cutaway",
+        "WD_SN861_PLP_Bank",
+        "WD_SN861_TIM_Pads",
+        "WD_SN861_TopCover",
+        "WD_SN861_Screws_4x"
       ]
     },
     "hdd_lff_slot0": {
@@ -1061,6 +1150,7 @@
       "dimensions_mm": [101.6, 147.0, 26.1],
       "platter_diameter_mm": 95.0,
       "platter_count": 11,
+      "jbod_service_lid_node": "JBOD_Top_Cover",
       "parent_slot_node": "JBOD_LFF_Slot_0",
       "sibling_slot_nodes": [
         "JBOD_LFF_Slot_0", "JBOD_LFF_Slot_1", "JBOD_LFF_Slot_2", "JBOD_LFF_Slot_3",
@@ -1068,10 +1158,16 @@
         "JBOD_LFF_Slot_8", "JBOD_LFF_Slot_9", "JBOD_LFF_Slot_10", "JBOD_LFF_Slot_11"
       ],
       "layers": [
-        "WD_HC590_Caddy_PCB",
-        "WD_HC590_HelioCover",
-        "WD_HC590_Platters_11x",
-        "WD_HC590_HSA_VCM"
+        "WD_HC590_Caddy",
+        "WD_HC590_Bottom_PCB",
+        "WD_HC590_HDA_BaseDeck",
+        "WD_HC590_PlatterStack_10x",
+        "WD_HC590_TopPlatter_Single",
+        "WD_HC590_Spindle_Clamp",
+        "WD_HC590_HSA_Actuator",
+        "WD_HC590_VCM_TopMagnet",
+        "WD_HC590_ParkingRamp",
+        "WD_HC590_HelioCover"
       ]
     }
   },

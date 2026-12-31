@@ -167,18 +167,24 @@ def build_master_scene() -> None:
 
     spec_by_node = {c["glb_node"]: c for c in spec["components"]}
     sm_objs = [o for o in all_built if o.parent == pve1_root]
-    rack_neighbors = [
-        o for o in all_built
+    rack_neighbors = []
+    for o in all_built:
         if o.name in (
-            "Rack_ToR_Switch_1U",
+            "Rack_Patch_Panel_1U",
+            "Rack_OOB_Switch_1U",
+            "Rack_Blanking_Panels",
             "Rack_Cluster_Nodes",
             "Rack_JBOD_2U_12Bay",
             "Rack_UPS_2U",
             "Rack_PDU_A_0U",
             "Rack_PDU_B_0U",
-            "Rack_Cabling",
-        )
-    ]
+        ):
+            rack_neighbors.append(o)
+        elif o.name == "Rack_Cabling":
+            # Check physical overlap against each individual cable layer (not one giant hollow union AABB)
+            for ch in o.children:
+                if ch.type == "MESH":
+                    rack_neighbors.append(ch)
 
     for obj in sm_objs:
         sp = spec_by_node[obj.name]
@@ -210,7 +216,7 @@ def build_master_scene() -> None:
         dist_mult=2.20,
     )
 
-    # Reset scene to Frame 1 (assembled) before saving canonical master .blend for M3/M10!
+    # Reset scene to Frame 1 (assembled) before saving canonical master .blend!
     scene.frame_set(1)
     bpy.context.view_layer.update()
 
@@ -232,6 +238,9 @@ def build_master_scene() -> None:
         "wd_sn861_layers": [n for n in all_scene_names if n.startswith("WD_SN861_")],
         "jbod_slots": [n for n in all_scene_names if n.startswith("JBOD_LFF_Slot_")],
         "wd_hc590_layers": [n for n in all_scene_names if n.startswith("WD_HC590_")],
+        "jbod_top_cover": "JBOD_Top_Cover" in all_scene_names,
+        "blanking_u17": "Rack_Blanking_U17" in all_scene_names,
+        "cable_layers": [n for n in all_scene_names if n.startswith("Cables_")],
     }
 
     qa.update({

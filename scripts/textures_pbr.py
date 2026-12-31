@@ -1006,6 +1006,81 @@ def _gen_decals(tex_dir: Path, Image, ImageDraw, ImageFont) -> dict[str, str]:
     img_p9.save(p_p9, optimize=True)
     paths["psu_920p_label"] = str(p_p9)
 
+    # 5q. Iridescent Silicon NVMe Controller Die (256x256 micro-lithography pattern)
+    SW = 256
+    y_s, x_s = np.mgrid[0:SW, 0:SW].astype(np.float32) / SW
+    die_rgb = np.zeros((SW, SW, 3), dtype=np.uint8)
+    die_rgb[..., 0] = np.clip(38 + 42 * np.sin((x_s * 5.0 + y_s * 3.0) * math.pi), 14, 110).astype(np.uint8)
+    die_rgb[..., 1] = np.clip(48 + 52 * np.sin((x_s * 4.0 - y_s * 6.0 + 0.8) * math.pi), 18, 128).astype(np.uint8)
+    die_rgb[..., 2] = np.clip(82 + 78 * np.cos((x_s * 3.5 + y_s * 4.5) * math.pi), 34, 185).astype(np.uint8)
+    img_die = Image.fromarray(die_rgb, mode="RGB")
+    ddie = ImageDraw.Draw(img_die)
+    # Fine die block macro-cells (CPU cores, PCIe Gen5 PHY, LDPC ECC engine, NAND channels)
+    for bx0, by0, bx1, by1 in [
+        (16, 16, 116, 116), (132, 16, 240, 116),
+        (16, 132, 116, 240), (132, 132, 240, 240),
+    ]:
+        ddie.rectangle([bx0, by0, bx1, by1], outline=(165, 205, 235), width=2)
+        for gx in range(bx0 + 10, bx1, 12):
+            ddie.line([(gx, by0 + 4), (gx, by1 - 4)], fill=(90, 140, 185), width=1)
+        for gy in range(by0 + 10, by1, 12):
+            ddie.line([(bx0 + 4, gy), (bx1 - 4, gy)], fill=(75, 118, 165), width=1)
+    p_die = tex_dir / "silicon_die_irid.png"
+    img_die.save(p_die, optimize=True)
+    paths["silicon_die_irid"] = str(p_die)
+
+    # 5r. 1U 24-Port CAT6A Keystone + 6-Port Aqua OM4 Fiber Patch Panel Front (1024x256)
+    img_pp = Image.new("RGB", (1024, 256), (22, 26, 32))
+    dpp = ImageDraw.Draw(img_pp)
+    dpp.rectangle([6, 6, 1018, 250], outline=(62, 72, 86), width=4)
+    dpp.rectangle([16, 16, 1008, 72], fill=(232, 238, 244))
+    dpp.text((28, 24), "1U 24-PORT CAT6A SHIELDED + OM4 FIBER PATCH PANEL (U15)", fill=(16, 22, 32), font=_get_font(ImageFont, 22))
+    port_lbls = [
+        "PV1", "PV2", "PV3", "JBD", "UPS", "PDA", "PDB", "CCR", "CRS", "FW",
+        "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18",
+        "OM1", "OM2", "OM3", "OM4", "ISP", "TRK",
+    ]
+    for i in range(24):
+        px = 28 + i * 40
+        is_fiber = i >= 18
+        dpp.text((px + 4, 52), f"{i+1:02d}", fill=(12, 92, 132) if is_fiber else (20, 26, 34), font=_get_font(ImageFont, 14, mono=True))
+        dpp.rectangle([px, 84, px + 34, 178], fill=(14, 124, 152) if is_fiber else (164, 172, 182), outline=(44, 52, 62), width=2)
+        dpp.rectangle([px + 5, 96, px + 29, 166], fill=(10, 14, 18))
+        dpp.rectangle([px, 192, px + 34, 234], fill=(236, 240, 246))
+        dpp.text((px + 3, 204), port_lbls[i], fill=(18, 24, 34), font=_get_font(ImageFont, 12, mono=True))
+    p_pp = tex_dir / "patch_panel_front.png"
+    img_pp.save(p_pp, optimize=True)
+    paths["patch_panel_front"] = str(p_pp)
+
+    # 5s. 1U 24-Port 1GbE Out-of-Band Management Switch Front (1024x256, U14)
+    img_ob = Image.new("RGB", (1024, 256), (26, 31, 39))
+    dob = ImageDraw.Draw(img_ob)
+    dob.rectangle([6, 6, 1018, 250], outline=(68, 78, 94), width=4)
+    dob.rectangle([16, 18, 238, 238], fill=(18, 26, 40), outline=(54, 72, 98), width=2)
+    dob.rectangle([16, 18, 238, 30], fill=(238, 188, 24))
+    dob.text((28, 44), "OOB MGMT 1GbE", fill=(248, 206, 56), font=_get_font(ImageFont, 26))
+    dob.text((28, 86), "CSS326-24G-2S+RM", fill=(228, 236, 248), font=_get_font(ImageFont, 21))
+    dob.text((28, 126), "24x 1GbE RJ45", fill=(138, 196, 246), font=_get_font(ImageFont, 19))
+    dob.text((28, 158), "2x 10G SFP+ UPLINK", fill=(128, 232, 174), font=_get_font(ImageFont, 17))
+    dob.text((28, 200), "IPMI / BMC / UPS / PDU", fill=(186, 198, 214), font=_get_font(ImageFont, 15, mono=True))
+    for col in range(12):
+        px = 258 + col * 50
+        dob.text((px + 10, 24), f"{col*2+1:02d}", fill=(190, 204, 222), font=_get_font(ImageFont, 14, mono=True))
+        dob.text((px + 10, 216), f"{col*2+2:02d}", fill=(190, 204, 222), font=_get_font(ImageFont, 14, mono=True))
+    dob.text((878, 24), "SFP+ 1   SFP+ 2", fill=(120, 220, 255), font=_get_font(ImageFont, 15, mono=True))
+    p_ob = tex_dir / "oob_switch_front.png"
+    img_ob.save(p_ob, optimize=True)
+    paths["oob_switch_front"] = str(p_ob)
+
+    # 5t. Striped Green-Yellow PE Grounding Wire (256x256)
+    img_pe = Image.new("RGB", (256, 256), (235, 202, 18))
+    dpe = ImageDraw.Draw(img_pe)
+    for k in range(-256, 512, 32):
+        dpe.polygon([(k, 0), (k + 16, 0), (k + 16 + 256, 256), (k + 256, 256)], fill=(18, 142, 42))
+    p_pe = tex_dir / "cable_pe_ground.png"
+    img_pe.save(p_pe, optimize=True)
+    paths["cable_pe_ground"] = str(p_pe)
+
     return paths
 
 

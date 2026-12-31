@@ -79,13 +79,14 @@ STILL_SPECS = {
 }
 
 
-def render_single_still(still_id: str, width: int = 1920, height: int = 1080, samples: int = 192) -> dict:
+def render_single_still(still_id: str, width: int = 1920, height: int = 1080, samples: int = 256) -> dict:
     t0 = time.time()
     job_dir = sm.get_job_dir()
     RENDERS_CACHE.mkdir(parents=True, exist_ok=True)
     cfg = STILL_SPECS[still_id]
 
     fx.load_master_blend()
+    fx.import_calibrated_sister_gear("mikrotik_paloalto")
     scene = bpy.context.scene
     scene.frame_set(cfg["frame"])
     bpy.context.view_layer.update()

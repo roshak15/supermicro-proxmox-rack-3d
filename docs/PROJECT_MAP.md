@@ -1,5 +1,5 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-31T08:30:51+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 550 | Edges: 803_
+_Updated: 2026-12-31T08:57:18+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 583 | Edges: 833_
 
 ## 1. Repository Files & Modules
 - `.github/workflows/ci.yml` (2.8 KB)
@@ -13,23 +13,23 @@ _Updated: 2026-12-31T08:30:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/render_server_assembled.webp` (91.5 KB)
 - `assets/render_server_exploded.webp` (93.6 KB)
 - `docs/audit_racku_server.md` (10.2 KB)
+- `docs/gear_alignment.json` (9.4 KB)
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
-- `docs/spec.json` (49.4 KB)
+- `docs/spec.json` (53.7 KB)
 - `hardware_data.js` (62.0 KB)
 - `index.html` (39.3 KB)
 - `manifest.webmanifest` (0.5 KB)
-- `scripts/build_master_scene.py` (9.8 KB)
+- `scripts/build_master_scene.py` (10.3 KB)
+- `scripts/calibrate_external_gear.py` (18.0 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
 - `scripts/colab_model_qa.py` (70.6 KB)
 - `scripts/colab_playwright_qa.py` (97.3 KB)
 - `scripts/colab_task.py` (6.0 KB)
-- `scripts/export_glb.py` (18.6 KB)
-- `scripts/m3_studio_fx.py` (21.7 KB)
+- `scripts/export_glb.py` (19.4 KB)
+- `scripts/m3_studio_fx.py` (24.4 KB)
 - `scripts/parts_compute_mb.py` (13.4 KB)
 - `scripts/parts_io_power.py` (12.9 KB)
-- `scripts/parts_jbod_drives.py` (24.8 KB)
-- `scripts/parts_rack_chassis.py` (34.7 KB)
 
 ## 2. 3D Assets, Renders & Videos
 - `assets/app-icon.svg` [svg] (1.3 KB)
@@ -38,17 +38,17 @@ _Updated: 2026-12-31T08:30:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/gear/mikrotik_crs518.glb` [glb] (3052.7 KB)
 - `assets/gear/paloalto_pa3410.glb` [glb] (1192.2 KB)
 - `assets/proxmox_supermicro_showcase.mp4` [mp4] (4660.8 KB)
-- `assets/render_proxmox_vms.png` [png] (2326.2 KB)
-- `assets/render_proxmox_vms.webp` [webp] (146.4 KB)
-- `assets/render_rack_overview.png` [png] (2231.0 KB)
-- `assets/render_rack_overview.webp` [webp] (110.3 KB)
-- `assets/render_server_assembled.png` [png] (2397.4 KB)
-- `assets/render_server_assembled.webp` [webp] (173.5 KB)
-- `assets/render_server_exploded.png` [png] (2396.2 KB)
-- `assets/render_server_exploded.webp` [webp] (150.9 KB)
-- `assets/supermicro_rack_as1115cs.glb` [glb] (7955.0 KB)
-- `assets/turntable_360.mp4` [mp4] (1994.8 KB)
-- `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (9182.2 KB)
+- `assets/render_proxmox_vms.png` [png] (2340.2 KB)
+- `assets/render_proxmox_vms.webp` [webp] (150.3 KB)
+- `assets/render_rack_overview.png` [png] (2350.5 KB)
+- `assets/render_rack_overview.webp` [webp] (137.1 KB)
+- `assets/render_server_assembled.png` [png] (2514.5 KB)
+- `assets/render_server_assembled.webp` [webp] (205.0 KB)
+- `assets/render_server_exploded.png` [png] (2494.5 KB)
+- `assets/render_server_exploded.webp` [webp] (169.3 KB)
+- `assets/supermicro_rack_as1115cs.glb` [glb] (8587.0 KB)
+- `assets/turntable_360.mp4` [mp4] (2280.5 KB)
+- `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (9449.6 KB)
 - `docs/qa_screenshots/desktop_almalinux_cockpit.png` [png] (404.6 KB)
 - `docs/qa_screenshots/desktop_exploded.png` [png] (614.3 KB)
 - `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (545.7 KB)
@@ -56,12 +56,15 @@ _Updated: 2026-12-31T08:30:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `docs/qa_screenshots/desktop_wd_anatomy.png` [png] (583.0 KB)
 
 ## 3. Server & Rack Components ↔ SpecItem ↔ GLB Nodes
+- `Rack_Blanking_Panels` (1U EIA-310-D Blanking Panels (U03, U06, U08, U10, U12, U13 + Toggleable U17)) → `MCP-210-00084-0B (×7)` [482.6, 14.0, 666.1] [built]
 - `Rack_Cabinet_18U` (18U 19" Server Rack Cabinet (+ EIA-310-D Rails)) → `EIA-310-D-18U / MCP-290-00063-0N` [600.0, 950.0, 1000.0] [built]
-- `Rack_Cabling` (True 2N Power (PDU-A/B), Dual SAS4 Multipath, 25GbE DAC & IPMI Cabling) → `True 2N C13/C14 + C19/C20 UPS + 2× SAS4 SFF-8644 + 2× SFP28 DAC + CAT6A IPMI` [496.4, 793.7, 659.1] [built]
+- `Rack_Cabling` (Structured 7-Layer Rack Cabling (True 2N Power/PE, SAS4, 25G/100G DAC, OOB/IPMI, Front Patch)) → `7 Hideable Cable Layers: Power 2N+PE + 4× SAS4 + 6× 25G DAC + Variant Jumpers + OOB/Patch` [538.5, 869.1, 839.7] [built]
 - `Rack_Cluster_Nodes` (Proxmox Cluster Peers pve2 (U9) & pve3 (U7)) → `AS-1115CS-TNR (×2)` [482.6, 616.0, 131.9] [built]
 - `Rack_JBOD_2U_12Bay` (Supermicro CSE-826 2U 12-Bay 3.5" LFF SAS4 JBOD (U4–U5)) → `CSE-826 / 12× WD Ultrastar DC HC590 26TB + 2× PWS-920P-SQ` [482.6, 648.0, 88.0] [built]
+- `Rack_OOB_Switch_1U` (1U 24-Port 1GbE Out-of-Band Management Switch (U14)) → `CSS326-24G-2S+RM (OOB Mgmt)` [482.6, 240.0, 43.5] [built]
 - `Rack_PDU_A_0U` (0U Vertical Metered Rack PDU — Feed A (UPS, Rear Right +X)) → `PDU-0U-12C13-2C19-FEED-A` [56.0, 52.0, 760.0] [built]
 - `Rack_PDU_B_0U` (0U Vertical Metered Rack PDU — Feed B (Utility/ATS, Rear Left -X)) → `PDU-0U-12C13-2C19-FEED-B` [56.0, 52.0, 760.0] [built]
+- `Rack_Patch_Panel_1U` (1U 24-Port CAT6A + 6-Port OM4 Fiber Patch Panel (U15)) → `PP-24C6A-6OM4-1U` [482.6, 160.0, 43.5] [built]
 - `Rack_ToR_Switch_1U` (1U ToR 25GbE SFP28 Switch (U16)) → `TOR-25G-SFP28-24P-4Q` [482.6, 400.0, 43.5] [built]
 - `Rack_UPS_2U` (2U Online Double-Conversion Rack UPS 3000 VA (U1–U2)) → `UPS-3000VA-2U-ONLINE (Feed A)` [482.6, 580.0, 87.5] [built]
 - `SM_Air_Shroud` (1U Molded Airflow Shroud) → `CSE-LB16TS-R860AWP-A (Molded Air Shroud)` [262.0, 220.0, 32.0] [built]
@@ -77,8 +80,6 @@ _Updated: 2026-12-31T08:30:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `SM_NVMe_Backplane` (10-Bay PCIe 5.0 NVMe/SATA/SAS Backplane BPN-NVME5-LB16A-S10) → `BPN-NVME5-LB16A-S10` [396.0, 38.0, 36.0] [built]
 - `SM_NVMe_Caddies_10x` (10× Hot-Swap 2.5" NVMe Drive Carriers (Bays 0–9)) → `CSE-LB16TS-R860AWP-A (Tool-less 2.5" Carrier ×10)` [395.0, 125.0, 36.0] [built]
 - `SM_PCIe_AIOM_Networking` (PCIe 5.0 x16 Risers (RSC-D-6G5 / RSC-DR-6G5) & Dual OCP 3.0 AIOM) → `RSC-D-6G5 + RSC-DR-6G5 + AIOM1/AIOM2 (OCP 3.0)` [308.0, 160.0, 32.5] [built]
-- `SM_PSU_Redundant_2x` (2× 860W Redundant Hot-Swap Power Supplies) → `PWS-861A-1R / PWS-860P-1R2` [112.0, 348.0, 40.25] [built]
-- `SM_Top_Cover` (Tool-less 1U Chassis Top Cover) → `CSE-LB16TS-R860AWP-A (Top Cover)` [437.0, 560.0, 3.0] [built]
 
 ## 4. Automated Tests (Colab)
 - `test:colab_model_media_qa`: **PASS** — v1.2.0 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (70 KTX2/Meshopt compat infos), 7.769MB<=10MB, 60,376 tris<=300k, 34/34 ALL-UASTC KTX2<=2048px, 227/227 textured TANGENT (419/419 total), 54/54 unique hierarchy nodes (24 top+10 NVMe+4 SN861+12 JBOD+4 HC590), 6/6 LED mats, 0 transmission, 23/23 spec +/-2mm (max 1.7mm), 11/11 BOM, 0 overlaps, 4x PNG + 4x q90 WebP (0.568MB<=1.2MB) + 2x H264 yuv420p MP4
@@ -87,6 +88,7 @@ _Updated: 2026-12-31T08:30:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
+- `3c52f13` (2026-12-31): M14-pre: add rack/drive audit and import 4 sister-project network GLBs (CCR2216, CRS518, FG-200G, PA-3410)
 - `fd85013` (2026-12-30): M13: v1.2.0 Colab Model & Playwright 3/3 QA PASS, QA screenshots, README & project graph
 - `2810ca8` (2026-12-30): M12: Dual-Stack Proxmox/AlmaLinux Cockpit UI, WD SN861/HC590 Drive Anatomy, 2N Power/UPS/Storage lab & Crisp 2x WebGL
 - `fbf764a` (2026-12-30): M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests
@@ -96,4 +98,3 @@ _Updated: 2026-12-31T08:30:51+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `877cc5e` (2026-12-30): M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB
 - `bdd65ac` (2026-12-30): M6: switch GitHub Pages to Actions workflow and add .nojekyll
 - `decf922` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph
-- `8c6ce70` (2026-12-30): M4.1: polish exploded board camera framing below raised SM_Top_Cover
