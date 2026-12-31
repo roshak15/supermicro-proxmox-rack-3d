@@ -11,7 +11,7 @@
   />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script type="importmap">
     {
       "imports": {
@@ -190,7 +190,7 @@
           aria-controls="panel-hardware"
           data-sidebar-tab="hardware"
         >
-          <span data-i18n="tabHardware">Díly</span> <span class="tab-count">23</span>
+          <span data-i18n="tabHardware">Díly</span> <span class="tab-count">25</span>
         </button>
         <button
           id="tab-btn-proxmox"
@@ -236,12 +236,14 @@
             <button id="btn-focus-part" class="btn-small" type="button" data-i18n="btnFocusPart">Zaměřit kamerou</button>
             <button id="btn-toggle-part" class="btn-small btn-secondary" type="button" data-i18n="btnHidePart">Skrýt díl</button>
             <button id="btn-open-schematic-part" class="btn-small btn-accent-outline" type="button" data-i18n="btnOpenSchematicPart">Zobrazit ve schématu</button>
+            <button id="btn-gear-explode" class="btn-small btn-accent-outline hidden" type="button" data-i18n="netExplodeCover">Otevřít kryt</button>
+            <a id="link-gear-repo" class="btn-small btn-secondary hidden" href="#" target="_blank" rel="noopener noreferrer" data-i18n="netGearRepo">GitHub 3D Repo ↗</a>
           </div>
         </section>
 
         <section class="parts-section">
           <div class="section-header">
-            <h3 data-i18n="partsHeading">Komponenty (23)</h3>
+            <h3 data-i18n="partsHeading">Komponenty (25)</h3>
             <div class="section-header-actions">
               <button id="btn-hide-rack-sidebar" class="btn-link" type="button" data-i18n="btnHideRack">Skrýt rám racku</button>
               <button id="btn-show-all" class="btn-link" type="button" data-i18n="btnShowAll">Zobrazit vše</button>
@@ -371,8 +373,42 @@
         </section>
       </div>
 
-      <!-- TAB 3: Engineering Physics — 2N Power/UPS, Thermodynamics + JL1 Lid, Storage Array & Hot-Swap Matrix -->
+      <!-- TAB 3: Engineering Physics — Network Topology U16-U18, 7 Cable Layers, 2N Power/UPS, Thermodynamics + JL1, Storage Array -->
       <div id="panel-physics" class="sidebar-panel" role="tabpanel" aria-labelledby="tab-btn-physics">
+        <!-- 0. 3-Way Network Topology Switcher (U16-U18 Sister-Gear 3D Models) & 7 Cable Layers + Blanking Panels -->
+        <section class="eng-card eng-card-net">
+          <div class="eng-card-head">
+            <h3 data-i18n="physNetTitle">Síťová topologie U16–U18 (Sesterské 3D modely)</h3>
+            <span id="phys-net-power-pill" class="eng-pill ok">284 W DC</span>
+          </div>
+
+          <div class="net-variant-group" role="radiogroup" aria-label="Network Topology Variant">
+            <button type="button" class="net-var-btn" data-net-variant="mikrotik_only" aria-pressed="false" data-i18n="netVarMikrotik">1× MikroTik</button>
+            <button type="button" class="net-var-btn" data-net-variant="mikrotik_fortigate" aria-pressed="false" data-i18n="netVarForti">+ FortiGate 200G</button>
+            <button type="button" class="net-var-btn active" data-net-variant="mikrotik_paloalto" aria-pressed="true" data-i18n="netVarPalo">+ Palo Alto PA-3410</button>
+          </div>
+          <div id="phys-net-desc" class="net-var-desc"></div>
+          <div id="phys-gear-explode-row" class="gear-explode-row" role="group" aria-label="Open sister gear top covers"></div>
+
+          <div class="pool-subblock">
+            <div class="pool-subhead">
+              <strong data-i18n="cableLayersTitle">7 vrstev kabeláže &amp; 1U Záslepky</strong>
+              <button id="btn-cables-all-toggle" class="btn-chip-xs active" type="button" data-i18n="btnAllCablesOff">Všechny kabely OFF</button>
+            </div>
+            <div class="cable-layers-grid" role="group" aria-label="Cable & Blanking Layers">
+              <button type="button" class="btn-layer-pill active" data-cable-layer="patchcordsFront" aria-pressed="true" data-i18n="layerPatchcords">Patchcordy</button>
+              <button type="button" class="btn-layer-pill active" data-cable-layer="dac25g100g" aria-pressed="true" data-i18n="layerDac">25G/100G DAC</button>
+              <button type="button" class="btn-layer-pill active" data-cable-layer="oobIpmiRear" aria-pressed="true" data-i18n="layerOob">IPMI OOB</button>
+              <button type="button" class="btn-layer-pill active" data-cable-layer="sas4Multipath" aria-pressed="true" data-i18n="layerSas4">SAS4 JBOD</button>
+              <button type="button" class="btn-layer-pill active" data-cable-layer="power2nPe" aria-pressed="true" data-i18n="layerPower2n">2N Power + PE</button>
+              <button type="button" class="btn-layer-pill active" data-cable-layer="blankingPanels" aria-pressed="true" data-i18n="layerBlanking">Záslepky U</button>
+            </div>
+            <div id="phys-blanking-warn" class="blanking-warn-badge hidden" role="status" data-i18n="blankingRecircWarn">
+              ⚠️ Záslepky vyjmuty: +2,8 °C recirkulace horkého vzduchu!
+            </div>
+          </div>
+        </section>
+
         <!-- 1. 2N Power & 2U 3000 VA UPS Card -->
         <section class="eng-card">
           <div class="eng-card-head">
@@ -484,9 +520,12 @@
           </div>
 
           <div class="dissect-shortcut-row">
-            <button id="btn-dissect-sn861" class="btn-small" type="button" data-i18n="physDissectSn861">🔬 Rozebrat WD SN861</button>
-            <button id="btn-dissect-hc590" class="btn-small btn-secondary" type="button" data-i18n="physDissectHc590">🔬 Rozebrat WD HC590</button>
+            <button id="btn-dissect-sn861" class="btn-small" type="button" data-i18n="physDissectSn861">🔬 Rozebrat WD SN861 (9L)</button>
+            <button id="btn-dissect-hc590" class="btn-small btn-secondary" type="button" data-i18n="physDissectHc590">🔬 Rozebrat WD HC590 (10L)</button>
           </div>
+          <button id="btn-jbod-cover-toggle" class="btn-small btn-secondary jbod-cover-btn" type="button" aria-pressed="false" data-i18n="btnJbodCoverOpen">
+            📂 Odklopit víko 2U JBODu
+          </button>
 
           <pre id="phys-cli-out" class="phys-cli-out" aria-live="off"></pre>
         </section>
@@ -666,9 +705,9 @@
                 href="assets/supermicro_rack_as1115cs.glb"
                 download="supermicro_rack_as1115cs.glb"
               >
-                <span class="doc-badge badge-cyan">ALL-UASTC KTX2 + Meshopt • 7.8 MB</span>
+                <span class="doc-badge badge-cyan">ALL-UASTC KTX2 + Meshopt • 8.4 MB</span>
                 <strong>Stáhnout webový 3D model (.glb)</strong>
-                <span>Optimalizovaný glTF 2.0 (34× UASTC KTX2 + Meshopt) s 23 kanonickými uzly, 22 hot-swap šachtami a 8 anatomickými vrstvami WD.</span>
+                <span>Optimalizovaný glTF 2.0 (37× UASTC KTX2 + Meshopt) s 25 kanonickými uzly, 7 vrstvami kabeláže, 22 hot-swap šachtami a 9/10vrstvými WD disky + 4 sesterské GLB modely.</span>
               </a>
             </div>
 
@@ -717,6 +756,6 @@
     <div id="os-cockpit-modal" class="modal os-modal hidden" role="dialog" aria-modal="true" aria-label="Proxmox VE &amp; AlmaLinux Cockpit Web UI"></div>
   </div>
 
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>

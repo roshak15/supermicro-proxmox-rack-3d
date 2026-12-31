@@ -3845,4 +3845,182 @@ a:focus-visible {
   }
 }
 
+/* ==================== M16 NETWORK TOPOLOGY, 7 CABLE LAYERS & DEEP 9/10L TEARDOWN (v1.3.0) ==================== */
+.eng-card-net {
+  border-color: rgba(56, 189, 248, 0.34);
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.08), rgba(255, 255, 255, 0.02));
+}
+
+.net-variant-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.net-var-btn {
+  min-height: 36px;
+  padding: 5px 4px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.net-var-btn:hover {
+  border-color: var(--border-bright);
+  color: var(--text);
+}
+
+.net-var-btn.active {
+  border-color: rgba(56, 189, 248, 0.85);
+  background: rgba(14, 165, 233, 0.22);
+  color: #f0f9ff;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.net-var-desc {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #cbd5e1;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(6, 10, 17, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.gear-explode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.btn-gear-cover {
+  flex: 1 1 auto;
+  min-height: 30px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-size: 10.2px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.btn-gear-cover:hover {
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-gear-cover.active {
+  border-color: rgba(249, 115, 22, 0.8);
+  background: rgba(249, 115, 22, 0.22);
+  color: #ffedd5;
+}
+
+.cable-layers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.btn-layer-pill {
+  min-height: 30px;
+  padding: 4px 5px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--muted);
+  font-size: 10.2px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.btn-layer-pill.active {
+  border-color: rgba(52, 211, 153, 0.6);
+  background: rgba(16, 185, 129, 0.18);
+  color: #d1fae5;
+}
+
+.blanking-warn-badge {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.72);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fef3c7;
+  font-size: 10.8px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.jbod-cover-btn {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.jbod-cover-btn.active {
+  border-color: rgba(251, 191, 36, 0.75);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fef3c7;
+}
+
+/* Deep 9/10-Layer WD Teardown Scrollable Layer List & HDD Seek/Park Controls */
+.di-layers {
+  max-height: 196px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.di-layer-btn {
+  padding: 5.5px 8px;
+  font-size: 11px;
+}
+
+.di-mech-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.di-mech-btn {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.di-mech-btn.active {
+  border-color: rgba(52, 211, 153, 0.75);
+  background: rgba(16, 185, 129, 0.2);
+  color: #d1fae5;
+}
+
+.di-mech-btn.park-active {
+  border-color: rgba(251, 191, 36, 0.75);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fef3c7;
+}
+
+@media (max-width: 768px) {
+  .net-var-btn,
+  .btn-layer-pill,
+  .btn-gear-cover,
+  .di-mech-btn {
+    min-height: 38px;
+  }
+
+  .di-layers {
+    max-height: 132px;
+  }
+}
+
+
 

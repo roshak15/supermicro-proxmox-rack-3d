@@ -1,12 +1,12 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-31T08:57:18+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 583 | Edges: 833_
+_Updated: 2026-12-31T09:06:34+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 600 | Edges: 871_
 
 ## 1. Repository Files & Modules
-- `.github/workflows/ci.yml` (2.8 KB)
+- `.github/workflows/ci.yml` (4.3 KB)
 - `.github/workflows/pages.yml` (0.7 KB)
 - `.gitignore` (0.1 KB)
 - `README.md` (7.0 KB)
-- `app.js` (76.9 KB)
+- `app.js` (87.8 KB)
 - `assets/app-icon.svg` (1.3 KB)
 - `assets/render_proxmox_vms.webp` (97.8 KB)
 - `assets/render_rack_overview.webp` (60.1 KB)
@@ -17,8 +17,8 @@ _Updated: 2026-12-31T08:57:18+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
 - `docs/spec.json` (53.7 KB)
-- `hardware_data.js` (62.0 KB)
-- `index.html` (39.3 KB)
+- `hardware_data.js` (74.5 KB)
+- `index.html` (42.7 KB)
 - `manifest.webmanifest` (0.5 KB)
 - `scripts/build_master_scene.py` (10.3 KB)
 - `scripts/calibrate_external_gear.py` (18.0 KB)
@@ -88,6 +88,8 @@ _Updated: 2026-12-31T08:57:18+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
+- `9d9e93c` (2026-12-31): M16-pre: network variants controller, 2N router/NGFW/OOB power, blanking recirculation & 6/6 unit tests
+- `0e88b77` (2026-12-31): M14-M15: deep 9/10-part WD drive teardown, U14-U18 sister-gear rack infra, 7 cable layers & A100 renders
 - `3c52f13` (2026-12-31): M14-pre: add rack/drive audit and import 4 sister-project network GLBs (CCR2216, CRS518, FG-200G, PA-3410)
 - `fd85013` (2026-12-30): M13: v1.2.0 Colab Model & Playwright 3/3 QA PASS, QA screenshots, README & project graph
 - `2810ca8` (2026-12-30): M12: Dual-Stack Proxmox/AlmaLinux Cockpit UI, WD SN861/HC590 Drive Anatomy, 2N Power/UPS/Storage lab & Crisp 2x WebGL
@@ -96,5 +98,3 @@ _Updated: 2026-12-31T08:57:18+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `97ef3c7` (2026-12-30): M9: MikkTSpace tangents in KTX2+Meshopt GLB, v1.1 Colab Model QA & Playwright 3/3 PASS
 - `de01cfd` (2026-12-30): M8: KTX2+Meshopt frontend, modular src/, CZ/EN, tour, airflow, HA/Ceph/ZFS, quiz, PWA & CI
 - `877cc5e` (2026-12-30): M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB
-- `bdd65ac` (2026-12-30): M6: switch GitHub Pages to Actions workflow and add .nojekyll
-- `decf922` (2026-12-30): M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph

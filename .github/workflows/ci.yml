@@ -29,11 +29,11 @@ jobs:
           node --check sw.js
           for f in src/*.js; do node --check "$f"; done
 
-      - name: Physics, 2N Power/UPS & Storage Array Unit Tests
+      - name: Physics, 2N Power/UPS, Storage Array & Network Variants Unit Tests
         run: |
-          node --test tests/test_physics_storage.mjs
+          node --test tests/test_physics_storage.mjs tests/test_network_variants.mjs
 
-      - name: Validate GLB Structure, UASTC KTX2, Meshopt, 54 Hierarchy Nodes & Limits
+      - name: Validate Main GLB (76 Hierarchy Nodes, UASTC KTX2+Meshopt) & 4 Sister Gear GLBs
         run: |
           python3 - <<'PY'
           import json, struct, pathlib
@@ -53,14 +53,43 @@ jobs:
           assert "KHR_texture_basisu" in exts, "KTX2 missing"
           assert "EXT_meshopt_compression" in exts, "Meshopt missing"
           nodes = {n.get("name") for n in gltf.get("nodes", [])}
-          expected = {"PVE1_SlideRoot"} | {c["glb_node"] for c in spec["components"]}
+          expected = {"PVE1_SlideRoot", "JBOD_Top_Cover", "Rack_Blanking_U17"} | {c["glb_node"] for c in spec["components"]}
           expected |= {f"SM_NVMe_Bay_{i}" for i in range(10)}
           expected |= {f"JBOD_LFF_Slot_{i}" for i in range(12)}
-          expected |= {"WD_SN861_Caddy", "WD_SN861_TopCover_TIM", "WD_SN861_PCB_PLP", "WD_SN861_BaseTray"}
-          expected |= {"WD_HC590_Caddy_PCB", "WD_HC590_HelioCover", "WD_HC590_Platters_11x", "WD_HC590_HSA_VCM"}
+          expected |= {
+              "WD_SN861_Caddy", "WD_SN861_BaseTray", "WD_SN861_PCB_Core",
+              "WD_SN861_Controller_IHS", "WD_SN861_NAND_Cutaway", "WD_SN861_PLP_Bank",
+              "WD_SN861_TIM_Pads", "WD_SN861_TopCover", "WD_SN861_Screws_4x",
+          }
+          expected |= {
+              "WD_HC590_Caddy", "WD_HC590_Bottom_PCB", "WD_HC590_HDA_BaseDeck",
+              "WD_HC590_PlatterStack_10x", "WD_HC590_TopPlatter_Single", "WD_HC590_Spindle_Clamp",
+              "WD_HC590_HSA_Actuator", "WD_HC590_VCM_TopMagnet", "WD_HC590_ParkingRamp",
+              "WD_HC590_HelioCover",
+          }
+          expected |= {
+              "Cables_Patchcords_Front", "Cables_Var_MikroTik", "Cables_Var_NGFW",
+              "Cables_DAC_25G_100G", "Cables_OOB_IPMI_Rear", "Cables_SAS4_Multipath",
+              "Cables_Power_2N_PE",
+          }
           missing = sorted(expected - nodes)
           assert not missing, f"Missing GLB nodes: {missing}"
-          print(f"PASS: GLB {size_mb:.2f} MB <= {max_mb} MB, {len(expected)}/{len(expected)} hierarchy nodes, UASTC KTX2+Meshopt OK")
+
+          align = json.loads(pathlib.Path("docs/gear_alignment.json").read_text())
+          gear_map = align.get("gear", {})
+          assert set(gear_map.keys()) == {"mikrotik_ccr2216", "mikrotik_crs518", "fortigate_200g", "paloalto_pa3410"}
+          for k, entry in gear_map.items():
+              gp = pathlib.Path(entry["glb_file"])
+              assert gp.exists(), f"Missing sister gear GLB: {gp}"
+              gd = gp.read_bytes()
+              gm, gv, _ = struct.unpack_from("<4sII", gd, 0)
+              assert gm == b"glTF" and gv == 2, f"Invalid GLB header: {gp}"
+              gclen, gctype = struct.unpack_from("<I4s", gd, 12)
+              assert gctype == b"JSON"
+              gg = json.loads(gd[20:20+gclen].decode("utf-8"))
+              assert "KHR_materials_transmission" not in set(gg.get("extensionsUsed", [])), f"Transmission in {gp}"
+
+          print(f"PASS: GLB {size_mb:.2f} MB <= {max_mb} MB, {len(expected)}/{len(expected)} hierarchy nodes, 4/4 sister gear GLBs OK")
           PY
 
       - name: Validate Project Graph & PROJECT_MAP <= 150 lines

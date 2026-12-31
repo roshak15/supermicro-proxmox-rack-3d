@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-31T08:57:18+00:00",
+  "updated_at": "2026-12-31T09:06:34+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -1622,7 +1622,7 @@
       "label": "File",
       "props": {
         "path": "app.js",
-        "size_kb": 76.9
+        "size_kb": 87.8
       }
     },
     "module:app.js": {
@@ -2022,7 +2022,7 @@
       "label": "File",
       "props": {
         "path": "hardware_data.js",
-        "size_kb": 62.0
+        "size_kb": 74.5
       }
     },
     "module:hardware_data.js": {
@@ -2038,7 +2038,7 @@
       "label": "File",
       "props": {
         "path": "index.html",
-        "size_kb": 39.3
+        "size_kb": 42.7
       }
     },
     "file:scripts/colab_model_qa.py": {
@@ -2197,7 +2197,7 @@
       "label": "File",
       "props": {
         "path": "styles.css",
-        "size_kb": 67.7
+        "size_kb": 71.1
       }
     },
     "file:tests/model_test_results.json": {
@@ -2834,7 +2834,7 @@
       "label": "File",
       "props": {
         "path": "src/i18n.js",
-        "size_kb": 21.7
+        "size_kb": 23.5
       }
     },
     "module:src/i18n.js": {
@@ -2898,7 +2898,7 @@
       "label": "File",
       "props": {
         "path": "src/model.js",
-        "size_kb": 19.7
+        "size_kb": 30.9
       }
     },
     "module:src/model.js": {
@@ -3578,7 +3578,7 @@
       "label": "File",
       "props": {
         "path": "sw.js",
-        "size_kb": 2.6
+        "size_kb": 2.8
       }
     },
     "module:sw.js": {
@@ -3594,7 +3594,7 @@
       "label": "File",
       "props": {
         "path": ".github/workflows/ci.yml",
-        "size_kb": 2.8
+        "size_kb": 4.3
       }
     },
     "asset:assets/app-icon.svg": {
@@ -3880,7 +3880,7 @@
       "label": "File",
       "props": {
         "path": "src/drive-inspector.js",
-        "size_kb": 15.2
+        "size_kb": 23.1
       }
     },
     "module:src/drive-inspector.js": {
@@ -4016,7 +4016,7 @@
       "label": "File",
       "props": {
         "path": "src/os-cockpit.js",
-        "size_kb": 33.3
+        "size_kb": 34.2
       }
     },
     "module:src/os-cockpit.js": {
@@ -5019,6 +5019,160 @@
         "status": "built"
       }
     },
+    "fn:app.js:switchNetworkVariant": {
+      "id": "fn:app.js:switchNetworkVariant",
+      "label": "Function",
+      "props": {
+        "name": "switchNetworkVariant",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setCableLayer": {
+      "id": "fn:app.js:setCableLayer",
+      "label": "Function",
+      "props": {
+        "name": "setCableLayer",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setAllCablesVisible": {
+      "id": "fn:app.js:setAllCablesVisible",
+      "label": "Function",
+      "props": {
+        "name": "setAllCablesVisible",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:toggleGearExplode": {
+      "id": "fn:app.js:toggleGearExplode",
+      "label": "Function",
+      "props": {
+        "name": "toggleGearExplode",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:setJbodCoverOpen": {
+      "id": "fn:app.js:setJbodCoverOpen",
+      "label": "Function",
+      "props": {
+        "name": "setJbodCoverOpen",
+        "file": "app.js"
+      }
+    },
+    "fn:app.js:renderNetworkControlsUI": {
+      "id": "fn:app.js:renderNetworkControlsUI",
+      "label": "Function",
+      "props": {
+        "name": "renderNetworkControlsUI",
+        "file": "app.js"
+      }
+    },
+    "fn:src/drive-inspector.js:setHddSeekMode": {
+      "id": "fn:src/drive-inspector.js:setHddSeekMode",
+      "label": "Function",
+      "props": {
+        "name": "setHddSeekMode",
+        "file": "src/drive-inspector.js"
+      }
+    },
+    "fn:src/model.js:ensureSharedLoaders": {
+      "id": "fn:src/model.js:ensureSharedLoaders",
+      "label": "Function",
+      "props": {
+        "name": "ensureSharedLoaders",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:fetchGearAlignment": {
+      "id": "fn:src/model.js:fetchGearAlignment",
+      "label": "Function",
+      "props": {
+        "name": "fetchGearAlignment",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:prepareTexturesAndMaterials": {
+      "id": "fn:src/model.js:prepareTexturesAndMaterials",
+      "label": "Function",
+      "props": {
+        "name": "prepareTexturesAndMaterials",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:ensureGearLoaded": {
+      "id": "fn:src/model.js:ensureGearLoaded",
+      "label": "Function",
+      "props": {
+        "name": "ensureGearLoaded",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:applyVariantGearVisibility": {
+      "id": "fn:src/model.js:applyVariantGearVisibility",
+      "label": "Function",
+      "props": {
+        "name": "applyVariantGearVisibility",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:ensureVariantGearLoaded": {
+      "id": "fn:src/model.js:ensureVariantGearLoaded",
+      "label": "Function",
+      "props": {
+        "name": "ensureVariantGearLoaded",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:setGearExploded": {
+      "id": "fn:src/model.js:setGearExploded",
+      "label": "Function",
+      "props": {
+        "name": "setGearExploded",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:applyNetworkVisibility": {
+      "id": "fn:src/model.js:applyNetworkVisibility",
+      "label": "Function",
+      "props": {
+        "name": "applyNetworkVisibility",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:setJbodCoverOpen": {
+      "id": "fn:src/model.js:setJbodCoverOpen",
+      "label": "Function",
+      "props": {
+        "name": "setJbodCoverOpen",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/model.js:updateAnimations": {
+      "id": "fn:src/model.js:updateAnimations",
+      "label": "Function",
+      "props": {
+        "name": "updateAnimations",
+        "file": "src/model.js"
+      }
+    },
+    "commit:9d9e93c": {
+      "id": "commit:9d9e93c",
+      "label": "Commit",
+      "props": {
+        "sha": "9d9e93c",
+        "date": "2026-12-31",
+        "message": "M16-pre: network variants controller, 2N router/NGFW/OOB power, blanking recirculation & 6/6 unit tests"
+      }
+    },
+    "commit:0e88b77": {
+      "id": "commit:0e88b77",
+      "label": "Commit",
+      "props": {
+        "sha": "0e88b77",
+        "date": "2026-12-31",
+        "message": "M14-M15: deep 9/10-part WD drive teardown, U14-U18 sister-gear rack infra, 7 cable layers & A100 renders"
+      }
+    },
     "commit:3c52f13": {
       "id": "commit:3c52f13",
       "label": "Commit",
@@ -5107,24 +5261,6 @@
         "sha": "decf922",
         "date": "2026-12-30",
         "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
-      }
-    },
-    "commit:8c6ce70": {
-      "id": "commit:8c6ce70",
-      "label": "Commit",
-      "props": {
-        "sha": "8c6ce70",
-        "date": "2026-12-30",
-        "message": "M4.1: polish exploded board camera framing below raised SM_Top_Cover"
-      }
-    },
-    "commit:5eba323": {
-      "id": "commit:5eba323",
-      "label": "Commit",
-      "props": {
-        "sha": "5eba323",
-        "date": "2026-12-30",
-        "message": "M4: build mobile-optimized Three.js 3D rack, H13SSW schematic, Proxmox VE VM simulator, and record M3 Colab QA"
       }
     }
   },
@@ -9430,6 +9566,282 @@
       }
     },
     {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:switchNetworkVariant",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setCableLayer",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setAllCablesVisible",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:toggleGearExplode",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:setJbodCoverOpen",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:renderNetworkControlsUI",
+      "props": {}
+    },
+    {
+      "src": "module:app.js",
+      "label": "IMPORTS",
+      "dst": "ext:./src/network-variants.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/drive-inspector.js",
+      "label": "DEFINES",
+      "dst": "fn:src/drive-inspector.js:setHddSeekMode",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:ensureSharedLoaders",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:fetchGearAlignment",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:prepareTexturesAndMaterials",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:ensureGearLoaded",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:applyVariantGearVisibility",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:ensureVariantGearLoaded",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:setGearExploded",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:applyNetworkVisibility",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:setJbodCoverOpen",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:updateAnimations",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "IMPORTS",
+      "dst": "ext:./network-variants.js",
+      "props": {}
+    },
+    {
+      "src": "file:src/network-variants.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:9d9e93c",
+      "props": {}
+    },
+    {
+      "src": "file:src/physics-engine.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:9d9e93c",
+      "props": {}
+    },
+    {
+      "src": "file:src/power-ups.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:9d9e93c",
+      "props": {}
+    },
+    {
+      "src": "file:tests/test_network_variants.mjs",
+      "label": "CHANGED_IN",
+      "dst": "commit:9d9e93c",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_proxmox_vms.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_rack_overview.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_rack_overview.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_assembled.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_assembled.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/render_server_exploded.webp",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/supermicro_rack_as1115cs.glb",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:assets/turntable_360.mp4",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:docs/gear_alignment.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:docs/spec.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/build_master_scene.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/calibrate_external_gear.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/export_glb.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/m3_studio_fx.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_jbod_drives.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_rack_chassis.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_stills.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/render_turntable.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/sm_materials.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/textures_pbr.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:0e88b77",
+      "props": {}
+    },
+    {
       "src": "asset:assets/gear/fortigate_200g.glb",
       "label": "CHANGED_IN",
       "dst": "commit:3c52f13",
@@ -10129,54 +10541,6 @@
       "src": "file:tests/playwright_test_results.json",
       "label": "CHANGED_IN",
       "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "file:app.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:8c6ce70",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:app.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:hardware_data.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:index.html",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/colab_model_qa.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:styles.css",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
-      "props": {}
-    },
-    {
-      "src": "file:tests/model_test_results.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:5eba323",
       "props": {}
     }
   ]

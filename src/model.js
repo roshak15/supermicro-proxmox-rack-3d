@@ -1,14 +1,17 @@
-// GLB Model Loader (UASTC KTX2 + Meshopt), 23-Node Interactive Registry,
-// Individual Hot-Swap Bays (SM_NVMe_Bay_0..9 & JBOD_LFF_Slot_0..11),
-// Max Anisotropy Texture Filtering, Frame 1..60 AnimationMixer & 6-Material PBR LED Animator
+// GLB Model Loader (ALL-UASTC KTX2 + Meshopt), 25-Node Canonical Registry,
+// External Sister-Project Gear Loader (CCR2216, CRS518, FG-200G, PA-3410),
+// 7 Hideable Cable Layers + Blanking Panels, Hinged JBOD_Top_Cover,
+// Individual Hot-Swap Bays (SM_NVMe_Bay_0..9 & JBOD_LFF_Slot_0..11) & 6-Material PBR LED Animator
 
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { PARTS_DATA } from "../hardware_data.js";
+import { PARTS_DATA, EXTERNAL_GEAR_PARTS } from "../hardware_data.js";
+import { NETWORK_VARIANTS } from "./network-variants.js";
 
 const GLB_URL = "./assets/supermicro_rack_as1115cs.glb";
+const GEAR_ALIGNMENT_URL = "./docs/gear_alignment.json";
 const BASIS_TRANSCODER_PATH = "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/basis/";
 
 // Frame 1..60 @ 24 fps; Frame 20 = full slide-out on MCP-290-00063-0N rails
@@ -27,6 +30,44 @@ const LED_MAT_NAMES = [
 ];
 
 const TEXTURE_SLOTS = ["map", "normalMap", "roughnessMap", "metalnessMap", "emissiveMap", "aoMap"];
+
+const GEAR_ID_TO_ALIGN_KEY = {
+  ccr2216: "mikrotik_ccr2216",
+  crs518: "mikrotik_crs518",
+  fg200g: "fortigate_200g",
+  pa3410: "paloalto_pa3410",
+};
+
+export const GEAR_ID_TO_PART_KEY = {
+  ccr2216: "Gear_CCR2216",
+  crs518: "Gear_CRS518",
+  fg200g: "Gear_FG200G",
+  pa3410: "Gear_PA3410",
+};
+
+// Exact calibrated fallback from docs/gear_alignment.json in case offline fetch is slow
+const FALLBACK_GEAR_ALIGNMENT = {
+  mikrotik_ccr2216: {
+    glb_file: "assets/gear/mikrotik_ccr2216.glb",
+    top_cover_nodes: ["Top_Cover_Lid"],
+    gltf_transform: { position_m: [0, 0.85566, 0.19792], rotation_y_rad: 0, scale: [1, 1, 1] },
+  },
+  mikrotik_crs518: {
+    glb_file: "assets/gear/mikrotik_crs518.glb",
+    top_cover_nodes: ["Chassis_Top_Cover_Mesh", "Chassis_Top_Cover"],
+    gltf_transform: { position_m: [0, 0.76675, 0.247], rotation_y_rad: 0, scale: [1, 1, 1] },
+  },
+  fortigate_200g: {
+    glb_file: "assets/gear/fortigate_200g.glb",
+    top_cover_nodes: ["Top_Cover_Plate", "Top_Cover"],
+    gltf_transform: { position_m: [0, 0.8112, 0.193], rotation_y_rad: 0, scale: [1, 0.92729, 1] },
+  },
+  paloalto_pa3410: {
+    glb_file: "assets/gear/paloalto_pa3410.glb",
+    top_cover_nodes: ["PA_Top_Cover_Mesh", "PA_Top_Cover_Lid"],
+    gltf_transform: { position_m: [0, 0.81121, 0.16869], rotation_y_rad: 0, scale: [1, 1, 1] },
+  },
+};
 
 function collectOwnMeshes(node, allPartIds) {
   const result = [];
@@ -55,6 +96,11 @@ export function createModelController({ renderer, scene, requestRender }) {
   let animEnd = DEFAULT_ANIM_END;
   let appliedMaxAnisotropy = 1;
 
+  // Shared KTX2 + Meshopt GLTFLoader kept alive for on-demand sister gear GLBs!
+  let sharedKtx2Loader = null;
+  let sharedGltfLoader = null;
+  let gearAlignmentPromise = null;
+
   const partNodes = new Map();
   const partMeshes = new Map();
   const partHidden = new Map();
@@ -62,8 +108,24 @@ export function createModelController({ renderer, scene, requestRender }) {
   const partOriginalEmissive = new WeakMap();
 
   // Individual hot-swap bay nodes: SM_NVMe_Bay_0..9 and JBOD_LFF_Slot_0..11
-  const nvmeBayNodes = new Map(); // index -> { obj, restPos, meshes }
-  const jbodSlotNodes = new Map(); // index -> { obj, restPos, meshes }
+  const nvmeBayNodes = new Map();
+  const jbodSlotNodes = new Map();
+
+  // 7 Cable Layers + Blanking Panels cache
+  const networkLayerNodes = new Map();
+
+  // Hinged 2U JBOD top cover state
+  let jbodCoverNode = null;
+  let jbodCoverRestPos = new THREE.Vector3();
+  let jbodCoverRestRotX = 0;
+  let jbodCoverOpen = false;
+  let jbodCoverT = 0;
+
+  // External Sister-Gear instances: gearId -> { group, scene, restPos, mixer, actions, duration, topCovers, explodeT, targetExplodeT, partKey }
+  const loadedGears = new Map();
+  const gearLoadPromises = new Map();
+  let activeVariantGearIds = ["ccr2216", "pa3410", "crs518"];
+
   const tmpQuat = new THREE.Quaternion();
   const tmpVec = new THREE.Vector3();
 
@@ -73,7 +135,7 @@ export function createModelController({ renderer, scene, requestRender }) {
 
   const runtimeBounds = {
     rack: new THREE.Box3(),
-    tor: new THREE.Box3(),
+    tor: new THREE.Box3(new THREE.Vector3(-0.24, 0.767, 0.09), new THREE.Vector3(0.24, 0.811, 0.38)),
     cluster: new THREE.Box3(),
     jbod: new THREE.Box3(),
     ups: new THREE.Box3(),
@@ -88,6 +150,65 @@ export function createModelController({ renderer, scene, requestRender }) {
   };
 
   PARTS_DATA.forEach((p) => partHidden.set(p.id, false));
+  EXTERNAL_GEAR_PARTS.forEach((p) => partHidden.set(p.id, false));
+
+  function ensureSharedLoaders() {
+    if (sharedGltfLoader) return sharedGltfLoader;
+    sharedKtx2Loader = new KTX2Loader();
+    sharedKtx2Loader.setTranscoderPath(BASIS_TRANSCODER_PATH);
+    if (renderer) sharedKtx2Loader.detectSupport(renderer);
+
+    sharedGltfLoader = new GLTFLoader();
+    sharedGltfLoader.setKTX2Loader(sharedKtx2Loader);
+    sharedGltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    return sharedGltfLoader;
+  }
+
+  function fetchGearAlignment() {
+    if (!gearAlignmentPromise) {
+      gearAlignmentPromise = fetch(GEAR_ALIGNMENT_URL)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => (data && data.gear ? data.gear : FALLBACK_GEAR_ALIGNMENT))
+        .catch(() => FALLBACK_GEAR_ALIGNMENT);
+    }
+    return gearAlignmentPromise;
+  }
+
+  function prepareTexturesAndMaterials(obj, registerLeds = false) {
+    if (!obj.isMesh) return;
+    obj.castShadow = true;
+    obj.receiveShadow = true;
+
+    const cloneAndRegister = (mat) => {
+      if (!mat) return mat;
+      const origName = mat.name || "";
+      const cloned = mat.clone();
+
+      for (const slot of TEXTURE_SLOTS) {
+        const tex = cloned[slot];
+        if (tex) {
+          tex.anisotropy = appliedMaxAnisotropy;
+          if (tex.mipmaps && tex.mipmaps.length > 1) {
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+          }
+          tex.magFilter = THREE.LinearFilter;
+          tex.needsUpdate = true;
+        }
+      }
+
+      if (registerLeds && ledMaterials.has(origName)) {
+        ledMaterials.get(origName).push(cloned);
+        ledMatSet.add(cloned);
+      }
+      return cloned;
+    };
+
+    if (Array.isArray(obj.material)) {
+      obj.material = obj.material.map(cloneAndRegister);
+    } else if (obj.material) {
+      obj.material = cloneAndRegister(obj.material);
+    }
+  }
 
   function applyMeshEmissive(mesh, hexColor, intensity) {
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
@@ -125,10 +246,11 @@ export function createModelController({ renderer, scene, requestRender }) {
   }
 
   function updateAllPartHighlights(selectedPartId, hoveredPartId, mode = "hardware") {
-    PARTS_DATA.forEach((part) => {
-      const meshes = partMeshes.get(part.id) || [];
-      const isSelected = part.id === selectedPartId;
-      const isHovered = !isSelected && part.id === hoveredPartId;
+    const allIds = [...PARTS_DATA.map((p) => p.id), ...EXTERNAL_GEAR_PARTS.map((p) => p.id)];
+    allIds.forEach((id) => {
+      const meshes = partMeshes.get(id) || [];
+      const isSelected = id === selectedPartId;
+      const isHovered = !isSelected && id === hoveredPartId;
       meshes.forEach((m) => {
         if (m.userData.hotSwapFaultTint) {
           applyMeshEmissive(m, m.userData.hotSwapFaultTint, 0.28);
@@ -171,6 +293,234 @@ export function createModelController({ renderer, scene, requestRender }) {
       tmpVec.applyQuaternion(tmpQuat);
     }
     return tmpVec;
+  }
+
+  // ==================== EXTERNAL SISTER-GEAR LOADER & TEARDOWN ====================
+  async function ensureGearLoaded(gearId) {
+    if (loadedGears.has(gearId)) return loadedGears.get(gearId);
+    if (gearLoadPromises.has(gearId)) return gearLoadPromises.get(gearId);
+
+    const alignKey = GEAR_ID_TO_ALIGN_KEY[gearId];
+    const partKey = GEAR_ID_TO_PART_KEY[gearId];
+    if (!alignKey || !partKey) return null;
+
+    const promise = (async () => {
+      const alignMap = await fetchGearAlignment();
+      const cfg = alignMap[alignKey] || FALLBACK_GEAR_ALIGNMENT[alignKey];
+      if (!cfg) return null;
+
+      const loader = ensureSharedLoaders();
+      const url = cfg.glb_file.startsWith("./") ? cfg.glb_file : `./${cfg.glb_file}`;
+
+      const gltf = await new Promise((resolve, reject) => {
+        loader.load(url, resolve, undefined, reject);
+      });
+
+      const wrapper = new THREE.Group();
+      wrapper.name = partKey;
+
+      const tf = cfg.gltf_transform || {};
+      const pos = tf.position_m || [0, 0.8, 0.2];
+      const sc = tf.scale || [1, 1, 1];
+      wrapper.position.set(pos[0], pos[1], pos[2]);
+      wrapper.rotation.y = tf.rotation_y_rad || 0;
+      wrapper.scale.set(sc[0], sc[1], sc[2]);
+
+      const gearScene = gltf.scene;
+      const meshes = [];
+      gearScene.traverse((obj) => {
+        prepareTexturesAndMaterials(obj, false);
+        if (obj.isMesh) {
+          obj.userData.partId = partKey;
+          obj.userData.partKey = partKey;
+          obj.userData.gearId = gearId;
+          meshes.push(obj);
+        }
+      });
+
+      wrapper.add(gearScene);
+      wrapper.visible = activeVariantGearIds.includes(gearId);
+
+      if (rootModel) {
+        rootModel.add(wrapper);
+      } else if (scene) {
+        scene.add(wrapper);
+      }
+      wrapper.updateMatrixWorld(true);
+
+      // Prepare built-in GLB animations + top_cover_nodes fallback
+      let gearMixer = null;
+      let gearActions = [];
+      let maxDur = 0;
+      if (gltf.animations && gltf.animations.length > 0) {
+        gearMixer = new THREE.AnimationMixer(gearScene);
+        gearActions = gltf.animations.map((clip) => {
+          maxDur = Math.max(maxDur, clip.duration || 0);
+          const act = gearMixer.clipAction(clip);
+          act.setLoop(THREE.LoopOnce, 1);
+          act.clampWhenFinished = true;
+          act.enabled = true;
+          act.paused = true;
+          act.time = 0;
+          act.play();
+          return act;
+        });
+        gearMixer.update(0);
+      }
+
+      const topCovers = [];
+      (cfg.top_cover_nodes || []).forEach((nName) => {
+        const node = gearScene.getObjectByName(nName);
+        if (node) {
+          topCovers.push({ node, restPos: node.position.clone() });
+        }
+      });
+
+      partNodes.set(partKey, wrapper);
+      partMeshes.set(partKey, meshes);
+
+      const entry = {
+        gearId,
+        partKey,
+        group: wrapper,
+        scene: gearScene,
+        restPos: wrapper.position.clone(),
+        mixer: gearMixer,
+        actions: gearActions,
+        duration: maxDur,
+        topCovers,
+        explodeT: 0,
+        targetExplodeT: 0,
+      };
+      loadedGears.set(gearId, entry);
+
+      if (gearId === "crs518") {
+        runtimeBounds.tor.copy(getWorldBox(wrapper));
+      }
+
+      if (requestRender) requestRender();
+      return entry;
+    })().catch((err) => {
+      console.error(`Failed loading sister gear ${gearId}:`, err);
+      gearLoadPromises.delete(gearId);
+      return null;
+    });
+
+    gearLoadPromises.set(gearId, promise);
+    return promise;
+  }
+
+  function applyVariantGearVisibility(gearIds) {
+    activeVariantGearIds = Array.isArray(gearIds) ? [...gearIds] : [];
+    loadedGears.forEach((entry, gId) => {
+      const shouldShow = activeVariantGearIds.includes(gId) && !partHidden.get(entry.partKey);
+      entry.group.visible = shouldShow;
+    });
+    if (requestRender) requestRender();
+  }
+
+  async function ensureVariantGearLoaded(variantId) {
+    const variant = NETWORK_VARIANTS[variantId] || NETWORK_VARIANTS.mikrotik_paloalto;
+    const gearIds = [variant.u18Gear, variant.u17Gear, variant.u16Gear].filter(Boolean);
+    activeVariantGearIds = gearIds;
+
+    await Promise.all(gearIds.map((gId) => ensureGearLoaded(gId)));
+    applyVariantGearVisibility(gearIds);
+    return {
+      variantId: variant.id,
+      activeGearIds: [...gearIds],
+      loadedGearIds: Array.from(loadedGears.keys()),
+    };
+  }
+
+  function setGearExploded(gearId, exploded) {
+    const entry = loadedGears.get(gearId);
+    if (!entry) return false;
+    entry.targetExplodeT = exploded ? 1.0 : 0.0;
+    if (requestRender) requestRender();
+    return Boolean(exploded);
+  }
+
+  // ==================== 7 CABLE LAYERS, BLANKING PANELS & HINGED JBOD COVER ====================
+  function applyNetworkVisibility(nodeVisibilityMap = {}) {
+    if (!rootModel) return;
+    // Apply parent Rack_Blanking_Panels first, then child Rack_Blanking_U17 so child state is never clobbered
+    const orderedKeys = Object.keys(nodeVisibilityMap).sort((a, b) => {
+      if (a === "Rack_Blanking_Panels") return -1;
+      if (b === "Rack_Blanking_Panels") return 1;
+      return 0;
+    });
+
+    orderedKeys.forEach((nodeName) => {
+      let node = networkLayerNodes.get(nodeName);
+      if (!node) {
+        node = rootModel.getObjectByName(nodeName);
+        if (node) networkLayerNodes.set(nodeName, node);
+      }
+      if (node) {
+        node.visible = Boolean(nodeVisibilityMap[nodeName]);
+      }
+    });
+    if (requestRender) requestRender();
+  }
+
+  function setJbodCoverOpen(open) {
+    jbodCoverOpen = Boolean(open);
+    if (requestRender) requestRender();
+    return jbodCoverOpen;
+  }
+
+  function updateAnimations(dt) {
+    let active = false;
+
+    // 1. Hinged JBOD_Top_Cover smooth slide & lift
+    if (jbodCoverNode) {
+      const target = jbodCoverOpen ? 1.0 : 0.0;
+      const diff = target - jbodCoverT;
+      if (Math.abs(diff) > 0.002) {
+        jbodCoverT += diff * Math.min(1, dt * 7.5);
+        active = true;
+      } else if (jbodCoverT !== target) {
+        jbodCoverT = target;
+        active = true;
+      }
+      const localOff = worldDeltaToLocal(jbodCoverNode, 0, 0.14 * jbodCoverT, -0.08 * jbodCoverT);
+      jbodCoverNode.position.copy(jbodCoverRestPos).add(localOff);
+      jbodCoverNode.rotation.x = jbodCoverRestRotX - 0.18 * jbodCoverT;
+    }
+
+    // 2. Sister-gear in-rack slide-out (+0.26m +Z) & cover teardown / built-in animation scrub
+    loadedGears.forEach((entry) => {
+      const diff = entry.targetExplodeT - entry.explodeT;
+      if (Math.abs(diff) > 0.002) {
+        entry.explodeT += diff * Math.min(1, dt * 7.0);
+        active = true;
+      } else if (entry.explodeT !== entry.targetExplodeT) {
+        entry.explodeT = entry.targetExplodeT;
+        active = true;
+      } else {
+        return;
+      }
+
+      const t = entry.explodeT;
+      entry.group.position.set(entry.restPos.x, entry.restPos.y, entry.restPos.z + 0.26 * t);
+
+      if (entry.mixer && entry.actions.length > 0 && entry.duration > 0) {
+        const scrubTime = Math.min(entry.duration - 1e-4, entry.duration * 0.45 * t);
+        entry.actions.forEach((act) => {
+          act.time = Math.max(0, scrubTime);
+        });
+        entry.mixer.update(0);
+      } else if (entry.topCovers.length > 0) {
+        entry.topCovers.forEach(({ node, restPos }) => {
+          const lift = worldDeltaToLocal(node, 0, 0.085 * t, 0);
+          node.position.copy(restPos).add(lift);
+        });
+      }
+      entry.group.updateMatrixWorld(true);
+    });
+
+    return active;
   }
 
   /**
@@ -240,10 +590,15 @@ export function createModelController({ renderer, scene, requestRender }) {
 
   function setPartVisibility(partId, visible) {
     partHidden.set(partId, !visible);
-    const meshes = partMeshes.get(partId) || [];
-    meshes.forEach((m) => {
-      m.visible = visible;
-    });
+    const gearEntry = Array.from(loadedGears.values()).find((g) => g.partKey === partId);
+    if (gearEntry) {
+      gearEntry.group.visible = Boolean(visible) && activeVariantGearIds.includes(gearEntry.gearId);
+    } else {
+      const meshes = partMeshes.get(partId) || [];
+      meshes.forEach((m) => {
+        m.visible = visible;
+      });
+    }
     if (requestRender) requestRender();
   }
 
@@ -280,7 +635,6 @@ export function createModelController({ renderer, scene, requestRender }) {
       selectedPartId = null,
     } = opts;
 
-    // 1. SM_LED_Power_Green
     const powerMats = ledMaterials.get("SM_LED_Power_Green") || [];
     powerMats.forEach((m) => {
       if (!serverPowered) {
@@ -296,7 +650,6 @@ export function createModelController({ renderer, scene, requestRender }) {
       }
     });
 
-    // 2. SM_LED_UID_Blue (also flashes red/blue alert on JL1 Chassis Intrusion!)
     const uidMats = ledMaterials.get("SM_LED_UID_Blue") || [];
     const uidHighlight =
       migrationActive ||
@@ -316,7 +669,6 @@ export function createModelController({ renderer, scene, requestRender }) {
       }
     });
 
-    // 3. SM_LED_NVMe_Act
     const nvmeMats = ledMaterials.get("SM_LED_NVMe_Act") || [];
     const nvmeRate = cephActive || storageResilvering ? 22.0 : 6.0 + Math.min(14.0, iopsK * 0.04);
     const nvmeAmp = !serverPowered ? 0.05 : cephActive || storageResilvering ? 3.8 : activeVmCount > 0 ? 2.6 : 0.85;
@@ -329,7 +681,6 @@ export function createModelController({ renderer, scene, requestRender }) {
       m.emissiveIntensity = 0.25 + nvmeAmp * Math.max(0, wave);
     });
 
-    // 4. SM_LED_PSU_OK (reflects real 2N PSU1 & PSU2 health!)
     const psuMats = ledMaterials.get("SM_LED_PSU_OK") || [];
     const p1Ok = psu1Alive && !psuFailover;
     const p2Ok = psu2Alive;
@@ -344,7 +695,6 @@ export function createModelController({ renderer, scene, requestRender }) {
       }
     });
 
-    // 5. SM_LED_NIC_Link
     const nicMats = ledMaterials.get("SM_LED_NIC_Link") || [];
     const busyNet = migrationActive || cephActive || haActive;
     const nicFreq = busyNet ? 24.0 : 5.0 + Math.min(14.0, netGbps * 1.1);
@@ -354,7 +704,6 @@ export function createModelController({ renderer, scene, requestRender }) {
       m.emissiveIntensity = (!serverPowered ? 0.2 : busyNet ? 3.5 : activeVmCount > 0 ? 2.2 : 0.9) * pulse;
     });
 
-    // 6. SM_LED_Drive_Fault_Red (lights up red blink on drive fault/eject, amber on resilver, dim/off when healthy)
     const faultMats = ledMaterials.get("SM_LED_Drive_Fault_Red") || [];
     faultMats.forEach((m) => {
       if (storageFaultCount > 0) {
@@ -373,13 +722,8 @@ export function createModelController({ renderer, scene, requestRender }) {
   function load({ onProgress, onLoaded, onError }) {
     if (!renderer || !scene) return;
 
-    const ktx2Loader = new KTX2Loader();
-    ktx2Loader.setTranscoderPath(BASIS_TRANSCODER_PATH);
-    ktx2Loader.detectSupport(renderer);
-
-    const gltfLoader = new GLTFLoader();
-    gltfLoader.setKTX2Loader(ktx2Loader);
-    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    const gltfLoader = ensureSharedLoaders();
+    fetchGearAlignment(); // kick off alignment JSON fetch in parallel
 
     gltfLoader.load(
       GLB_URL,
@@ -387,49 +731,13 @@ export function createModelController({ renderer, scene, requestRender }) {
         rootModel = gltf.scene;
         scene.add(rootModel);
 
-        // Enforce hardware maximum anisotropy (typically 16x) + crisp trilinear mipmap filtering on ALL KTX2 textures!
         appliedMaxAnisotropy = renderer.capabilities.getMaxAnisotropy();
 
-        rootModel.traverse((obj) => {
-          if (!obj.isMesh) return;
-          obj.castShadow = true;
-          obj.receiveShadow = true;
-
-          const cloneAndRegister = (mat) => {
-            if (!mat) return mat;
-            const origName = mat.name || "";
-            const cloned = mat.clone();
-
-            for (const slot of TEXTURE_SLOTS) {
-              const tex = cloned[slot];
-              if (tex) {
-                tex.anisotropy = appliedMaxAnisotropy;
-                if (tex.mipmaps && tex.mipmaps.length > 1) {
-                  tex.minFilter = THREE.LinearMipmapLinearFilter;
-                }
-                tex.magFilter = THREE.LinearFilter;
-                tex.needsUpdate = true;
-              }
-            }
-
-            if (ledMaterials.has(origName)) {
-              ledMaterials.get(origName).push(cloned);
-              ledMatSet.add(cloned);
-            }
-            return cloned;
-          };
-
-          if (Array.isArray(obj.material)) {
-            obj.material = obj.material.map(cloneAndRegister);
-          } else if (obj.material) {
-            obj.material = cloneAndRegister(obj.material);
-          }
-        });
-
+        rootModel.traverse((obj) => prepareTexturesAndMaterials(obj, true));
         rootModel.updateMatrixWorld(true);
         pve1SlideRoot = rootModel.getObjectByName("PVE1_SlideRoot") || null;
 
-        // Map all canonical PARTS_DATA GLB nodes
+        // Map all 25 canonical PARTS_DATA GLB nodes
         const allPartIds = new Set(PARTS_DATA.map((p) => p.id));
         PARTS_DATA.forEach((part) => {
           const node = rootModel.getObjectByName(part.id);
@@ -444,7 +752,30 @@ export function createModelController({ renderer, scene, requestRender }) {
           }
         });
 
-        // Index individual hot-swap bays (SM_NVMe_Bay_0..9 and JBOD_LFF_Slot_0..11) for 3D raycast & eject
+        // Cache 7 cable layers + blanking panel nodes
+        [
+          "Cables_Patchcords_Front",
+          "Cables_Var_MikroTik",
+          "Cables_Var_NGFW",
+          "Cables_DAC_25G_100G",
+          "Cables_OOB_IPMI_Rear",
+          "Cables_SAS4_Multipath",
+          "Cables_Power_2N_PE",
+          "Rack_Blanking_Panels",
+          "Rack_Blanking_U17",
+        ].forEach((name) => {
+          const n = rootModel.getObjectByName(name);
+          if (n) networkLayerNodes.set(name, n);
+        });
+
+        // Cache hinged JBOD_Top_Cover
+        jbodCoverNode = rootModel.getObjectByName("JBOD_Top_Cover") || null;
+        if (jbodCoverNode) {
+          jbodCoverRestPos.copy(jbodCoverNode.position);
+          jbodCoverRestRotX = jbodCoverNode.rotation.x;
+        }
+
+        // Index individual hot-swap bays (SM_NVMe_Bay_0..9 and JBOD_LFF_Slot_0..11)
         for (let i = 0; i < 10; i++) {
           const bayObj = rootModel.getObjectByName(`SM_NVMe_Bay_${i}`);
           if (bayObj) {
@@ -505,7 +836,6 @@ export function createModelController({ renderer, scene, requestRender }) {
         // Measure exact runtime bounding boxes at 0%, 32.2%, 100%
         applyExplodeNorm(0.0);
         runtimeBounds.rack.copy(getWorldBox(partNodes.get("Rack_Cabinet_18U") || rootModel));
-        runtimeBounds.tor.copy(getWorldBox(partNodes.get("Rack_ToR_Switch_1U")));
         runtimeBounds.cluster.copy(getWorldBox(partNodes.get("Rack_Cluster_Nodes")));
         runtimeBounds.jbod.copy(getWorldBox(partNodes.get("Rack_JBOD_2U_12Bay")));
         runtimeBounds.ups.copy(getWorldBox(partNodes.get("Rack_UPS_2U")));
@@ -513,6 +843,14 @@ export function createModelController({ renderer, scene, requestRender }) {
         runtimeBounds.pduB.copy(getWorldBox(partNodes.get("Rack_PDU_B_0U")));
         runtimeBounds.cabling.copy(getWorldBox(partNodes.get("Rack_Cabling")));
         runtimeBounds.pve1Seated.copy(getPve1LiveBox());
+
+        // Derive ToR U16 box from Patch Panel U15 (+1U) until CRS518 mounts
+        const patchBox = getWorldBox(partNodes.get("Rack_Patch_Panel_1U"));
+        if (!patchBox.isEmpty()) {
+          runtimeBounds.tor.copy(patchBox);
+          runtimeBounds.tor.min.y += 0.04445;
+          runtimeBounds.tor.max.y += 0.04445;
+        }
 
         // Millimeter-accurate anchors for pve2 (U9, -88.9mm) & pve3 (U7, -177.8mm)
         const pve1SeatedCenter = new THREE.Vector3();
@@ -527,10 +865,8 @@ export function createModelController({ renderer, scene, requestRender }) {
         applyExplodeNorm(1.0);
         runtimeBounds.pve1Exploded.copy(getPve1LiveBox());
 
-        // Return to Frame 1 (0% seated inside 18U rack)
         applyExplodeNorm(0.0);
 
-        ktx2Loader.dispose();
         if (onLoaded) {
           onLoaded({
             rootModel,
@@ -548,7 +884,6 @@ export function createModelController({ renderer, scene, requestRender }) {
         if (onProgress) onProgress(xhr);
       },
       (err) => {
-        ktx2Loader.dispose();
         if (onError) onError(err);
       }
     );
@@ -556,6 +891,15 @@ export function createModelController({ renderer, scene, requestRender }) {
 
   return {
     load,
+    ensureGearLoaded,
+    ensureVariantGearLoaded,
+    applyVariantGearVisibility,
+    setGearExploded,
+    applyNetworkVisibility,
+    setJbodCoverOpen,
+    getJbodCoverOpen: () => jbodCoverOpen,
+    getLoadedGearIds: () => Array.from(loadedGears.keys()),
+    updateAnimations,
     getRootModel: () => rootModel,
     getPve1SlideRoot: () => pve1SlideRoot,
     getAppliedMaxAnisotropy: () => appliedMaxAnisotropy,

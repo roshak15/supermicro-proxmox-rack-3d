@@ -5,6 +5,8 @@ import * as THREE from "three";
 import {
   CATEGORY_FILTERS,
   PARTS_DATA,
+  EXTERNAL_GEAR_PARTS,
+  ALL_INSPECTABLE_PARTS,
   VIDEO_CHAPTERS,
   GALLERY_RENDERS,
   getLocalizedPart,
@@ -23,8 +25,9 @@ import { createThermalPhysicsEngine } from "./src/physics-engine.js";
 import { createAudioFxController } from "./src/audio-fx.js";
 import { createDriveInspector, WD_DRIVE_PROFILES } from "./src/drive-inspector.js";
 import { createDualStackOsController } from "./src/os-cockpit.js";
+import { createNetworkVariantController, EXTERNAL_GEAR_CATALOG } from "./src/network-variants.js";
 
-const PARTS_BY_ID = new Map(PARTS_DATA.map((p) => [p.id, p]));
+const PARTS_BY_ID = new Map(ALL_INSPECTABLE_PARTS.map((p) => [p.id, p]));
 const PVE1_PART_IDS = new Set(PARTS_DATA.filter((p) => p.parentFrame === "pve1").map((p) => p.id));
 
 // ==================== DOM REFERENCES ====================
@@ -78,13 +81,23 @@ const detailActionsEl = document.getElementById("detail-actions");
 const btnFocusPart = document.getElementById("btn-focus-part");
 const btnTogglePart = document.getElementById("btn-toggle-part");
 const btnOpenSchematicPart = document.getElementById("btn-open-schematic-part");
+const btnGearExplode = document.getElementById("btn-gear-explode");
+const linkGearRepo = document.getElementById("link-gear-repo");
 const btnHideRackSidebar = document.getElementById("btn-hide-rack-sidebar");
 const btnShowAll = document.getElementById("btn-show-all");
 const partsFiltersEl = document.getElementById("parts-filters");
 const partsListEl = document.getElementById("parts-list");
 
-// Engineering Physics, 2N Power/UPS & Storage DOM
+// Engineering Physics, Network Topology, 7 Cable Layers, 2N Power/UPS & Storage DOM
 const physDom = {
+  netPowerPill: document.getElementById("phys-net-power-pill"),
+  netVariantBtns: Array.from(document.querySelectorAll("[data-net-variant]")),
+  netDesc: document.getElementById("phys-net-desc"),
+  gearExplodeRow: document.getElementById("phys-gear-explode-row"),
+  cableLayerBtns: Array.from(document.querySelectorAll("[data-cable-layer]")),
+  btnCablesAllToggle: document.getElementById("btn-cables-all-toggle"),
+  blankingWarn: document.getElementById("phys-blanking-warn"),
+  btnJbodCoverToggle: document.getElementById("btn-jbod-cover-toggle"),
   upsModePill: document.getElementById("phys-ups-mode-pill"),
   btnGridMains: document.getElementById("btn-grid-mains"),
   btnFeedA: document.getElementById("btn-feed-a"),
@@ -215,10 +228,12 @@ const powerEngine = createPowerUpsEngine({ batteryProfileId: "lifepo4", timeWarp
 const storageEngine = createStorageEngine();
 const physicsEngine = createThermalPhysicsEngine({ ambientTempC: 22.0 });
 const audioCtrl = createAudioFxController();
+const networkCtrl = createNetworkVariantController("mikrotik_paloalto");
 
 let latestStorageSnap = storageEngine.evaluateAll(0.25);
 let latestPhysicsSnap = physicsEngine.step(0.016, {});
 let latestPowerSnap = powerEngine.step(0.016, {});
+let latestNetLoads = networkCtrl.computeNetworkPowerLoads(12.0);
 let lastEngUiSyncMs = 0;
 let lastResilverWasActive = false;
 
@@ -316,6 +331,7 @@ const osCockpitCtrl = createDualStackOsController({
   storageEngine,
   powerEngine,
   physicsEngine,
+  networkCtrl,
   onStackWorkloadChanged: () => {
     syncDriveHotSwapAndUi();
     stepEngineeringEngines(0.016, true);
@@ -415,7 +431,7 @@ function syncAudioButton() {
   btnAudioMute.setAttribute("aria-pressed", String(!muted));
 }
 
-// ==================== DRIVE ANATOMY FLOATING INSPECTOR UI ====================
+// ==================== DRIVE ANATOMY FLOATING INSPECTOR UI (9L SN861 / 10L HC590 + SEEK/PARK) ====================
 function renderDriveInspectorUI() {
   if (!driveInspectorPanel) return;
   const snap = driveInspector.getSnapshot();
@@ -426,6 +442,7 @@ function renderDriveInspectorUI() {
   const cs = getLang() === "cs";
   const prof = snap.profile;
   const selLayer = prof.layers[snap.selectedLayerIdx] || prof.layers[0];
+  const jbodOpen = modelCtrl.getJbodCoverOpen();
 
   const layerBtns = prof.layers
     .map((layer, idx) => {
@@ -434,14 +451,27 @@ function renderDriveInspectorUI() {
     })
     .join("");
 
+  const hc590ControlsHtml =
+    snap.activeDriveId === "hc590"
+      ? `
+      <div class="di-mech-row" role="group" aria-label="HDD Actuator Seek or Park">
+        <button type="button" class="di-mech-btn ${snap.hddSeekMode === "seek" ? "active" : ""}" data-di-seek="seek">${t("btnHddSeek")}</button>
+        <button type="button" class="di-mech-btn ${snap.hddSeekMode === "park" ? "park-active" : ""}" data-di-seek="park">${t("btnHddPark")}</button>
+      </div>
+      <button type="button" class="btn-small btn-secondary jbod-cover-btn ${jbodOpen ? "active" : ""}" data-di-jbod-cover="1">
+        ${jbodOpen ? t("btnJbodCoverClose") : t("btnJbodCoverOpen")}
+      </button>
+    `
+      : "";
+
   driveInspectorPanel.innerHTML = `
     <div class="di-head">
       <h3>🔬 ${t("driveAnatomyTitle")}</h3>
       <button type="button" class="tour-close" data-di-close="1" aria-label="${t("driveClose")}">✕</button>
     </div>
     <div class="di-switcher" role="tablist">
-      <button type="button" class="di-switch-btn ${snap.activeDriveId === "sn861" ? "active" : ""}" data-di-drive="sn861">WD SN861 16TB NVMe</button>
-      <button type="button" class="di-switch-btn ${snap.activeDriveId === "hc590" ? "active" : ""}" data-di-drive="hc590">WD HC590 26TB HDD</button>
+      <button type="button" class="di-switch-btn ${snap.activeDriveId === "sn861" ? "active" : ""}" data-di-drive="sn861">WD SN861 (9L NVMe)</button>
+      <button type="button" class="di-switch-btn ${snap.activeDriveId === "hc590" ? "active" : ""}" data-di-drive="hc590">WD HC590 (10L HDD)</button>
     </div>
     <div class="di-spec-line">${prof.normSpec}</div>
     <div class="di-slider-row">
@@ -449,6 +479,7 @@ function renderDriveInspectorUI() {
       <input type="range" min="0" max="100" step="1" value="${snap.explodePct}" data-di-explode="1" aria-label="${t("driveExplodeLabel")}" />
       <span class="eng-mono-val" data-di-pct="1">${snap.explodePct}%</span>
     </div>
+    ${hc590ControlsHtml}
     <div class="di-layers">${layerBtns}</div>
     <div class="di-layer-desc">${cs ? selLayer.descCs : selLayer.descEn}</div>
     <div class="di-role-box">${cs ? prof.roleCs : prof.roleEn}</div>
@@ -475,6 +506,15 @@ if (driveInspectorPanel) {
       driveInspector.selectLayer(Number(btn.dataset.diLayer));
       return;
     }
+    if (btn.dataset.diSeek) {
+      driveInspector.setHddSeekMode(btn.dataset.diSeek);
+      return;
+    }
+    if (btn.dataset.diJbodCover) {
+      setJbodCoverOpen(!modelCtrl.getJbodCoverOpen());
+      renderDriveInspectorUI();
+      return;
+    }
     if (btn.dataset.diFocus) {
       driveInspector.focusCameraOnActiveDrive();
     }
@@ -487,6 +527,127 @@ if (driveInspectorPanel) {
     const pctEl = driveInspectorPanel.querySelector("[data-di-pct]");
     if (pctEl) pctEl.textContent = `${Math.round(val)}%`;
   });
+}
+
+// ==================== NETWORK TOPOLOGY, 7 CABLE LAYERS & HINGED JBOD COVER ====================
+async function switchNetworkVariant(variantId) {
+  networkCtrl.setVariant(variantId);
+  modelCtrl.applyNetworkVisibility(networkCtrl.getNodeVisibilityMap());
+  renderNetworkControlsUI();
+  const loadRes = await modelCtrl.ensureVariantGearLoaded(networkCtrl.state.variantId);
+  stepEngineeringEngines(0.016, true);
+  renderNetworkControlsUI();
+  sceneCtrl.requestRender();
+  return loadRes;
+}
+
+function setCableLayer(layerKey, visible) {
+  networkCtrl.setLayerVisible(layerKey, visible);
+  modelCtrl.applyNetworkVisibility(networkCtrl.getNodeVisibilityMap());
+  const anyCableOn =
+    networkCtrl.state.layers.patchcordsFront ||
+    networkCtrl.state.layers.dac25g100g ||
+    networkCtrl.state.layers.oobIpmiRear ||
+    networkCtrl.state.layers.sas4Multipath ||
+    networkCtrl.state.layers.power2nPe;
+  state.cablingVisible = anyCableOn;
+  if (btnCabling) {
+    btnCabling.classList.toggle("active", anyCableOn);
+    btnCabling.setAttribute("aria-pressed", String(anyCableOn));
+  }
+  renderNetworkControlsUI();
+  stepEngineeringEngines(0.016, true);
+  sceneCtrl.requestRender();
+  return networkCtrl.state.layers[layerKey];
+}
+
+function setAllCablesVisible(visible) {
+  networkCtrl.setAllCablesVisible(visible);
+  modelCtrl.applyNetworkVisibility(networkCtrl.getNodeVisibilityMap());
+  state.cablingVisible = Boolean(visible);
+  if (btnCabling) {
+    btnCabling.classList.toggle("active", state.cablingVisible);
+    btnCabling.setAttribute("aria-pressed", String(state.cablingVisible));
+  }
+  renderNetworkControlsUI();
+  sceneCtrl.requestRender();
+  return state.cablingVisible;
+}
+
+function toggleGearExplode(gearId, force = null) {
+  networkCtrl.toggleGearExplode(gearId, force);
+  const exploded = Boolean(networkCtrl.state.gearExploded[gearId]);
+  modelCtrl.setGearExploded(gearId, exploded);
+  renderNetworkControlsUI();
+  renderSelectedPartCard();
+  sceneCtrl.requestRender();
+  return exploded;
+}
+
+function setJbodCoverOpen(open) {
+  const res = modelCtrl.setJbodCoverOpen(open);
+  if (physDom.btnJbodCoverToggle) {
+    physDom.btnJbodCoverToggle.classList.toggle("active", res);
+    physDom.btnJbodCoverToggle.setAttribute("aria-pressed", String(res));
+    physDom.btnJbodCoverToggle.textContent = res ? t("btnJbodCoverClose") : t("btnJbodCoverOpen");
+  }
+  if (driveInspector.state.open) renderDriveInspectorUI();
+  sceneCtrl.requestRender();
+  return res;
+}
+
+function renderNetworkControlsUI() {
+  const cs = getLang() === "cs";
+  const snap = networkCtrl.getSnapshot(proxmoxCtrl.state.telemetry.netGbps || 12.0);
+  const v = snap.variant;
+
+  if (physDom.netPowerPill) {
+    physDom.netPowerPill.textContent = `${Math.round(snap.powerLoads.totalNetworkDcW)} W DC`;
+  }
+  physDom.netVariantBtns.forEach((btn) => {
+    const isAct = btn.dataset.netVariant === v.id;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-pressed", String(isAct));
+  });
+  if (physDom.netDesc) {
+    physDom.netDesc.textContent = cs ? v.descCs : v.descEn;
+  }
+
+  // Per-device sister-gear cover teardown buttons
+  if (physDom.gearExplodeRow) {
+    physDom.gearExplodeRow.innerHTML = snap.activeGearIds
+      .map((gId) => {
+        const g = EXTERNAL_GEAR_CATALOG[gId];
+        const isOpen = Boolean(snap.gearExploded[gId]);
+        const shortName =
+          gId === "ccr2216" ? "U18 CCR2216" : gId === "crs518" ? "U16 CRS518" : gId === "fg200g" ? "U17 FG-200G" : "U17 PA-3410";
+        return `<button type="button" class="btn-gear-cover ${isOpen ? "active" : ""}" data-gear-explode="${gId}" aria-pressed="${isOpen}" title="${g.model}">${isOpen ? "📂" : "🔧"} ${shortName}</button>`;
+      })
+      .join("");
+  }
+
+  // 7 Cable layers + Blanking Panels buttons
+  physDom.cableLayerBtns.forEach((btn) => {
+    const key = btn.dataset.cableLayer;
+    const isOn = Boolean(snap.layers[key]);
+    btn.classList.toggle("active", isOn);
+    btn.setAttribute("aria-pressed", String(isOn));
+  });
+
+  const anyCableOn =
+    snap.layers.patchcordsFront ||
+    snap.layers.dac25g100g ||
+    snap.layers.oobIpmiRear ||
+    snap.layers.sas4Multipath ||
+    snap.layers.power2nPe;
+  if (physDom.btnCablesAllToggle) {
+    physDom.btnCablesAllToggle.classList.toggle("active", anyCableOn);
+    physDom.btnCablesAllToggle.textContent = anyCableOn ? t("btnAllCablesOff") : t("btnAllCablesOn");
+  }
+
+  if (physDom.blankingWarn) {
+    physDom.blankingWarn.classList.toggle("hidden", snap.layers.blankingPanels);
+  }
 }
 
 // ==================== ENGINEERING PHYSICS, 2N POWER & STORAGE SYNC ====================
@@ -643,6 +804,7 @@ function renderPhysicsUI() {
   if (physDom.jl1Box) physDom.jl1Box.classList.toggle("hidden", !ph.chassisIntrusionAlarm);
   if (jl1AlarmBanner) jl1AlarmBanner.classList.toggle("hidden", !ph.chassisIntrusionAlarm);
 
+  renderNetworkControlsUI();
   renderStorageMatrixUI();
 }
 
@@ -652,10 +814,12 @@ function stepEngineeringEngines(dtSec, forceUi = false) {
   const activeVcpu = (pveSt.telemetry.usedVcpu || 0) + podLoad.vcpu;
   const activeRamGb = (pveSt.telemetry.usedRamGb || 0) + podLoad.ramGb;
   const activeIopsK = (pveSt.telemetry.iopsK || 0) + podLoad.iopsK;
+  const activeNetGbps = (pveSt.telemetry.netGbps || 12.0) + podLoad.netGbps;
 
   const cpuLoad01 = pveSt.ha.active ? 0.02 : Math.min(1.0, activeVcpu / 64);
   const ioActivity01 = Math.min(1.0, 0.12 + activeIopsK / 450 + (pveSt.ceph.active ? 0.55 : 0));
 
+  latestNetLoads = networkCtrl.computeNetworkPowerLoads(activeNetGbps);
   storageEngine.setClusterHealthyPeers(pveSt.ha.active ? 1 : 2);
   latestStorageSnap = storageEngine.step(dtSec, ioActivity01, physicsEngine.state.ambientTempC);
 
@@ -671,6 +835,7 @@ function stepEngineeringEngines(dtSec, forceUi = false) {
     fabricId: latestStorageSnap.fabricId,
     explodePct: state.explodeProgress * 100,
     singlePsuBoost: prevSinglePsu || pveSt.psuFailover,
+    blankingPanelsInstalled: networkCtrl.state.layers.blankingPanels,
   });
 
   latestPowerSnap = powerEngine.step(
@@ -678,6 +843,10 @@ function stepEngineeringEngines(dtSec, forceUi = false) {
     {
       pve1DcW: latestPhysicsSnap.dcBreakdownW.totalDcW,
       jbodDcW: latestStorageSnap.jbodTotalDcW,
+      torDcW: latestNetLoads.switchDcW,
+      routerDcW: latestNetLoads.routerDcW,
+      ngfwDcW: latestNetLoads.ngfwDcW,
+      oobDcW: latestNetLoads.oobDcW,
     },
     {
       onNutGracefulShutdown: () => {
@@ -960,6 +1129,24 @@ function renderSelectedPartCard() {
 
   detailActionsEl.classList.remove("hidden");
   btnTogglePart.textContent = modelCtrl.isPartHidden(part.id) ? t("btnShowPart") : t("btnHidePart");
+  if (btnGearExplode) {
+    if (part.gearId) {
+      const isExp = Boolean(networkCtrl.state.gearExploded[part.gearId]);
+      btnGearExplode.classList.remove("hidden");
+      btnGearExplode.textContent = isExp ? t("netCloseCover") : t("netExplodeCover");
+      btnGearExplode.dataset.gearId = part.gearId;
+    } else {
+      btnGearExplode.classList.add("hidden");
+    }
+  }
+  if (linkGearRepo) {
+    if (part.repoUrl) {
+      linkGearRepo.classList.remove("hidden");
+      linkGearRepo.href = part.repoUrl;
+    } else {
+      linkGearRepo.classList.add("hidden");
+    }
+  }
   mobileSheetLabel.textContent = `#${part.num} ${part.title.split(" ").slice(0, 2).join(" ")}`;
 }
 
@@ -1484,6 +1671,46 @@ physDom.btnDissectHc590?.addEventListener("click", () => {
   driveInspector.openInspector("hc590", 85);
 });
 
+physDom.btnJbodCoverToggle?.addEventListener("click", () => {
+  setJbodCoverOpen(!modelCtrl.getJbodCoverOpen());
+});
+
+// Network Topology 3-Way Switcher, Sister Gear Cover Open & 7 Cable Layers + Blanking Panels
+physDom.netVariantBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    switchNetworkVariant(btn.dataset.netVariant);
+  });
+});
+
+physDom.gearExplodeRow?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-gear-explode]");
+  if (!btn) return;
+  toggleGearExplode(btn.dataset.gearExplode);
+});
+
+btnGearExplode?.addEventListener("click", () => {
+  if (btnGearExplode.dataset.gearId) {
+    toggleGearExplode(btnGearExplode.dataset.gearId);
+  }
+});
+
+physDom.cableLayerBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.cableLayer;
+    setCableLayer(key, !networkCtrl.state.layers[key]);
+  });
+});
+
+physDom.btnCablesAllToggle?.addEventListener("click", () => {
+  const anyOn =
+    networkCtrl.state.layers.patchcordsFront ||
+    networkCtrl.state.layers.dac25g100g ||
+    networkCtrl.state.layers.oobIpmiRear ||
+    networkCtrl.state.layers.sas4Multipath ||
+    networkCtrl.state.layers.power2nPe;
+  setAllCablesVisible(!anyOn);
+});
+
 const handleMatrixClick = (e) => {
   const btn = e.target.closest("[data-bay-pool]");
   if (!btn) return;
@@ -1541,7 +1768,7 @@ btnRackFrame.addEventListener("click", () => {
 });
 
 btnCabling?.addEventListener("click", () => {
-  setCablingVisible(!state.cablingVisible);
+  setAllCablesVisible(!state.cablingVisible);
 });
 
 btnAirflow?.addEventListener("click", () => {
@@ -1574,6 +1801,10 @@ function resetScene() {
   storageEngine.repairAllDrives();
   physicsEngine.setAmbientTempC(22.0);
   physicsEngine.setMaintenanceMode(false);
+  setJbodCoverOpen(false);
+  setAllCablesVisible(true);
+  setCableLayer("blankingPanels", true);
+  ["ccr2216", "crs518", "fg200g", "pa3410"].forEach((gId) => toggleGearExplode(gId, false));
   syncDriveHotSwapAndUi();
 
   proxmoxCtrl.resetAll();
@@ -1637,8 +1868,9 @@ let lastHoverCheckMs = 0;
 
 function collectPickables() {
   const pickables = [];
-  PARTS_DATA.forEach((p) => {
+  ALL_INSPECTABLE_PARTS.forEach((p) => {
     if (modelCtrl.isPartHidden(p.id)) return;
+    if (p.gearId && !networkCtrl.getSnapshot().activeGearIds.includes(p.gearId)) return;
     const meshes = modelCtrl.partMeshes.get(p.id);
     if (meshes) pickables.push(...meshes);
   });
@@ -1759,7 +1991,7 @@ function updateHotspots() {
       visibleAtStage = false;
     } else if (state.mode === "proxmox" && part.id !== state.selectedPartId) {
       visibleAtStage =
-        part.id === "Rack_ToR_Switch_1U" ||
+        part.id === "Rack_Patch_Panel_1U" ||
         part.id === "SM_CPU_EPYC_SP5" ||
         part.id === "SM_NVMe_Caddies_10x" ||
         part.id === "SM_PSU_Redundant_2x";
@@ -1839,7 +2071,14 @@ modelCtrl.load({
       storageEngine.state.jbodSlots,
       driveInspector.state
     );
+    modelCtrl.applyNetworkVisibility(networkCtrl.getNodeVisibilityMap());
     sceneCtrl.setLoaderSummary("UASTC KTX2 + Meshopt");
+
+    // Preload active variant sister-project network GLBs (U18 CCR2216, U17 PA-3410, U16 CRS518)
+    modelCtrl.ensureVariantGearLoaded(networkCtrl.state.variantId).then(() => {
+      renderNetworkControlsUI();
+      sceneCtrl.requestRender();
+    });
 
     state.loaded = true;
     progressFill.style.width = "100%";
@@ -1869,7 +2108,10 @@ sceneCtrl.startLoop({
       activeMotion = true;
     }
 
-    // Step unified Storage, Thermal Physics (Q=m*cp*dT + JL1), 2N Power/UPS & WebAudio
+    // Smooth sister-gear cover explode & hinged JBOD_Top_Cover animations
+    if (modelCtrl.updateAnimations(dt)) activeMotion = true;
+
+    // Step unified Storage, Thermal Physics (Q=m*cp*dT + JL1 + Blanking), 2N Power/UPS & WebAudio
     stepEngineeringEngines(dt, false);
     if (
       latestStorageSnap.anyResilvering ||
@@ -1879,8 +2121,13 @@ sceneCtrl.startLoop({
       activeMotion = true;
     }
 
-    // WD SN861 / HC590 Drive Anatomy Cutaway & 7,200 RPM platter spin
-    if (driveInspector.update(dt)) activeMotion = true;
+    // Deep WD SN861 (9L) / HC590 (10L) Drive Teardown + 7,200 RPM platters + HDD Seek/Park HSA
+    const activeIo01 = Math.min(1.0, 0.15 + ((proxmoxCtrl.state.telemetry.iopsK || 0) / 400));
+    const jbodPowered = latestPowerSnap ? latestPowerSnap.devices.jbod.powered : true;
+    const hc590Healthy = storageEngine.state.jbodSlots[0]?.state === "online";
+    if (driveInspector.update(dt, { ioActivity01: activeIo01, jbodPowered, hc590Healthy })) {
+      activeMotion = true;
+    }
 
     // Proxmox 3D layer & cluster scenarios
     const pveActive = proxmoxCtrl.update(
@@ -1979,6 +2226,17 @@ window.__SM3D_DEBUG__ = {
       osStack: osCockpitCtrl.getStack(),
       osWindowOpen: osCockpitCtrl.isOpen(),
       driveInspector: driveInspector.getSnapshot(),
+      sn861LayerCount: WD_DRIVE_PROFILES.sn861.layers.length,
+      hc590LayerCount: WD_DRIVE_PROFILES.hc590.layers.length,
+      hddSeekMode: driveInspector.getHddSeekMode(),
+      jbodCoverOpen: modelCtrl.getJbodCoverOpen(),
+      networkVariant: networkCtrl.state.variantId,
+      activeGearIds: networkCtrl.getSnapshot().activeGearIds,
+      loadedGearIds: modelCtrl.getLoadedGearIds(),
+      cableLayers: { ...networkCtrl.state.layers },
+      blankingPanelsInstalled: networkCtrl.state.layers.blankingPanels,
+      recirculationDeltaC: latestPhysicsSnap ? latestPhysicsSnap.recirculationDeltaC : 0,
+      networkPowerDcW: latestNetLoads ? latestNetLoads.totalNetworkDcW : 0,
       power: latestPowerSnap,
       storage: latestStorageSnap,
       thermal: latestPhysicsSnap,
@@ -2176,6 +2434,25 @@ window.__SM3D_DEBUG__ = {
     const muted = audioCtrl.toggleMute();
     syncAudioButton();
     return muted;
+  },
+  // M16 Sister-Gear Network Topology, 7 Cable Layers, Hinged JBOD Cover & HDD Seek/Park hooks
+  setNetworkVariant(variantId) {
+    return switchNetworkVariant(variantId);
+  },
+  setCableLayer(layerKey, visible) {
+    return setCableLayer(layerKey, visible);
+  },
+  setAllCablesVisible(visible) {
+    return setAllCablesVisible(visible);
+  },
+  toggleGearExplode(gearId, force = null) {
+    return toggleGearExplode(gearId, force);
+  },
+  setJbodCoverOpen(open) {
+    return setJbodCoverOpen(open);
+  },
+  setHddSeekMode(mode) {
+    return driveInspector.setHddSeekMode(mode);
   },
 };
 

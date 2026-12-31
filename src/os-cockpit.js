@@ -84,6 +84,7 @@ export function createDualStackOsController({
   storageEngine,
   powerEngine,
   physicsEngine,
+  networkCtrl,
   onStackWorkloadChanged,
 }) {
   const state = {
@@ -297,9 +298,17 @@ export function createDualStackOsController({
       ].join("\n");
     }
 
+    if (cmd.startsWith("net-topo") || cmd.startsWith("routeros") || cmd.startsWith("ngfw-cli")) {
+      if (networkCtrl) {
+        const netGbps = (proxmoxCtrl?.state.telemetry.netGbps || 12.0) + getPodmanExtraLoad().netGbps;
+        return networkCtrl.formatCliOutput(netGbps, st.nvme.health);
+      }
+      return "Network variant controller unavailable.";
+    }
+
     return [
       `AlmaLinux release 9.5 (Teal Serval) • Kernel 5.14.0-503.el9.x86_64 • Supermicro H13SSW (AMD EPYC 9554P)`,
-      `Available live commands: virsh list --all | podman pod ps | zpool status -v | nvme list | ip -br a | upsc ups@localhost | ipmitool sdr`,
+      `Available live commands: net-topo | virsh list --all | podman pod ps | zpool status -v | nvme list | ip -br a | upsc ups@localhost | ipmitool sdr`,
     ].join("\n");
   }
 
@@ -403,6 +412,7 @@ export function createDualStackOsController({
                 <ul>
                   <li><b>2N Power:</b> PSU1 (PDU-A): <code>${Math.round(pw.devices.pve1.psu1.acW)} W</code> • PSU2 (PDU-B): <code>${Math.round(pw.devices.pve1.psu2.acW)} W</code></li>
                   <li><b>2U UPS (U1–U2):</b> <code>${pw.ups.mode}</code> • SoC <code>${pw.ups.socPct}%</code> • Runtime <code>${pw.ups.runtimeMin} min</code></li>
+                  <li><b>U16–U18 Stack:</b> <code>${networkCtrl ? escapeHtml(networkCtrl.getVariant().badge) : "CCR2216 + PA-3410 + CRS518"}</code></li>
                   <li><b>10× WD SN861:</b> <code>${st.nvme.health}</code> — ${escapeHtml(cs ? st.nvme.bottleneckCs : st.nvme.bottleneckEn)}</li>
                   <li><b>6× FAN-0163L4:</b> <code>${ph.fanRpm} RPM (${ph.noiseDba} dBA)</code> ${ph.chassisIntrusionAlarm ? "⚠️ <b>JL1 KRYT OTEVŘEN!</b>" : ""}</li>
                 </ul>
@@ -493,11 +503,18 @@ export function createDualStackOsController({
               <tr><td><code>eno1-ipmi</code></td><td>AST2600 Dedicated RJ45</td><td>UP • 1 Gbps</td><td>10.10.99.11/24 (Out-of-Band Redfish/IPMI)</td></tr>
             </tbody>
           </table>
-          <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <span>${cs ? "Rychlost Fabric Uplinku:" : "Fabric Uplink Tier:"}</span>
             <button type="button" class="ck-mini-btn ${st.fabricId === "2x25g" ? "active" : ""}" data-ck-fabric="2x25g">2× 25GbE SFP28</button>
             <button type="button" class="ck-mini-btn ${st.fabricId === "2x100g" ? "active" : ""}" data-ck-fabric="2x100g">2× 100GbE QSFP28</button>
           </div>
+          ${
+            networkCtrl
+              ? `<pre class="os-novnc-screen" style="margin-top:10px;">${escapeHtml(
+                  networkCtrl.formatCliOutput((proxmoxCtrl?.state.telemetry.netGbps || 12.0) + podLoad.netGbps, st.nvme.health)
+                )}</pre>`
+              : ""
+          }
         </div>
       `;
     } else if (tab === "vms") {
@@ -550,6 +567,7 @@ export function createDualStackOsController({
     } else {
       const cmdOut = evaluateTerminalCommand(state.terminalCmd);
       const presets = [
+        "net-topo",
         "zpool status -v",
         "virsh list --all",
         "podman pod ps",

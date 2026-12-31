@@ -1,14 +1,15 @@
-// Service Worker for Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D PWA (v1.2.0)
-// Cache-first for app shell, ALL-UASTC KTX2+Meshopt GLB & WebP assets; passes through MP4 range requests cleanly
+// Service Worker for Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D PWA (v1.3.0)
+// Cache-first for app shell, ALL-UASTC KTX2+Meshopt GLB, sister-gear GLBs & WebP assets; passes through MP4 range requests cleanly
 
-const CACHE_NAME = "sm3d-rack-v1.2.0";
+const CACHE_NAME = "supermicro-rack-3d-v1.3.0";
 
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=3",
-  "./app.js?v=3",
+  "./styles.css?v=4",
+  "./app.js?v=4",
   "./hardware_data.js",
+  "./docs/gear_alignment.json",
   "./src/i18n.js",
   "./src/scene.js",
   "./src/model.js",
@@ -23,9 +24,14 @@ const APP_SHELL = [
   "./src/audio-fx.js",
   "./src/drive-inspector.js",
   "./src/os-cockpit.js",
+  "./src/network-variants.js",
   "./manifest.webmanifest",
   "./assets/app-icon.svg",
   "./assets/supermicro_rack_as1115cs.glb",
+  "./assets/gear/mikrotik_ccr2216.glb",
+  "./assets/gear/mikrotik_crs518.glb",
+  "./assets/gear/paloalto_pa3410.glb",
+  "./assets/gear/fortigate_200g.glb",
   "./assets/render_rack_overview.webp",
   "./assets/render_server_assembled.webp",
   "./assets/render_server_exploded.webp",

@@ -1,11 +1,11 @@
 // Interactive SVG H13SSW Block Diagram (20 Blocks, Bidirectional 3D Highlight)
 // Enhanced with animated data-flow dashes for 128 PCIe 5.0 lanes & 12x DDR5 channels (MNL-2564 Fig 1-3)
 
-import { BLOCK_DIAGRAM, PARTS_DATA } from "../hardware_data.js";
+import { BLOCK_DIAGRAM, ALL_INSPECTABLE_PARTS } from "../hardware_data.js";
 import { getLang, t } from "./i18n.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const PARTS_BY_ID = new Map(PARTS_DATA.map((p) => [p.id, p]));
+const PARTS_BY_ID = new Map(ALL_INSPECTABLE_PARTS.map((p) => [p.id, p]));
 
 const GROUP_COLORS = {
   compute:    { fill: "rgba(14, 165, 233, 0.16)", stroke: "#38bdf8" },
