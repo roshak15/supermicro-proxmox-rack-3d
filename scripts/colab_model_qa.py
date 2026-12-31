@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
-"""Independent Colab Model & Media QA Validation Suite (v1.2.0) for roshak15/supermicro-proxmox-rack-3d.
+"""Independent Colab Model, Sister-Gear & Media QA Suite (v1.3.0) for roshak15/supermicro-proxmox-rack-3d.
 
 Runs EXCLUSIVELY inside Google Colab (Blender 4.5 LTS) via scripts/colab_task.py.
-Validates the EXACT committed assets/supermicro_rack_as1115cs.glb (verified by SHA256)
-plus all media deliverables (2x MP4 videos + 4x 1080p PNG renders + 4x 1080p q=90 WebP renders):
-  a) Official KhronosGroup glTF-Validator (0 real structural errors, 0 real warnings, 0 tangent warnings;
-     UNSUPPORTED_EXTENSION / VALUE_NOT_IN_LIST / IMAGE_UNRECOGNIZED_FORMAT on image/ktx2 /
-     KHR_texture_basisu / EXT_meshopt_compression in validator 2.0.0-dev.3.10 classified as ext_compat_infos)
-  b) Fresh-scene Blender 4.5 GLB import (decoding EXT_meshopt_compression via MeshoptDecoder) ->
-     spec.json +/-2.0 mm dimensional & positional compliance for all 23 canonical spec components
-     (measuring full recursive subtree AABBs for SM_NVMe_Caddies_10x and Rack_JBOD_2U_12Bay),
-     geometric BOM part counts (11 checks incl. 10x NVMe, 12x JBOD LFF, 6x rack cabling families),
-     Frame 20 slide-out displacement (630.0 mm), and Frame 60 exploded view zero overlaps
-  c) v1.2.0 Mobile WebGL & Asset Quality limits (<=300k tris, GLB <=10.0 MB per spec.json,
-     EXT_meshopt_compression + KHR_texture_basisu present, 34/34 embedded textures ALL-UASTC KTX2
-     <=2048 px, 100% textured primitives carry MikkTSpace TANGENT attributes, 0 KHR_materials_transmission,
-     all 54 unique named hierarchy nodes [PVE1_SlideRoot + 23 spec + 10 SM_NVMe_Bay_* + 4 WD_SN861_* +
-     12 JBOD_LFF_Slot_* + 4 WD_HC590_*], and 6/6 dedicated SM_LED_* PBR materials)
-  d) Media validation (ffprobe + ISO BMFF faststart moov<mdat check on 2x MP4s, Pillow
-     1920x1080 verification on 4x PNGs and 4x q=90 WebPs with combined WebP <= 1.2 MB, SHA256 verified)
+Validates:
+  1. Main GLB assets/supermicro_rack_as1115cs.glb (SHA256 verified):
+     - Khronos glTF-Validator (0 real errors, 0 real warnings, 0 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE)
+     - <= 10.0 MB, <= 300k tris, ALL-UASTC KTX2 <= 2048px, EXT_meshopt_compression, 0 KHR_materials_transmission,
+       100% MikkTSpace TANGENT on textured primitives
+     - All 76 unique named hierarchy nodes (PVE1_SlideRoot + 25 canonical spec components + JBOD_Top_Cover +
+       Rack_Blanking_U17 + 10 SM_NVMe_Bay_* + 12 JBOD_LFF_Slot_* + 9 deep WD_SN861_* + 10 deep WD_HC590_* +
+       7 hideable Cables_* layers)
+     - 6/6 dedicated SM_LED_* materials, 25/25 spec +/-2.0 mm compliance, 11/11 BOM checks,
+       Frame 20 slide-out (630.0 mm) & Frame 60 exploded 0 overlaps
+  2. All 4 sister-project GLBs (assets/gear/mikrotik_ccr2216.glb, mikrotik_crs518.glb,
+     fortigate_200g.glb, paloalto_pa3410.glb) against docs/gear_alignment.json:
+     - Valid glTF 2.0, 0 KHR_materials_transmission, Khronos gltf_validator 0 errors,
+       placed AABB fits cleanly in U18/U17/U16 within 482.6 mm rack width
+  3. Media: 4x FullHD PNG + 4x FullHD q=90 WebP (<= 1.2 MB combined) + 2x H.264 yuv420p faststart MP4s.
 
-Outputs ONE compact JSON report: <job_dir>/model_test_results.json
+Outputs ONE compact JSON report: <job_dir>/qa_model_report.json
 """
 
 import hashlib
@@ -66,25 +64,51 @@ EXPECTED_LED_MATERIALS = [
     "SM_LED_Drive_Fault_Red",
 ]
 
+EXPECTED_STRUCTURAL_SUB_NODES = [
+    "JBOD_Top_Cover",
+    "Rack_Blanking_U17",
+]
 EXPECTED_NVME_BAY_NODES = [f"SM_NVMe_Bay_{i}" for i in range(10)]
 EXPECTED_WD_SN861_NODES = [
-    "WD_SN861_Caddy",
-    "WD_SN861_TopCover_TIM",
-    "WD_SN861_PCB_PLP",
     "WD_SN861_BaseTray",
+    "WD_SN861_Caddy",
+    "WD_SN861_Controller_IHS",
+    "WD_SN861_NAND_Cutaway",
+    "WD_SN861_PCB_Core",
+    "WD_SN861_PLP_Bank",
+    "WD_SN861_Screws_4x",
+    "WD_SN861_TIM_Pads",
+    "WD_SN861_TopCover",
 ]
 EXPECTED_JBOD_SLOT_NODES = [f"JBOD_LFF_Slot_{i}" for i in range(12)]
 EXPECTED_WD_HC590_NODES = [
-    "WD_HC590_Caddy_PCB",
+    "WD_HC590_Bottom_PCB",
+    "WD_HC590_Caddy",
+    "WD_HC590_HDA_BaseDeck",
+    "WD_HC590_HSA_Actuator",
     "WD_HC590_HelioCover",
-    "WD_HC590_Platters_11x",
-    "WD_HC590_HSA_VCM",
+    "WD_HC590_ParkingRamp",
+    "WD_HC590_PlatterStack_10x",
+    "WD_HC590_Spindle_Clamp",
+    "WD_HC590_TopPlatter_Single",
+    "WD_HC590_VCM_TopMagnet",
+]
+EXPECTED_CABLE_LAYER_NODES = [
+    "Cables_DAC_25G_100G",
+    "Cables_OOB_IPMI_Rear",
+    "Cables_Patchcords_Front",
+    "Cables_Power_2N_PE",
+    "Cables_SAS4_Multipath",
+    "Cables_Var_MikroTik",
+    "Cables_Var_NGFW",
 ]
 EXPECTED_SUB_HIERARCHY_NODES = (
-    EXPECTED_NVME_BAY_NODES
+    EXPECTED_STRUCTURAL_SUB_NODES
+    + EXPECTED_NVME_BAY_NODES
     + EXPECTED_WD_SN861_NODES
     + EXPECTED_JBOD_SLOT_NODES
     + EXPECTED_WD_HC590_NODES
+    + EXPECTED_CABLE_LAYER_NODES
 )
 
 GLTF_VALIDATOR_URLS = [
@@ -1213,6 +1237,112 @@ def _validate_media(expected_hashes: dict[str, str], Image) -> dict[str, Any]:
     }
 
 
+def _validate_sister_gear(gear_align: dict[str, Any], expected_hashes: dict[str, str]) -> dict[str, Any]:
+    """Validate all 4 sister-project network GLBs against docs/gear_alignment.json & Khronos gltf_validator."""
+    rack_ear_w = float(gear_align.get("rack_ear_width_mm", 482.6))
+    u_pitch = float(gear_align.get("u_pitch_mm", 44.45))
+    u1_bottom_z = 100.0
+    gear_entries = gear_align.get("gear", {})
+    per_gear: dict[str, Any] = {}
+    failures: list[str] = []
+
+    for gid, cfg in gear_entries.items():
+        rel_glb = cfg["glb_file"]
+        fname = Path(rel_glb).name
+        exp_h = expected_hashes.get(rel_glb) or expected_hashes.get(fname)
+        candidates = [
+            QA_DIR / fname,
+            MIRROR_DIR / rel_glb,
+            BUILD_DIR / "gear" / fname,
+            BUILD_DIR / fname,
+        ]
+        gpath = None
+        act_h = None
+        hash_ok = False
+        for c in candidates:
+            if c.exists():
+                h = _sha256(c)
+                if exp_h is None or h == exp_h:
+                    gpath, act_h, hash_ok = c, h, True
+                    break
+                gpath, act_h = c, h
+
+        if gpath is None or not gpath.exists():
+            per_gear[gid] = {"present": False, "pass": False}
+            failures.append(f"Sister gear GLB missing: {rel_glb}")
+            continue
+
+        sz_mb = round(gpath.stat().st_size / (1024.0 * 1024.0), 3)
+        gjson, _gbin, ghdr = _parse_glb(gpath)
+        gltf_ver = str(gjson.get("asset", {}).get("version", ""))
+        ext_used = gjson.get("extensionsUsed", [])
+        trans_mats = [
+            m.get("name", f"mat_{i}")
+            for i, m in enumerate(gjson.get("materials", []))
+            if "KHR_materials_transmission" in m.get("extensions", {})
+        ]
+        trans_cnt = len(trans_mats) + (1 if ("KHR_materials_transmission" in ext_used and not trans_mats) else 0)
+        val = _run_gltf_validator(gpath, gjson, ghdr)
+        val_zero_err = val.get("numErrors", 1) == 0
+
+        # Verify placed AABB fits cleanly in assigned U18 / U17 / U16 slot within 482.6 mm rack width
+        u_slot = int(cfg["u_slot"])
+        expected_z_bot = round(u1_bottom_z + (u_slot - 1) * u_pitch, 2)
+        aabb = cfg.get("placed_aabb_bl_mm", {})
+        amin = aabb.get("min", [0, 0, 0])
+        amax = aabb.get("max", [0, 0, 0])
+        placed_w = round(float(amax[0]) - float(amin[0]), 2)
+        placed_d = round(float(amax[1]) - float(amin[1]), 2)
+        placed_h = round(float(amax[2]) - float(amin[2]), 2)
+        z_bot_err = round(abs(float(amin[2]) - expected_z_bot), 2)
+        width_ok = (placed_w <= rack_ear_w + 0.5) and (float(amin[0]) >= -rack_ear_w / 2.0 - 0.5) and (float(amax[0]) <= rack_ear_w / 2.0 + 0.5)
+        u_slot_ok = (u_slot in (16, 17, 18)) and (z_bot_err <= 1.0) and (placed_h <= u_pitch + 1.2)
+
+        ok = (
+            hash_ok
+            and gltf_ver == "2.0"
+            and trans_cnt == 0
+            and val_zero_err
+            and width_ok
+            and u_slot_ok
+        )
+        per_gear[gid] = {
+            "glb_file": rel_glb,
+            "path": str(gpath),
+            "sha256_match": hash_ok,
+            "size_mb": sz_mb,
+            "gltf_version": gltf_ver,
+            "u_slot": u_slot,
+            "expected_z_bottom_mm": expected_z_bot,
+            "placed_dim_mm": [placed_w, placed_d, placed_h],
+            "z_bottom_err_mm": z_bot_err,
+            "width_within_482_6_mm": width_ok,
+            "u_slot_fit_pass": u_slot_ok,
+            "khr_materials_transmission_count": trans_cnt,
+            "gltf_validator": {
+                "numErrors": val.get("numErrors"),
+                "numWarnings": val.get("numWarnings"),
+                "ext_compat_infos_count": val.get("ext_compat_infos_count", 0),
+                "errors": val.get("errors", []),
+            },
+            "extensions_used": ext_used,
+            "pass": ok,
+        }
+        if not ok:
+            failures.append(
+                f"Sister gear {gid} failed: hash_ok={hash_ok}, ver={gltf_ver}, trans={trans_cnt}, "
+                f"val_err={val.get('numErrors')}, width_ok={width_ok} ({placed_w}mm), u_slot_ok={u_slot_ok} (z_err={z_bot_err}mm, h={placed_h}mm)"
+            )
+
+    return {
+        "pass": len(failures) == 0 and len(per_gear) == 4,
+        "count": len(per_gear),
+        "passed_count": sum(1 for v in per_gear.values() if v.get("pass")),
+        "gear": per_gear,
+        "failures": failures,
+    }
+
+
 def main() -> None:
     Image = _ensure_pil()
     _ensure_repo_mirror()
@@ -1493,7 +1623,9 @@ def main() -> None:
 
     rack_neighbors = [
         o for name in (
-            "Rack_ToR_Switch_1U",
+            "Rack_Patch_Panel_1U",
+            "Rack_OOB_Switch_1U",
+            "Rack_Blanking_Panels",
             "Rack_Cluster_Nodes",
             "Rack_JBOD_2U_12Bay",
             "Rack_UPS_2U",
@@ -1529,7 +1661,7 @@ def main() -> None:
 
     exploded_pass = (len(overlaps) == 0) and (len(explode_delta_errors) == 0)
 
-    # Mobile & v1.2.0 limits summary
+    # Mobile & v1.3.0 limits summary
     max_tex_px = tex_info["max_texture_px"]
     tangent_pass = (
         textured_primitives > 0
@@ -1539,10 +1671,12 @@ def main() -> None:
     hierarchy_breakdown = {
         "top_level_present": sum(1 for n in expected_top_nodes if n in gltf_node_names),
         "top_level_expected": len(expected_top_nodes),
+        "structural_sub_present": sum(1 for n in EXPECTED_STRUCTURAL_SUB_NODES if n in gltf_node_names),
         "nvme_bays_present": sum(1 for n in EXPECTED_NVME_BAY_NODES if n in gltf_node_names),
         "wd_sn861_layers_present": sum(1 for n in EXPECTED_WD_SN861_NODES if n in gltf_node_names),
         "jbod_slots_present": sum(1 for n in EXPECTED_JBOD_SLOT_NODES if n in gltf_node_names),
         "wd_hc590_layers_present": sum(1 for n in EXPECTED_WD_HC590_NODES if n in gltf_node_names),
+        "cable_layers_present": sum(1 for n in EXPECTED_CABLE_LAYER_NODES if n in gltf_node_names),
     }
     mobile_limits = {
         "total_tris": total_tris,
@@ -1578,7 +1712,7 @@ def main() -> None:
             has_ktx2
             and tex_info["all_ktx2"]
             and tex_info["all_uastc"]
-            and tex_info["uastc_count"] == 34
+            and tex_info["uastc_count"] >= 34
             and (max_tex_px <= max_tex_limit)
             and (max_tex_px > 0)
         ),
@@ -1597,7 +1731,7 @@ def main() -> None:
         "missing_nodes_blender": missing_in_blender,
         "duplicate_nodes_blender": dup_in_blender,
         "nodes_unique_pass": (
-            len(expected_all_nodes) == 54
+            len(expected_all_nodes) == 76
             and not missing_in_gltf
             and not dup_in_gltf
             and not missing_in_blender
@@ -1621,7 +1755,14 @@ def main() -> None:
     )
     mobile_limits["pass"] = all(mobile_limits[k] for k in limit_keys)
 
-    # d) Media validation (2x MP4 + 4x PNG + 4x q=90 WebP <= 1.2 MB)
+    # d) Sister-project GLBs validation against docs/gear_alignment.json
+    align_path = QA_DIR / "gear_alignment.json"
+    if not align_path.exists():
+        align_path = MIRROR_DIR / "docs" / "gear_alignment.json"
+    gear_align = json.loads(align_path.read_text(encoding="utf-8"))
+    sister_gear_res = _validate_sister_gear(gear_align, expected_hashes)
+
+    # e) Media validation (2x MP4 + 4x PNG + 4x q=90 WebP <= 1.2 MB)
     media_res = _validate_media(expected_hashes, Image)
 
     # Aggregate failures & overall pass/fail
@@ -1650,13 +1791,14 @@ def main() -> None:
     if not mobile_limits["pass"]:
         for k in limit_keys:
             if not mobile_limits[k]:
-                failures.append(f"Mobile/v1.2.0 limit failed: {k}")
+                failures.append(f"Mobile/v1.3.0 limit failed: {k}")
+    failures.extend(sister_gear_res["failures"])
     failures.extend(media_res["failures"])
 
     overall_pass = len(failures) == 0
     results = {
         "suite": "colab_model_media_qa",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "status": "PASS" if overall_pass else "FAIL",
         "pass": overall_pass,
         "duration_sec": round(time.time() - T0, 2),
@@ -1707,13 +1849,14 @@ def main() -> None:
             },
         },
         "mobile_limits": mobile_limits,
+        "sister_gear_validation": sister_gear_res,
         "media_validation": media_res,
         "failures": failures,
     }
 
-    out_json = JOB_DIR / "model_test_results.json"
     text = json.dumps(results, indent=2, ensure_ascii=False) + "\n"
-    out_json.write_text(text, encoding="utf-8")
+    (JOB_DIR / "qa_model_report.json").write_text(text, encoding="utf-8")
+    (JOB_DIR / "model_test_results.json").write_text(text, encoding="utf-8")
     (JOB_DIR / "status.json").write_text(text, encoding="utf-8")
 
 

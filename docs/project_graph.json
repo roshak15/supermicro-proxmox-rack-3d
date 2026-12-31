@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-31T09:06:34+00:00",
+  "updated_at": "2026-12-31T09:46:16+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -34,7 +34,7 @@
       "label": "File",
       "props": {
         "path": "README.md",
-        "size_kb": 7.0
+        "size_kb": 8.9
       }
     },
     "file:scripts/colab_task.py": {
@@ -1613,8 +1613,8 @@
       "label": "Test",
       "props": {
         "status": "PASS",
-        "summary": "v1.2.0 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (70 KTX2/Meshopt compat infos), 7.769MB<=10MB, 60,376 tris<=300k, 34/34 ALL-UASTC KTX2<=2048px, 227/227 textured TANGENT (419/419 total), 54/54 unique hierarchy nodes (24 top+10 NVMe+4 SN861+12 JBOD+4 HC590), 6/6 LED mats, 0 transmission, 23/23 spec +/-2mm (max 1.7mm), 11/11 BOM, 0 overlaps, 4x PNG + 4x q90 WebP (0.568MB<=1.2MB) + 2x H264 yuv420p MP4",
-        "ran_at": "2026-12-30T22:19:58+00:00"
+        "summary": "v1.3.0 Model & 4/4 Sister GLB QA PASS: Khronos glTF-Validator 0 err / 0 real warn / 0 tangent warn, 8.386MB<=10MB, 78,718 tris<=300k, 37/37 ALL-UASTC KTX2<=2048px, 267/267 textured TANGENT, 76/76 hierarchy nodes (25 canonical+10 NVMe+9 SN861+12 JBOD+10 HC590+7 Cables+JBOD_Top_Cover+Rack_Blanking_U17), 4/4 sister GLBs (CCR2216/FG-200G/PA-3410/CRS518) 0 err & U16-U18 aligned, 25/25 spec <=1.70mm, 0 overlaps, 4x PNG + 4x q90 WebP (0.646MB) + 2x H264 MP4",
+        "ran_at": "2026-12-31T09:46:15+00:00"
       }
     },
     "file:app.js": {
@@ -2046,7 +2046,7 @@
       "label": "File",
       "props": {
         "path": "scripts/colab_model_qa.py",
-        "size_kb": 70.6
+        "size_kb": 75.9
       }
     },
     "module:scripts.colab_model_qa": {
@@ -2062,7 +2062,7 @@
       "label": "Function",
       "props": {
         "name": "_sha256",
-        "line": 188,
+        "line": 212,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2071,7 +2071,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_pil",
-        "line": 196,
+        "line": 220,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2080,7 +2080,7 @@
       "label": "Function",
       "props": {
         "name": "_parse_glb",
-        "line": 224,
+        "line": 248,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2089,7 +2089,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_gltf_validator",
-        "line": 261,
+        "line": 285,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2098,7 +2098,7 @@
       "label": "Function",
       "props": {
         "name": "_run_gltf_validator",
-        "line": 323,
+        "line": 347,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2107,7 +2107,7 @@
       "label": "Function",
       "props": {
         "name": "_read_glb_animation_times",
-        "line": 475,
+        "line": 499,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2116,7 +2116,7 @@
       "label": "Function",
       "props": {
         "name": "_inspect_glb_textures",
-        "line": 520,
+        "line": 544,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2125,7 +2125,7 @@
       "label": "Function",
       "props": {
         "name": "_collect_action_frames",
-        "line": 611,
+        "line": 635,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2134,7 +2134,7 @@
       "label": "Function",
       "props": {
         "name": "_mesh_verts_bbox_mm",
-        "line": 661,
+        "line": 685,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2143,7 +2143,7 @@
       "label": "Function",
       "props": {
         "name": "_cluster_material_polygons_mm",
-        "line": 689,
+        "line": 713,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2152,7 +2152,7 @@
       "label": "Function",
       "props": {
         "name": "_check_bom_counts",
-        "line": 799,
+        "line": 823,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2161,7 +2161,7 @@
       "label": "Function",
       "props": {
         "name": "_check_mp4_faststart",
-        "line": 953,
+        "line": 977,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2170,7 +2170,7 @@
       "label": "Function",
       "props": {
         "name": "_locate_media_file",
-        "line": 993,
+        "line": 1017,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2179,7 +2179,7 @@
       "label": "Function",
       "props": {
         "name": "_validate_media",
-        "line": 1011,
+        "line": 1035,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2188,7 +2188,7 @@
       "label": "Function",
       "props": {
         "name": "main",
-        "line": 1216,
+        "line": 1346,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -2214,7 +2214,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_exploded.png",
         "ext": "png",
-        "size_kb": 614.3
+        "size_kb": 644.9
       }
     },
     "asset:docs/qa_screenshots/desktop_proxmox_vm.png": {
@@ -2223,7 +2223,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_proxmox_vm.png",
         "ext": "png",
-        "size_kb": 545.7
+        "size_kb": 569.6
       }
     },
     "asset:docs/qa_screenshots/desktop_schematic.png": {
@@ -2232,7 +2232,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_schematic.png",
         "ext": "png",
-        "size_kb": 277.5
+        "size_kb": 290.7
       }
     },
     "asset:docs/qa_screenshots/iphone13_view.png": {
@@ -2241,7 +2241,7 @@
       "props": {
         "path": "docs/qa_screenshots/iphone13_view.png",
         "ext": "png",
-        "size_kb": 294.0
+        "size_kb": 307.3
       }
     },
     "asset:docs/qa_screenshots/pixel7_view.png": {
@@ -2250,7 +2250,7 @@
       "props": {
         "path": "docs/qa_screenshots/pixel7_view.png",
         "ext": "png",
-        "size_kb": 286.8
+        "size_kb": 203.1
       }
     },
     "file:scripts/colab_playwright_qa.py": {
@@ -2258,7 +2258,7 @@
       "label": "File",
       "props": {
         "path": "scripts/colab_playwright_qa.py",
-        "size_kb": 97.3
+        "size_kb": 115.9
       }
     },
     "module:scripts.colab_playwright_qa": {
@@ -2274,7 +2274,7 @@
       "label": "Function",
       "props": {
         "name": "_pick_webgl_args",
-        "line": 96,
+        "line": 100,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2283,7 +2283,7 @@
       "label": "Function",
       "props": {
         "name": "_wait_fn_safe",
-        "line": 139,
+        "line": 143,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2292,7 +2292,7 @@
       "label": "Function",
       "props": {
         "name": "_resolve_job_dir",
-        "line": 147,
+        "line": 151,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2301,7 +2301,7 @@
       "label": "Function",
       "props": {
         "name": "_bootstrap_via_system_python",
-        "line": 165,
+        "line": 169,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2310,7 +2310,7 @@
       "label": "Function",
       "props": {
         "name": "_http_get_text",
-        "line": 210,
+        "line": 214,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2319,7 +2319,7 @@
       "label": "Function",
       "props": {
         "name": "_http_head_or_range",
-        "line": 224,
+        "line": 228,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2328,7 +2328,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_playwright_and_chromium",
-        "line": 253,
+        "line": 257,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2337,7 +2337,7 @@
       "label": "Function",
       "props": {
         "name": "_run_install_phase",
-        "line": 320,
+        "line": 324,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2346,7 +2346,7 @@
       "label": "Function",
       "props": {
         "name": "_run_poll_phase",
-        "line": 333,
+        "line": 337,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2355,7 +2355,7 @@
       "label": "Function",
       "props": {
         "name": "_run_setup_phase",
-        "line": 389,
+        "line": 393,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2364,7 +2364,7 @@
       "label": "Function",
       "props": {
         "name": "_compute_image_diff",
-        "line": 394,
+        "line": 398,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2373,7 +2373,7 @@
       "label": "Function",
       "props": {
         "name": "_save_compact_png",
-        "line": 429,
+        "line": 433,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2382,7 +2382,7 @@
       "label": "Function",
       "props": {
         "name": "_parse_first_int",
-        "line": 442,
+        "line": 446,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2391,7 +2391,7 @@
       "label": "Function",
       "props": {
         "name": "_run_device_tests",
-        "line": 473,
+        "line": 477,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2400,7 +2400,7 @@
       "label": "Function",
       "props": {
         "name": "_build_contact_sheet",
-        "line": 1977,
+        "line": 2313,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2409,7 +2409,7 @@
       "label": "Function",
       "props": {
         "name": "_run_finalize_phase",
-        "line": 2011,
+        "line": 2353,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2418,7 +2418,7 @@
       "label": "Function",
       "props": {
         "name": "_start_git_mirror_server",
-        "line": 2105,
+        "line": 2459,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2427,7 +2427,7 @@
       "label": "Function",
       "props": {
         "name": "main",
-        "line": 2145,
+        "line": 2499,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -2444,8 +2444,8 @@
       "label": "Test",
       "props": {
         "status": "PASS",
-        "summary": "v1.2.0 Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844@2x, Pixel 7 412x915@2x, commit 2810ca8, live GitHub Pages PASS): 0 console/page/HTTP errors, 0 overflow, 23/23 UASTC+Meshopt nodes, dpr 2x on mobile (aniso 16x), audioMuted default, diff 63.1-70.0%, Pillar A (2N/UPS/NUT/HotSwap ZFS+Ceph/JL1) + Pillar B (WD SN861+HC590 4-layer) + Pillar D (Proxmox+AlmaLinux Cockpit+Podman+Terminal) + all v1.1 flows + 7 QA screenshots PASS",
-        "ran_at": "2026-12-30T22:19:58+00:00"
+        "summary": "v1.3.0 Playwright 3/3 devices PASS (Desktop 1440x900 43.4FPS, iPhone 13 390x844@2x, Pixel 7 412x915@2x, commit 0c5c116 + live GitHub Pages HTTP 200): 0 console/page/HTTP errors, 0 overflow, 25/25 nodes, dpr 2x mobile, aniso 16x, audioMuted default, 3-way network variants (CCR2216+CRS518 / +FG-200G +149.9W / +PA-3410 +138.6W) + gear cover explode, 7 cable layers + blanking +2.8C recirculation, 9L WD SN861 & 10L WD HC590 teardown + JBOD_Top_Cover + HDD seek/park, all v1.2/v1.1 flows + 10 QA screenshots PASS",
+        "ran_at": "2026-12-31T09:46:15+00:00"
       }
     },
     "file:.github/workflows/pages.yml": {
@@ -3647,7 +3647,7 @@
       "label": "Function",
       "props": {
         "name": "_ensure_repo_mirror",
-        "line": 95,
+        "line": 119,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -3656,7 +3656,7 @@
       "label": "Function",
       "props": {
         "name": "_decode_glb_for_blender",
-        "line": 109,
+        "line": 133,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -3665,7 +3665,7 @@
       "label": "Function",
       "props": {
         "name": "_collect_own_meshes",
-        "line": 647,
+        "line": 671,
         "file": "scripts/colab_model_qa.py"
       }
     },
@@ -3674,7 +3674,7 @@
       "label": "Function",
       "props": {
         "name": "_capture_png",
-        "line": 447,
+        "line": 451,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -3683,7 +3683,7 @@
       "label": "Function",
       "props": {
         "name": "_fast_click",
-        "line": 465,
+        "line": 469,
         "file": "scripts/colab_playwright_qa.py"
       }
     },
@@ -4653,7 +4653,7 @@
       "props": {
         "path": "docs/qa_screenshots/desktop_almalinux_cockpit.png",
         "ext": "png",
-        "size_kb": 404.6
+        "size_kb": 485.9
       }
     },
     "asset:docs/qa_screenshots/desktop_wd_anatomy.png": {
@@ -5155,6 +5155,103 @@
         "file": "src/model.js"
       }
     },
+    "file:docs/qa_model_report.json": {
+      "id": "file:docs/qa_model_report.json",
+      "label": "File",
+      "props": {
+        "path": "docs/qa_model_report.json",
+        "size_kb": 38.4
+      }
+    },
+    "file:docs/qa_playwright_report.json": {
+      "id": "file:docs/qa_playwright_report.json",
+      "label": "File",
+      "props": {
+        "path": "docs/qa_playwright_report.json",
+        "size_kb": 35.6
+      }
+    },
+    "asset:docs/qa_screenshots/desktop_v13_fortigate_open.png": {
+      "id": "asset:docs/qa_screenshots/desktop_v13_fortigate_open.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_v13_fortigate_open.png",
+        "ext": "png",
+        "size_kb": 483.7
+      }
+    },
+    "asset:docs/qa_screenshots/desktop_v13_variants_pa3410.png": {
+      "id": "asset:docs/qa_screenshots/desktop_v13_variants_pa3410.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_v13_variants_pa3410.png",
+        "ext": "png",
+        "size_kb": 489.7
+      }
+    },
+    "asset:docs/qa_screenshots/desktop_v13_wd_deep_hc590.png": {
+      "id": "asset:docs/qa_screenshots/desktop_v13_wd_deep_hc590.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_v13_wd_deep_hc590.png",
+        "ext": "png",
+        "size_kb": 642.5
+      }
+    },
+    "asset:docs/qa_screenshots/desktop_v13_wd_deep_sn861.png": {
+      "id": "asset:docs/qa_screenshots/desktop_v13_wd_deep_sn861.png",
+      "label": "Asset",
+      "props": {
+        "path": "docs/qa_screenshots/desktop_v13_wd_deep_sn861.png",
+        "ext": "png",
+        "size_kb": 573.1
+      }
+    },
+    "fn:scripts/colab_model_qa.py:_validate_sister_gear": {
+      "id": "fn:scripts/colab_model_qa.py:_validate_sister_gear",
+      "label": "Function",
+      "props": {
+        "name": "_validate_sister_gear",
+        "line": 1240,
+        "file": "scripts/colab_model_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_net": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_net",
+      "label": "Function",
+      "props": {
+        "name": "_run_desktop_v13_shots_net",
+        "line": 2083,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_sn": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_sn",
+      "label": "Function",
+      "props": {
+        "name": "_run_desktop_v13_shots_sn",
+        "line": 2161,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_hc": {
+      "id": "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_hc",
+      "label": "Function",
+      "props": {
+        "name": "_run_desktop_v13_shots_hc",
+        "line": 2247,
+        "file": "scripts/colab_playwright_qa.py"
+      }
+    },
+    "commit:0c5c116": {
+      "id": "commit:0c5c116",
+      "label": "Commit",
+      "props": {
+        "sha": "0c5c116",
+        "date": "2026-12-31",
+        "message": "M16: 3-way sister-gear network switcher, 7 hideable cable layers, 9/10L deep WD teardown, JBOD cover & v1.3.0 CI"
+      }
+    },
     "commit:9d9e93c": {
       "id": "commit:9d9e93c",
       "label": "Commit",
@@ -5252,15 +5349,6 @@
         "sha": "bdd65ac",
         "date": "2026-12-30",
         "message": "M6: switch GitHub Pages to Actions workflow and add .nojekyll"
-      }
-    },
-    "commit:decf922": {
-      "id": "commit:decf922",
-      "label": "Commit",
-      "props": {
-        "sha": "decf922",
-        "date": "2026-12-30",
-        "message": "M5: add Colab Playwright E2E tests (Desktop, iPhone 13, Pixel 7), QA screenshots, and update project graph"
       }
     }
   },
@@ -9680,6 +9768,96 @@
       "props": {}
     },
     {
+      "src": "module:scripts.colab_model_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_model_qa.py:_validate_sister_gear",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_net",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_sn",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.colab_playwright_qa",
+      "label": "DEFINES",
+      "dst": "fn:scripts/colab_playwright_qa.py:_run_desktop_v13_shots_hc",
+      "props": {}
+    },
+    {
+      "src": "file:.github/workflows/ci.yml",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:hardware_data.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:index.html",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:src/drive-inspector.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:src/i18n.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:src/model.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:src/os-cockpit.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:src/schematic.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:styles.css",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
+      "src": "file:sw.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:0c5c116",
+      "props": {}
+    },
+    {
       "src": "file:src/network-variants.js",
       "label": "CHANGED_IN",
       "dst": "commit:9d9e93c",
@@ -10493,54 +10671,6 @@
       "src": "file:.github/workflows/pages.yml",
       "label": "CHANGED_IN",
       "dst": "commit:bdd65ac",
-      "props": {}
-    },
-    {
-      "src": "file:README.md",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/iphone13_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "asset:docs/qa_screenshots/pixel7_view.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/colab_playwright_qa.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
-      "props": {}
-    },
-    {
-      "src": "file:tests/playwright_test_results.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:decf922",
       "props": {}
     }
   ]

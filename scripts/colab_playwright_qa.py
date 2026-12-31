@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""v1.2.0 Playwright Multi-Device E2E QA Suite running EXCLUSIVELY inside Google Colab.
+"""v1.3.0 Playwright Multi-Device E2E QA Suite running EXCLUSIVELY inside Google Colab.
 
-Executes via scripts/colab_task.py (session_id="sm_v12_playwright").
+Executes via scripts/colab_task.py (session_id="sm_v13_playwright").
 Supports chunked phases via /content/sm_pw/phase.json so every Colab HTTP request
 stays comfortably under Cloudflare's 100s timeout:
-  - "setup"            : install playwright + chromium in Colab, poll live GitHub Pages URL & assets
-  - "device:desktop"   : run full v1.2.0 E2E suite on Desktop (1440x900)
-  - "device:iphone13"  : run full v1.2.0 E2E suite on iPhone 13 (390x844, dpr=2, touch)
-  - "device:pixel7"    : run full v1.2.0 E2E suite on Pixel 7 (412x915, dpr=2, touch)
-  - "desktop_v12_shots": capture dedicated v1.2.0 showcase shots (WD HC590 Anatomy + AlmaLinux Cockpit)
-  - "finalize"         : aggregate ONE compact playwright_test_results.json + 7 shots + contact sheet
-  - "all"              : run all phases sequentially (if Playwright is already cached)
+  - "setup"                 : install playwright + chromium in Colab, poll live GitHub Pages URL & assets
+  - "device:<dev>:a"        : Part A (25 nodes, default mikrotik_paloalto, HiDPI 2x, aniso>=8, muted audio, slide/explode/diff)
+  - "device:<dev>:b"        : Part B (3-way variants, 7 cable layers + blanking +2.8C, Proxmox, Pillar A/B/D 9/10L WD, JBOD cover, seek/park, Cockpit CLI, Quiz, Gallery, Tour)
+  - "desktop_v13_shots_net" : capture desktop_v13_variants_pa3410.png & desktop_v13_fortigate_open.png
+  - "desktop_v13_shots_wd"  : capture desktop_v13_wd_deep_sn861.png, desktop_v13_wd_deep_hc590.png & desktop_almalinux_cockpit.png
+  - "finalize"              : aggregate qa_playwright_report.json + all 10 shots + 512px 2x2 contact sheet
 """
 
 import json
@@ -29,6 +28,11 @@ T0 = time.time()
 TARGET_URL = "https://roshak15.github.io/supermicro-proxmox-rack-3d/"
 REQUIRED_ASSETS = [
     "assets/supermicro_rack_as1115cs.glb",
+    "assets/gear/mikrotik_ccr2216.glb",
+    "assets/gear/mikrotik_crs518.glb",
+    "assets/gear/paloalto_pa3410.glb",
+    "assets/gear/fortigate_200g.glb",
+    "docs/gear_alignment.json",
     "assets/turntable_360.mp4",
     "assets/proxmox_supermicro_showcase.mp4",
     "assets/render_rack_overview.webp",
@@ -506,6 +510,7 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
     with sync_playwright() as p:
         webgl_backend_name, launch_args, webgl_renderer = _pick_webgl_args(p)
         _trace(f"webgl_backend={webgl_backend_name} renderer={webgl_renderer[:60]}")
+        sw_ctx = ("swiftshader" in webgl_renderer.lower()) or ("llvmpipe" in webgl_renderer.lower())
         browser = p.chromium.launch(headless=True, args=launch_args)
         context = browser.new_context(
             viewport=cfg["viewport"],
@@ -513,6 +518,7 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
             is_mobile=is_mobile,
             has_touch=cfg["has_touch"],
             user_agent=cfg["user_agent"],
+            reduced_motion="reduce" if sw_ctx else "no-preference",
         )
         page = context.new_page()
         cdp = context.new_cdp_session(page)
@@ -533,37 +539,48 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 _trace(f"PAGE_ERR: {str(err)[:140]}"),
             ),
         )
-        page.on(
-            "response",
-            lambda resp: (
-                failed_requests.append({"status": resp.status, "url": resp.url}),
-                _trace(f"HTTP_{resp.status}: {resp.url[:120]}"),
-            )
-            if resp.status >= 400
-            else None,
-        )
+        ok_gear_urls: set[str] = set()
+
+        def _on_response(resp):
+            if resp.status >= 400:
+                failed_requests.append({"status": resp.status, "url": resp.url})
+                _trace(f"HTTP_{resp.status}: {resp.url[:120]}")
+            elif resp.status == 200 and ("gear_alignment.json" in resp.url or "/assets/gear/" in resp.url):
+                ok_gear_urls.add(resp.url.split("/")[-1])
+
+        page.on("response", _on_response)
 
         # ---- 1. Load & Cleanliness ----
         t_nav = time.perf_counter()
         _trace("goto start")
-        page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=35000)
+        page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=40000)
         _trace("domcontentloaded, waiting loaded===true")
         page.wait_for_function(
             "() => Boolean(window.__SM3D_DEBUG__ && window.__SM3D_DEBUG__.getState().loaded === true)",
-            timeout=35000,
+            timeout=45000,
+        )
+        # Wait for default mikrotik_paloalto sister gear GLBs (ccr2216, pa3410, crs518) to finish loading
+        _wait_fn_safe(
+            page,
+            """() => {
+                const g = window.__SM3D_DEBUG__.getState().loadedGearIds || [];
+                return g.includes('ccr2216') && g.includes('pa3410') && g.includes('crs518');
+            }""",
+            timeout_ms=25000,
         )
         load_ms = round((time.perf_counter() - t_nav) * 1000.0, 1)
-        _trace(f"loaded=true in {load_ms}ms")
-        page.wait_for_timeout(350)
+        _trace(f"loaded=true + sister gear in {load_ms}ms")
+        page.wait_for_timeout(300)
 
         init_state = page.evaluate("() => window.__SM3D_DEBUG__.getState()")
         is_sw_webgl = ("swiftshader" in webgl_renderer.lower()) or ("llvmpipe" in webgl_renderer.lower())
 
-        # If subphase == 'b', jump directly to Proxmox / v1.2.0 Pillar A+B+D / Schematic / Quiz / Gallery / Tour
+        # If subphase == 'b', jump directly to v1.3.0 Variant Switch / Cables / Proxmox / Pillar A+B+D / Schematic / Quiz / Gallery / Tour
         if not run_a:
             if is_sw_webgl and init_state.get("qualityTier") == "high":
                 page.evaluate("() => window.__SM3D_DEBUG__.setQuality('medium')")
                 page.wait_for_timeout(150)
+            shot_seated = (SHOTS_DIR / f"_raw_seated_{device_name}.png").read_bytes()
             shot_exploded = (SHOTS_DIR / f"_raw_exploded_{device_name}.png").read_bytes()
         else:
             webgl_err_hidden = page.evaluate(
@@ -579,9 +596,18 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 failures.append(f"{device_name}: WebGL error banner visible")
 
             loaded_nodes = init_state.get("loadedNodes", [])
-            if len(loaded_nodes) != 23:
-                failures.append(f"{device_name}: loadedNodes={len(loaded_nodes)} != 23")
-            for req_node in ("Rack_Cabling", "Rack_JBOD_2U_12Bay", "Rack_UPS_2U", "Rack_PDU_A_0U", "Rack_PDU_B_0U"):
+            if len(loaded_nodes) != 25:
+                failures.append(f"{device_name}: loadedNodes={len(loaded_nodes)} != 25")
+            for req_node in (
+                "Rack_Cabling",
+                "Rack_Patch_Panel_1U",
+                "Rack_OOB_Switch_1U",
+                "Rack_Blanking_Panels",
+                "Rack_JBOD_2U_12Bay",
+                "Rack_UPS_2U",
+                "Rack_PDU_A_0U",
+                "Rack_PDU_B_0U",
+            ):
                 if req_node not in loaded_nodes:
                     failures.append(f"{device_name}: {req_node} missing from loadedNodes")
             if not (init_state.get("ktx2Enabled") and init_state.get("meshoptEnabled")):
@@ -589,7 +615,17 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                     f"{device_name}: KTX2/Meshopt flags not true (ktx2={init_state.get('ktx2Enabled')}, meshopt={init_state.get('meshoptEnabled')})"
                 )
 
-            # Verify Crisp 2x HiDPI pixelRatio, anisotropy >= 1, and WebAudio strictly muted on boot
+            # Verify default mikrotik_paloalto variant & loaded sister-gear IDs
+            default_variant = init_state.get("networkVariant")
+            init_gear_ids = sorted(init_state.get("loadedGearIds") or [])
+            default_gear_ok = (
+                default_variant == "mikrotik_paloalto"
+                and {"ccr2216", "pa3410", "crs518"}.issubset(set(init_gear_ids))
+            )
+            if not default_gear_ok:
+                failures.append(f"{device_name}: default variant/gear check failed: variant={default_variant}, loadedGearIds={init_gear_ids}")
+
+            # Verify Crisp 2x HiDPI pixelRatio, anisotropy >= 8, and WebAudio strictly muted on boot
             expected_dpr = min(cfg["device_scale_factor"], 2)
             crisp_check = page.evaluate(
                 """() => {
@@ -612,13 +648,21 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 abs(float(crisp_check["initPixelRatio"]) - expected_dpr) < 0.01
                 and abs(float(crisp_check["crispPixelRatio"]) - expected_dpr) < 0.01
                 and crisp_check["crispQuality"] == "high"
-                and float(crisp_check["maxAnisotropy"] or 0) >= 1
+                and float(crisp_check["maxAnisotropy"] or 0) >= 8
             )
             audio_muted_ok = crisp_check["audioMuted"] is True
             if not hidpi_ok:
-                failures.append(f"{device_name}: Crisp HiDPI/anisotropy check failed (expected dpr={expected_dpr}): {crisp_check}")
+                failures.append(f"{device_name}: Crisp HiDPI/anisotropy>=8 check failed (expected dpr={expected_dpr}): {crisp_check}")
             if not audio_muted_ok:
                 failures.append(f"{device_name}: WebAudio not muted by default: {crisp_check}")
+
+            # On headless CPU software WebGL (SwiftShader/llvmpipe), Desktop 'high' tier 2048px PCF shadow map
+            # across 163k tris queues 15s+ shadow backlogs; after verifying default 'high'/'crisp' HiDPI &
+            # anisotropy above, switch desktop to built-in 'medium' tier (full 1440x900 UASTC PBR + PMREM, no 2048 shadow pass).
+            if is_sw_webgl and init_state.get("qualityTier") == "high":
+                page.evaluate("() => window.__SM3D_DEBUG__.setQuality('medium')")
+                page.wait_for_timeout(150)
+                _trace("switched software-webgl desktop from high -> medium")
 
             # Verify PWA manifest.webmanifest & sw.js are reachable (HTTP 200)
             pwa_info = page.evaluate(
@@ -649,14 +693,14 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
             if not pwa_ok:
                 failures.append(f"{device_name}: PWA manifest/sw check failed: {pwa_info}")
 
-            # ---- 2. FPS Measurement (~1.0s active animation) & FPS HUD Toggle ----
+            # ---- 2. FPS Measurement (~0.75s active animation) & FPS HUD Toggle ----
             fps_info = page.evaluate(
                 """() => new Promise(resolve => {
                     let frames = 0;
                     const t0 = performance.now();
                     function step(now) {
                         frames++;
-                        if (now - t0 >= 1000) {
+                        if (now - t0 >= 750) {
                             const dt = now - t0;
                             resolve({
                                 raf_frames: frames,
@@ -707,15 +751,6 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
             )
             if not hud_ok:
                 failures.append(f"{device_name}: FPS HUD toggle failed: shown={hud_shown}, hidden={hud_hidden}")
-
-            # On headless CPU software WebGL (SwiftShader/llvmpipe), Desktop 'high' tier 2048px PCF shadow map
-            # saturates the single-threaded compositor during Playwright screenshots; after verifying default
-            # load & FPS on the initial tier, switch to built-in 'medium' tier (full KTX2 PBR + PMREM, no 2048 shadow pass).
-            is_sw_webgl = ("swiftshader" in webgl_renderer.lower()) or ("llvmpipe" in webgl_renderer.lower())
-            if is_sw_webgl and init_state.get("qualityTier") == "high":
-                page.evaluate("() => window.__SM3D_DEBUG__.setQuality('medium')")
-                page.wait_for_timeout(300)
-                _trace("switched software-webgl desktop from high -> medium for screenshot stability")
 
             # ---- 3. Click Rack -> Slide Out -> Explode -> Part Inspect (H13SSW + Rack_Cabling) + Diff > 30% ----
             shot_seated = _capture_png(page, cdp)
@@ -955,6 +990,7 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
             page.wait_for_timeout(150)
 
         if run_a:
+            (SHOTS_DIR / f"_raw_seated_{device_name}.png").write_bytes(shot_seated)
             (SHOTS_DIR / f"_raw_exploded_{device_name}.png").write_bytes(shot_exploded)
 
         if not run_b:
@@ -974,6 +1010,10 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 "duration_sec": round(time.perf_counter() - t_dev, 2),
                 "load_ms": load_ms,
                 "loaded_nodes": len(loaded_nodes),
+                "default_variant": default_variant,
+                "init_gear_ids": init_gear_ids,
+                "default_gear_ok": default_gear_ok,
+                "ok_gear_urls": sorted(ok_gear_urls),
                 "ktx2_enabled": bool(init_state.get("ktx2Enabled")),
                 "meshopt_enabled": bool(init_state.get("meshoptEnabled")),
                 "crisp_check": crisp_check,
@@ -1011,51 +1051,185 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
             (job_dir / "status.json").write_text(json.dumps(part_a, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             return part_a
 
-        # ---- 4. Proxmox VE: VM Start/Stop, PSU Failover, Live Migration, HA Failover, Ceph 3x, ZFS Mirror ----
-        _trace("proxmox start")
-        _fast_click(page.locator("#btn-mode-proxmox"))
-        page.wait_for_function(
-            "() => window.__SM3D_DEBUG__.getState().mode === 'proxmox'",
-            timeout=5000,
+        # ---- 3d. v1.3.0 3-Way Network Variant Switching + Granular Cable Layers & Blanking Recirculation ----
+        _trace("v13_variants start")
+        if run_a:
+            # If running single-phase, return to seated rack view before variant diff
+            page.evaluate("() => { window.__SM3D_DEBUG__.setExplode(0, true); window.__SM3D_DEBUG__.setCameraPreset('rack'); }")
+            page.wait_for_timeout(200)
+
+        var_pa_state = page.evaluate(
+            """() => {
+                const st = window.__SM3D_DEBUG__.getState();
+                return {
+                    variant: st.networkVariant,
+                    activeGearIds: st.activeGearIds,
+                    loadedGearIds: st.loadedGearIds,
+                    networkPowerDcW: st.networkPowerDcW,
+                };
+            }"""
+        )
+
+        # Switch to mikrotik_only (drop PA-3410 -> power drops > 120 W, visual diff > 0.5%)
+        var_mt_state = page.evaluate(
+            """async () => {
+                await window.__SM3D_DEBUG__.setNetworkVariant('mikrotik_only');
+                const st = window.__SM3D_DEBUG__.getState();
+                return {
+                    variant: st.networkVariant,
+                    activeGearIds: st.activeGearIds,
+                    networkPowerDcW: st.networkPowerDcW,
+                };
+            }"""
         )
         page.wait_for_timeout(150)
+        shot_var_mt = _capture_png(page, cdp)
+        diff_pa_vs_mt = _compute_image_diff(shot_seated, shot_var_mt)
+        diff_pa_vs_mt["pass"] = diff_pa_vs_mt["pct_changed_pixels"] > 0.5
+
+        # Switch to mikrotik_fortigate (lazy-loads fg200g -> power rises > 130 W, toggleGearExplode works)
+        var_fg_state = page.evaluate(
+            """async () => {
+                await window.__SM3D_DEBUG__.setNetworkVariant('mikrotik_fortigate');
+                const expOn = window.__SM3D_DEBUG__.toggleGearExplode('fg200g', true);
+                const expOff = window.__SM3D_DEBUG__.toggleGearExplode('fg200g', false);
+                const st = window.__SM3D_DEBUG__.getState();
+                await window.__SM3D_DEBUG__.setNetworkVariant('mikrotik_paloalto');
+                const stBack = window.__SM3D_DEBUG__.getState();
+                return {
+                    variant: st.networkVariant,
+                    activeGearIds: st.activeGearIds,
+                    loadedGearIds: st.loadedGearIds,
+                    networkPowerDcW: st.networkPowerDcW,
+                    fgExplodeOn: expOn === true,
+                    fgExplodeOff: expOff === false,
+                    restoredVariant: stBack.networkVariant,
+                };
+            }"""
+        )
+
+        power_drop_mt = round(float(var_pa_state["networkPowerDcW"]) - float(var_mt_state["networkPowerDcW"]), 1)
+        power_rise_fg = round(float(var_fg_state["networkPowerDcW"]) - float(var_mt_state["networkPowerDcW"]), 1)
+        expected_gear_files = {
+            "gear_alignment.json",
+            "mikrotik_ccr2216.glb",
+            "mikrotik_crs518.glb",
+            "paloalto_pa3410.glb",
+            "fortigate_200g.glb",
+        }
+        gear_http200_ok = expected_gear_files.issubset(ok_gear_urls)
+        variants_ok = (
+            var_mt_state["activeGearIds"] == ["ccr2216", "crs518"]
+            and power_drop_mt > 120.0
+            and diff_pa_vs_mt["pass"]
+            and "fg200g" in (var_fg_state["loadedGearIds"] or [])
+            and var_fg_state["activeGearIds"] == ["ccr2216", "fg200g", "crs518"]
+            and power_rise_fg > 130.0
+            and var_fg_state["fgExplodeOn"]
+            and var_fg_state["fgExplodeOff"]
+            and var_fg_state["restoredVariant"] == "mikrotik_paloalto"
+            and gear_http200_ok
+        )
+        v13_variants_info = {
+            "pa_dc_w": var_pa_state["networkPowerDcW"],
+            "mt_dc_w": var_mt_state["networkPowerDcW"],
+            "fg_dc_w": var_fg_state["networkPowerDcW"],
+            "power_drop_mt_w": power_drop_mt,
+            "power_rise_fg_w": power_rise_fg,
+            "mt_active_gear": var_mt_state["activeGearIds"],
+            "fg_active_gear": var_fg_state["activeGearIds"],
+            "fg_loaded": "fg200g" in (var_fg_state["loadedGearIds"] or []),
+            "fg_explode_toggle_ok": var_fg_state["fgExplodeOn"] and var_fg_state["fgExplodeOff"],
+            "diff_pa_vs_mt": diff_pa_vs_mt,
+            "gear_http_200_files": sorted(ok_gear_urls),
+            "gear_http200_ok": gear_http200_ok,
+            "pass": variants_ok,
+        }
+        if not variants_ok:
+            failures.append(f"{device_name}: v1.3.0 3-way network variant switch failed: {v13_variants_info}")
+
+        # Granular Cable Hiding & Blanking Panel Recirculation Physics (+2.8 C)
+        cable_blanking_info = page.evaluate(
+            """() => {
+                window.__SM3D_DEBUG__.setCableLayer('patchcordsFront', false);
+                const stPatchOff = window.__SM3D_DEBUG__.getState();
+                window.__SM3D_DEBUG__.setCableLayer('blankingPanels', false);
+                const stBlankOff = window.__SM3D_DEBUG__.getState();
+                window.__SM3D_DEBUG__.setAllCablesVisible(true);
+                window.__SM3D_DEBUG__.setCableLayer('blankingPanels', true);
+                const stRestored = window.__SM3D_DEBUG__.getState();
+                return {
+                    patchcordsOffOk: stPatchOff.cableLayers.patchcordsFront === false,
+                    blankingOffOk: stBlankOff.blankingPanelsInstalled === false,
+                    recirculationDeltaC: stBlankOff.recirculationDeltaC,
+                    restoredOk: Boolean(
+                        stRestored.cableLayers.patchcordsFront === true &&
+                        stRestored.blankingPanelsInstalled === true &&
+                        stRestored.recirculationDeltaC === 0
+                    ),
+                };
+            }"""
+        )
+        cable_blanking_ok = (
+            cable_blanking_info["patchcordsOffOk"]
+            and cable_blanking_info["blankingOffOk"]
+            and abs(float(cable_blanking_info["recirculationDeltaC"]) - 2.8) < 0.05
+            and cable_blanking_info["restoredOk"]
+        )
+        if not cable_blanking_ok:
+            failures.append(f"{device_name}: v1.3.0 cable layers / blanking recirculation failed: {cable_blanking_info}")
+
+        # ---- 4. Proxmox VE: VM Start/Stop, PSU Failover, Live Migration, HA Failover, Ceph 3x, ZFS Mirror ----
+        _trace("proxmox start")
+        page.evaluate("() => document.getElementById('btn-mode-proxmox')?.click()")
+        page.wait_for_function(
+            "() => window.__SM3D_DEBUG__.getState().mode === 'proxmox'",
+            timeout=15000,
+        )
 
         if is_mobile and not page.evaluate("() => window.__SM3D_DEBUG__.getState().sidebarOpen"):
-            _fast_click(page.locator("#btn-mobile-sheet"))
-            page.wait_for_timeout(150)
+            page.evaluate("() => document.getElementById('btn-mobile-sheet')?.click()")
 
-        def _read_tel():
-            return page.evaluate(
-                """() => ({
+        pve_clicks = page.evaluate(
+            """() => {
+                const readTel = () => ({
                     wattsText: document.getElementById('tel-psu-total')?.textContent || '',
                     vcpuText: document.getElementById('tel-vcpu-val')?.textContent || '',
                     runningVms: window.__SM3D_DEBUG__.getState().vmStates.filter(v => v.running).map(v => v.id),
-                })"""
-            )
+                });
+                const clickVm102 = () => {
+                    const btn = document.querySelector('.vm-card[data-vm-id="vm102"] .btn-vm-power');
+                    if (btn) btn.click();
+                    return Boolean(btn);
+                };
+                const telBefore = readTel();
+                clickVm102();
+                const telAfterStart = readTel();
+                clickVm102();
+                const telAfterStop = readTel();
+                clickVm102();
 
-        tel_before = _read_tel()
+                const psuLbl = document.querySelector('label[for="psu-failover-toggle"]');
+                if (psuLbl) psuLbl.click();
+                const psuState = {
+                    psuFailover: window.__SM3D_DEBUG__.getState().psuFailover,
+                    failoverClass: document.getElementById('psu-card')?.classList.contains('failover-active') === true,
+                    psu1Text: document.getElementById('tel-psu1-val')?.textContent || '',
+                };
+                return { telBefore, telAfterStart, telAfterStop, psuState };
+            }"""
+        )
+        tel_before = pve_clicks["telBefore"]
+        tel_after_start = pve_clicks["telAfterStart"]
+        tel_after_stop = pve_clicks["telAfterStop"]
+        psu_state = pve_clicks["psuState"]
+
         watts_before = _parse_first_int(tel_before["wattsText"])
         vcpu_before = _parse_first_int(tel_before["vcpuText"])
-
-        # Start vm102 -> verify wattage & vCPU increase
-        vm102_btn = page.locator('.vm-card[data-vm-id="vm102"] .btn-vm-power')
-        _fast_click(vm102_btn)
-        page.wait_for_timeout(120)
-
-        tel_after_start = _read_tel()
         watts_after_start = _parse_first_int(tel_after_start["wattsText"])
         vcpu_after_start = _parse_first_int(tel_after_start["vcpuText"])
-
-        # Stop vm102 -> verify wattage & vCPU drop back down
-        _fast_click(vm102_btn)
-        page.wait_for_timeout(120)
-        tel_after_stop = _read_tel()
         watts_after_stop = _parse_first_int(tel_after_stop["wattsText"])
         vcpu_after_stop = _parse_first_int(tel_after_stop["vcpuText"])
-
-        # Turn vm102 back ON for visual richness in Proxmox screenshot
-        _fast_click(vm102_btn)
-        page.wait_for_timeout(100)
 
         vm_toggle_ok = (
             "vm102" in tel_after_start["runningVms"]
@@ -1070,29 +1244,11 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 f"{device_name}: VM vm102 start/stop failed: before={tel_before}, start={tel_after_start}, stop={tel_after_stop}"
             )
 
-        # Toggle PSU 1 Failover Test
-        psu_lbl = page.locator('label[for="psu-failover-toggle"]')
-        _fast_click(psu_lbl)
-        page.wait_for_timeout(120)
-        psu_state = page.evaluate(
-            """() => ({
-                psuFailover: window.__SM3D_DEBUG__.getState().psuFailover,
-                failoverClass: document.getElementById('psu-card')?.classList.contains('failover-active') === true,
-                psu1Text: document.getElementById('tel-psu1-val')?.textContent || '',
-            })"""
-        )
         psu_ok = psu_state["psuFailover"] and psu_state["failoverClass"] and ("0 W" in psu_state["psu1Text"])
         if not psu_ok:
             failures.append(f"{device_name}: PSU 1 Failover failed: {psu_state}")
 
-        # Trigger Live Migration (pve1 -> pve2)
-        mig_btn = page.locator("#btn-live-migration")
-        _fast_click(mig_btn)
-        page.wait_for_timeout(150)
-        mig_started = page.evaluate("() => window.__SM3D_DEBUG__.getState().migrationActive === true")
-
-        # Wait ~350ms for glowing migration fiber arc + flying VM 101 screen
-        page.wait_for_timeout(350)
+        # Capture crisp Proxmox VE + floating VM screens + PSU failover screenshot before starting continuous migration loop
         _trace("capturing shot_proxmox")
         shot_proxmox = _capture_png(page, cdp)
         _trace("shot_proxmox captured")
@@ -1109,9 +1265,15 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 shot_proxmox, SHOTS_DIR / "pixel7_view.png", max_width=960
             )
 
+        # Trigger Live Migration (pve1 -> pve2) and verify vm101 lands on pve2
+        mig_btn = page.locator("#btn-live-migration")
+        _fast_click(mig_btn)
+        page.wait_for_timeout(150)
+        mig_started = page.evaluate("() => window.__SM3D_DEBUG__.getState().migrationActive === true")
+
         page.wait_for_function(
             "() => window.__SM3D_DEBUG__.getState().migrationActive === false",
-            timeout=10000,
+            timeout=12000,
         )
         vm101_host = page.evaluate(
             "() => (window.__SM3D_DEBUG__.getState().vmStates.find(v => v.id === 'vm101') || {}).host"
@@ -1133,6 +1295,7 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 const cephRet = window.__SM3D_DEBUG__.triggerCeph();
                 const stCeph = window.__SM3D_DEBUG__.getState();
                 const cephStatus = document.getElementById('scenario-status')?.textContent?.trim() || '';
+                if (stCeph.cephActive) window.__SM3D_DEBUG__.triggerCeph();
 
                 const zfsRet = window.__SM3D_DEBUG__.triggerZfs();
                 const stZfs = window.__SM3D_DEBUG__.getState();
@@ -1175,41 +1338,45 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
 
         # ---- 5. Interactive H13SSW Block Diagram (20 blocks + animated flows) ----
         _trace("schematic start")
-        # Return to hardware mode so continuous Proxmox/Ceph/ZFS 3D loops stop while testing opaque modals
-        page.evaluate("() => window.__SM3D_DEBUG__.setMode('hardware')")
-        if is_mobile and page.evaluate("() => window.__SM3D_DEBUG__.getState().sidebarOpen"):
-            _fast_click(page.locator("#btn-sidebar-close"))
-            page.wait_for_timeout(100)
-
-        _fast_click(page.locator("#btn-mode-schematic"))
-        page.wait_for_selector("#schematic-modal:not(.hidden)", timeout=5000)
-        page.wait_for_timeout(150)
-
-        svg_block_count = page.locator("#schematic-svg-wrap .svg-block").count()
-        svg_flow_count = page.locator("#schematic-svg-wrap .svg-flow-edge").count()
-        overflow_schem = page.evaluate(
-            "() => ({scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth})"
+        schem_res = page.evaluate(
+            """() => {
+                window.__SM3D_DEBUG__.setMode('hardware');
+                if (window.__SM3D_DEBUG__.getState().sidebarOpen && window.innerWidth <= 768) {
+                    document.getElementById('btn-sidebar-close')?.click();
+                }
+                document.getElementById('btn-mode-schematic')?.click();
+                const modalOpen = !document.getElementById('schematic-modal')?.classList.contains('hidden');
+                const blocks = document.querySelectorAll('#schematic-svg-wrap .svg-block').length;
+                const flows = document.querySelectorAll('#schematic-svg-wrap .svg-flow-edge').length;
+                const overflowSchem = {
+                    scrollWidth: document.documentElement.scrollWidth,
+                    innerWidth: window.innerWidth,
+                };
+                const cpuEl = document.querySelector('#schematic-svg-wrap .svg-block[data-block-id="cpu_sp5"]');
+                if (cpuEl) cpuEl.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+                const stAfter = window.__SM3D_DEBUG__.getState();
+                return {
+                    modalOpen,
+                    blocks,
+                    flows,
+                    overflowSchem,
+                    after: {
+                        schematicOpen: stAfter.schematicOpen,
+                        selectedPartId: stAfter.selectedPartId,
+                    },
+                };
+            }"""
         )
+        svg_block_count = schem_res["blocks"]
+        svg_flow_count = schem_res["flows"]
+        overflow_schem = schem_res["overflowSchem"]
+        after_schem = schem_res["after"]
         if overflow_schem["scrollWidth"] > overflow_schem["innerWidth"] + 1:
             failures.append(f"{device_name}: horizontal overflow in schematic modal: {overflow_schem}")
 
-        if device_name == "desktop":
-            shot_schem = _capture_png(page, cdp, wait_raf=False)
-            saved_shots["desktop_schematic.png"] = _save_compact_png(
-                shot_schem, SHOTS_DIR / "desktop_schematic.png", max_width=960
-            )
-
-        cpu_block = page.locator('#schematic-svg-wrap .svg-block[data-block-id="cpu_sp5"]')
-        cpu_block.evaluate("el => el.dispatchEvent(new MouseEvent('click', {bubbles: true}))")
-        page.wait_for_timeout(200)
-        after_schem = page.evaluate(
-            """() => ({
-                schematicOpen: window.__SM3D_DEBUG__.getState().schematicOpen,
-                selectedPartId: window.__SM3D_DEBUG__.getState().selectedPartId,
-            })"""
-        )
         schematic_ok = (
-            svg_block_count == 20
+            schem_res["modalOpen"]
+            and svg_block_count == 20
             and svg_flow_count > 0
             and (not after_schem["schematicOpen"])
             and after_schem["selectedPartId"] == "SM_CPU_EPYC_SP5"
@@ -1271,100 +1438,80 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
         if quiz_info["overflowQuiz"]["scrollWidth"] > quiz_info["overflowQuiz"]["innerWidth"] + 1:
             failures.append(f"{device_name}: horizontal overflow in quiz modal: {quiz_info['overflowQuiz']}")
 
-        # ---- 7. Media Gallery: 2x MP4 Videos + 4x WebP <picture> Renders ----
+        # ---- 7. Media Gallery: 2x MP4 Videos + 4x WebP <picture> Renders (concurrent metadata + WebP decode) ----
         _trace("gallery start")
-        _fast_click(page.locator("#btn-mode-gallery"))
-        page.wait_for_selector("#gallery-modal:not(.hidden)", timeout=5000)
-        page.wait_for_timeout(150)
-
-        page.evaluate(
-            """() => {
-                const v = document.getElementById('showcase-video');
-                if (v && v.readyState < 1) { v.preload = 'metadata'; v.load(); }
-            }"""
-        )
-        _wait_fn_safe(
-            page,
-            "() => { const v = document.getElementById('showcase-video'); return v && v.readyState >= 1 && v.duration > 0; }",
-            timeout_ms=10000,
-        )
-        showcase_info = page.evaluate(
-            """() => {
-                const v = document.getElementById('showcase-video');
-                return {
-                    src: v?.getAttribute('src') || '',
-                    readyState: v?.readyState || 0,
-                    duration: Math.round((v?.duration || 0) * 100) / 100,
-                    width: v?.videoWidth || 0,
-                    height: v?.videoHeight || 0,
-                    error: v?.error ? v.error.code : null,
-                };
-            }"""
-        )
-
-        _fast_click(page.locator('button[data-gallery-tab="turntable"]'))
-        page.wait_for_timeout(150)
-        page.evaluate(
-            """() => {
-                const v = document.getElementById('turntable-video');
-                if (v && v.readyState < 1) { v.preload = 'metadata'; v.load(); }
-            }"""
-        )
-        _wait_fn_safe(
-            page,
-            "() => { const v = document.getElementById('turntable-video'); return v && v.readyState >= 1 && v.duration > 0; }",
-            timeout_ms=10000,
-        )
-        turntable_info = page.evaluate(
-            """() => {
-                const v = document.getElementById('turntable-video');
-                return {
-                    src: v?.getAttribute('src') || '',
-                    readyState: v?.readyState || 0,
-                    duration: Math.round((v?.duration || 0) * 100) / 100,
-                    width: v?.videoWidth || 0,
-                    height: v?.videoHeight || 0,
-                    error: v?.error ? v.error.code : null,
-                };
-            }"""
-        )
-
-        _fast_click(page.locator('button[data-gallery-tab="renders"]'))
-        page.wait_for_timeout(150)
-        page.evaluate(
-            """() => {
-                document.querySelectorAll('#render-thumbs img').forEach(img => {
-                    img.loading = 'eager';
-                    img.scrollIntoView();
+        gallery_res = page.evaluate(
+            """async () => {
+                document.getElementById('btn-mode-gallery')?.click();
+                const loadVideo = (id, tabName) => new Promise((resolve) => {
+                    const tabBtn = document.querySelector(`button[data-gallery-tab="${tabName}"]`);
+                    if (tabBtn) tabBtn.click();
+                    const v = document.getElementById(id);
+                    if (!v) return resolve({ src: '', readyState: 0, duration: 0, width: 0, height: 0, error: 'missing' });
+                    const done = () => resolve({
+                        src: v.getAttribute('src') || '',
+                        readyState: v.readyState || 0,
+                        duration: Math.round((v.duration || 0) * 100) / 100,
+                        width: v.videoWidth || 0,
+                        height: v.videoHeight || 0,
+                        error: v.error ? v.error.code : null,
+                    });
+                    if (v.readyState >= 1 && v.duration > 0) return done();
+                    const timer = setTimeout(done, 8000);
+                    const onOk = () => { clearTimeout(timer); done(); };
+                    v.addEventListener('loadedmetadata', onOk, { once: true });
+                    v.addEventListener('error', onOk, { once: true });
+                    v.preload = 'metadata';
+                    v.load();
                 });
+
+                const loadRenders = () => new Promise((resolve) => {
+                    document.querySelector('button[data-gallery-tab="renders"]')?.click();
+                    const pics = Array.from(document.querySelectorAll('#render-thumbs picture'));
+                    const imgs = pics.map(p => p.querySelector('img')).filter(Boolean);
+                    imgs.forEach(img => { img.loading = 'eager'; });
+                    const readAll = () => pics.map(pic => {
+                        const srcEl = pic.querySelector('source[type="image/webp"]');
+                        const img = pic.querySelector('img');
+                        return {
+                            webpSource: srcEl?.getAttribute('srcset') || '',
+                            fallbackSrc: img?.getAttribute('src') || '',
+                            currentSrc: img?.currentSrc || '',
+                            usedWebp: Boolean(img?.currentSrc && img.currentSrc.endsWith('.webp')),
+                            w: img?.naturalWidth || 0,
+                            h: img?.naturalHeight || 0,
+                            ok: Boolean(srcEl && img && img.complete && img.naturalWidth === 1920 && img.naturalHeight === 1080 && img.currentSrc.endsWith('.webp')),
+                        };
+                    });
+                    if (imgs.length === 4 && imgs.every(i => i.complete && i.naturalWidth > 0)) {
+                        return resolve(readAll());
+                    }
+                    const timer = setTimeout(() => resolve(readAll()), 8000);
+                    let remaining = imgs.filter(i => !(i.complete && i.naturalWidth > 0)).length;
+                    const check = () => {
+                        remaining--;
+                        if (remaining <= 0) { clearTimeout(timer); resolve(readAll()); }
+                    };
+                    imgs.forEach(i => {
+                        if (!(i.complete && i.naturalWidth > 0)) {
+                            i.addEventListener('load', check, { once: true });
+                            i.addEventListener('error', check, { once: true });
+                        }
+                    });
+                });
+
+                const [showcase, turntable, renders] = await Promise.all([
+                    loadVideo('showcase-video', 'showcase'),
+                    loadVideo('turntable-video', 'turntable'),
+                    loadRenders(),
+                ]);
+                document.getElementById('btn-gallery-close')?.click();
+                return { showcase, turntable, renders };
             }"""
         )
-        _wait_fn_safe(
-            page,
-            """() => {
-                const imgs = Array.from(document.querySelectorAll('#render-thumbs img'));
-                return imgs.length === 4 && imgs.every(i => i.complete && i.naturalWidth > 0);
-            }""",
-            timeout_ms=10000,
-        )
-        renders_info = page.evaluate(
-            """() => Array.from(document.querySelectorAll('#render-thumbs picture')).map(pic => {
-                const srcEl = pic.querySelector('source[type="image/webp"]');
-                const img = pic.querySelector('img');
-                return {
-                    webpSource: srcEl?.getAttribute('srcset') || '',
-                    fallbackSrc: img?.getAttribute('src') || '',
-                    currentSrc: img?.currentSrc || '',
-                    usedWebp: Boolean(img?.currentSrc && img.currentSrc.endsWith('.webp')),
-                    w: img?.naturalWidth || 0,
-                    h: img?.naturalHeight || 0,
-                    ok: Boolean(srcEl && img && img.complete && img.naturalWidth === 1920 && img.naturalHeight === 1080 && img.currentSrc.endsWith('.webp')),
-                };
-            })"""
-        )
-
-        _fast_click(page.locator("#btn-gallery-close"))
-        page.wait_for_timeout(150)
+        showcase_info = gallery_res["showcase"]
+        turntable_info = gallery_res["turntable"]
+        renders_info = gallery_res["renders"]
 
         gallery_ok = (
             showcase_info["readyState"] >= 1
@@ -1523,25 +1670,38 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
         if not jl1_ok:
             failures.append(f"{device_name}: Pillar A JL1 Open-Cover Thermal check failed: {jl1_info}")
 
-        # ---- 9. v1.2.0 Pillar B: WD Enterprise Drive Anatomy (WD SN861 & WD HC590) ----
+        # ---- 9. v1.3.0 Pillar B: Deep 9-Layer WD SN861 & 10-Layer WD HC590 Teardown + JBOD Cover + HDD Seek/Park ----
         _trace("pillar_b drive_inspector start")
         drive_anatomy_info = page.evaluate(
             """() => {
-                const sn = window.__SM3D_DEBUG__.openDriveInspector('sn861', 90);
+                const st0 = window.__SM3D_DEBUG__.getState();
+                const sn = window.__SM3D_DEBUG__.openDriveInspector('sn861', 100);
                 const panel = document.getElementById('drive-inspector-panel');
                 const snVisible = Boolean(panel && !panel.classList.contains('hidden'));
                 const snText = panel ? panel.textContent : '';
                 const ovSn = document.documentElement.scrollWidth - window.innerWidth;
 
-                const hc = window.__SM3D_DEBUG__.openDriveInspector('hc590', 90);
+                const hc = window.__SM3D_DEBUG__.openDriveInspector('hc590', 100);
                 const hcVisible = Boolean(panel && !panel.classList.contains('hidden'));
                 const hcText = panel ? panel.textContent : '';
                 const ovHc = document.documentElement.scrollWidth - window.innerWidth;
+
+                // Test Hinged JBOD Top Cover & HDD Seek/Park modes
+                const jbodOpenRet = window.__SM3D_DEBUG__.setJbodCoverOpen(true);
+                const jbodOpenState = window.__SM3D_DEBUG__.getState().jbodCoverOpen;
+                window.__SM3D_DEBUG__.setHddSeekMode('park');
+                const modePark = window.__SM3D_DEBUG__.getState().hddSeekMode;
+                window.__SM3D_DEBUG__.setHddSeekMode('seek');
+                const modeSeek = window.__SM3D_DEBUG__.getState().hddSeekMode;
+                const jbodCloseRet = window.__SM3D_DEBUG__.setJbodCoverOpen(false);
+                const jbodCloseState = window.__SM3D_DEBUG__.getState().jbodCoverOpen;
 
                 const closed = window.__SM3D_DEBUG__.closeDriveInspector();
                 const hiddenAfter = Boolean(panel && panel.classList.contains('hidden'));
 
                 return {
+                    sn861LayerCount: st0.sn861LayerCount,
+                    hc590LayerCount: st0.hc590LayerCount,
                     sn861: {
                         open: sn.open === true,
                         activeDriveId: sn.activeDriveId,
@@ -1558,32 +1718,38 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                         hasHc590: hcText.includes('HC590'),
                         hasHelioSeal: hcText.includes('HelioSeal'),
                     },
+                    jbodCoverOk: jbodOpenRet === true && jbodOpenState === true && jbodCloseRet === false && jbodCloseState === false,
+                    hddSeekParkOk: modePark === 'park' && modeSeek === 'seek',
                     closedOk: closed.open === false && hiddenAfter,
                     maxOverflowDelta: Math.max(ovSn, ovHc),
                 };
             }"""
         )
         drive_anatomy_ok = (
-            drive_anatomy_info["sn861"]["open"]
+            drive_anatomy_info["sn861LayerCount"] == 9
+            and drive_anatomy_info["hc590LayerCount"] == 10
+            and drive_anatomy_info["sn861"]["open"]
             and drive_anatomy_info["sn861"]["activeDriveId"] == "sn861"
-            and drive_anatomy_info["sn861"]["boundLayerCount"] == 4
+            and drive_anatomy_info["sn861"]["boundLayerCount"] == 9
             and drive_anatomy_info["sn861"]["visible"]
             and drive_anatomy_info["sn861"]["hasSn861"]
             and drive_anatomy_info["sn861"]["hasPlp"]
             and drive_anatomy_info["hc590"]["open"]
             and drive_anatomy_info["hc590"]["activeDriveId"] == "hc590"
-            and drive_anatomy_info["hc590"]["boundLayerCount"] == 4
+            and drive_anatomy_info["hc590"]["boundLayerCount"] == 10
             and drive_anatomy_info["hc590"]["visible"]
             and drive_anatomy_info["hc590"]["hasHc590"]
             and drive_anatomy_info["hc590"]["hasHelioSeal"]
+            and drive_anatomy_info["jbodCoverOk"]
+            and drive_anatomy_info["hddSeekParkOk"]
             and drive_anatomy_info["closedOk"]
         )
         if not drive_anatomy_ok:
-            failures.append(f"{device_name}: Pillar B WD Drive Anatomy check failed: {drive_anatomy_info}")
+            failures.append(f"{device_name}: Pillar B Deep 9/10L WD Drive Anatomy check failed: {drive_anatomy_info}")
         if drive_anatomy_info["maxOverflowDelta"] > 1:
             failures.append(f"{device_name}: horizontal overflow in Drive Inspector: +{drive_anatomy_info['maxOverflowDelta']}px")
 
-        # ---- 10. v1.2.0 Pillar D: Dual-Stack Proxmox VE 8.3 <-> AlmaLinux Cockpit + Podman + Terminal ----
+        # ---- 10. v1.3.0 Pillar D: Dual-Stack Proxmox VE 8.3 <-> AlmaLinux Cockpit + Podman + Live Network CLI ----
         _trace("pillar_d os_cockpit start")
         os_cockpit_info = page.evaluate(
             """() => {
@@ -1600,6 +1766,7 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 const podRestored = window.__SM3D_DEBUG__.togglePodmanPod('pod-obs');
                 const zpoolOut = String(window.__SM3D_DEBUG__.runCockpitCmd('zpool status -v') || '');
                 const upscOut = String(window.__SM3D_DEBUG__.runCockpitCmd('upsc ups@localhost') || '');
+                const netCliOut = String(window.__SM3D_DEBUG__.runCockpitCmd('net-topo') || '');
                 const ovAlma = document.documentElement.scrollWidth - window.innerWidth;
 
                 window.__SM3D_DEBUG__.openOsWindow(false);
@@ -1613,6 +1780,7 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                     podToggleOk: Boolean(podToggled && podRestored && podToggled.id === 'pod-obs'),
                     zpoolOk: zpoolOut.toLowerCase().includes('pool') && zpoolOut.toUpperCase().includes('ONLINE'),
                     upscOk: upscOut.includes('battery.charge') && upscOut.includes('ups.status'),
+                    netCliOk: netCliOut.includes('CCR2216') && (netCliOut.includes('PA-3410') || netCliOut.includes('PAN-OS') || netCliOut.includes('CRS518')),
                     closedOk: closedHidden && window.__SM3D_DEBUG__.getState().osWindowOpen === false,
                     maxOverflowDelta: Math.max(ovPve, ovAlma),
                 };
@@ -1626,6 +1794,7 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
             and os_cockpit_info["podToggleOk"]
             and os_cockpit_info["zpoolOk"]
             and os_cockpit_info["upscOk"]
+            and os_cockpit_info["netCliOk"]
             and os_cockpit_info["closedOk"]
         )
         if not os_cockpit_ok:
@@ -1770,6 +1939,10 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 "wd_drive_anatomy": {**drive_anatomy_info, "pass": drive_anatomy_ok},
                 "os_dual_stack_cockpit": {**os_cockpit_info, "pass": os_cockpit_ok},
             },
+            "v13_sister_gear_and_cables": {
+                "network_variants": v13_variants_info,
+                "cable_layers_and_blanking": {**cable_blanking_info, "pass": cable_blanking_ok},
+            },
             "schematic_and_gallery": {
                 "svg_block_count": svg_block_count,
                 "svg_flow_edge_count": svg_flow_count,
@@ -1881,6 +2054,10 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
                 "wd_drive_anatomy": {**drive_anatomy_info, "pass": drive_anatomy_ok},
                 "os_dual_stack_cockpit": {**os_cockpit_info, "pass": os_cockpit_ok},
             },
+            "v13_sister_gear_and_cables": {
+                "network_variants": v13_variants_info,
+                "cable_layers_and_blanking": {**cable_blanking_info, "pass": cable_blanking_ok},
+            },
             "schematic_and_gallery": {
                 "svg_block_count": svg_block_count,
                 "svg_flow_edge_count": svg_flow_count,
@@ -1903,8 +2080,8 @@ def _run_device_tests(device_name: str, job_dir: Path, subphase: str = "all") ->
     return res
 
 
-def _run_desktop_v12_shots(job_dir: Path) -> dict:
-    """Capture crisp v1.2.0 Desktop showcase screenshots: WD HC590 Drive Anatomy & AlmaLinux Cockpit."""
+def _run_desktop_v13_shots_net(job_dir: Path) -> dict:
+    """Capture v1.3.0 Desktop Network Showcase Shots: PA-3410 Front Overview & FortiGate 200G Exploded Cover."""
     os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(BROWSERS_DIR)
     from playwright.sync_api import sync_playwright
 
@@ -1914,7 +2091,8 @@ def _run_desktop_v12_shots(job_dir: Path) -> dict:
     errors: list[str] = []
 
     with sync_playwright() as p:
-        webgl_name, launch_args, webgl_renderer = _pick_webgl_args(p)
+        _wn, launch_args, webgl_renderer = _pick_webgl_args(p)
+        sw_ctx = ("swiftshader" in webgl_renderer.lower()) or ("llvmpipe" in webgl_renderer.lower())
         browser = p.chromium.launch(headless=True, args=launch_args)
         context = browser.new_context(
             viewport=cfg["viewport"],
@@ -1922,69 +2100,233 @@ def _run_desktop_v12_shots(job_dir: Path) -> dict:
             is_mobile=False,
             has_touch=False,
             user_agent=cfg["user_agent"],
+            reduced_motion="reduce" if sw_ctx else "no-preference",
         )
         page = context.new_page()
         cdp = context.new_cdp_session(page)
         page.on("console", lambda m: errors.append(m.text[:160]) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)[:160]))
 
-        page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=35000)
+        page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=40000)
         page.wait_for_function(
-            "() => Boolean(window.__SM3D_DEBUG__ && window.__SM3D_DEBUG__.getState().loaded === true)",
-            timeout=35000,
+            """() => {
+                if (!window.__SM3D_DEBUG__) return false;
+                const st = window.__SM3D_DEBUG__.getState();
+                const g = st.loadedGearIds || [];
+                return st.loaded === true && g.includes('ccr2216') && g.includes('pa3410') && g.includes('crs518');
+            }""",
+            timeout=45000,
         )
         if ("swiftshader" in webgl_renderer.lower()) or ("llvmpipe" in webgl_renderer.lower()):
             page.evaluate("() => window.__SM3D_DEBUG__.setQuality('medium')")
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(200)
 
-        # 1. Exploded WD Ultrastar DC SN861 16TB Gen5 NVMe (4-layer cutaway: TopCover+TIM, PCB+PLP, BaseTray, Caddy)
-        page.evaluate("() => { window.__SM3D_DEBUG__.toggleSidebar(false); window.__SM3D_DEBUG__.openDriveInspector('sn861', 92); }")
-        page.wait_for_timeout(450)
-        shot_wd = _capture_png(page, cdp)
-        saved["desktop_wd_anatomy.png"] = _save_compact_png(
-            shot_wd, SHOTS_DIR / "desktop_wd_anatomy.png", max_width=960
+        # 1. Front overview with CCR2216 + PA-3410 + CRS518 + U15 Patch Panel + U14 OOB
+        page.evaluate("() => { window.__SM3D_DEBUG__.toggleSidebar(false); window.__SM3D_DEBUG__.setCameraPreset('rack'); }")
+        page.wait_for_timeout(350)
+        shot_pa = _capture_png(page, cdp)
+        saved["desktop_v13_variants_pa3410.png"] = _save_compact_png(
+            shot_pa, SHOTS_DIR / "desktop_v13_variants_pa3410.png", max_width=960
         )
 
-        # 2. AlmaLinux 9.5 Cockpit Web UI + Live Terminal (`zpool status -v`)
+        # 2. FortiGate 200G variant with exploded cover
         page.evaluate(
-            """() => {
-                window.__SM3D_DEBUG__.closeDriveInspector();
-                window.__SM3D_DEBUG__.openOsWindow(true, 'almalinux');
-                window.__SM3D_DEBUG__.runCockpitCmd('zpool status -v');
+            """async () => {
+                await window.__SM3D_DEBUG__.setNetworkVariant('mikrotik_fortigate');
+                window.__SM3D_DEBUG__.toggleGearExplode('fg200g', true);
+                window.__SM3D_DEBUG__.setCameraPreset('rack');
             }"""
         )
-        page.wait_for_timeout(200)
-        shot_alma = _capture_png(page, cdp, wait_raf=False)
-        saved["desktop_almalinux_cockpit.png"] = _save_compact_png(
-            shot_alma, SHOTS_DIR / "desktop_almalinux_cockpit.png", max_width=960
+        page.wait_for_timeout(350)
+        shot_fg = _capture_png(page, cdp)
+        saved["desktop_v13_fortigate_open.png"] = _save_compact_png(
+            shot_fg, SHOTS_DIR / "desktop_v13_fortigate_open.png", max_width=960
         )
 
         context.close()
         browser.close()
 
     res = {
-        "phase": "desktop_v12_shots",
+        "phase": "desktop_v13_shots_net",
         "pass": len(errors) == 0 and len(saved) == 2,
         "duration_sec": round(time.perf_counter() - t_s, 2),
         "saved_screenshots": saved,
         "errors": errors,
     }
-    (PW_DIR / "res_desktop_v12_shots.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (PW_DIR / "res_desktop_v13_shots_net.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     (job_dir / "status.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     return res
 
 
-def _build_contact_sheet(shot_items: list[tuple[str, Path]], out_jpg: Path, max_width: int = 640) -> dict:
+def _run_desktop_v13_shots_sn(job_dir: Path) -> dict:
+    """Capture Deep 9L WD SN861 + AlmaLinux Cockpit CLI + H13SSW Schematic (1 WebGL + 2 DOM shots)."""
+    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(BROWSERS_DIR)
+    from playwright.sync_api import sync_playwright
+
+    cfg = DEVICES["desktop"]
+    t_s = time.perf_counter()
+    saved: dict[str, dict] = {}
+    errors: list[str] = []
+
+    with sync_playwright() as p:
+        _wn, launch_args, webgl_renderer = _pick_webgl_args(p)
+        sw_ctx = ("swiftshader" in webgl_renderer.lower()) or ("llvmpipe" in webgl_renderer.lower())
+        browser = p.chromium.launch(headless=True, args=launch_args)
+        context = browser.new_context(
+            viewport=cfg["viewport"],
+            device_scale_factor=cfg["device_scale_factor"],
+            is_mobile=False,
+            has_touch=False,
+            user_agent=cfg["user_agent"],
+            reduced_motion="reduce" if sw_ctx else "no-preference",
+        )
+        page = context.new_page()
+        cdp = context.new_cdp_session(page)
+        page.on("console", lambda m: errors.append(m.text[:160]) if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append(str(e)[:160]))
+
+        page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=40000)
+        page.wait_for_function(
+            "() => Boolean(window.__SM3D_DEBUG__ && window.__SM3D_DEBUG__.getState().loaded === true)",
+            timeout=45000,
+        )
+        if sw_ctx:
+            page.evaluate("() => window.__SM3D_DEBUG__.setQuality('medium')")
+        page.wait_for_timeout(150)
+
+        # 1. Deep 9-Layer WD Ultrastar DC SN861 at 100% explode
+        page.evaluate("() => { window.__SM3D_DEBUG__.toggleSidebar(false); window.__SM3D_DEBUG__.openDriveInspector('sn861', 100); }")
+        page.wait_for_timeout(200)
+        shot_sn = _capture_png(page, cdp)
+        saved["desktop_v13_wd_deep_sn861.png"] = _save_compact_png(
+            shot_sn, SHOTS_DIR / "desktop_v13_wd_deep_sn861.png", max_width=960
+        )
+
+        # 2. AlmaLinux 9.5 Cockpit Web UI + Live RouterOS/PAN-OS Network CLI (`net-topo`)
+        page.evaluate(
+            """() => {
+                window.__SM3D_DEBUG__.closeDriveInspector();
+                window.__SM3D_DEBUG__.openOsWindow(true, 'almalinux');
+                window.__SM3D_DEBUG__.runCockpitCmd('net-topo');
+            }"""
+        )
+        page.wait_for_timeout(150)
+        shot_alma = _capture_png(page, cdp, wait_raf=False)
+        saved["desktop_almalinux_cockpit.png"] = _save_compact_png(
+            shot_alma, SHOTS_DIR / "desktop_almalinux_cockpit.png", max_width=960
+        )
+
+        # 3. Interactive H13SSW SVG Block Diagram (20 blocks + animated lane flows)
+        page.evaluate(
+            """() => {
+                window.__SM3D_DEBUG__.openOsWindow(false);
+                window.__SM3D_DEBUG__.openSchematic(true);
+            }"""
+        )
+        page.wait_for_timeout(150)
+        shot_schem = _capture_png(page, cdp, wait_raf=False)
+        saved["desktop_schematic.png"] = _save_compact_png(
+            shot_schem, SHOTS_DIR / "desktop_schematic.png", max_width=960
+        )
+
+        context.close()
+        browser.close()
+
+    res = {
+        "phase": "desktop_v13_shots_sn",
+        "pass": len(errors) == 0 and len(saved) == 3,
+        "duration_sec": round(time.perf_counter() - t_s, 2),
+        "saved_screenshots": saved,
+        "errors": errors,
+    }
+    (PW_DIR / "res_desktop_v13_shots_sn.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (job_dir / "status.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    return res
+
+
+def _run_desktop_v13_shots_hc(job_dir: Path) -> dict:
+    """Capture Deep 10-Layer WD Ultrastar DC HC590 + Hinged JBOD Cover Open + HDD Seek/Park."""
+    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(BROWSERS_DIR)
+    from playwright.sync_api import sync_playwright
+
+    cfg = DEVICES["desktop"]
+    t_s = time.perf_counter()
+    saved: dict[str, dict] = {}
+    errors: list[str] = []
+
+    with sync_playwright() as p:
+        _wn, launch_args, webgl_renderer = _pick_webgl_args(p)
+        sw_ctx = ("swiftshader" in webgl_renderer.lower()) or ("llvmpipe" in webgl_renderer.lower())
+        browser = p.chromium.launch(headless=True, args=launch_args)
+        context = browser.new_context(
+            viewport=cfg["viewport"],
+            device_scale_factor=cfg["device_scale_factor"],
+            is_mobile=False,
+            has_touch=False,
+            user_agent=cfg["user_agent"],
+            reduced_motion="reduce" if sw_ctx else "no-preference",
+        )
+        page = context.new_page()
+        cdp = context.new_cdp_session(page)
+        page.on("console", lambda m: errors.append(m.text[:160]) if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append(str(e)[:160]))
+
+        page.goto(TARGET_URL, wait_until="domcontentloaded", timeout=40000)
+        page.wait_for_function(
+            "() => Boolean(window.__SM3D_DEBUG__ && window.__SM3D_DEBUG__.getState().loaded === true)",
+            timeout=45000,
+        )
+        if sw_ctx:
+            page.evaluate("() => window.__SM3D_DEBUG__.setQuality('medium')")
+        page.wait_for_timeout(150)
+
+        page.evaluate(
+            """() => {
+                window.__SM3D_DEBUG__.toggleSidebar(false);
+                window.__SM3D_DEBUG__.setJbodCoverOpen(true);
+                window.__SM3D_DEBUG__.openDriveInspector('hc590', 100);
+                window.__SM3D_DEBUG__.setHddSeekMode('park');
+                window.__SM3D_DEBUG__.setHddSeekMode('seek');
+            }"""
+        )
+        page.wait_for_timeout(150)
+        shot_hc = _capture_png(page, cdp)
+        saved["desktop_v13_wd_deep_hc590.png"] = _save_compact_png(
+            shot_hc, SHOTS_DIR / "desktop_v13_wd_deep_hc590.png", max_width=960
+        )
+
+        context.close()
+        browser.close()
+
+    res = {
+        "phase": "desktop_v13_shots_hc",
+        "pass": len(errors) == 0 and len(saved) == 1,
+        "duration_sec": round(time.perf_counter() - t_s, 2),
+        "saved_screenshots": saved,
+        "errors": errors,
+    }
+    (PW_DIR / "res_desktop_v13_shots_hc.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (job_dir / "status.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    return res
+
+
+def _build_contact_sheet(
+    shot_items: list[tuple[str, Path]],
+    out_jpg: Path,
+    max_width: int = 512,
+    cols: int | None = None,
+    rows: int | None = None,
+) -> dict:
     from PIL import Image, ImageDraw, ImageFont
 
     existing = [(lbl, p) for lbl, p in shot_items if p.exists()]
     if not existing:
         return {"created": False}
 
-    cols = 4 if len(existing) > 6 else 3
-    rows = 2
+    cols = cols or (2 if len(existing) <= 4 else (4 if len(existing) > 6 else 3))
+    rows = rows or 2
     cell_w = max_width // cols
-    cell_h = 152
+    cell_h = 160 if cols == 2 else 152
     header_h = 18
     sheet = Image.new("RGB", (cols * cell_w, rows * (cell_h + header_h)), (10, 14, 22))
     draw = ImageDraw.Draw(sheet)
@@ -2042,9 +2384,12 @@ def _run_finalize_phase(job_dir: Path) -> dict:
     expected_shots = [
         ("Desktop Exploded", "desktop_exploded.png"),
         ("Desktop Proxmox VM", "desktop_proxmox_vm.png"),
-        ("Desktop WD Anatomy", "desktop_wd_anatomy.png"),
         ("Desktop AlmaLinux", "desktop_almalinux_cockpit.png"),
         ("Desktop Schematic", "desktop_schematic.png"),
+        ("v1.3 PA-3410 Rack", "desktop_v13_variants_pa3410.png"),
+        ("v1.3 FortiGate Open", "desktop_v13_fortigate_open.png"),
+        ("v1.3 WD SN861 9L", "desktop_v13_wd_deep_sn861.png"),
+        ("v1.3 WD HC590 10L", "desktop_v13_wd_deep_hc590.png"),
         ("iPhone 13 (390x844)", "iphone13_view.png"),
         ("Pixel 7 (412x915)", "pixel7_view.png"),
     ]
@@ -2058,10 +2403,18 @@ def _run_finalize_phase(job_dir: Path) -> dict:
         else:
             device_failures.append(f"Missing screenshot: {fname}")
 
-    sheet_info = _build_contact_sheet(
-        [(lbl, SHOTS_DIR / fn) for lbl, fn in expected_shots],
-        job_dir / "qa_contact_sheet_512.jpg",
-        max_width=640,
+    v13_new_4 = [
+        ("PA-3410 Rack Overview", SHOTS_DIR / "desktop_v13_variants_pa3410.png"),
+        ("FortiGate 200G Open", SHOTS_DIR / "desktop_v13_fortigate_open.png"),
+        ("WD SN861 9L Teardown", SHOTS_DIR / "desktop_v13_wd_deep_sn861.png"),
+        ("WD HC590 10L + JBOD", SHOTS_DIR / "desktop_v13_wd_deep_hc590.png"),
+    ]
+    sheet_v13 = _build_contact_sheet(
+        v13_new_4,
+        job_dir / "m17_qa_v13_512.jpg",
+        max_width=512,
+        cols=2,
+        rows=2,
     )
 
     devices_pass = (len(device_failures) == 0) and (len(devices_res) == 3)
@@ -2073,7 +2426,7 @@ def _run_finalize_phase(job_dir: Path) -> dict:
     live_status = "PASS" if live_pass else "queued_on_github_actions_runner"
     results = {
         "suite": "colab_playwright_e2e",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "status": "PASS" if devices_pass else "FAIL",
         "pass": devices_pass,
         "e2e_devices_pass": devices_pass,
@@ -2092,11 +2445,12 @@ def _run_finalize_phase(job_dir: Path) -> dict:
         },
         "devices": devices_res,
         "screenshots": copied_shots,
-        "contact_sheet": sheet_info,
+        "contact_sheet_v13": sheet_v13,
         "failures": device_failures,
     }
 
     text = json.dumps(results, indent=2, ensure_ascii=False) + "\n"
+    (job_dir / "qa_playwright_report.json").write_text(text, encoding="utf-8")
     (job_dir / "playwright_test_results.json").write_text(text, encoding="utf-8")
     (job_dir / "status.json").write_text(text, encoding="utf-8")
     return results
@@ -2175,15 +2529,21 @@ def main() -> None:
             dev = parts[1]
             sub = parts[2] if len(parts) > 2 else "all"
             _run_device_tests(dev, job_dir, subphase=sub)
-        elif phase == "desktop_v12_shots":
-            _run_desktop_v12_shots(job_dir)
+        elif phase == "desktop_v13_shots_net":
+            _run_desktop_v13_shots_net(job_dir)
+        elif phase == "desktop_v13_shots_sn":
+            _run_desktop_v13_shots_sn(job_dir)
+        elif phase == "desktop_v13_shots_hc":
+            _run_desktop_v13_shots_hc(job_dir)
         elif phase == "finalize":
             _run_finalize_phase(job_dir)
         elif phase == "all":
             _run_setup_phase(job_dir)
             for dev in ("desktop", "iphone13", "pixel7"):
                 _run_device_tests(dev, job_dir)
-            _run_desktop_v12_shots(job_dir)
+            _run_desktop_v13_shots_net(job_dir)
+            _run_desktop_v13_shots_sn(job_dir)
+            _run_desktop_v13_shots_hc(job_dir)
             _run_finalize_phase(job_dir)
         else:
             raise ValueError(f"Unknown phase: {phase!r}")

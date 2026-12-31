@@ -1,11 +1,11 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-31T09:06:34+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 600 | Edges: 871_
+_Updated: 2026-12-31T09:46:16+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 610 | Edges: 878_
 
 ## 1. Repository Files & Modules
 - `.github/workflows/ci.yml` (4.3 KB)
 - `.github/workflows/pages.yml` (0.7 KB)
 - `.gitignore` (0.1 KB)
-- `README.md` (7.0 KB)
+- `README.md` (8.9 KB)
 - `app.js` (87.8 KB)
 - `assets/app-icon.svg` (1.3 KB)
 - `assets/render_proxmox_vms.webp` (97.8 KB)
@@ -14,6 +14,8 @@ _Updated: 2026-12-31T09:06:34+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/render_server_exploded.webp` (93.6 KB)
 - `docs/audit_racku_server.md` (10.2 KB)
 - `docs/gear_alignment.json` (9.4 KB)
+- `docs/qa_model_report.json` (38.4 KB)
+- `docs/qa_playwright_report.json` (35.6 KB)
 - `docs/references/extracted_facts.json` (144.0 KB)
 - `docs/references/status.json` (2.4 KB)
 - `docs/spec.json` (53.7 KB)
@@ -23,13 +25,11 @@ _Updated: 2026-12-31T09:06:34+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `scripts/build_master_scene.py` (10.3 KB)
 - `scripts/calibrate_external_gear.py` (18.0 KB)
 - `scripts/colab_extract_spec.py` (23.4 KB)
-- `scripts/colab_model_qa.py` (70.6 KB)
-- `scripts/colab_playwright_qa.py` (97.3 KB)
+- `scripts/colab_model_qa.py` (75.9 KB)
+- `scripts/colab_playwright_qa.py` (115.9 KB)
 - `scripts/colab_task.py` (6.0 KB)
 - `scripts/export_glb.py` (19.4 KB)
 - `scripts/m3_studio_fx.py` (24.4 KB)
-- `scripts/parts_compute_mb.py` (13.4 KB)
-- `scripts/parts_io_power.py` (12.9 KB)
 
 ## 2. 3D Assets, Renders & Videos
 - `assets/app-icon.svg` [svg] (1.3 KB)
@@ -49,11 +49,11 @@ _Updated: 2026-12-31T09:06:34+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `assets/supermicro_rack_as1115cs.glb` [glb] (8587.0 KB)
 - `assets/turntable_360.mp4` [mp4] (2280.5 KB)
 - `blend/Supermicro_AS1115CS_Proxmox_Rack.blend` [blend] (9449.6 KB)
-- `docs/qa_screenshots/desktop_almalinux_cockpit.png` [png] (404.6 KB)
-- `docs/qa_screenshots/desktop_exploded.png` [png] (614.3 KB)
-- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (545.7 KB)
-- `docs/qa_screenshots/desktop_schematic.png` [png] (277.5 KB)
-- `docs/qa_screenshots/desktop_wd_anatomy.png` [png] (583.0 KB)
+- `docs/qa_screenshots/desktop_almalinux_cockpit.png` [png] (485.9 KB)
+- `docs/qa_screenshots/desktop_exploded.png` [png] (644.9 KB)
+- `docs/qa_screenshots/desktop_proxmox_vm.png` [png] (569.6 KB)
+- `docs/qa_screenshots/desktop_schematic.png` [png] (290.7 KB)
+- `docs/qa_screenshots/desktop_v13_fortigate_open.png` [png] (483.7 KB)
 
 ## 3. Server & Rack Components ↔ SpecItem ↔ GLB Nodes
 - `Rack_Blanking_Panels` (1U EIA-310-D Blanking Panels (U03, U06, U08, U10, U12, U13 + Toggleable U17)) → `MCP-210-00084-0B (×7)` [482.6, 14.0, 666.1] [built]
@@ -82,12 +82,13 @@ _Updated: 2026-12-31T09:06:34+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `SM_PCIe_AIOM_Networking` (PCIe 5.0 x16 Risers (RSC-D-6G5 / RSC-DR-6G5) & Dual OCP 3.0 AIOM) → `RSC-D-6G5 + RSC-DR-6G5 + AIOM1/AIOM2 (OCP 3.0)` [308.0, 160.0, 32.5] [built]
 
 ## 4. Automated Tests (Colab)
-- `test:colab_model_media_qa`: **PASS** — v1.2.0 Model QA PASS: Khronos glTF-Validator 0 err / 0 warn / 0 tangent warn (70 KTX2/Meshopt compat infos), 7.769MB<=10MB, 60,376 tris<=300k, 34/34 ALL-UASTC KTX2<=2048px, 227/227 textured TANGENT (419/419 total), 54/54 unique hierarchy nodes (24 top+10 NVMe+4 SN861+12 JBOD+4 HC590), 6/6 LED mats, 0 transmission, 23/23 spec +/-2mm (max 1.7mm), 11/11 BOM, 0 overlaps, 4x PNG + 4x q90 WebP (0.568MB<=1.2MB) + 2x H264 yuv420p MP4
-- `test:colab_playwright_e2e`: **PASS** — v1.2.0 Playwright 3/3 devices PASS (Desktop 1440x900, iPhone 13 390x844@2x, Pixel 7 412x915@2x, commit 2810ca8, live GitHub Pages PASS): 0 console/page/HTTP errors, 0 overflow, 23/23 UASTC+Meshopt nodes, dpr 2x on mobile (aniso 16x), audioMuted default, diff 63.1-70.0%, Pillar A (2N/UPS/NUT/HotSwap ZFS+Ceph/JL1) + Pillar B (WD SN861+HC590 4-layer) + Pillar D (Proxmox+AlmaLinux Cockpit+Podman+Terminal) + all v1.1 flows + 7 QA screenshots PASS
+- `test:colab_model_media_qa`: **PASS** — v1.3.0 Model & 4/4 Sister GLB QA PASS: Khronos glTF-Validator 0 err / 0 real warn / 0 tangent warn, 8.386MB<=10MB, 78,718 tris<=300k, 37/37 ALL-UASTC KTX2<=2048px, 267/267 textured TANGENT, 76/76 hierarchy nodes (25 canonical+10 NVMe+9 SN861+12 JBOD+10 HC590+7 Cables+JBOD_Top_Cover+Rack_Blanking_U17), 4/4 sister GLBs (CCR2216/FG-200G/PA-3410/CRS518) 0 err & U16-U18 aligned, 25/25 spec <=1.70mm, 0 overlaps, 4x PNG + 4x q90 WebP (0.646MB) + 2x H264 MP4
+- `test:colab_playwright_e2e`: **PASS** — v1.3.0 Playwright 3/3 devices PASS (Desktop 1440x900 43.4FPS, iPhone 13 390x844@2x, Pixel 7 412x915@2x, commit 0c5c116 + live GitHub Pages HTTP 200): 0 console/page/HTTP errors, 0 overflow, 25/25 nodes, dpr 2x mobile, aniso 16x, audioMuted default, 3-way network variants (CCR2216+CRS518 / +FG-200G +149.9W / +PA-3410 +138.6W) + gear cover explode, 7 cable layers + blanking +2.8C recirculation, 9L WD SN861 & 10L WD HC590 teardown + JBOD_Top_Cover + HDD seek/park, all v1.2/v1.1 flows + 10 QA screenshots PASS
 - `test:m2_geometry_qa`: **PASS** — 18/18 unique nodes built in Colab L4 OPTIX, 28,516 tris, max dev 1.7mm <= 2.0mm, 0 overlaps at Frame 60, blend 0.616 MB
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
+- `0c5c116` (2026-12-31): M16: 3-way sister-gear network switcher, 7 hideable cable layers, 9/10L deep WD teardown, JBOD cover & v1.3.0 CI
 - `9d9e93c` (2026-12-31): M16-pre: network variants controller, 2N router/NGFW/OOB power, blanking recirculation & 6/6 unit tests
 - `0e88b77` (2026-12-31): M14-M15: deep 9/10-part WD drive teardown, U14-U18 sister-gear rack infra, 7 cable layers & A100 renders
 - `3c52f13` (2026-12-31): M14-pre: add rack/drive audit and import 4 sister-project network GLBs (CCR2216, CRS518, FG-200G, PA-3410)
@@ -97,4 +98,3 @@ _Updated: 2026-12-31T09:06:34+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `944bf59` (2026-12-30): M10: 2N PDU-A/B, 2U UPS, U4-U5 2U 12-Bay JBOD, exploded WD SN861 & HC590, ALL-UASTC KTX2+Meshopt GLB & q90 AgX renders
 - `97ef3c7` (2026-12-30): M9: MikkTSpace tangents in KTX2+Meshopt GLB, v1.1 Colab Model QA & Playwright 3/3 PASS
 - `de01cfd` (2026-12-30): M8: KTX2+Meshopt frontend, modular src/, CZ/EN, tour, airflow, HA/Ceph/ZFS, quiz, PWA & CI
-- `877cc5e` (2026-12-30): M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB
