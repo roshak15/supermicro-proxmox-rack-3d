@@ -34,14 +34,17 @@ export function createThermalPhysicsEngine(initial = {}) {
       fabricId = "2x25g",
       explodePct = 0,
       singlePsuBoost = false,
+      blankingPanelsInstalled = true,
     } = {}
   ) {
     const dt = Math.max(0.001, Math.min(2.0, dtSec));
     const coverRemoved = explodePct > state.coverOpenThresholdPct;
+    const recirculationDeltaC = blankingPanelsInstalled ? 0.0 : 2.8;
+    const effectiveAmbientC = state.ambientTempC + recirculationDeltaC;
 
     // Maintenance power-off or unpowered server -> S5 standby (AST2600 BMC alive at 14W if AC exists, fans 0 RPM)
     if (!serverPowered || state.maintenanceMode) {
-      const targetCool = state.ambientTempC + (serverPowered ? 4.0 : 0.5);
+      const targetCool = effectiveAmbientC + (serverPowered ? 4.0 : 0.5);
       const alpha = 1 - Math.exp(-dt / 8.0);
       state.cpuTempC = state.cpuTempC + (targetCool - state.cpuTempC) * alpha;
       state.fanRpm = 0;
@@ -54,14 +57,16 @@ export function createThermalPhysicsEngine(initial = {}) {
         thermalThrottling: false,
         throttleFactor: 1.0,
         ambientTempC: state.ambientTempC,
+        recirculationDeltaC,
+        effectiveAmbientC: Math.round(effectiveAmbientC * 10) / 10,
         cpuTempC: Math.round(state.cpuTempC * 10) / 10,
-        exhaustTempC: Math.round((state.ambientTempC + 0.8) * 10) / 10,
+        exhaustTempC: Math.round((effectiveAmbientC + 0.8) * 10) / 10,
         deltaTAirC: 0.8,
         fanRpm: 0,
         fanPwmPct: 0,
         totalCfm: 0,
         effectiveHeatsinkCfm: 0,
-        ductEfficiency: coverRemoved ? 0.31 : 1.0,
+        ductEfficiency: coverRemoved ? 0.12 : 1.0,
         noiseDba: 32.0, // quiet datacenter background
         dcBreakdownW: {
           bmcBoard: serverPowered ? 14.0 : 0,
@@ -102,7 +107,7 @@ export function createThermalPhysicsEngine(initial = {}) {
       targetRpm = FAN_MAX_RPM;
     } else {
       const tempDemand = Math.max(0, (state.cpuTempC - 46.0) / 38.0);
-      const ambientBoost = Math.max(0, (state.ambientTempC - 24.0) * 320.0);
+      const ambientBoost = Math.max(0, (effectiveAmbientC - 24.0) * 320.0);
       const psuBoost = singlePsuBoost ? 1800.0 : 0.0;
       targetRpm = Math.min(
         FAN_MAX_RPM,
@@ -130,7 +135,7 @@ export function createThermalPhysicsEngine(initial = {}) {
     // 4. Heatsink thermal resistance R_theta(CFM_eff) & ODE integration: C_th * dT/dt = P_cpu - (T_cpu - T_local)/R_theta
     // Front NVMe bays pre-heat intake air slightly before reaching CPU heatsink
     const preheatFromNvmeC = (nvmeDcW / Math.max(12.0, totalCfm)) * 1.65;
-    const localInletTempC = state.ambientTempC + Math.min(6.5, preheatFromNvmeC);
+    const localInletTempC = effectiveAmbientC + Math.min(6.5, preheatFromNvmeC);
 
     // R_theta: ~0.095 K/W at high sealed CFM, rising to ~0.27 K/W when static pressure collapses
     const rThetaKW = 0.068 + 1.85 / Math.pow(effectiveHeatsinkCfm, 0.78);
@@ -145,7 +150,7 @@ export function createThermalPhysicsEngine(initial = {}) {
     const volumeFlowM3s = Math.max(0.004, totalCfm * CFM_TO_M3S);
     const massFlowKgS = AIR_DENSITY_KG_M3 * volumeFlowM3s;
     const deltaTAirC = Math.min(34.0, (totalDcW * 1.055) / (massFlowKgS * AIR_CP_J_KGK));
-    const exhaustTempC = state.ambientTempC + deltaTAirC;
+    const exhaustTempC = effectiveAmbientC + deltaTAirC;
 
     // 6. Fan Acoustic Sound Pressure Level @ 1m: Lp = Lp0 + 50 * log10(RPM / RPM0) (+3.2 dB with open cover!)
     const baseNoise = 54.5 + 46.0 * Math.log10(Math.max(1, state.fanRpm) / FAN_MIN_RPM);
@@ -159,6 +164,8 @@ export function createThermalPhysicsEngine(initial = {}) {
       thermalThrottling,
       throttleFactor: Math.round(throttleFactor * 1000) / 1000,
       ambientTempC: Math.round(state.ambientTempC * 10) / 10,
+      recirculationDeltaC,
+      effectiveAmbientC: Math.round(effectiveAmbientC * 10) / 10,
       cpuTempC: Math.round(state.cpuTempC * 10) / 10,
       steadyCpuTempC: Math.round(steadyCpuTempC * 10) / 10,
       exhaustTempC: Math.round(exhaustTempC * 10) / 10,

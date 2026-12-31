@@ -225,6 +225,9 @@ export function createPowerUpsEngine(initialOptions = {}) {
     const pve3DcDemand = state.nutNodesHalted ? 14 : Math.max(0, loads.pve3DcW ?? 195);
     const torDcDemand = Math.max(0, loads.torDcW ?? 68);
     const jbodDcDemand = state.jbodPoweredOn ? Math.max(0, loads.jbodDcW ?? 118) : 6;
+    const routerDcDemand = Math.max(0, loads.routerDcW ?? 0);
+    const ngfwDcDemand = Math.max(0, loads.ngfwDcW ?? 0);
+    const oobDcDemand = Math.max(0, loads.oobDcW ?? 0);
 
     // Determine if UPS has AC input or battery energy left to energize Feed A
     const upsHasBattery = state.batterySoc > 0.0005;
@@ -267,8 +270,47 @@ export function createPowerUpsEngine(initialOptions = {}) {
       feedAAvailable,
       feedBAvailable,
     });
+    const routerPower =
+      routerDcDemand > 0
+        ? evaluateDualPsuLoad({
+            dcWatts: routerDcDemand,
+            ratedDcWatts: 150, // MikroTik CCR2216 dual hot-swap PSU
+            ocpDcWatts: 190,
+            feedAAvailable,
+            feedBAvailable,
+          })
+        : null;
+    const ngfwPower =
+      ngfwDcDemand > 0
+        ? evaluateDualPsuLoad({
+            dcWatts: ngfwDcDemand,
+            ratedDcWatts: 450, // FortiGate 200G / Palo Alto PA-3410 dual PSU
+            ocpDcWatts: 520,
+            feedAAvailable,
+            feedBAvailable,
+          })
+        : null;
+    const oobPower =
+      oobDcDemand > 0
+        ? evaluateDualPsuLoad({
+            dcWatts: oobDcDemand,
+            ratedDcWatts: 65,
+            ocpDcWatts: 85,
+            feedAAvailable,
+            feedBAvailable,
+          })
+        : null;
 
-    const devices = { pve1: pve1Power, pve2: pve2Power, pve3: pve3Power, tor: torPower, jbod: jbodPower };
+    const devices = {
+      pve1: pve1Power,
+      pve2: pve2Power,
+      pve3: pve3Power,
+      tor: torPower,
+      jbod: jbodPower,
+      ...(routerPower ? { router: routerPower } : {}),
+      ...(ngfwPower ? { ngfw: ngfwPower } : {}),
+      ...(oobPower ? { oob: oobPower } : {}),
+    };
     const list = Object.values(devices);
 
     // Aggregate 0U PDU-A (all PSU1 legs) and 0U PDU-B (all PSU2 legs)
