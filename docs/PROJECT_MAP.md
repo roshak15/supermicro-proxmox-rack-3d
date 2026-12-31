@@ -1,12 +1,12 @@
 # PROJECT_MAP — Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D
-_Updated: 2026-12-31T09:46:16+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 610 | Edges: 878_
+_Updated: 2026-12-31T11:25:22+00:00 | Backend: `local_json_fallback` (`docs/project_graph.json`) | Nodes: 610 | Edges: 892_
 
 ## 1. Repository Files & Modules
 - `.github/workflows/ci.yml` (4.3 KB)
 - `.github/workflows/pages.yml` (0.7 KB)
 - `.gitignore` (0.1 KB)
 - `README.md` (8.9 KB)
-- `app.js` (87.8 KB)
+- `app.js` (90.0 KB)
 - `assets/app-icon.svg` (1.3 KB)
 - `assets/render_proxmox_vms.webp` (97.8 KB)
 - `assets/render_rack_overview.webp` (60.1 KB)
@@ -20,7 +20,7 @@ _Updated: 2026-12-31T09:46:16+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `docs/references/status.json` (2.4 KB)
 - `docs/spec.json` (53.7 KB)
 - `hardware_data.js` (74.5 KB)
-- `index.html` (42.7 KB)
+- `index.html` (47.1 KB)
 - `manifest.webmanifest` (0.5 KB)
 - `scripts/build_master_scene.py` (10.3 KB)
 - `scripts/calibrate_external_gear.py` (18.0 KB)
@@ -88,6 +88,7 @@ _Updated: 2026-12-31T09:46:16+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `test:m3_assets_qa`: **PASS** — Draco GLB 0.528MB (19/19 nodes, 0 transmission), 4x 1080p OPTIX PNGs, 360 turntable 1.136MB, 20s showcase 4.552MB
 
 ## 5. Recent Milestones / Commits
+- `b852a0d` (2026-12-31): M17: v1.3.0 Colab Model + 4/4 Sister GLB + Playwright 3/3 QA PASS, 10 screenshots, README & project graph
 - `0c5c116` (2026-12-31): M16: 3-way sister-gear network switcher, 7 hideable cable layers, 9/10L deep WD teardown, JBOD cover & v1.3.0 CI
 - `9d9e93c` (2026-12-31): M16-pre: network variants controller, 2N router/NGFW/OOB power, blanking recirculation & 6/6 unit tests
 - `0e88b77` (2026-12-31): M14-M15: deep 9/10-part WD drive teardown, U14-U18 sister-gear rack infra, 7 cable layers & A100 renders
@@ -97,4 +98,3 @@ _Updated: 2026-12-31T09:46:16+00:00 | Backend: `local_json_fallback` (`docs/proj
 - `fbf764a` (2026-12-30): M11: 2N power/UPS Peukert/NUT, ZFS/Ceph/JBOD storage, Q=m*cp*dT + JL1 lid physics, WebAudio & unit tests
 - `944bf59` (2026-12-30): M10: 2N PDU-A/B, 2U UPS, U4-U5 2U 12-Bay JBOD, exploded WD SN861 & HC590, ALL-UASTC KTX2+Meshopt GLB & q90 AgX renders
 - `97ef3c7` (2026-12-30): M9: MikkTSpace tangents in KTX2+Meshopt GLB, v1.1 Colab Model QA & Playwright 3/3 PASS
-- `de01cfd` (2026-12-30): M8: KTX2+Meshopt frontend, modular src/, CZ/EN, tour, airflow, HA/Ceph/ZFS, quiz, PWA & CI

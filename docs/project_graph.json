@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-31T09:46:16+00:00",
+  "updated_at": "2026-12-31T11:25:22+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -1622,7 +1622,7 @@
       "label": "File",
       "props": {
         "path": "app.js",
-        "size_kb": 87.8
+        "size_kb": 90.0
       }
     },
     "module:app.js": {
@@ -2038,7 +2038,7 @@
       "label": "File",
       "props": {
         "path": "index.html",
-        "size_kb": 42.7
+        "size_kb": 47.1
       }
     },
     "file:scripts/colab_model_qa.py": {
@@ -2197,7 +2197,7 @@
       "label": "File",
       "props": {
         "path": "styles.css",
-        "size_kb": 71.1
+        "size_kb": 73.5
       }
     },
     "file:tests/model_test_results.json": {
@@ -2834,7 +2834,7 @@
       "label": "File",
       "props": {
         "path": "src/i18n.js",
-        "size_kb": 23.5
+        "size_kb": 23.8
       }
     },
     "module:src/i18n.js": {
@@ -2898,7 +2898,7 @@
       "label": "File",
       "props": {
         "path": "src/model.js",
-        "size_kb": 30.9
+        "size_kb": 31.9
       }
     },
     "module:src/model.js": {
@@ -3026,7 +3026,7 @@
       "label": "File",
       "props": {
         "path": "src/proxmox-sim.js",
-        "size_kb": 42.8
+        "size_kb": 44.1
       }
     },
     "module:src/proxmox-sim.js": {
@@ -5243,6 +5243,15 @@
         "file": "scripts/colab_playwright_qa.py"
       }
     },
+    "commit:b852a0d": {
+      "id": "commit:b852a0d",
+      "label": "Commit",
+      "props": {
+        "sha": "b852a0d",
+        "date": "2026-12-31",
+        "message": "M17: v1.3.0 Colab Model + 4/4 Sister GLB + Playwright 3/3 QA PASS, 10 screenshots, README & project graph"
+      }
+    },
     "commit:0c5c116": {
       "id": "commit:0c5c116",
       "label": "Commit",
@@ -5340,15 +5349,6 @@
         "sha": "877cc5e",
         "date": "2026-12-30",
         "message": "M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB"
-      }
-    },
-    "commit:bdd65ac": {
-      "id": "commit:bdd65ac",
-      "label": "Commit",
-      "props": {
-        "sha": "bdd65ac",
-        "date": "2026-12-30",
-        "message": "M6: switch GitHub Pages to Actions workflow and add .nojekyll"
       }
     }
   },
@@ -9792,6 +9792,96 @@
       "props": {}
     },
     {
+      "src": "file:README.md",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "file:docs/qa_model_report.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "file:docs/qa_playwright_report.json",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_almalinux_cockpit.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_exploded.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_proxmox_vm.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_schematic.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_v13_fortigate_open.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_v13_variants_pa3410.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_v13_wd_deep_hc590.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/desktop_v13_wd_deep_sn861.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/iphone13_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "asset:docs/qa_screenshots/pixel7_view.png",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_model_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/colab_playwright_qa.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:b852a0d",
+      "props": {}
+    },
+    {
       "src": "file:.github/workflows/ci.yml",
       "label": "CHANGED_IN",
       "dst": "commit:0c5c116",
@@ -10665,12 +10755,6 @@
       "src": "file:scripts/textures_pbr.py",
       "label": "CHANGED_IN",
       "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:.github/workflows/pages.yml",
-      "label": "CHANGED_IN",
-      "dst": "commit:bdd65ac",
       "props": {}
     }
   ]

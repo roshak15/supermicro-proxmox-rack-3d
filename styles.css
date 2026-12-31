@@ -4022,5 +4022,130 @@ a:focus-visible {
   }
 }
 
+/* ==================== v1.3.1 Impeccable SVG Icons & Quick-Stack Bar ==================== */
+.mode-ico-svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
 
+.ui-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
 
+.ui-ico-sm {
+  width: 14px;
+  height: 14px;
+}
+
+.quick-stack-bar {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(9, 15, 27, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+.quick-stack-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.qsb-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.qsb-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.85);
+  padding: 0 4px 0 2px;
+}
+
+.qsb-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(148, 163, 184, 0.22);
+  flex-shrink: 0;
+}
+
+.qsb-pill,
+.qsb-action {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(226, 232, 240, 0.92);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qsb-pill:hover,
+.qsb-action:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.qsb-pill.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #e0f2fe;
+}
+
+.qsb-pill-pve.active {
+  background: rgba(249, 115, 22, 0.22);
+  border-color: rgba(249, 115, 22, 0.78);
+  color: #ffedd5;
+}
+
+.qsb-pill-alma.active {
+  background: rgba(14, 165, 233, 0.24);
+  border-color: rgba(56, 189, 248, 0.85);
+  color: #e0f2fe;
+}
+
+.context-pill {
+  top: 108px;
+}
+
+@media (max-width: 768px) {
+  .quick-stack-bar {
+    top: 58px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+    max-width: none;
+    border-radius: 12px;
+    padding: 5px 8px;
+  }
+
+  .context-pill {
+    top: 102px;
+  }
+}

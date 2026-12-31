@@ -98,12 +98,12 @@ def build_rack_cabinet_18u(spec: dict, mats: dict):
     # 2. Top Roof Header (Z = 900.1..1000) with hexagonal fan exhaust grilles & cable brush bays
     roof_h = H - z_u18_top
     mb.add_box([0.0, 0.0, z_u18_top + roof_h * 0.5], [W, D, roof_h], "rack_frame", bevel_mm=2.4)
-    # Top hex perforated exhaust fan decks & cable entry brush strips
+    # Top hex perforated exhaust fan decks & cable entry brush strips (raised +0.8mm to prevent coplanar Z-fighting)
     for by in (-220.0, 60.0, 300.0):
-        mb.add_box([0.0, by, H - 3.5], [400.0, 110.0, 7.0], "hex_perf", bevel_mm=0.6)
+        mb.add_box([0.0, by, H - 2.7], [400.0, 110.0, 7.0], "hex_perf", bevel_mm=0.6)
     # Front roof Proxmox/datacenter brushed aluminum trim badge strip
     mb.add_box([0.0, -D * 0.5 + 2.5, z_u18_top + roof_h * 0.5], [W - 96.0, 5.0, 18.0], "chassis_dark", bevel_mm=0.6)
-    mb.add_box([0.0, -D * 0.5 + 1.0, z_u18_top + roof_h * 0.5 + 14.0], [W - 110.0, 2.0, 3.0], "sm_blue")
+    mb.add_box([0.0, -D * 0.5 + 0.2, z_u18_top + roof_h * 0.5 + 14.0], [W - 110.0, 2.0, 3.0], "sm_blue")
 
     # 3. Four Outer Corner Structural Posts (42x42 mm) with crisp chamfered edges
     post_w = 42.0
@@ -120,9 +120,9 @@ def build_rack_cabinet_18u(spec: dict, mats: dict):
         # Upper and lower matte powder-coated side trim frames
         mb.add_box([sx * (W * 0.5 - 3.0), 0.0, 220.0], [6.0, D - 90.0, 240.0], "rack_frame", bevel_mm=0.8)
         mb.add_box([sx * (W * 0.5 - 3.0), 0.0, 780.0], [6.0, D - 90.0, 240.0], "rack_frame", bevel_mm=0.8)
-        # Hexagonal honeycomb perforation vents inset on upper & lower side bands
-        mb.add_box([sx * (W * 0.5 - 1.5), 0.0, 215.0], [3.0, D - 160.0, 165.0], "hex_perf", bevel_mm=0.4)
-        mb.add_box([sx * (W * 0.5 - 1.5), 0.0, 785.0], [3.0, D - 160.0, 165.0], "hex_perf", bevel_mm=0.4)
+        # Hexagonal honeycomb perforation vents raised +0.8mm outward from side steel face
+        mb.add_box([sx * (W * 0.5 - 0.7), 0.0, 215.0], [3.0, D - 160.0, 165.0], "hex_perf", bevel_mm=0.4)
+        mb.add_box([sx * (W * 0.5 - 0.7), 0.0, 785.0], [3.0, D - 160.0, 165.0], "hex_perf", bevel_mm=0.4)
         # Mid tinted smoked inspection window (Alpha+BLEND, ZERO transmission!)
         mb.add_box([sx * (W * 0.5 - 4.0), 0.0, 500.0], [4.0, D - 110.0, 320.0], "rack_glass")
         # Slim structural side mullions framing inspection window
@@ -131,8 +131,8 @@ def build_rack_cabinet_18u(spec: dict, mats: dict):
 
     # 5. Tinted Smoked Perforated Front Frame Vertical Accent Trim (front opening stays 100% open & clickable!)
     for sx in (-1.0, 1.0):
-        # Outer perforated steel vertical bezel strip framing the front opening
-        mb.add_box([sx * (W * 0.5 - 18.0), -D * 0.5 + 8.0, post_zc], [32.0, 16.0, post_h], "hex_perf", bevel_mm=1.0)
+        # Outer perforated steel vertical bezel strip offset -0.8mm forward from post face
+        mb.add_box([sx * (W * 0.5 - 18.0), -D * 0.5 + 7.2, post_zc], [32.0, 16.0, post_h], "hex_perf", bevel_mm=1.0)
         # Subtle smoked glass accent trim + Supermicro blue datacenter pinstripe
         mb.add_box([sx * (W * 0.5 - 36.0), -D * 0.5 + 14.0, post_zc], [10.0, 14.0, post_h], "rack_glass")
         mb.add_box([sx * (W * 0.5 - 42.0), -D * 0.5 + 18.0, post_zc], [4.0, 8.0, post_h], "sm_blue")

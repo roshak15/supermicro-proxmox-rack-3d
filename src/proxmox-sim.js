@@ -111,15 +111,16 @@ export function createProxmoxController({
     ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
 
     ctx.fillStyle = badgeBg;
-    ctx.fillRect(28, 30, 26, c.height - 60);
+    ctx.fillRect(28, 30, 22, c.height - 60);
 
+    const textMaxW = c.width - 108;
     ctx.fillStyle = "#ffffff";
-    ctx.font = "700 54px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-    ctx.fillText(title, 76, 86);
+    ctx.font = "700 48px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(title, 70, 82, textMaxW);
 
     ctx.fillStyle = borderColor;
-    ctx.font = "600 28px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-    ctx.fillText(subtitle, 78, 134);
+    ctx.font = "600 22px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(subtitle, 72, 130, textMaxW);
 
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -220,6 +221,10 @@ export function createProxmoxController({
 
     proxmoxGroup.add(slabGroup);
     visuals.slabGroup = slabGroup;
+    visuals.slabMat = slabMat;
+    visuals.slabEdgesMat = edgesMat;
+    visuals.plaqueMeshes = [plaqueMesh, topPlaque];
+    visuals.plaqueTex = plaqueTex;
 
     // 2. 4 Holographic VM/LXC Monitor Panels
     const screenLayout = [
@@ -1195,6 +1200,30 @@ export function createProxmoxController({
     triggerCeph,
     triggerZfs,
     resetAll,
+    setOsBrand: (stack) => {
+      if (!visuals.plaqueMeshes || !visuals.plaqueMeshes.length) return stack;
+      const isAlma = stack === "almalinux";
+      const accentHex = isAlma ? "#38bdf8" : "#f97316";
+      const badgeHex = isAlma ? "#0284c7" : "#e57000";
+      const nextTex = makePlaqueTexture(
+        isAlma ? "ALMALINUX 9.5  •  KVM + PODMAN" : "PROXMOX VE 8.3  •  KVM + LXC",
+        isAlma
+          ? "COCKPIT :9090 • LIBVIRT/KVM + SYSTEMD QUADLET • EPYC SP5"
+          : "SHARED POOL • EPYC SP5 + 12× DDR5 + 10× NVMe Gen5",
+        accentHex,
+        badgeHex
+      );
+      if (visuals.plaqueTex && visuals.plaqueTex.dispose) visuals.plaqueTex.dispose();
+      visuals.plaqueTex = nextTex;
+      visuals.plaqueMeshes.forEach((m) => {
+        m.material.map = nextTex;
+        m.material.needsUpdate = true;
+      });
+      if (visuals.slabEdgesMat) visuals.slabEdgesMat.color.set(accentHex);
+      if (visuals.slabMat) visuals.slabMat.emissive.set(badgeHex);
+      callbacks.requestRender();
+      return isAlma ? "almalinux" : "proxmox";
+    },
     setVisible: (v) => {
       pveState.visible = Boolean(v);
       callbacks.requestRender();

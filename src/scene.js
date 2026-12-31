@@ -231,7 +231,7 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     scene.environmentIntensity = 0.92;
     pmrem.dispose();
 
-    camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.01, 35);
+    camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.025, 32);
     camera.position.set(1.25, 1.05, 1.95);
 
     controls = new OrbitControls(camera, canvas);

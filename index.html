@@ -11,7 +11,7 @@
   />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
   <script type="importmap">
     {
       "imports": {
@@ -33,8 +33,9 @@
 
     <!-- Prominent Floating JL1 Open-Cover Thermal Intrusion Alarm Banner -->
     <div id="jl1-alarm-banner" class="jl1-alarm-banner hidden" role="alert" aria-live="assertive">
-      <span class="jl1-alarm-text" data-i18n="physJl1Alarm">⚠️ JL1 KRYT OTEVŘEN — Ztráta statického tlaku! 23 500 RPM / ~86 dBA</span>
-      <button id="btn-jl1-maint" class="jl1-maint-btn" type="button" data-i18n="physMaintLabel">🛠 Servisní pauza (Power-Off)</button>
+      <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span class="jl1-alarm-text" data-i18n="physJl1Alarm">JL1 KRYT OTEVŘEN — Ztráta statického tlaku! 23 500 RPM / ~86 dBA</span>
+      <button id="btn-jl1-maint" class="jl1-maint-btn" type="button" data-i18n="physMaintLabel">Servisní pauza (Power-Off)</button>
     </div>
 
     <!-- Loading Overlay -->
@@ -58,8 +59,8 @@
           Váš prohlížeč nebo zařízení nepodporuje WebGL kontext. Stále si můžete prohlédnout předrenderované 1080p Cycles snímky, 360° video a blokové schéma desky H13SSW.
         </p>
         <div class="error-actions">
-          <button id="btn-error-gallery" class="btn-small" type="button" data-i18n="btnErrGallery">🎬 Otevřít Videa &amp; Rendery</button>
-          <button id="btn-error-schematic" class="btn-small btn-secondary" type="button" data-i18n="btnErrSchematic">📐 Schéma H13SSW</button>
+          <button id="btn-error-gallery" class="btn-small" type="button" data-i18n="btnErrGallery">Otevřít Videa &amp; Rendery</button>
+          <button id="btn-error-schematic" class="btn-small btn-secondary" type="button" data-i18n="btnErrSchematic">Schéma H13SSW</button>
         </div>
       </div>
     </div>
@@ -72,41 +73,41 @@
         </div>
         <div class="brand-text">
           <h1>Supermicro AS-1115CS-TNR</h1>
-          <span class="subtitle">18U Rack • 2U JBOD • 2N UPS • Proxmox / AlmaLinux</span>
+          <span class="subtitle">18U Rack • CCR2216 / CRS518 • 2N UPS • PVE / AlmaLinux</span>
         </div>
       </div>
 
       <nav class="topbar-modes" data-i18n-aria="ariaModes" aria-label="Režimy aplikace">
         <button id="btn-mode-hardware" class="mode-btn active" type="button" data-mode="hardware">
-          <span class="mode-ico" aria-hidden="true">🗄️</span>
+          <svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="6" rx="1"/><rect x="3" y="15" width="18" height="6" rx="1"/><rect x="3" y="9" width="18" height="6" rx="1"/><circle cx="7" cy="6" r=".8"/><circle cx="7" cy="12" r=".8"/><circle cx="7" cy="18" r=".8"/></svg>
           <span class="mode-lbl" data-i18n="modeHardware">Rack &amp; Díly</span>
         </button>
         <button id="btn-mode-proxmox" class="mode-btn mode-proxmox" type="button" data-mode="proxmox">
-          <span class="mode-ico" aria-hidden="true">⚡</span>
-          <span class="mode-lbl" data-i18n="modeProxmox">Proxmox &amp; VM</span>
+          <svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span class="mode-lbl" data-i18n="modeProxmox">Hypervisor &amp; VM</span>
         </button>
         <button id="btn-mode-os" class="mode-btn mode-os" type="button">
-          <span class="mode-ico" aria-hidden="true">🖥</span>
+          <svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           <span class="mode-lbl" data-i18n="modeOsWeb">OS Web UI</span>
         </button>
         <button id="btn-mode-drive" class="mode-btn mode-drive" type="button">
-          <span class="mode-ico" aria-hidden="true">🔬</span>
+          <svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="10" r="1"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
           <span class="mode-lbl" data-i18n="modeDriveAnatomy">Rozborka WD</span>
         </button>
         <button id="btn-mode-schematic" class="mode-btn" type="button">
-          <span class="mode-ico" aria-hidden="true">📐</span>
+          <svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
           <span class="mode-lbl" data-i18n="modeSchematic">Schéma H13SSW</span>
         </button>
         <button id="btn-mode-gallery" class="mode-btn" type="button">
-          <span class="mode-ico" aria-hidden="true">🎬</span>
+          <svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
           <span class="mode-lbl" data-i18n="modeGallery">Videa &amp; Rendery</span>
         </button>
         <button id="btn-mode-tour" class="mode-btn mode-tour" type="button">
-          <span class="mode-ico" aria-hidden="true">🧭</span>
+          <svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span class="mode-lbl" data-i18n="modeTour">Prohlídka</span>
         </button>
         <button id="btn-mode-quiz" class="mode-btn mode-quiz" type="button">
-          <span class="mode-ico" aria-hidden="true">🎓</span>
+          <svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span class="mode-lbl" data-i18n="modeQuiz">Kvíz</span>
         </button>
       </nav>
@@ -131,7 +132,7 @@
           aria-pressed="false"
           title="Fan &amp; UPS WebAudio (Muted by default)"
         >
-          🔇
+          Mute
         </button>
         <div class="lang-switch" role="group" aria-label="Language CZ / EN">
           <button type="button" class="lang-btn active" data-lang-btn="cs" aria-pressed="true">CZ</button>
@@ -145,10 +146,33 @@
           aria-label="Zobrazit nebo skrýt boční panel"
           title="Detail, Proxmox &amp; Fyzika panel"
         >
-          <span id="sidebar-toggle-icon">☰</span>
+          <svg id="sidebar-toggle-icon" class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
         </button>
       </div>
     </header>
+
+    <!-- Sleek Quick-Control Bar: Network Variant (U16-U18), Router Teardown, U15 Patch Panel & OS Switcher (PVE vs Alma+KVM) -->
+    <div id="quick-stack-bar" class="quick-stack-bar glass" role="toolbar" aria-label="Rychlý přepínač sítě, kabeláže a OS">
+      <div class="qsb-group" role="radiogroup" aria-label="Síťová varianta U16–U18">
+        <span class="qsb-label" data-i18n="qsbNetLabel">Síť</span>
+        <button type="button" class="qsb-pill" data-net-variant="mikrotik_only" aria-pressed="false">MikroTik</button>
+        <button type="button" class="qsb-pill" data-net-variant="mikrotik_fortigate" aria-pressed="false">+ FortiGate</button>
+        <button type="button" class="qsb-pill active" data-net-variant="mikrotik_paloalto" aria-pressed="true">+ Palo Alto</button>
+      </div>
+      <span class="qsb-sep" aria-hidden="true"></span>
+      <button id="btn-qsb-gear-open" class="qsb-action" type="button" title="Vysunout a otevřít kryt aktivního routeru / firewallu v U17–U18">
+        <span data-i18n="qsbOpenGear">Rozložit FW / Router</span>
+      </button>
+      <button id="btn-qsb-patch" class="qsb-action" type="button" title="Zaměřit 1U Patch Panel &amp; vyvazovací šachtičku (U15) a přepnout patchcordy">
+        <span data-i18n="qsbPatch">U15 Patch &amp; šachtička</span>
+      </button>
+      <span class="qsb-sep" aria-hidden="true"></span>
+      <div class="qsb-group" role="group" aria-label="OS a hypervisor">
+        <span class="qsb-label" data-i18n="qsbOsLabel">OS</span>
+        <button id="btn-qsb-pve" type="button" class="qsb-pill qsb-pill-pve active" data-quick-os="proxmox" aria-pressed="true">Proxmox VE</button>
+        <button id="btn-qsb-alma" type="button" class="qsb-pill qsb-pill-alma" data-quick-os="almalinux" aria-pressed="false">Alma + KVM</button>
+      </div>
+    </div>
 
     <!-- Contextual Interactive Pill -->
     <button id="context-pill" class="context-pill glass" type="button" title="Kliknutím vysunete server pve1 po kolejnicích">
@@ -212,7 +236,7 @@
           aria-controls="panel-physics"
           data-sidebar-tab="physics"
         >
-          <span data-i18n="tabPhysics">⚡ Fyzika</span>
+          <span data-i18n="tabPhysics">Fyzika</span>
         </button>
       </div>
 

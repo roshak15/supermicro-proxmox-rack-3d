@@ -200,6 +200,25 @@ export function createModelController({ renderer, scene, requestRender }) {
         ledMaterials.get(origName).push(cloned);
         ledMatSet.add(cloned);
       }
+
+      // Eliminate coplanar Z-fighting on perforated rack panels, decals, labels & blue latches
+      const nLower = origName.toLowerCase();
+      if (nLower.includes("hex_perf") || nLower.includes("perf")) {
+        cloned.polygonOffset = true;
+        cloned.polygonOffsetFactor = -2;
+        cloned.polygonOffsetUnits = -4;
+      } else if (
+        nLower.includes("sm_blue") ||
+        nLower.includes("decal") ||
+        nLower.includes("label") ||
+        nLower.includes("sticker") ||
+        nLower.includes("top_cover") ||
+        nLower.includes("badge")
+      ) {
+        cloned.polygonOffset = true;
+        cloned.polygonOffsetFactor = -3;
+        cloned.polygonOffsetUnits = -6;
+      }
       return cloned;
     };
 
@@ -411,7 +430,11 @@ export function createModelController({ renderer, scene, requestRender }) {
   }
 
   function applyVariantGearVisibility(gearIds) {
-    activeVariantGearIds = Array.isArray(gearIds) ? [...gearIds] : [];
+    const incoming = Array.isArray(gearIds) ? [...gearIds] : [];
+    // Strict mutual exclusion: never show both FortiGate 200G and Palo Alto PA-3410 in U17 simultaneously
+    const hasFg = incoming.includes("fg200g");
+    const hasPa = incoming.includes("pa3410");
+    activeVariantGearIds = hasFg && hasPa ? incoming.filter((id) => id !== "fg200g") : incoming;
     loadedGears.forEach((entry, gId) => {
       const shouldShow = activeVariantGearIds.includes(gId) && !partHidden.get(entry.partKey);
       entry.group.visible = shouldShow;

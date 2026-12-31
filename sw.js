@@ -1,7 +1,7 @@
 // Service Worker for Supermicro AS-1115CS-TNR 19" Rack & Proxmox VE 3D PWA (v1.3.0)
 // Cache-first for app shell, ALL-UASTC KTX2+Meshopt GLB, sister-gear GLBs & WebP assets; passes through MP4 range requests cleanly
 
-const CACHE_NAME = "supermicro-rack-3d-v1.3.0";
+const CACHE_NAME = "supermicro-rack-3d-v1.3.1";
 
 const APP_SHELL = [
   "./",

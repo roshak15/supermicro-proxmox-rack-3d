@@ -420,13 +420,31 @@ const tourCtrl = createTourController({
 });
 
 function syncOsButton() {
+  const stack = osCockpitCtrl.getStack();
   if (btnModeOs) btnModeOs.classList.toggle("active", osCockpitCtrl.isOpen());
+  const pveBtn = document.getElementById("btn-qsb-pve");
+  const almaBtn = document.getElementById("btn-qsb-alma");
+  if (pveBtn) {
+    const active = stack !== "almalinux";
+    pveBtn.classList.toggle("active", active);
+    pveBtn.setAttribute("aria-pressed", String(active));
+  }
+  if (almaBtn) {
+    const active = stack === "almalinux";
+    almaBtn.classList.toggle("active", active);
+    almaBtn.setAttribute("aria-pressed", String(active));
+  }
+  if (typeof proxmoxCtrl?.setOsBrand === "function") {
+    proxmoxCtrl.setOsBrand(stack);
+  }
 }
 
 function syncAudioButton() {
   if (!btnAudioMute) return;
   const muted = audioCtrl.isMuted();
-  btnAudioMute.textContent = muted ? "🔇" : "🔊";
+  btnAudioMute.innerHTML = muted
+    ? `<svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+    : `<svg class="mode-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
   btnAudioMute.classList.toggle("unmuted", !muted);
   btnAudioMute.setAttribute("aria-pressed", String(!muted));
 }
@@ -1692,6 +1710,38 @@ btnGearExplode?.addEventListener("click", () => {
   if (btnGearExplode.dataset.gearId) {
     toggleGearExplode(btnGearExplode.dataset.gearId);
   }
+});
+
+// Quick-Stack Bar: Router/FW cover teardown, U15 Patch Panel & duct focus, and Proxmox VE / AlmaLinux+KVM switcher
+document.getElementById("btn-qsb-gear-open")?.addEventListener("click", () => {
+  const v = networkCtrl.getVariant();
+  const targetGear = v.u17Gear || v.u18Gear || "ccr2216";
+  const nextOpen = !networkCtrl.state.gearExploded[targetGear];
+  toggleGearExplode(targetGear, nextOpen);
+  const partMap = {
+    ccr2216: "Gear_CCR2216",
+    crs518: "Gear_CRS518",
+    fg200g: "Gear_FG200G",
+    pa3410: "Gear_PA3410",
+  };
+  if (partMap[targetGear]) {
+    selectPart(partMap[targetGear], true);
+  }
+});
+
+document.getElementById("btn-qsb-patch")?.addEventListener("click", () => {
+  selectPart("Rack_Patch_Panel_1U", true);
+});
+
+document.querySelectorAll("[data-quick-os]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const stack = btn.dataset.quickOs === "almalinux" ? "almalinux" : "proxmox";
+    osCockpitCtrl.setStack(stack);
+    syncOsButton();
+    if (state.mode !== "proxmox" && !osCockpitCtrl.isOpen()) {
+      setMode("proxmox");
+    }
+  });
 });
 
 physDom.cableLayerBtns.forEach((btn) => {
