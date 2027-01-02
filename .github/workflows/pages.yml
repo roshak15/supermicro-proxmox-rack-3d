@@ -2,7 +2,7 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "v2"]
   workflow_dispatch:
 
 permissions:
@@ -21,14 +21,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout main (v1 production root)
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _site
+      - name: Checkout v2 branch into /v2/ preview subfolder
+        uses: actions/checkout@v4
+        with:
+          ref: v2
+          path: _site/v2
+      - name: Strip .git and source .blend before Pages upload
+        run: rm -rf _site/.git _site/v2/.git _site/blend _site/v2/blend
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
