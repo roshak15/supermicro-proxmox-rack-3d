@@ -1,47 +1,23 @@
-// Three.js Scene, Lighting, Quality Tiers (low/medium/high), Contact Shadow,
-// Render-on-Demand Scheduler, Camera Tweening & ?debug=1 FPS HUD
+// Three.js Scene, Lighting, Procedural HDR Datacenter/Studio PMREM,
+// WebGL2 4x MSAA HalfFloat EffectComposer + GTAOPass + OutputPass (Ultra v2 Tier),
+// Contact Shadow, Render-on-Demand Scheduler, Camera Tweening & ?debug=1 FPS HUD
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import {
+  QUALITY_PRESETS,
+  normalizeQualityTier,
+  STUDIO_ENV_PRESETS,
+  STUDIO_ENV_META,
+  normalizeEnvPreset,
+  buildStudioEnvironment,
+} from "./studio-env.js";
 
-export const QUALITY_PRESETS = {
-  low: {
-    tier: "low",
-    label: "Low",
-    maxDpr: 1.0,
-    shadows: false,
-    shadowRes: 512,
-    airflowParticles: 300,
-    contactShadowOpacity: 0.68,
-  },
-  medium: {
-    tier: "medium",
-    label: "Balanced",
-    maxDpr: 2.0, // Native crisp Retina/HiDPI up to 2x without expensive shadow map pass
-    shadows: false,
-    shadowRes: 1024,
-    airflowParticles: 650,
-    contactShadowOpacity: 0.65,
-  },
-  high: {
-    tier: "high",
-    label: "Crisp 2x",
-    maxDpr: 2.0,
-    shadows: true,
-    shadowRes: 2048,
-    airflowParticles: 1400,
-    contactShadowOpacity: 0.22,
-  },
-};
-
-export function normalizeQualityTier(q) {
-  const s = String(q || "").toLowerCase();
-  if (s === "crisp" || s === "crisp2x" || s === "high") return "high";
-  if (s === "balanced" || s === "medium") return "medium";
-  if (s === "low") return "low";
-  return null;
-}
+export { QUALITY_PRESETS, normalizeQualityTier, STUDIO_ENV_PRESETS, normalizeEnvPreset };
 
 export function detectDefaultQuality() {
   const params = new URLSearchParams(window.location.search);
@@ -55,10 +31,16 @@ export function detectDefaultQuality() {
 
   if (isMobile) {
     if (mem <= 3 || cores <= 3) return "low";
-    return "medium"; // Full 2x DPR crispness on modern phones
+    return "medium"; // Full 2x DPR crispness on modern phones with zero GTAO overhead
   }
+  if (mem >= 8 && cores >= 6) return "ultra"; // Desktop v2 default: 4x MSAA HalfFloat GTAO + 2x DPR
   if (mem <= 4 && cores <= 4) return "medium";
   return "high";
+}
+
+function detectDefaultEnvPreset() {
+  const params = new URLSearchParams(window.location.search);
+  return normalizeEnvPreset(params.get("env") || "datacenter");
 }
 
 function easeOutCubic(t) {
@@ -82,7 +64,7 @@ function makeContactShadowTexture() {
   return tex;
 }
 
-export function createSceneController({ canvas, onWebGLError, onQualityChange }) {
+export function createSceneController({ canvas, onWebGLError, onQualityChange, onEnvChange }) {
   const prefersReducedMotion = Boolean(
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
@@ -95,7 +77,18 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
   let pveOrangeLight = null;
   let contactShadowMesh = null;
 
+  // Procedural HDR PMREM environment state
+  let currentEnvPreset = detectDefaultEnvPreset();
+  let envHandle = null;
+
+  // Quality & WebGL2 4x MSAA HalfFloat GTAOPass composer state
   let currentQuality = detectDefaultQuality();
+  let gtaoEnabled = Boolean(QUALITY_PRESETS[currentQuality]?.gtao);
+  let gtaoFailedRuntime = false;
+  let composer = null;
+  let gtaoPass = null;
+  let composerTarget = null;
+
   let camTween = null;
   let needsRender = true;
   let lastRenderMs = 0;
@@ -109,10 +102,129 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
   // Optional ?debug=1 FPS HUD
   const hudEl = document.getElementById("fps-hud");
   let hudVisible = new URLSearchParams(window.location.search).get("debug") === "1";
-  let loaderSummary = "KTX2+Meshopt";
+  let loaderSummary = "UASTC KTX2+Meshopt";
 
   function requestRender() {
     needsRender = true;
+  }
+
+  function ensureGtaoComposer() {
+    if (composer || gtaoFailedRuntime || !renderer || !scene || !camera) return Boolean(composer);
+    // Require WebGL2 for multisampled HalfFloat render targets
+    if (!renderer.capabilities.isWebGL2) {
+      gtaoFailedRuntime = true;
+      gtaoEnabled = false;
+      return false;
+    }
+
+    try {
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      const dpr = renderer.getPixelRatio();
+      const pw = Math.max(1, Math.round(w * dpr));
+      const ph = Math.max(1, Math.round(h * dpr));
+
+      composerTarget = new THREE.WebGLRenderTarget(pw, ph, {
+        type: THREE.HalfFloatType,
+        samples: 4,
+      });
+
+      composer = new EffectComposer(renderer, composerTarget);
+      composer.setPixelRatio(dpr);
+      composer.setSize(w, h);
+
+      const renderPass = new RenderPass(scene, camera);
+      composer.addPass(renderPass);
+
+      gtaoPass = new GTAOPass(scene, camera, pw, ph);
+      gtaoPass.output = GTAOPass.OUTPUT.Default;
+      gtaoPass.updateGtaoMaterial({
+        radius: 0.048,
+        distanceExponent: 1.45,
+        thickness: 0.14,
+        scale: 1.0,
+        samples: 16,
+        distanceFallOff: 1.0,
+        screenSpaceRadius: false,
+      });
+      gtaoPass.updatePdMaterial({
+        lumaPhi: 10,
+        depthPhi: 2,
+        normalPhi: 3,
+        radius: 4,
+        radiusExponent: 1.5,
+        rings: 2,
+        samples: 12,
+      });
+      gtaoPass.blendIntensity = 0.72;
+      composer.addPass(gtaoPass);
+
+      const outputPass = new OutputPass();
+      composer.addPass(outputPass);
+      return true;
+    } catch (err) {
+      console.warn("GTAOPass initialization skipped, falling back to direct renderer:", err);
+      gtaoFailedRuntime = true;
+      gtaoEnabled = false;
+      composer = null;
+      gtaoPass = null;
+      if (composerTarget) {
+        composerTarget.dispose();
+        composerTarget = null;
+      }
+      return false;
+    }
+  }
+
+  function syncComposerSize() {
+    if (!composer || !renderer) return;
+    const w = Math.max(1, window.innerWidth);
+    const h = Math.max(1, window.innerHeight);
+    const dpr = renderer.getPixelRatio();
+    composer.setPixelRatio(dpr);
+    composer.setSize(w, h);
+    if (gtaoPass) {
+      gtaoPass.setSize(Math.max(1, Math.round(w * dpr)), Math.max(1, Math.round(h * dpr)));
+    }
+  }
+
+  function setGtaoEnabled(enable) {
+    const want = Boolean(enable);
+    if (!want) {
+      gtaoEnabled = false;
+      requestRender();
+      updateHudDom();
+      return false;
+    }
+    if (gtaoFailedRuntime) {
+      gtaoEnabled = false;
+      return false;
+    }
+    const ok = ensureGtaoComposer();
+    gtaoEnabled = ok;
+    if (ok) syncComposerSize();
+    requestRender();
+    updateHudDom();
+    return gtaoEnabled;
+  }
+
+  function setEnvPreset(presetName) {
+    const resolved = normalizeEnvPreset(presetName);
+    currentEnvPreset = resolved;
+    if (renderer && scene) {
+      const nextEnv = buildStudioEnvironment(THREE, renderer, resolved);
+      if (envHandle) envHandle.dispose();
+      envHandle = nextEnv;
+      scene.environment = nextEnv.texture;
+      scene.environmentIntensity = nextEnv.meta.envIntensity;
+      if (typeof THREE.AgXToneMapping !== "undefined") {
+        renderer.toneMappingExposure = nextEnv.meta.exposure;
+      }
+    }
+    if (onEnvChange) onEnvChange(currentEnvPreset, STUDIO_ENV_META[currentEnvPreset]);
+    requestRender();
+    updateHudDom();
+    return currentEnvPreset;
   }
 
   function applyQualityTier(tier) {
@@ -145,6 +257,10 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
       contactShadowMesh.visible = true;
     }
 
+    // Activate or deactivate WebGL2 4x MSAA HalfFloat GTAOPass per tier
+    setGtaoEnabled(Boolean(preset.gtao));
+    syncComposerSize();
+
     if (onQualityChange) onQualityChange(preset);
     requestRender();
     updateHudDom();
@@ -160,6 +276,9 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     const trisK = (info.triangles / 1000).toFixed(1);
     const preset = QUALITY_PRESETS[currentQuality];
     const dprVal = renderer.getPixelRatio().toFixed(2);
+    const envShort = currentEnvPreset === "studio" ? "Studio" : "DC";
+    const aoTag = gtaoEnabled && composer ? "GTAO" : "Direct";
+
     hudEl.innerHTML = `
       <span class="hud-metric"><strong>${fps}</strong> FPS</span>
       <span class="hud-sep">·</span>
@@ -173,12 +292,14 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
       <span class="hud-sep">·</span>
       <button type="button" class="hud-tier-btn" data-hud-cycle title="Click to cycle quality tier">${preset.label}</button>
       <span class="hud-sep">·</span>
+      <span class="hud-tag">${aoTag} · HDRI:${envShort}</span>
+      <span class="hud-sep">·</span>
       <span class="hud-tag">${loaderSummary}</span>
     `;
     const btn = hudEl.querySelector("[data-hud-cycle]");
     if (btn) {
       btn.addEventListener("click", () => {
-        const order = ["high", "medium", "low"];
+        const order = ["ultra", "high", "medium", "low"];
         const next = order[(order.indexOf(currentQuality) + 1) % order.length];
         applyQualityTier(next);
       });
@@ -213,7 +334,9 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
         ? THREE.AgXToneMapping
         : THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure =
-      typeof THREE.AgXToneMapping !== "undefined" ? 1.08 : 1.12;
+      typeof THREE.AgXToneMapping !== "undefined"
+        ? STUDIO_ENV_META[currentEnvPreset].exposure
+        : 1.12;
     renderer.shadowMap.enabled = initPreset.shadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   } catch (err) {
@@ -224,14 +347,12 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
   if (renderer) {
     scene = new THREE.Scene();
 
-    // Crisp studio environment map via RoomEnvironment (sharp specular highlights on brushed aluminum & mirror HDD platters)
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.025).texture;
-    scene.environment = envTex;
-    scene.environmentIntensity = 0.92;
-    pmrem.dispose();
+    // True-HDR procedural Datacenter / Studio PMREM environment (zero external .hdr fetches!)
+    envHandle = buildStudioEnvironment(THREE, renderer, currentEnvPreset);
+    scene.environment = envHandle.texture;
+    scene.environmentIntensity = envHandle.meta.envIntensity;
 
-    camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.025, 32);
+    camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.01, 35);
     camera.position.set(1.25, 1.05, 1.95);
 
     controls = new OrbitControls(camera, canvas);
@@ -245,11 +366,11 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     controls.addEventListener("change", requestRender);
     controls.update();
 
-    // Crisp 4-Light Datacenter Studio Rig (sharp metal bevel & platter rim highlights)
-    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0b111d, 0.58);
+    // Crisp 4-Light Datacenter Studio Rig (complements HDR PMREM reflections)
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0b111d, 0.52);
     scene.add(hemiLight);
 
-    keyLight = new THREE.DirectionalLight(0xfff8f0, 2.55);
+    keyLight = new THREE.DirectionalLight(0xfff8f0, 2.45);
     keyLight.position.set(-1.55, 2.75, 2.35);
     const initPreset = QUALITY_PRESETS[currentQuality];
     keyLight.castShadow = initPreset.shadows;
@@ -265,11 +386,11 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     keyLight.shadow.normalBias = 0.008;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.95);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.85);
     rimLight.position.set(2.15, 1.8, -1.85);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.95);
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.88);
     fillLight.position.set(1.85, 1.2, 2.15);
     scene.add(fillLight);
 
@@ -282,8 +403,8 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     floorGeo.rotateX(-Math.PI / 2);
     const floorMat = new THREE.MeshStandardMaterial({
       color: 0x070c15,
-      roughness: 0.24,
-      metalness: 0.4,
+      roughness: 0.22,
+      metalness: 0.42,
     });
     const floorMesh = new THREE.Mesh(floorGeo, floorMat);
     floorMesh.position.set(0, -0.002, 0.22);
@@ -307,6 +428,11 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     gridHelper.material.transparent = true;
     gridHelper.material.opacity = 0.36;
     scene.add(gridHelper);
+
+    // Lazily spin up 4x MSAA HalfFloat GTAO composer if default tier is "ultra"
+    if (gtaoEnabled) {
+      ensureGtaoComposer();
+    }
   }
 
   function adjustPresetForViewport(posArr, targetArr) {
@@ -362,12 +488,13 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.maxDpr));
     renderer.setSize(window.innerWidth, window.innerHeight);
+    syncComposerSize();
     requestRender();
   }
 
   window.addEventListener("resize", handleResize);
 
-  // Render-on-Demand frame runner
+  // Render-on-Demand frame runner with graceful GTAOPass fallback
   function startLoop({ onTick }) {
     let prevNow = performance.now();
 
@@ -412,7 +539,18 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
 
       if (needsRender || hasContinuousMotion || idleHeartbeat) {
         const rStart = performance.now();
-        renderer.render(scene, camera);
+        if (gtaoEnabled && composer && !gtaoFailedRuntime) {
+          try {
+            composer.render();
+          } catch (_err) {
+            // Gracefully fall back on restricted headless/driver environments without console errors
+            gtaoFailedRuntime = true;
+            gtaoEnabled = false;
+            renderer.render(scene, camera);
+          }
+        } else {
+          renderer.render(scene, camera);
+        }
         lastFrameMs = performance.now() - rStart;
         lastRenderMs = nowMs;
         needsRender = false;
@@ -438,6 +576,11 @@ export function createSceneController({ canvas, onWebGLError, onQualityChange })
     applyQualityTier,
     getQualityTier: () => currentQuality,
     getQualityConfig: () => QUALITY_PRESETS[currentQuality],
+    setGtaoEnabled,
+    isGtaoEnabled: () => Boolean(gtaoEnabled && composer && !gtaoFailedRuntime),
+    setEnvPreset,
+    getEnvPreset: () => currentEnvPreset,
+    getEnvMeta: () => STUDIO_ENV_META[currentEnvPreset],
     getPixelRatio: () => (renderer ? renderer.getPixelRatio() : 1),
     getMaxAnisotropy: () => (renderer ? renderer.capabilities.getMaxAnisotropy() : 1),
     toggleHud,

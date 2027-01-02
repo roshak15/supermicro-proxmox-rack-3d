@@ -38,58 +38,93 @@ def build_sm_motherboard_h13ssw(spec: dict, mats: dict, parent=None):
     # 1. Exact 312.16 x 340.36 x 2.0 mm H13SSW Dark-Green FR-4 PCB with custom silkscreen texture
     mb.add_box([ox, oy, z_pcb_bot + 1.0], [W, D, 2.0], "pcb_green", top_mat="pcb_h13ssw")
 
-    # 2. 12-Phase SP5 VRM Power Delivery (ferrite chokes + metallic polymer caps behind & ahead of SP5)
+    # 2. 16+2 Phase SP5 VRM Power Delivery (molded R22 inductors + DrMOS + polymer caps + 3D ceramic MLCC rows)
+    q3_uv = (0.5, 0.0, 1.0, 0.5)  # Broadcom/Renesas DrMOS quadrant in ic_laser_atlas
     for vy in (294.0, 408.0):
-        for k in range(8):
-            vx = -98.0 + k * 12.0
-            mb.add_box([vx, vy, z_pcb_top + 3.2], [8.5, 8.5, 6.4], "silicon_ic", bevel_mm=0.3)
-            mb.add_cylinder([vx, vy + (9.0 if vy > 350 else -9.0), z_pcb_top + 4.0], 3.2, 8.0, "aluminum", axis="Z", segments=10)
+        inner_dir = -1.0 if vy > 350.0 else 1.0
+        outer_dir = -inner_dir
+        for k in range(9):  # 9 front + 9 rear = 18 (16+2) VRM phases strictly inside X in [-104, -8]
+            vx = -104.0 + k * 12.0
+            # Molded R22 ferrite power inductor with crisp laser-printed "R22" top decal
+            mb.add_box([vx, vy, z_pcb_top + 3.2], [8.2, 8.2, 6.4], "chassis_dark", bevel_mm=0.45, top_mat="vrm_choke_r22")
+            # Renesas/MPS DrMOS smart power stage IC facing Socket SP5
+            mb.add_box(
+                [vx, vy + inner_dir * 7.6, z_pcb_top + 0.9], [5.8, 5.6, 1.8], "silicon_ic",
+                bevel_mm=0.15, top_mat="ic_laser_atlas", top_uv_rect=q3_uv,
+            )
+            # Solid polymer aluminum electrolytic capacitor with blue/silver top band
+            cap_y = vy + outer_dir * 8.4
+            mb.add_cylinder([vx, cap_y, z_pcb_top + 3.9], 3.1, 7.8, "aluminum", axis="Z", segments=12)
+            mb.add_cylinder([vx, cap_y, z_pcb_top + 7.6], 2.9, 0.6, "sm_blue", axis="Z", segments=12)
+            # Row of 3 tiny 3D ceramic SMD MLCC decoupling capacitors along VRM rail
+            for m_off in (-2.4, 0.0, 2.4):
+                mx_c = vx + m_off
+                my_c = vy + inner_dir * 12.2
+                mb.add_box([mx_c, my_c, z_pcb_top + 0.55], [1.6, 2.4, 1.1], "ceramic_mlcc")
+                mb.add_box([mx_c, my_c - 1.0, z_pcb_top + 0.55], [1.6, 0.5, 1.15], "gold")
+                mb.add_box([mx_c, my_c + 1.0, z_pcb_top + 0.55], [1.6, 0.5, 1.15], "gold")
 
-    # 3. 8x MCIO x8 PCIe 5.0 Receptacles per MNL-2579 Fig 1-6:
-    # Left front: NVMe0/1, NVMe2/3, NVMe4/5, NVMe6/7 (X = -200..-178, Y = 264..304)
-    for mx, my in [(-196.0, 272.0), (-180.0, 282.0), (-202.0, 294.0), (-186.0, 304.0)]:
-        mb.add_box([mx, my, z_pcb_top + 3.8], [10.0, 26.0, 7.6], "chassis_steel")
-        mb.add_box([mx, my, z_pcb_top + 7.2], [7.0, 22.0, 1.2], "plastic_black")
-    # Right front: NVMe8/9, NVMe10/11, NVMe12/13 (SATA 0-7), NVMe14/15 (SATA 8-15)
-    for mx, my in [(66.0, 272.0), (80.0, 282.0), (66.0, 306.0), (80.0, 326.0)]:
-        mb.add_box([mx, my, z_pcb_top + 3.8], [10.0, 26.0, 7.6], "chassis_steel")
-        mb.add_box([mx, my, z_pcb_top + 7.2], [7.0, 22.0, 1.2], "plastic_black")
+    # 3. 8x MCIO x8 PCIe 5.0 Receptacles with Metallic EMI Shields & Latch Hooks per MNL-2579 Fig 1-6:
+    mcio_coords = [
+        (-196.0, 272.0), (-180.0, 282.0), (-202.0, 294.0), (-186.0, 304.0),
+        (66.0, 272.0),   (80.0, 282.0),   (66.0, 306.0),   (80.0, 326.0),
+    ]
+    for mx, my in mcio_coords:
+        mb.add_box([mx, my, z_pcb_top + 3.8], [10.0, 26.0, 7.6], "chassis_steel", bevel_mm=0.35)
+        mb.add_box([mx, my, z_pcb_top + 7.2], [6.8, 22.0, 1.4], "plastic_black")
+        mb.add_box([mx, my, z_pcb_top + 7.4], [2.0, 20.0, 1.0], "gold")
+        for ly in (-12.2, 12.2):
+            mb.add_box([mx, my + ly, z_pcb_top + 5.8], [8.8, 1.4, 3.8], "aluminum", bevel_mm=0.15)
 
-    # 4. Power Connectors along front-right edge (facing PSU/PDB): JPWR3 (24-pin) & JPWR2 (8-pin)
+    # 4. Power Connectors along front-right edge (facing PSU/PDB): JPWR3 (24-pin) & JPWR2 (8-pin) with pin shrouds & latches
     mb.add_box([88.5, 362.0, z_pcb_top + 5.8], [11.0, 52.0, 11.6], "plastic_white", bevel_mm=0.3)
+    mb.add_box([93.8, 362.0, z_pcb_top + 7.5], [1.4, 14.0, 6.0], "plastic_white")  # locking catch
+    for pi in range(12):
+        py_p = 339.0 + pi * 4.2
+        mb.add_box([86.5, py_p, z_pcb_top + 11.4], [2.2, 2.2, 1.0], "gold")
+        mb.add_box([90.5, py_p, z_pcb_top + 11.4], [2.2, 2.2, 1.0], "gold")
     mb.add_box([88.5, 306.0, z_pcb_top + 5.8], [11.0, 20.0, 11.6], "plastic_white", bevel_mm=0.3)
+    mb.add_box([93.8, 306.0, z_pcb_top + 7.5], [1.4, 8.0, 6.0], "plastic_white")
+    for pi in range(4):
+        py_p = 299.7 + pi * 4.2
+        mb.add_box([86.5, py_p, z_pcb_top + 11.4], [2.2, 2.2, 1.0], "gold")
+        mb.add_box([90.5, py_p, z_pcb_top + 11.4], [2.2, 2.2, 1.0], "gold")
     mb.add_box([88.5, 404.0, z_pcb_top + 3.5], [8.0, 12.0, 7.0], "plastic_black")  # PWRI2C SMBus
 
     # 5. 6x 4-Pin PWM Fan Headers along front edge (FAN6..FAN1 per MNL-2579 Fig 1-6)
     for fx in (-185.25, -134.75, -84.25, -33.75, 16.75, 67.25):
-        mb.add_box([fx, y0 + 8.0, z_pcb_top + 4.0], [11.5, 6.0, 8.0], "plastic_black")
-        mb.add_box([fx, y0 + 8.0, z_pcb_top + 6.0], [8.5, 2.0, 4.0], "gold")
+        mb.add_box([fx, y0 + 8.0, z_pcb_top + 4.0], [11.5, 6.0, 8.0], "plastic_black", bevel_mm=0.2)
+        for p_i in range(4):
+            mb.add_cylinder([fx - 3.75 + p_i * 2.5, y0 + 8.0, z_pcb_top + 5.5], 0.45, 5.5, "gold", axis="Z", segments=6)
 
     # 6. Dual PCIe 5.0 x16 WIO Riser Slots (LWIO & RWIO) + Dual AIOM Edge Sockets
     for rx in (-104.0, -8.0):
-        mb.add_box([rx, 492.0, z_pcb_top + 4.8], [8.5, 92.0, 9.6], "plastic_black")
+        mb.add_box([rx, 492.0, z_pcb_top + 4.8], [8.5, 92.0, 9.6], "plastic_black", bevel_mm=0.25)
         mb.add_box([rx, 492.0, z_pcb_top + 9.2], [3.0, 86.0, 1.0], "gold")
+        for sy in (-46.5, 46.5):
+            mb.add_box([rx, 492.0 + sy, z_pcb_top + 5.8], [7.5, 2.0, 9.0], "aluminum")
     for ax in (-174.0, 45.0):
-        mb.add_box([ax, 480.0, z_pcb_top + 3.5], [64.0, 8.0, 7.0], "plastic_black")
+        mb.add_box([ax, 480.0, z_pcb_top + 3.5], [64.0, 8.0, 7.0], "plastic_black", bevel_mm=0.25)
         mb.add_box([ax, 480.0, z_pcb_top + 6.6], [58.0, 3.0, 1.0], "gold")
 
-    # 7. CMOS CR2032 Battery (BT1, rear-right behind right DIMMs per MNL-2579 Fig 1-6)
-    mb.add_cylinder([36.0, 452.0, z_pcb_top + 2.8], 11.2, 5.6, "plastic_black", axis="Z", segments=20)
-    mb.add_cylinder([36.0, 452.0, z_pcb_top + 4.2], 9.8, 3.2, "aluminum", axis="Z", segments=20)
+    # 7. CMOS CR2032 Coin-Cell Holder + Metallic Retention Clip (BT1, rear-right behind right DIMMs)
+    mb.add_cylinder([36.0, 452.0, z_pcb_top + 2.8], 11.4, 5.6, "plastic_black", axis="Z", segments=24)
+    mb.add_cylinder([36.0, 452.0, z_pcb_top + 4.2], 9.9, 3.2, "aluminum", axis="Z", segments=24)
+    mb.add_box([36.0, 461.8, z_pcb_top + 5.6], [6.0, 3.2, 1.4], "gold", bevel_mm=0.2)     # spring release clip
+    mb.add_box([36.0, 441.2, z_pcb_top + 3.0], [5.0, 2.4, 4.6], "aluminum", bevel_mm=0.2) # solder tab
 
     # 8. Vertical AOM-TPM-9670V TPM 2.0 Module plugged into JTPM1 (right edge per MNL-2579 Fig 1-6)
     mb.add_box([85.0, 434.0, z_pcb_top + 3.5], [8.0, 14.0, 7.0], "plastic_black")
     mb.add_box([85.0, 434.0, z_pcb_top + 8.5], [3.0, 18.0, 11.0], "pcb_green")
     mb.add_box([83.0, 434.0, z_pcb_top + 10.0], [1.6, 8.0, 8.0], "silicon_ic")
 
-    # 9. SPI AMI BIOS Flash Chip, CPLD, and JF1 Front Panel Header
-    mb.add_box([-152.0, 444.0, z_pcb_top + 1.8], [14.0, 14.0, 3.6], "silicon_ic")  # CPLD
-    mb.add_box([-174.0, 444.0, z_pcb_top + 1.4], [8.0, 10.0, 2.8], "silicon_ic")   # 256Mb BIOS SPI
+    # 9. SPI AMI BIOS Flash Chip, CPLD, Clock Gen, and JF1 Front Panel Header
+    mb.add_box([-152.0, 444.0, z_pcb_top + 1.8], [14.0, 14.0, 3.6], "silicon_ic", bevel_mm=0.2, top_mat="ic_laser_atlas", top_uv_rect=q3_uv)
+    mb.add_box([-174.0, 444.0, z_pcb_top + 1.4], [8.0, 10.0, 2.8], "silicon_ic", bevel_mm=0.15)
     mb.add_box([88.0, 470.0, z_pcb_top + 4.0], [7.0, 24.0, 8.0], "plastic_black")  # JF1
-    # Gold screw pads on mounting holes
     for sx in (-204.0, -58.0, 88.0):
         for sy in (268.0, 426.0, 584.0):
-            mb.add_cylinder([sx, sy, z_pcb_top + 0.6], 3.8, 1.2, "gold", axis="Z", segments=10)
+            mb.add_cylinder([sx, sy, z_pcb_top + 0.6], 3.8, 1.2, "gold", axis="Z", segments=12)
 
     return mb.finalize(parent=parent)
 
@@ -104,21 +139,31 @@ def build_sm_cpu_epyc_sp5(spec: dict, mats: dict, parent=None):
 
     # 1. Socket SP5 LGA-6096 Retention Housing Base + Brushed Steel Force Frame Perimeter
     mb.add_box([ox, oy, z0 + 1.5], [W, D, 3.0], "plastic_black", bevel_mm=0.4)
-    # Four perimeter rails of Force Frame (leaving clean recess for EPYC SP5 package)
+    # Recessed gold LGA-6096 contact pin array bed visible along perimeter clearance gap
+    mb.add_box([ox, oy, z0 + 3.1], [84.0, 74.0, 0.4], "gold")
+    for gx in range(-38, 42, 8):
+        for gy in (-35.0, 35.0):
+            mb.add_box([ox + float(gx), oy + gy, z0 + 3.35], [4.5, 1.6, 0.3], "gold")
     bar = 11.0
     mb.add_box([ox, oy - D * 0.5 + bar * 0.5, z0 + 4.2], [W, bar, 3.0], "chassis_steel", bevel_mm=0.4)
     mb.add_box([ox, oy + D * 0.5 - bar * 0.5, z0 + 4.2], [W, bar, 3.0], "chassis_steel", bevel_mm=0.4)
     mb.add_box([ox - W * 0.5 + bar * 0.5, oy, z0 + 4.2], [bar, D - 2.0 * bar, 3.0], "chassis_steel", bevel_mm=0.4)
     mb.add_box([ox + W * 0.5 - bar * 0.5, oy, z0 + 4.2], [bar, D - 2.0 * bar, 3.0], "chassis_steel", bevel_mm=0.4)
-    # Orange/Blue SP5 carrier rail frame accent edge & 3 Torx T20 socket screws
+    # Blue SP5 carrier rail frame accent edge & 3 Torx T20 socket screws
     mb.add_box([ox, oy - D * 0.5 + 3.0, z0 + 6.2], [28.0, 4.0, 1.8], "sm_blue")
     for sx, sy in [(ox - 46.0, oy - 34.0), (ox + 46.0, oy - 34.0), (ox, oy + 35.0)]:
         mb.add_cylinder([sx, sy, z0 + 6.4], 3.2, 2.2, "aluminum", axis="Z", segments=12)
 
-    # 2. AMD EPYC 9004/9005 LGA-6096 Organic Green Substrate (75.4 x 72.0 mm)
+    # 2. AMD EPYC 9004/9005 LGA-6096 Organic Green Substrate (75.4 x 72.0 mm) + Perimeter SMD Decoupling Caps
     mb.add_box([ox, oy, z0 + 4.4], [75.4, 72.0, 2.4], "pcb_green", bevel_mm=0.3)
+    for dy_c in (-28.0, -21.0, -14.0, -7.0, 0.0, 7.0, 14.0, 21.0, 28.0):
+        for sx_c in (-35.5, 35.5):
+            mb.add_box([ox + sx_c, oy + dy_c, z0 + 6.0], [1.8, 3.0, 0.9], "ceramic_mlcc")
+    for dx_c in (-26.0, -18.0, -10.0, -2.0, 6.0, 14.0, 22.0):
+        for sy_c in (-33.5, 33.5):
+            mb.add_box([ox + dx_c, oy + sy_c, z0 + 6.0], [3.0, 1.6, 0.9], "ceramic_mlcc")
 
-    # 3. Large Nickel-Plated Copper IHS Heatspreader (66 x 60 mm, top flush at Z = 18.2 mm)
+    # 3. Large Nickel-Plated Copper IHS Heatspreader (68 x 62 mm, top flush at Z = 18.2 mm)
     mb.add_box([ox, oy, z0 + 7.2], [68.0, 62.0, 3.2], "aluminum", bevel_mm=0.6)
     mb.add_box([ox, oy, z0 + 9.2], [62.0, 56.0, 1.6], "aluminum", bevel_mm=0.4, top_mat="epyc_ihs")
 
@@ -137,23 +182,25 @@ def build_sm_heatsink_1u(spec: dict, mats: dict, parent=None):
     # 1. Machined Pure Copper Coldplate resting directly on EPYC IHS (Z = 18.2..21.6)
     mb.add_box([ox, oy, z0 + 1.7], [78.0, 74.0, 3.4], "copper", bevel_mm=0.5)
 
-    # 2. Steel 6-Screw Retention Flange Bracket (Torx T20 pattern per MNL-2579 p.38 Fig 3-12)
+    # 2. Steel 6-Screw Retention Flange Bracket with Compression Spring Coils (Torx T20 pattern)
     mb.add_box([ox, oy, z0 + 3.2], [W - 4.0, 86.0, 2.0], "chassis_steel", bevel_mm=0.4)
     screw_offsets = [
         (-52.0, -34.0), (0.0, -37.0), (52.0, -34.0),
         (-52.0, 34.0),  (0.0, 37.0),  (52.0, 34.0),
     ]
     for dx, dy in screw_offsets:
-        mb.add_cylinder([ox + dx, oy + dy, z0 + 8.5], 3.4, 13.0, "chassis_steel", axis="Z", segments=12)
+        mb.add_cylinder([ox + dx, oy + dy, z0 + 8.5], 3.2, 13.0, "chassis_steel", axis="Z", segments=12)
+        for sz in (z0 + 6.0, z0 + 8.5, z0 + 11.0, z0 + 13.5):
+            mb.add_cylinder([ox + dx, oy + dy, sz], 4.2, 0.9, "chassis_dark", axis="Z", segments=12)
         mb.add_cylinder([ox + dx, oy + dy, z0 + 15.6], 4.4, 2.4, "aluminum", axis="Z", segments=14)
 
     # 3. Four Bent Copper Heatpipes sweeping from coldplate outward through aluminum fin wings
-    for hp_idx, (dy_c, dy_w, z_top_hp) in enumerate([
+    for dy_c, dy_w, z_top_hp in [
         (-16.0, -24.0, z0 + 12.5),
         (-5.5, -9.0, z0 + 16.0),
         (5.5, 9.0, z0 + 16.0),
         (16.0, 24.0, z0 + 12.5),
-    ]):
+    ]:
         pts = [
             [ox - 54.0, oy + dy_w, z_top_hp],
             [ox - 34.0, oy + dy_c, z0 + 4.8],
@@ -162,19 +209,19 @@ def build_sm_heatsink_1u(spec: dict, mats: dict, parent=None):
         ]
         mb.add_smooth_cable(pts, radius_mm=2.5, mat_key="copper", subdivs_per_seg=4, segments=12)
 
-    # 4. 30 Densely Packed Aluminum Skived Cooling Fins running Front (-Y) -> Rear (+Y) with crisp beveled edges
-    n_fins = 30
+    # 4. 36 Densely Packed Anisotropic Aluminum Skived Cooling Fins running Front (-Y) -> Rear (+Y)
+    n_fins = 36
     fin_h = z1 - (z0 + 3.2)  # 18.6 mm
     fin_zc = z0 + 3.2 + fin_h * 0.5
-    x_start = ox - W * 0.5 + 0.5
-    x_end = ox + W * 0.5 - 0.5
+    x_start = ox - W * 0.5 + 0.45
+    x_end = ox + W * 0.5 - 0.45
     for i in range(n_fins):
         fx = x_start + (x_end - x_start) * (i / (n_fins - 1))
-        mb.add_box([fx, oy, fin_zc], [0.85, D, fin_h], "aluminum", bevel_mm=0.20)
+        mb.add_box([fx, oy, fin_zc], [0.75, D, fin_h], "aluminum", bevel_mm=0.16)
 
-    # Top thin stamped retention tie-straps across fin tips (characteristic of 1U Supermicro sinks)
-    for ty in (oy - 36.0, oy + 36.0):
-        mb.add_box([ox, ty, z1 - 0.4], [W, 6.0, 0.8], "aluminum", bevel_mm=0.20)
+    # Top thin stamped retention tie-straps across fin tips
+    for ty in (oy - 36.0, oy, oy + 36.0):
+        mb.add_box([ox, ty, z1 - 0.4], [W, 5.2, 0.8], "aluminum", bevel_mm=0.18)
 
     return mb.finalize(parent=parent)
 
@@ -190,7 +237,7 @@ def build_sm_ddr5_dimms_12x(spec: dict, mats: dict, parent=None):
 
     mb = sm.MeshBuilder("SM_DDR5_DIMMs_12x", [ox, oy, oz], mats)
 
-    # 12x DDR5-6400 ECC RDIMM Channels (6 left DIMMA1-F1, 6 right DIMMG1-L1)
+    # 12x DDR5-6400 ECC RDIMM Channels (6 left DIMMA1-F1, 6 right DIMMG1-L1) with 3D DRAM dies + PMIC + RCD
     for dx in all_xs:
         mb.add_box([dx, dimm_y, z0 + 3.4], [4.0, 136.0, 6.8], "plastic_black", bevel_mm=0.25)
         for sy in (-1.0, 1.0):
@@ -198,9 +245,14 @@ def build_sm_ddr5_dimms_12x(spec: dict, mats: dict, parent=None):
             mb.add_box([dx, dimm_y + sy * 68.5, z0 + 13.0], [4.0, 3.0, 4.5], "plastic_white", bevel_mm=0.25)
 
         mb.add_box([dx, dimm_y, z0 + 7.4], [2.4, 132.0, 2.2], "gold")
-        mb.add_box([dx, dimm_y, z0 + 19.6], [3.4, 133.35, 22.8], "pcb_black", bevel_mm=0.35)
+        mb.add_box([dx, dimm_y, z0 + 19.6], [2.2, 133.35, 22.8], "pcb_black", bevel_mm=0.25)
         mb.add_box([dx, dimm_y, z0 + 30.8], [3.6, 132.0, 1.0], "aluminum", bevel_mm=0.22)
-        mb.add_box([dx, dimm_y, z0 + 20.0], [4.0, 16.0, 12.0], "chassis_dark", bevel_mm=0.30)
+        # Central DDR5 RCD (Registering Clock Driver) + PMIC power controller
+        mb.add_box([dx, dimm_y, z0 + 20.0], [3.9, 14.0, 11.5], "chassis_dark", bevel_mm=0.25)
+        mb.add_box([dx, dimm_y - 10.5, z0 + 24.0], [3.6, 5.0, 5.0], "copper")  # PMIC inductor
+        # 10x 3D DDR5 DRAM IC packages (5 each side of RCD) strictly within 3.9 mm width
+        for iy in (-54.0, -43.0, -32.0, -21.0, 21.0, 32.0, 43.0, 54.0):
+            mb.add_box([dx, dimm_y + iy, z0 + 20.0], [3.8, 8.8, 12.5], "silicon_ic")
 
     return mb.finalize(parent=parent)
 

@@ -11,7 +11,7 @@
   />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <script type="importmap">
     {
       "imports": {
@@ -72,7 +72,10 @@
           <span class="brand-u">1U</span>
         </div>
         <div class="brand-text">
-          <h1>Supermicro AS-1115CS-TNR</h1>
+          <div class="brand-title-row">
+            <h1>Supermicro AS-1115CS-TNR</h1>
+            <span class="v2-badge" title="Branch v2 — Ultra-PBR, GTAO &amp; Datacenter HDRI">v2 Ultra-PBR</span>
+          </div>
           <span class="subtitle">18U Rack • CCR2216 / CRS518 • 2N UPS • PVE / AlmaLinux</span>
         </div>
       </div>
@@ -118,10 +121,20 @@
           class="btn-pill-mini"
           type="button"
           data-i18n-aria="ariaQualityCycle"
-          aria-label="Přepnout kvalitu renderu (Crisp 2x / Balanced / Low)"
-          title="Render Sharpness: Crisp 2x / Balanced / Low"
+          aria-label="Přepnout kvalitu renderu (Ultra AO 2x / Crisp 2x / Balanced / Low)"
+          title="Render Quality: Ultra AO 2x / Crisp 2x / Balanced / Low"
         >
-          Crisp 2x
+          Ultra AO 2x
+        </button>
+        <button
+          id="btn-env-preset"
+          class="btn-pill-mini btn-env-pill"
+          type="button"
+          data-i18n-aria="ariaEnvCycle"
+          aria-label="Přepnout HDRI prostředí (Datacenter / Studio)"
+          title="Procedural HDRI: Datacenter Cold/Hot Aisle ↔ Clean Studio"
+        >
+          HDRI: DC
         </button>
         <button
           id="btn-audio-mute"
@@ -780,6 +793,6 @@
     <div id="os-cockpit-modal" class="modal os-modal hidden" role="dialog" aria-modal="true" aria-label="Proxmox VE &amp; AlmaLinux Cockpit Web UI"></div>
   </div>
 
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </body>
 </html>

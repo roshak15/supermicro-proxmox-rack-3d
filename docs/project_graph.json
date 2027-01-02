@@ -1,7 +1,7 @@
 {
   "schema": "spanner-graph-v1",
   "backend": "local_json_fallback",
-  "updated_at": "2026-12-31T11:25:22+00:00",
+  "updated_at": "2027-01-02T18:59:06+00:00",
   "node_labels": [
     "File",
     "Module",
@@ -798,7 +798,7 @@
       "label": "File",
       "props": {
         "path": "scripts/build_master_scene.py",
-        "size_kb": 10.3
+        "size_kb": 10.8
       }
     },
     "module:scripts.build_master_scene": {
@@ -850,7 +850,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_compute_mb.py",
-        "size_kb": 13.4
+        "size_kb": 16.9
       }
     },
     "module:scripts.parts_compute_mb": {
@@ -875,7 +875,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_cpu_epyc_sp5",
-        "line": 97,
+        "line": 132,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -884,7 +884,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_heatsink_1u",
-        "line": 128,
+        "line": 173,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -893,7 +893,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_ddr5_dimms_12x",
-        "line": 182,
+        "line": 229,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -902,7 +902,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_m2_boot_ssds_2x",
-        "line": 208,
+        "line": 260,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -911,7 +911,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch3",
-        "line": 237,
+        "line": 289,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -920,7 +920,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 247,
+        "line": 299,
         "file": "scripts/parts_compute_mb.py"
       }
     },
@@ -929,7 +929,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_io_power.py",
-        "size_kb": 12.9
+        "size_kb": 14.5
       }
     },
     "module:scripts.parts_io_power": {
@@ -954,7 +954,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_bmc_ast2600_io",
-        "line": 98,
+        "line": 104,
         "file": "scripts/parts_io_power.py"
       }
     },
@@ -963,7 +963,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_psu_redundant_2x",
-        "line": 157,
+        "line": 179,
         "file": "scripts/parts_io_power.py"
       }
     },
@@ -972,7 +972,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch4",
-        "line": 212,
+        "line": 234,
         "file": "scripts/parts_io_power.py"
       }
     },
@@ -981,7 +981,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 220,
+        "line": 242,
         "file": "scripts/parts_io_power.py"
       }
     },
@@ -990,7 +990,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_rack_chassis.py",
-        "size_kb": 46.8
+        "size_kb": 50.1
       }
     },
     "module:scripts.parts_rack_chassis": {
@@ -1042,7 +1042,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_chassis_base",
-        "line": 703,
+        "line": 729,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1051,7 +1051,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_top_cover",
-        "line": 753,
+        "line": 788,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1060,7 +1060,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_front_control_ears",
-        "line": 776,
+        "line": 814,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1069,7 +1069,7 @@
       "label": "Function",
       "props": {
         "name": "build_batch1",
-        "line": 823,
+        "line": 861,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1078,7 +1078,7 @@
       "label": "Function",
       "props": {
         "name": "run_standalone",
-        "line": 842,
+        "line": 880,
         "file": "scripts/parts_rack_chassis.py"
       }
     },
@@ -1157,7 +1157,7 @@
       "label": "File",
       "props": {
         "path": "scripts/sm_materials.py",
-        "size_kb": 41.6
+        "size_kb": 46.1
       }
     },
     "module:scripts.sm_materials": {
@@ -1236,7 +1236,7 @@
       "label": "Function",
       "props": {
         "name": "_make_pbr",
-        "line": 127,
+        "line": 139,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1245,7 +1245,7 @@
       "label": "Function",
       "props": {
         "name": "build_materials",
-        "line": 216,
+        "line": 244,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1254,7 +1254,7 @@
       "label": "Function",
       "props": {
         "name": "_configure_cycles_gpu",
-        "line": 824,
+        "line": 917,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1263,7 +1263,7 @@
       "label": "Function",
       "props": {
         "name": "setup_studio_world_and_lights",
-        "line": 859,
+        "line": 952,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1272,7 +1272,7 @@
       "label": "Function",
       "props": {
         "name": "render_batch_preview",
-        "line": 901,
+        "line": 994,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1281,7 +1281,7 @@
       "label": "Function",
       "props": {
         "name": "compute_batch_qa",
-        "line": 956,
+        "line": 1049,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -1353,7 +1353,7 @@
       "label": "File",
       "props": {
         "path": "scripts/export_glb.py",
-        "size_kb": 19.4
+        "size_kb": 19.9
       }
     },
     "module:scripts.export_glb": {
@@ -1622,7 +1622,7 @@
       "label": "File",
       "props": {
         "path": "app.js",
-        "size_kb": 90.0
+        "size_kb": 90.9
       }
     },
     "module:app.js": {
@@ -2038,7 +2038,7 @@
       "label": "File",
       "props": {
         "path": "index.html",
-        "size_kb": 47.1
+        "size_kb": 47.6
       }
     },
     "file:scripts/colab_model_qa.py": {
@@ -2197,7 +2197,7 @@
       "label": "File",
       "props": {
         "path": "styles.css",
-        "size_kb": 73.5
+        "size_kb": 74.5
       }
     },
     "file:tests/model_test_results.json": {
@@ -2479,7 +2479,7 @@
       "label": "File",
       "props": {
         "path": "scripts/textures_pbr.py",
-        "size_kb": 56.2
+        "size_kb": 70.8
       }
     },
     "module:scripts.textures_pbr": {
@@ -2549,7 +2549,7 @@
       "label": "Function",
       "props": {
         "name": "_gen_powder_coat_black",
-        "line": 195,
+        "line": 287,
         "file": "scripts/textures_pbr.py"
       }
     },
@@ -2558,7 +2558,7 @@
       "label": "Function",
       "props": {
         "name": "_gen_hex_perforation",
-        "line": 239,
+        "line": 342,
         "file": "scripts/textures_pbr.py"
       }
     },
@@ -2567,7 +2567,7 @@
       "label": "Function",
       "props": {
         "name": "_gen_h13ssw_pcb",
-        "line": 303,
+        "line": 406,
         "file": "scripts/textures_pbr.py"
       }
     },
@@ -2576,7 +2576,7 @@
       "label": "Function",
       "props": {
         "name": "_gen_decals",
-        "line": 553,
+        "line": 687,
         "file": "scripts/textures_pbr.py"
       }
     },
@@ -2585,7 +2585,7 @@
       "label": "Function",
       "props": {
         "name": "generate_all_pbr_textures",
-        "line": 1087,
+        "line": 1344,
         "file": "scripts/textures_pbr.py"
       }
     },
@@ -2834,7 +2834,7 @@
       "label": "File",
       "props": {
         "path": "src/i18n.js",
-        "size_kb": 23.8
+        "size_kb": 23.9
       }
     },
     "module:src/i18n.js": {
@@ -2898,7 +2898,7 @@
       "label": "File",
       "props": {
         "path": "src/model.js",
-        "size_kb": 31.9
+        "size_kb": 35.3
       }
     },
     "module:src/model.js": {
@@ -3298,7 +3298,7 @@
       "label": "File",
       "props": {
         "path": "src/scene.js",
-        "size_kb": 14.3
+        "size_kb": 19.2
       }
     },
     "module:src/scene.js": {
@@ -3594,7 +3594,7 @@
       "label": "File",
       "props": {
         "path": ".github/workflows/ci.yml",
-        "size_kb": 4.3
+        "size_kb": 4.4
       }
     },
     "asset:assets/app-icon.svg": {
@@ -3692,7 +3692,7 @@
       "label": "File",
       "props": {
         "path": "scripts/parts_jbod_drives.py",
-        "size_kb": 32.3
+        "size_kb": 33.5
       }
     },
     "module:scripts.parts_jbod_drives": {
@@ -3726,7 +3726,7 @@
       "label": "Function",
       "props": {
         "name": "_build_nvme_bay_simple",
-        "line": 200,
+        "line": 207,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3735,7 +3735,7 @@
       "label": "Function",
       "props": {
         "name": "build_sm_nvme_caddies_10x",
-        "line": 223,
+        "line": 230,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3744,7 +3744,7 @@
       "label": "Function",
       "props": {
         "name": "_build_wd_hc590_layers",
-        "line": 250,
+        "line": 257,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3753,7 +3753,7 @@
       "label": "Function",
       "props": {
         "name": "_build_jbod_slot_simple",
-        "line": 401,
+        "line": 410,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3762,7 +3762,7 @@
       "label": "Function",
       "props": {
         "name": "build_rack_jbod_2u_12bay",
-        "line": 420,
+        "line": 429,
         "file": "scripts/parts_jbod_drives.py"
       }
     },
@@ -3807,7 +3807,7 @@
       "label": "Function",
       "props": {
         "name": "_collect_mesh_descendants",
-        "line": 890,
+        "line": 983,
         "file": "scripts/sm_materials.py"
       }
     },
@@ -5243,6 +5243,197 @@
         "file": "scripts/colab_playwright_qa.py"
       }
     },
+    "fn:app.js:syncEnvButton": {
+      "id": "fn:app.js:syncEnvButton",
+      "label": "Function",
+      "props": {
+        "name": "syncEnvButton",
+        "file": "app.js"
+      }
+    },
+    "file:scripts/bake_ao_hdri_v2.py": {
+      "id": "file:scripts/bake_ao_hdri_v2.py",
+      "label": "File",
+      "props": {
+        "path": "scripts/bake_ao_hdri_v2.py",
+        "size_kb": 7.8
+      }
+    },
+    "module:scripts.bake_ao_hdri_v2": {
+      "id": "module:scripts.bake_ao_hdri_v2",
+      "label": "Module",
+      "props": {
+        "path": "scripts/bake_ao_hdri_v2.py",
+        "lang": "python"
+      }
+    },
+    "fn:scripts/bake_ao_hdri_v2.py:_configure_fast_bake_cycles": {
+      "id": "fn:scripts/bake_ao_hdri_v2.py:_configure_fast_bake_cycles",
+      "label": "Function",
+      "props": {
+        "name": "_configure_fast_bake_cycles",
+        "line": 22,
+        "file": "scripts/bake_ao_hdri_v2.py"
+      }
+    },
+    "fn:scripts/bake_ao_hdri_v2.py:_bake_single_mesh_ao_to_orm": {
+      "id": "fn:scripts/bake_ao_hdri_v2.py:_bake_single_mesh_ao_to_orm",
+      "label": "Function",
+      "props": {
+        "name": "_bake_single_mesh_ao_to_orm",
+        "line": 58,
+        "file": "scripts/bake_ao_hdri_v2.py"
+      }
+    },
+    "fn:scripts/bake_ao_hdri_v2.py:bake_hero_ao_into_orm": {
+      "id": "fn:scripts/bake_ao_hdri_v2.py:bake_hero_ao_into_orm",
+      "label": "Function",
+      "props": {
+        "name": "bake_hero_ao_into_orm",
+        "line": 155,
+        "file": "scripts/bake_ao_hdri_v2.py"
+      }
+    },
+    "fn:scripts/sm_materials.py:_get_gltf_output_group": {
+      "id": "fn:scripts/sm_materials.py:_get_gltf_output_group",
+      "label": "Function",
+      "props": {
+        "name": "_get_gltf_output_group",
+        "line": 127,
+        "file": "scripts/sm_materials.py"
+      }
+    },
+    "fn:scripts/textures_pbr.py:_gen_secc_galvanized": {
+      "id": "fn:scripts/textures_pbr.py:_gen_secc_galvanized",
+      "label": "Function",
+      "props": {
+        "name": "_gen_secc_galvanized",
+        "line": 204,
+        "file": "scripts/textures_pbr.py"
+      }
+    },
+    "fn:src/model.js:upgradeToPhysicalMaterial": {
+      "id": "fn:src/model.js:upgradeToPhysicalMaterial",
+      "label": "Function",
+      "props": {
+        "name": "upgradeToPhysicalMaterial",
+        "file": "src/model.js"
+      }
+    },
+    "fn:src/scene.js:detectDefaultEnvPreset": {
+      "id": "fn:src/scene.js:detectDefaultEnvPreset",
+      "label": "Function",
+      "props": {
+        "name": "detectDefaultEnvPreset",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:ensureGtaoComposer": {
+      "id": "fn:src/scene.js:ensureGtaoComposer",
+      "label": "Function",
+      "props": {
+        "name": "ensureGtaoComposer",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:syncComposerSize": {
+      "id": "fn:src/scene.js:syncComposerSize",
+      "label": "Function",
+      "props": {
+        "name": "syncComposerSize",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:setGtaoEnabled": {
+      "id": "fn:src/scene.js:setGtaoEnabled",
+      "label": "Function",
+      "props": {
+        "name": "setGtaoEnabled",
+        "file": "src/scene.js"
+      }
+    },
+    "fn:src/scene.js:setEnvPreset": {
+      "id": "fn:src/scene.js:setEnvPreset",
+      "label": "Function",
+      "props": {
+        "name": "setEnvPreset",
+        "file": "src/scene.js"
+      }
+    },
+    "file:src/studio-env.js": {
+      "id": "file:src/studio-env.js",
+      "label": "File",
+      "props": {
+        "path": "src/studio-env.js",
+        "size_kb": 7.1
+      }
+    },
+    "module:src/studio-env.js": {
+      "id": "module:src/studio-env.js",
+      "label": "Module",
+      "props": {
+        "path": "src/studio-env.js",
+        "lang": "javascript"
+      }
+    },
+    "fn:src/studio-env.js:normalizeEnvPreset": {
+      "id": "fn:src/studio-env.js:normalizeEnvPreset",
+      "label": "Function",
+      "props": {
+        "name": "normalizeEnvPreset",
+        "file": "src/studio-env.js"
+      }
+    },
+    "fn:src/studio-env.js:normalizeQualityTier": {
+      "id": "fn:src/studio-env.js:normalizeQualityTier",
+      "label": "Function",
+      "props": {
+        "name": "normalizeQualityTier",
+        "file": "src/studio-env.js"
+      }
+    },
+    "fn:src/studio-env.js:createStudioEnvScene": {
+      "id": "fn:src/studio-env.js:createStudioEnvScene",
+      "label": "Function",
+      "props": {
+        "name": "createStudioEnvScene",
+        "file": "src/studio-env.js"
+      }
+    },
+    "fn:src/studio-env.js:buildStudioEnvironment": {
+      "id": "fn:src/studio-env.js:buildStudioEnvironment",
+      "label": "Function",
+      "props": {
+        "name": "buildStudioEnvironment",
+        "file": "src/studio-env.js"
+      }
+    },
+    "file:tests/test_v2_visuals.mjs": {
+      "id": "file:tests/test_v2_visuals.mjs",
+      "label": "File",
+      "props": {
+        "path": "tests/test_v2_visuals.mjs",
+        "size_kb": 3.2
+      }
+    },
+    "commit:9f433f0": {
+      "id": "commit:9f433f0",
+      "label": "Commit",
+      "props": {
+        "sha": "9f433f0",
+        "date": "2027-01-02",
+        "message": "M18-pre (v2): initialize v2 branch for Ultra-PBR & Micro-Detail upgrade and enable CI on v2"
+      }
+    },
+    "commit:46a84d5": {
+      "id": "commit:46a84d5",
+      "label": "Commit",
+      "props": {
+        "sha": "46a84d5",
+        "date": "2026-12-31",
+        "message": "v1.3.1: fix rack Z-fighting flicker, dual-FW guard, quick-stack bar (MikroTik/Forti/Palo + U15 patch + PVE/Alma+KVM), dynamic 3D slab & monochrome SVG icons"
+      }
+    },
     "commit:b852a0d": {
       "id": "commit:b852a0d",
       "label": "Commit",
@@ -5331,24 +5522,6 @@
         "sha": "97ef3c7",
         "date": "2026-12-30",
         "message": "M9: MikkTSpace tangents in KTX2+Meshopt GLB, v1.1 Colab Model QA & Playwright 3/3 PASS"
-      }
-    },
-    "commit:de01cfd": {
-      "id": "commit:de01cfd",
-      "label": "Commit",
-      "props": {
-        "sha": "de01cfd",
-        "date": "2026-12-30",
-        "message": "M8: KTX2+Meshopt frontend, modular src/, CZ/EN, tour, airflow, HA/Ceph/ZFS, quiz, PWA & CI"
-      }
-    },
-    "commit:877cc5e": {
-      "id": "commit:877cc5e",
-      "label": "Commit",
-      "props": {
-        "sha": "877cc5e",
-        "date": "2026-12-30",
-        "message": "M7: photorealistic PBR textures, Rack_Cabling, AgX Punchy WebP renders, and KTX2+Meshopt GLB"
       }
     }
   },
@@ -9792,6 +9965,228 @@
       "props": {}
     },
     {
+      "src": "module:app.js",
+      "label": "DEFINES",
+      "dst": "fn:app.js:syncEnvButton",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/bake_ao_hdri_v2.py",
+      "label": "DEFINES",
+      "dst": "module:scripts.bake_ao_hdri_v2",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.bake_ao_hdri_v2",
+      "label": "IMPORTS",
+      "dst": "ext:__future__",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.bake_ao_hdri_v2",
+      "label": "IMPORTS",
+      "dst": "ext:os",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.bake_ao_hdri_v2",
+      "label": "IMPORTS",
+      "dst": "ext:time",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.bake_ao_hdri_v2",
+      "label": "IMPORTS",
+      "dst": "ext:pathlib",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.bake_ao_hdri_v2",
+      "label": "IMPORTS",
+      "dst": "ext:numpy",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.bake_ao_hdri_v2",
+      "label": "DEFINES",
+      "dst": "fn:scripts/bake_ao_hdri_v2.py:_configure_fast_bake_cycles",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.bake_ao_hdri_v2",
+      "label": "DEFINES",
+      "dst": "fn:scripts/bake_ao_hdri_v2.py:_bake_single_mesh_ao_to_orm",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.bake_ao_hdri_v2",
+      "label": "DEFINES",
+      "dst": "fn:scripts/bake_ao_hdri_v2.py:bake_hero_ao_into_orm",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.sm_materials",
+      "label": "DEFINES",
+      "dst": "fn:scripts/sm_materials.py:_get_gltf_output_group",
+      "props": {}
+    },
+    {
+      "src": "module:scripts.textures_pbr",
+      "label": "DEFINES",
+      "dst": "fn:scripts/textures_pbr.py:_gen_secc_galvanized",
+      "props": {}
+    },
+    {
+      "src": "module:src/model.js",
+      "label": "DEFINES",
+      "dst": "fn:src/model.js:upgradeToPhysicalMaterial",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:detectDefaultEnvPreset",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:ensureGtaoComposer",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:syncComposerSize",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:setGtaoEnabled",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "DEFINES",
+      "dst": "fn:src/scene.js:setEnvPreset",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/postprocessing/EffectComposer.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/postprocessing/RenderPass.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/postprocessing/GTAOPass.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/scene.js",
+      "label": "IMPORTS",
+      "dst": "ext:three/addons/postprocessing/OutputPass.js",
+      "props": {}
+    },
+    {
+      "src": "file:src/studio-env.js",
+      "label": "DEFINES",
+      "dst": "module:src/studio-env.js",
+      "props": {}
+    },
+    {
+      "src": "module:src/studio-env.js",
+      "label": "DEFINES",
+      "dst": "fn:src/studio-env.js:normalizeEnvPreset",
+      "props": {}
+    },
+    {
+      "src": "module:src/studio-env.js",
+      "label": "DEFINES",
+      "dst": "fn:src/studio-env.js:normalizeQualityTier",
+      "props": {}
+    },
+    {
+      "src": "module:src/studio-env.js",
+      "label": "DEFINES",
+      "dst": "fn:src/studio-env.js:createStudioEnvScene",
+      "props": {}
+    },
+    {
+      "src": "module:src/studio-env.js",
+      "label": "DEFINES",
+      "dst": "fn:src/studio-env.js:buildStudioEnvironment",
+      "props": {}
+    },
+    {
+      "src": "file:.github/workflows/ci.yml",
+      "label": "CHANGED_IN",
+      "dst": "commit:9f433f0",
+      "props": {}
+    },
+    {
+      "src": "file:app.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
+      "src": "file:index.html",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
+      "src": "file:scripts/parts_rack_chassis.py",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
+      "src": "file:src/i18n.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
+      "src": "file:src/model.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
+      "src": "file:src/proxmox-sim.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
+      "src": "file:src/scene.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
+      "src": "file:styles.css",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
+      "src": "file:sw.js",
+      "label": "CHANGED_IN",
+      "dst": "commit:46a84d5",
+      "props": {}
+    },
+    {
       "src": "file:README.md",
       "label": "CHANGED_IN",
       "dst": "commit:b852a0d",
@@ -10515,246 +10910,6 @@
       "src": "file:tests/playwright_test_results.json",
       "label": "CHANGED_IN",
       "dst": "commit:97ef3c7",
-      "props": {}
-    },
-    {
-      "src": "file:.github/workflows/ci.yml",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:app.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/app-icon.svg",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:hardware_data.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:index.html",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:manifest.webmanifest",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/project_graph.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:src/airflow.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:src/i18n.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:src/model.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:src/proxmox-sim.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:src/quiz.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:src/scene.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:src/schematic.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:src/tour.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:styles.css",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "file:sw.js",
-      "label": "CHANGED_IN",
-      "dst": "commit:de01cfd",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_proxmox_vms.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_proxmox_vms.webp",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_rack_overview.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_rack_overview.webp",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_server_assembled.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_server_assembled.webp",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_server_exploded.png",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/render_server_exploded.webp",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/supermicro_rack_as1115cs.glb",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:assets/turntable_360.mp4",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "asset:blend/Supermicro_AS1115CS_Proxmox_Rack.blend",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:docs/spec.json",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/build_master_scene.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/export_glb.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/m3_studio_fx.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_compute_mb.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_io_power.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_rack_chassis.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/parts_storage_cooling.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/render_stills.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/render_turntable.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/sm_materials.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
-      "props": {}
-    },
-    {
-      "src": "file:scripts/textures_pbr.py",
-      "label": "CHANGED_IN",
-      "dst": "commit:877cc5e",
       "props": {}
     }
   ]

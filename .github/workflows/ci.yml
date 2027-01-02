@@ -29,9 +29,10 @@ jobs:
           node --check sw.js
           for f in src/*.js; do node --check "$f"; done
 
-      - name: Physics, 2N Power/UPS, Storage Array & Network Variants Unit Tests
+      - name: Physics, 2N Power/UPS, Storage Array, Network Variants & v2 Visuals Unit Tests
         run: |
-          node --test tests/test_physics_storage.mjs tests/test_network_variants.mjs
+          node --test tests/test_physics_storage.mjs tests/test_network_variants.mjs tests/test_v2_visuals.mjs
+          python3 -m py_compile scripts/*.py
 
       - name: Validate Main GLB (76 Hierarchy Nodes, UASTC KTX2+Meshopt) & 4 Sister Gear GLBs
         run: |

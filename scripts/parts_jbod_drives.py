@@ -93,39 +93,46 @@ def _build_wd_sn861_layers(bay_root, mats: dict, collection=None) -> list:
     mb2.add_box([0.0, dy_c - dd * 0.5 + 1.0, 0.2], [dw - 3.2, 2.0, 7.8], "aluminum", bevel_mm=0.25)
     o2 = mb2.finalize(parent=bay_root, collection=collection)
 
-    # 3. WD_SN861_PCB_Core — Emerald 10-layer PCB, SFF-8639 gold edge, 2x DRAM, 7x BiCS NAND, PMIC,
-    #    AND exposed rainbow-iridescent PCIe Gen5 x4 NVMe Controller Silicon Die on BGA substrate!
+    # 3. WD_SN861_PCB_Core — Emerald 10-layer PCB, segmented gold SFF-8639 fingers, 2x DRAM, 7x laser-etched BiCS8 NAND,
+    #    PMIC, 3D ceramic SMD MLCCs, AND exposed rainbow-iridescent PCIe Gen5 x4 NVMe Controller Silicon Die!
+    q0_nand = (0.0, 0.5, 0.5, 1.0)  # SanDisk/WD BiCS8 2Tb QDP quadrant in ic_laser_atlas
+    q1_ctrl = (0.5, 0.5, 1.0, 1.0)  # Western Digital WD-G5-CTRL metallic IHS quadrant
     mb3 = sm.MeshBuilder("WD_SN861_PCB_Core", [0.0, 0.0, 0.0], mats)
     mb3.add_box([0.0, dy_c, -0.5], [66.4, 96.8, 1.4], "pcb_green", top_mat="wd_sn861_pcb")
-    # Gold SFF-8639 (U.3) rear connector
+    # Segmented gold SFF-8639 (U.3) rear edge connector fingers (18 visible gold pins)
     mb3.add_box([0.0, 59.4, -1.8], [38.0, 6.2, 4.8], "plastic_black", bevel_mm=0.3)
-    mb3.add_box([0.0, 61.7, -1.8], [34.0, 1.6, 2.6], "gold")
+    for pin_i in range(18):
+        px_u3 = -15.3 + pin_i * 1.8
+        mb3.add_box([px_u3, 61.7, -1.8], [1.0, 1.6, 2.6], "gold")
     # Controller BGA green substrate + exposed rainbow-iridescent metallic Gen5 Controller Silicon Die!
     mb3.add_box([0.0, dy_c + 14.0, 0.65], [22.0, 22.0, 0.9], "pcb_green", bevel_mm=0.15)
     mb3.add_box([0.0, dy_c + 14.0, 1.50], [14.5, 14.5, 0.8], "silicon_die_irid", bevel_mm=0.15, top_mat="silicon_die_irid")
-    # Micro SMD decoupling caps encircling controller die on substrate
+    # Micro SMD ceramic MLCC decoupling caps encircling controller die on substrate
     for sx in (-9.2, 9.2):
         for dy_s in (-6.0, -2.0, 2.0, 6.0):
-            mb3.add_box([sx, dy_c + 14.0 + dy_s, 1.25], [1.2, 2.0, 0.5], "gold")
+            mb3.add_box([sx, dy_c + 14.0 + dy_s, 1.25], [1.2, 2.0, 0.5], "ceramic_mlcc")
     # 2x LPDDR4 ECC DRAM cache packages flanking controller
     for dx in (-20.0, 20.0):
-        mb3.add_box([dx, dy_c + 14.0, 1.0], [10.5, 15.0, 1.6], "silicon_ic", bevel_mm=0.2)
-    # 7x Solid BiCS 3D TLC NAND BGA packages (front-left [-22.5, dy_c - 22.0] is separate cutaway node!)
+        mb3.add_box([dx, dy_c + 14.0, 1.0], [10.5, 15.0, 1.6], "silicon_ic", bevel_mm=0.2, top_mat="ic_laser_atlas", top_uv_rect=q0_nand)
+    # 7x Solid Laser-Etched BiCS8 3D TLC NAND BGA packages (front-left [-22.5, dy_c - 22.0] is separate cutaway node!)
     for nx in (-22.5, -7.5, 7.5, 22.5):
         for ny in (dy_c - 6.0, dy_c - 22.0):
             if nx == -22.5 and ny == dy_c - 22.0:
                 continue
-            mb3.add_box([nx, ny, 1.05], [12.5, 13.5, 1.7], "silicon_ic", bevel_mm=0.2)
-    # PMIC power controller & rear SMD inductors
+            mb3.add_box([nx, ny, 1.05], [12.5, 13.5, 1.7], "silicon_ic", bevel_mm=0.2, top_mat="ic_laser_atlas", top_uv_rect=q0_nand)
+        # Tiny 3D SMD MLCC decoupling caps along NAND power bus
+        mb3.add_box([nx - 2.5, dy_c - 14.0, 0.6], [1.4, 2.2, 0.8], "ceramic_mlcc")
+        mb3.add_box([nx + 2.5, dy_c - 14.0, 0.6], [1.4, 2.2, 0.8], "ceramic_mlcc")
+    # PMIC power controller & rear SMD inductors + decoupling array
     mb3.add_box([0.0, dy_c + 34.0, 1.0], [14.0, 10.0, 1.6], "silicon_ic", bevel_mm=0.2)
     for gx in (-24.0, -16.0, 16.0, 24.0):
         mb3.add_cylinder([gx, dy_c + 34.0, 1.1], 2.2, 1.8, "aluminum", axis="Z", segments=10)
+        mb3.add_box([gx, dy_c + 28.0, 0.6], [2.2, 1.4, 0.8], "ceramic_mlcc")
     o3 = mb3.finalize(parent=bay_root, collection=collection)
 
-    # 4. WD_SN861_Controller_IHS — Removable nickel-plated copper Integrated Heat Spreader capping Gen5 die
+    # 4. WD_SN861_Controller_IHS — Removable nickel-plated copper IHS with laser-etched "WD-G5-CTRL" marking
     mb4 = sm.MeshBuilder("WD_SN861_Controller_IHS", [0.0, 0.0, 0.0], mats)
-    # Stamped IHS top cap + stepped perimeter skirt resting neatly over controller die (Z = 1.1 .. 2.85)
-    mb4.add_box([0.0, dy_c + 14.0, 2.40], [19.8, 19.8, 0.9], "aluminum", bevel_mm=0.25)
+    mb4.add_box([0.0, dy_c + 14.0, 2.40], [19.8, 19.8, 0.9], "aluminum", bevel_mm=0.25, top_mat="ic_laser_atlas", top_uv_rect=q1_ctrl)
     for sx in (-1.0, 1.0):
         mb4.add_box([sx * 9.8, dy_c + 14.0, 1.55], [1.2, 19.8, 0.9], "copper", bevel_mm=0.15)
     for sy in (-1.0, 1.0):
@@ -276,12 +283,13 @@ def _build_wd_hc590_layers(slot_root, mats: dict, collection=None) -> list:
     # Dual-port gold SFF-8482 SAS 12Gb/s connector at rear
     mb2.add_box([0.0, dy_c + dd * 0.5 - 2.4, -10.5], [44.0, 5.2, 4.8], "plastic_black", bevel_mm=0.3)
     mb2.add_box([0.0, dy_c + dd * 0.5 - 0.5, -10.5], [40.0, 1.6, 2.4], "gold")
-    # SAS Controller SoC, VCM/FDB Motor Driver, 512MB DRAM, and OptiNAND iNAND UFS Flash Chip
-    mb2.add_box([0.0, dy_c + 24.0, -10.8], [19.0, 19.0, 1.6], "silicon_ic", bevel_mm=0.2)     # SAS SoC
-    mb2.add_box([-24.0, dy_c + 10.0, -10.9], [14.0, 14.0, 1.4], "silicon_ic", bevel_mm=0.2)   # VCM/FDB Driver
-    mb2.add_box([24.0, dy_c + 10.0, -10.9], [12.0, 16.0, 1.4], "silicon_ic", bevel_mm=0.2)    # 512MB DRAM
-    mb2.add_box([-24.0, dy_c + 34.0, -10.9], [13.0, 15.0, 1.4], "chassis_dark", bevel_mm=0.2) # OptiNAND iNAND UFS
-    mb2.add_box([-24.0, dy_c + 34.0, -10.1], [10.0, 11.0, 0.3], "aluminum")                   # OptiNAND silver mark
+    # SAS Controller SoC, VCM/FDB Motor Driver, 512MB DRAM, OptiNAND iNAND UFS & SMD MLCCs
+    mb2.add_box([0.0, dy_c + 24.0, -10.8], [19.0, 19.0, 1.6], "silicon_ic", bevel_mm=0.2, top_mat="ic_laser_atlas", top_uv_rect=(0.5, 0.0, 1.0, 0.5))
+    mb2.add_box([-24.0, dy_c + 10.0, -10.9], [14.0, 14.0, 1.4], "silicon_ic", bevel_mm=0.2)
+    mb2.add_box([24.0, dy_c + 10.0, -10.9], [12.0, 16.0, 1.4], "silicon_ic", bevel_mm=0.2)
+    mb2.add_box([-24.0, dy_c + 34.0, -10.9], [13.0, 15.0, 1.4], "chassis_dark", bevel_mm=0.2, top_mat="ic_laser_atlas", top_uv_rect=(0.0, 0.5, 0.5, 1.0))
+    for smx in (-12.0, -4.0, 4.0, 12.0):
+        mb2.add_box([smx, dy_c + 40.0, -11.1], [2.2, 1.4, 0.8], "ceramic_mlcc")
     # White acoustic foam isolator pad seated between PCB and HDA deck
     mb2.add_box([2.0, dy_c - 6.0, -11.0], [56.0, 26.0, 1.2], "acoustic_foam_white", bevel_mm=0.2)
     # 20-pin gold elastomeric HDA feedthrough contact pad array (2 rows x 10 gold pads!)
@@ -334,36 +342,38 @@ def _build_wd_hc590_layers(slot_root, mats: dict, collection=None) -> list:
     mb5.add_cylinder([0.0, spindle_y, pz_top], 47.5, 0.65, "mirror_platter", axis="Z", segments=36, smooth=True)
     o5 = mb5.finalize(parent=slot_root, collection=collection)
 
-    # 6. WD_HC590_Spindle_Clamp — Top stainless spindle clamp ring + 6 Torx screws (origin at [0, spindle_y, 0])
+    # 6. WD_HC590_Spindle_Clamp — Top stainless spindle clamp ring + 6 Torx screws with recessed star sockets
     mb6 = sm.MeshBuilder("WD_HC590_Spindle_Clamp", [0.0, spindle_y, 0.0], mats)
-    mb6.add_cylinder([0.0, spindle_y, 8.4], 15.8, 1.4, "aluminum", axis="Z", segments=24)
+    mb6.add_cylinder([0.0, spindle_y, 8.4], 15.8, 1.4, "aluminum", axis="Z", segments=28)
     for k in range(6):
         ang = k * math.pi / 3.0
-        mb6.add_cylinder(
-            [math.cos(ang) * 9.8, spindle_y + math.sin(ang) * 9.8, 9.2],
-            1.4, 0.8, "chassis_dark", axis="Z", segments=8,
-        )
+        sx_t, sy_t = math.cos(ang) * 9.8, spindle_y + math.sin(ang) * 9.8
+        mb6.add_cylinder([sx_t, sy_t, 9.15], 1.55, 0.75, "chassis_steel", axis="Z", segments=10)
+        mb6.add_cylinder([sx_t, sy_t, 9.48], 0.72, 0.25, "chassis_dark", axis="Z", segments=6)  # Torx star recess
     o6 = mb6.finalize(parent=slot_root, collection=collection)
 
     # 7. WD_HC590_HSA_Actuator — Head Stack Assembly rotary E-Block!
     #    Local origin at EXACT rotary pivot axis [piv_x, piv_y, 0] for Three.js seek oscillation & park-to-ramp!
     mb7 = sm.MeshBuilder("WD_HC590_HSA_Actuator", [piv_x, piv_y, 0.0], mats)
-    mb7.add_cylinder([piv_x, piv_y, 0.2], 7.4, 17.0, "chassis_steel", axis="Z", segments=20)
-    mb7.add_cylinder([piv_x, piv_y, 8.8], 4.8, 1.2, "aluminum", axis="Z", segments=16)
-    # Flat Copper Voice Coil winding projecting into rear VCM air-gap (completely visible when TopMagnet lifts!)
+    mb7.add_cylinder([piv_x, piv_y, 0.2], 7.4, 17.0, "chassis_steel", axis="Z", segments=24)
+    mb7.add_cylinder([piv_x, piv_y, 8.8], 4.8, 1.2, "aluminum", axis="Z", segments=18)
+    # Flat Copper Voice Coil winding projecting into rear VCM air-gap
     mb7.add_box([-23.5, 58.0, 0.2], [24.0, 16.0, 4.2], "copper", bevel_mm=0.5, rot_euler=(0.0, 0.0, -0.32))
     mb7.add_box([-23.5, 58.0, 0.2], [14.0, 9.0, 4.6], "chassis_dark", rot_euler=(0.0, 0.0, -0.32))
-    # Multi-arm stacked aluminum actuator comb interleaving all 11 platters + micro suspension sliders
+    # Multi-arm stacked aluminum actuator comb + dual-stage tapered stainless suspension flexures & micro sliders
     arm_yaw = -0.68
-    for az in (-6.6, -4.0, -1.4, 1.2, 3.8, 6.4):
-        mb7.add_box([-13.0, 27.0, az], [7.2, 38.0, 0.9], "aluminum", bevel_mm=0.15, rot_euler=(0.0, 0.0, arm_yaw))
-        mb7.add_box([4.5, 8.5, az], [2.6, 16.0, 0.45], "chassis_steel", rot_euler=(0.0, 0.0, arm_yaw))
-        mb7.add_box([10.5, 2.2, az], [2.2, 3.2, 0.65], "silicon_ic", rot_euler=(0.0, 0.0, arm_yaw))
-    # Golden Kapton flexible preamp ribbon cable curving to rear feedthrough
-    mb7.add_smooth_cable(
-        [[-22.0, 38.0, 0.0], [-4.0, 38.0, 0.0], [18.0, 52.0, -2.0], [34.0, 62.0, -5.0]],
-        radius_mm=1.6, mat_key="gold", subdivs_per_seg=4, segments=8,
-    )
+    for az in (-6.6, -4.4, -2.2, 0.0, 2.2, 4.4, 6.6):
+        mb7.add_box([-13.0, 27.0, az], [6.8, 38.0, 0.78], "aluminum", bevel_mm=0.14, rot_euler=(0.0, 0.0, arm_yaw))
+        # Tapered stainless micro-suspension flexure + gold trace bus + read/write head gimbal slider
+        mb7.add_box([4.2, 8.8, az], [2.2, 16.5, 0.38], "chassis_steel", rot_euler=(0.0, 0.0, arm_yaw))
+        mb7.add_box([3.2, 9.8, az + 0.24], [0.8, 15.0, 0.14], "gold", rot_euler=(0.0, 0.0, arm_yaw))
+        mb7.add_box([10.6, 2.0, az], [2.1, 3.0, 0.58], "silicon_ic", rot_euler=(0.0, 0.0, arm_yaw))
+    # Golden Kapton flexible preamp ribbon cable with parallel fine copper signal traces curving to feedthrough
+    for r_off, r_mat in [(0.0, "gold"), (1.2, "copper"), (-1.2, "copper")]:
+        mb7.add_smooth_cable(
+            [[-22.0, 38.0, r_off], [-4.0, 38.0, r_off], [18.0, 52.0, -2.0 + r_off], [34.0, 62.0, -5.0 + r_off * 0.5]],
+            radius_mm=1.3 if r_off == 0.0 else 0.45, mat_key=r_mat, subdivs_per_seg=4, segments=8,
+        )
     mb7.add_box([36.0, 64.0, -4.8], [12.0, 10.0, 5.5], "plastic_black", bevel_mm=0.4)
     o7 = mb7.finalize(parent=slot_root, collection=collection)
 
@@ -380,19 +390,18 @@ def _build_wd_hc590_layers(slot_root, mats: dict, collection=None) -> list:
     mb9.add_box([38.5, 16.5, 0.2], [12.5, 26.0, 15.2], "ramp_orange", bevel_mm=0.8, rot_euler=(0.0, 0.0, 0.28))
     o9 = mb9.finalize(parent=slot_root, collection=collection)
 
-    # 10. WD_HC590_HelioCover — Hermetically laser-welded silver HelioSeal lid + gasket + underside damper + 1024px label
+    # 10. WD_HC590_HelioCover — Hermetically laser-welded silver HelioSeal lid + gasket + underside damper + Torx screws
     mb10 = sm.MeshBuilder("WD_HC590_HelioCover", [0.0, 0.0, 0.0], mats)
     mb10.add_box([0.0, dy_c, 11.45], [dw, dd, 3.2], "aluminum", bevel_mm=0.6, top_mat="wd_hc590_label")
-    # Underside circular aluminum helium-shroud acoustic damper ring
     mb10.add_cylinder([0.0, spindle_y, 9.4], 44.0, 0.9, "chassis_steel", axis="Z", segments=32)
-    # Black perimeter hermetic seal gasket
     for sx in (-1.0, 1.0):
         mb10.add_box([sx * (dw * 0.5 - 2.4), dy_c, 9.25], [2.4, dd - 4.0, 1.1], "rubber_black")
     for sy in (dy_c - dd * 0.5 + 2.4, dy_c + dd * 0.5 - 2.4):
         mb10.add_box([0.0, sy, 9.25], [dw - 6.0, 2.4, 1.1], "rubber_black")
     for sx in (-45.0, 45.0):
         for sy in (dy_c - 64.0, dy_c, dy_c + 64.0):
-            mb10.add_cylinder([sx, sy, 12.6], 2.2, 1.2, "chassis_steel", axis="Z", segments=10)
+            mb10.add_cylinder([sx, sy, 12.6], 2.2, 1.0, "chassis_steel", axis="Z", segments=12)
+            mb10.add_cylinder([sx, sy, 13.0], 1.0, 0.25, "chassis_dark", axis="Z", segments=6)  # Torx recess
     o10 = mb10.finalize(parent=slot_root, collection=collection)
 
     return [o1, o2, o3, o4, o5, o6, o7, o8, o9, o10]

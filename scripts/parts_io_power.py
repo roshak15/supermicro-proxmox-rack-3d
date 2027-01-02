@@ -39,18 +39,24 @@ def build_sm_pcie_aiom_networking(spec: dict, mats: dict, parent=None):
         y_rear = sy + sd * 0.5   # 595.5
         z_bot = sz - sh * 0.5    # 8.5
 
-        # Black high-speed OCP 3.0 NIC PCB + front gold edge fingers
+        # Black high-speed OCP 3.0 NIC PCB + front gold edge fingers + laser-etched Broadcom OCP3 PHY & SMD MLCCs
         mb.add_box([sx, sy, z_bot + 1.4], [sw - 2.0, sd - 2.0, 1.8], "pcb_black")
         mb.add_box([sx, y_front + 2.5, z_bot + 1.4], [58.0, 5.0, 1.6], "gold")
+        mb.add_box(
+            [sx - 18.0, sy + 28.0, z_bot + 3.0], [14.0, 14.0, 1.6], "silicon_ic",
+            bevel_mm=0.15, top_mat="ic_laser_atlas", top_uv_rect=(0.5, 0.0, 1.0, 0.5),
+        )
+        for mx_off in (-26.0, -14.0, -2.0, 10.0, 22.0):
+            mb.add_box([sx + mx_off, y_front + 14.0, z_bot + 2.8], [2.4, 1.6, 1.0], "ceramic_mlcc")
         # Anodized black 25GbE NIC ASIC heatsink (finned ridges)
         mb.add_box([sx, sy - 6.0, z_bot + 5.8], [46.0, 48.0, 6.2], "chassis_dark", bevel_mm=0.3)
         for rx in range(-18, 22, 6):
             mb.add_box([sx + float(rx), sy - 6.0, z_bot + 9.4], [2.2, 46.0, 2.2], "chassis_dark")
-        # Steel rear OCP 3.0 faceplate (Y = y_rear - 1.5 .. y_rear)
+        # Steel rear OCP 3.0 faceplate (Y = y_rear - 1.5 .. y_rear) + EMI gasket bezel
         mb.add_box([sx, y_rear - 1.2, sz], [sw, 2.4, sh], "chassis_steel", bevel_mm=0.4)
-        # 2x SFP28 25GbE metallic port cages + glowing animated SM_LED_NIC_Link LEDs
         for px_off in (-16.0, 6.0):
             mb.add_box([sx + px_off, y_rear - 24.0, sz], [15.0, 46.0, 9.6], "aluminum", bevel_mm=0.4)
+            mb.add_box([sx + px_off, y_rear - 1.4, sz], [16.2, 1.0, 10.4], "emi_copper_finger")
             mb.add_box([sx + px_off, y_rear - 0.5, sz], [12.5, 1.2, 7.6], "plastic_black")
             mb.add_box([sx + px_off - 5.0, y_rear - 0.3, sz + 4.4], [2.2, 0.8, 1.6], "led_nic_link")
             mb.add_box([sx + px_off + 5.0, y_rear - 0.3, sz + 4.4], [2.2, 0.8, 1.6], "led_power_green")
@@ -105,21 +111,32 @@ def build_sm_bmc_ast2600_io(spec: dict, mats: dict, parent=None):
 
     mb = sm.MeshBuilder("SM_BMC_AST2600_IO", [ox, oy, oz], mats)
 
-    # 1. ASPEED AST2600 BMC Package + Micro Anodized Heatsink
-    mb.add_box([ox, 512.0, z_pcb + 1.4], [24.0, 24.0, 2.8], "silicon_ic", bevel_mm=0.3)
-    mb.add_box([ox, 512.0, z_pcb + 4.8], [22.0, 22.0, 4.0], "aluminum", bevel_mm=0.4)
-    for fx in (-8.0, -4.0, 0.0, 4.0, 8.0):
-        mb.add_box([ox + fx, 512.0, z_pcb + 8.0], [1.6, 21.0, 3.0], "aluminum", bevel_mm=0.2)
+    # 1. Laser-Etched ASPEED AST2600A3-GP BMC Package (Q2 of ic_laser_atlas) + Perimeter Ceramic MLCCs & Crystal Can
+    q2_ast = (0.0, 0.0, 0.5, 0.5)
+    mb.add_box(
+        [ox, 512.0, z_pcb + 1.6], [24.0, 24.0, 3.2], "silicon_ic",
+        bevel_mm=0.3, top_mat="ic_laser_atlas", top_uv_rect=q2_ast,
+    )
+    # Compact brushed aluminum perimeter thermal frame around AST2600 leaving laser-etched center legible!
+    for sx_r in (-11.2, 11.2):
+        mb.add_box([ox + sx_r, 512.0, z_pcb + 3.8], [2.2, 23.0, 1.4], "aluminum", bevel_mm=0.2)
+    # 25 MHz metallic crystal oscillator can + SMD MLCC decoupling ring
+    mb.add_box([ox + 16.5, 512.0, z_pcb + 1.3], [5.0, 3.6, 2.2], "aluminum", bevel_mm=0.2)
+    for dy_m in (-10.0, -5.0, 0.0, 5.0, 10.0):
+        mb.add_box([ox - 15.0, 512.0 + dy_m, z_pcb + 0.65], [1.8, 2.4, 1.1], "ceramic_mlcc")
+        mb.add_box([ox + 15.0, 512.0 + dy_m, z_pcb + 0.65], [1.8, 2.4, 1.1], "ceramic_mlcc")
 
-    # 2. Supporting BMC ICs
-    mb.add_box([-56.0, 548.0, z_pcb + 1.2], [10.0, 10.0, 2.4], "silicon_ic")
-    mb.add_box([-36.0, 546.0, z_pcb + 1.2], [11.0, 11.0, 2.4], "silicon_ic")
-    mb.add_box([-80.0, 512.0, z_pcb + 1.2], [12.0, 16.0, 2.4], "silicon_ic")
-    mb.add_box([-80.0, 484.0, z_pcb + 1.2], [12.0, 16.0, 2.4], "silicon_ic")
-    mb.add_box([-32.0, 492.0, z_pcb + 1.1], [10.0, 10.0, 2.2], "silicon_ic")
+    # 2. Supporting BMC ICs (DDR4 DRAM, SPI Flash, RTL8211F PHY, uPD720202 USB3 controller)
+    mb.add_box([-56.0, 548.0, z_pcb + 1.2], [10.0, 10.0, 2.4], "silicon_ic", bevel_mm=0.15)
+    mb.add_box([-36.0, 546.0, z_pcb + 1.2], [11.0, 11.0, 2.4], "silicon_ic", bevel_mm=0.15)
+    mb.add_box([-80.0, 512.0, z_pcb + 1.2], [12.0, 16.0, 2.4], "silicon_ic", bevel_mm=0.15)
+    mb.add_box([-80.0, 484.0, z_pcb + 1.2], [12.0, 16.0, 2.4], "silicon_ic", bevel_mm=0.15)
+    mb.add_box([-32.0, 492.0, z_pcb + 1.1], [10.0, 10.0, 2.2], "silicon_ic", bevel_mm=0.15)
 
-    # 3. Rear EMI I/O Shield Frame
+    # 3. Rear EMI I/O Shield Frame with Beryllium-Copper EMI Spring Fingers
     mb.add_box([ox, y_rear - 2.0, z_pcb + 11.5], [W, 1.8, 23.0], "chassis_steel", bevel_mm=0.3)
+    for ex in (-88.0, -68.0, -44.0, -22.0):
+        mb.add_box([ex, y_rear - 1.2, z_pcb + 22.6], [10.0, 1.2, 1.6], "emi_copper_finger")
 
     # 4a. UID Switch + Animated Blue UID LED (SM_LED_UID_Blue) at X = -92
     x_uid = ports["UID_SW_LED8"]
@@ -127,10 +144,12 @@ def build_sm_bmc_ast2600_io(spec: dict, mats: dict, parent=None):
     mb.add_cylinder([x_uid, y_rear - 0.8, z_pcb + 6.0], 2.2, 1.6, "aluminum", axis="Y", segments=12)
     mb.add_box([x_uid, y_rear - 0.5, z_pcb + 11.5], [3.6, 1.0, 3.6], "led_uid_blue")
 
-    # 4b. COM1 DB-9 Serial Port at X = -76
+    # 4b. COM1 DB-9 Serial Port with Gold Pin Array at X = -76
     x_com = ports["COM1_DB9"]
     mb.add_box([x_com, y_rear - 8.5, z_pcb + 7.5], [16.5, 16.0, 11.0], "chassis_steel", bevel_mm=0.3)
     mb.add_box([x_com, y_rear - 0.6, z_pcb + 7.5], [12.5, 1.2, 7.2], "plastic_black")
+    for p_i in range(5):
+        mb.add_cylinder([x_com - 4.4 + p_i * 2.2, y_rear - 0.3, z_pcb + 8.8], 0.4, 1.0, "gold", axis="Y", segments=6)
     for sx in (-1.0, 1.0):
         mb.add_cylinder([x_com + sx * 9.8, y_rear - 0.8, z_pcb + 7.5], 1.8, 1.6, "aluminum", axis="Y", segments=10)
 
@@ -144,10 +163,13 @@ def build_sm_bmc_ast2600_io(spec: dict, mats: dict, parent=None):
         mb.add_box([x_lan, y_rear - 0.7, uz], [14.0, 1.2, 5.2], "plastic_black")
         mb.add_box([x_lan, y_rear - 0.4, uz + 0.6], [12.4, 0.8, 2.0], "usb3_blue")
 
-    # 4d. VGA DE-15 Video Port (signature blue) at X = -32
+    # 4d. VGA DE-15 Video Port (signature blue + 3-row contact pin matrix) at X = -32
     x_vga = ports["VGA_DSUB15"]
     mb.add_box([x_vga, y_rear - 9.0, z_pcb + 7.5], [22.0, 16.0, 12.0], "chassis_steel", bevel_mm=0.3)
     mb.add_box([x_vga, y_rear - 0.5, z_pcb + 7.5], [17.2, 1.0, 8.6], "vga_blue")
+    for row_z in (z_pcb + 5.6, z_pcb + 7.5, z_pcb + 9.4):
+        for p_i in range(5):
+            mb.add_cylinder([x_vga - 4.8 + p_i * 2.4, y_rear - 0.1, row_z], 0.38, 0.7, "gold", axis="Y", segments=6)
     for sx in (-1.0, 1.0):
         mb.add_cylinder([x_vga + sx * 12.0, y_rear - 0.8, z_pcb + 7.5], 1.8, 1.6, "aluminum", axis="Y", segments=10)
 

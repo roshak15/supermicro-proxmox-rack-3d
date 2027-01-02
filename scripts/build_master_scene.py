@@ -216,11 +216,19 @@ def build_master_scene() -> None:
         dist_mult=2.20,
     )
 
-    # Reset scene to Frame 1 (assembled) before saving canonical master .blend!
+    # Reset scene to Frame 1 (assembled) before optional GPU AO baking & saving canonical master .blend!
     scene.frame_set(1)
     bpy.context.view_layer.update()
 
-    # Pack all procedural textures inside the .blend
+    # Optional v2 Colab GPU Cycles AO bake into unique-UV hero ORM maps (fast procedural fallback if CPU)
+    ao_bake_info = {"status": "skipped"}
+    try:
+        import bake_ao_hdri_v2 as bao
+        ao_bake_info = bao.bake_hero_ao_into_orm(tex_dir=sm.TEX_DIR, samples=32, enabled=True)
+    except Exception as exc:
+        ao_bake_info = {"status": "fallback_procedural", "error": str(exc)[:240]}
+
+    # Pack all procedural + baked textures inside the .blend
     try:
         bpy.ops.file.pack_all()
     except Exception:
@@ -250,6 +258,7 @@ def build_master_scene() -> None:
         "unique_nodes_verified": len(actual_names) == len(expected_nodes) and not missing_nodes and not duplicate_nodes,
         "total_scene_hierarchy_nodes": len(all_scene_names),
         "child_drive_nodes": child_audit,
+        "ao_bake_v2": ao_bake_info,
         "animation_frames": {"start": 1, "slide_out_end": 20, "explode_end": 60, "fps": 24, "slide_out_mm": slide_out_mm},
         "exploded_overlaps_frame60": overlaps,
         "master_blend_colab": str(master_blend),

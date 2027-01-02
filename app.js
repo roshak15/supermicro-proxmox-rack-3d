@@ -49,6 +49,7 @@ const btnModeGallery = document.getElementById("btn-mode-gallery");
 const btnModeTour = document.getElementById("btn-mode-tour");
 const btnModeQuiz = document.getElementById("btn-mode-quiz");
 const btnQualityTier = document.getElementById("btn-quality-tier");
+const btnEnvPreset = document.getElementById("btn-env-preset");
 const btnAudioMute = document.getElementById("btn-audio-mute");
 
 const jl1AlarmBanner = document.getElementById("jl1-alarm-banner");
@@ -207,12 +208,22 @@ function syncQualityButton() {
   btnQualityTier.textContent = cfg.label;
 }
 
+function syncEnvButton() {
+  if (!btnEnvPreset || !sceneCtrl) return;
+  const meta = sceneCtrl.getEnvMeta();
+  btnEnvPreset.textContent = meta.shortLabel;
+  btnEnvPreset.classList.toggle("env-studio", meta.id === "studio");
+}
+
 const sceneCtrl = createSceneController({
   canvas,
   onWebGLError: () => showWebGLError(t("webglErrDesc")),
   onQualityChange: (preset) => {
     if (airflow) airflow.setParticleCount(preset.airflowParticles);
     syncQualityButton();
+  },
+  onEnvChange: () => {
+    syncEnvButton();
   },
 });
 
@@ -1515,10 +1526,15 @@ btnModeTour?.addEventListener("click", () => {
 btnModeQuiz?.addEventListener("click", () => quizCtrl.open());
 
 btnQualityTier?.addEventListener("click", () => {
-  const order = ["high", "medium", "low"];
+  const order = ["ultra", "high", "medium", "low"];
   const cur = sceneCtrl.getQualityTier();
   const next = order[(order.indexOf(cur) + 1) % order.length];
   sceneCtrl.applyQualityTier(next);
+});
+
+btnEnvPreset?.addEventListener("click", () => {
+  const next = sceneCtrl.getEnvPreset() === "datacenter" ? "studio" : "datacenter";
+  sceneCtrl.setEnvPreset(next);
 });
 
 btnAudioMute?.addEventListener("click", () => {
@@ -2257,9 +2273,12 @@ window.__SM3D_DEBUG__ = {
       cephActive: pveSt.ceph.active,
       zfsState: pveSt.zfs.status,
       vmStates: pveSt.vms.map((v) => ({ id: v.id, name: v.name, running: v.running, host: v.host })),
+      version: "2.0.0-beta",
       fps: sceneCtrl.getFps(),
       quality: sceneCtrl.getQualityTier(),
       qualityTier: sceneCtrl.getQualityTier(),
+      gtaoEnabled: sceneCtrl.isGtaoEnabled(),
+      envPreset: sceneCtrl.getEnvPreset(),
       pixelRatio: sceneCtrl.getPixelRatio(),
       maxAnisotropy: modelCtrl.getAppliedMaxAnisotropy() || sceneCtrl.getMaxAnisotropy(),
       audioMuted: audioCtrl.isMuted(),
@@ -2504,11 +2523,19 @@ window.__SM3D_DEBUG__ = {
   setHddSeekMode(mode) {
     return driveInspector.setHddSeekMode(mode);
   },
+  // M19 v2.0 Photorealism (GTAOPass & Procedural HDRI Studio) hooks
+  setGtaoEnabled(v) {
+    return sceneCtrl.setGtaoEnabled(v);
+  },
+  setEnvPreset(p) {
+    return sceneCtrl.setEnvPreset(p);
+  },
 };
 
 // ==================== BOOTSTRAP & PWA SERVICE WORKER ====================
 applyDomTranslations();
 syncQualityButton();
+syncEnvButton();
 syncAudioButton();
 buildPartsUI();
 renderSelectedPartCard();

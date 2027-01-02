@@ -32,7 +32,8 @@ export const DICT = {
     ariaSidebarToggle: "Zobrazit nebo skrýt boční panel",
     ariaSidebarClose: "Zavřít panel",
     ariaAudioToggle: "Zapnout nebo ztlumit zvuk ventilátorů a UPS",
-    ariaQualityCycle: "Přepnout kvalitu renderu (Crisp 2x / Balanced / Low)",
+    ariaQualityCycle: "Přepnout kvalitu renderu (Ultra AO 2x / Crisp 2x / Balanced / Low)",
+    ariaEnvCycle: "Přepnout HDRI prostředí (Datacenter / Studio)",
     mobileSheetDefault: "Detail & Fyzika",
     mobileSheetTitle: "Supermicro H13SSW • PVE / AlmaLinux • Fyzika",
 
@@ -245,7 +246,8 @@ export const DICT = {
     ariaSidebarToggle: "Toggle inspector sidebar",
     ariaSidebarClose: "Close panel",
     ariaAudioToggle: "Toggle synthesized fan and UPS sound",
-    ariaQualityCycle: "Cycle render sharpness (Crisp 2x / Balanced / Low)",
+    ariaQualityCycle: "Cycle render quality (Ultra AO 2x / Crisp 2x / Balanced / Low)",
+    ariaEnvCycle: "Switch HDRI environment (Datacenter / Studio)",
     mobileSheetDefault: "Details & Physics",
     mobileSheetTitle: "Supermicro H13SSW • PVE / AlmaLinux • Physics",
 

@@ -372,7 +372,11 @@ def export_glb() -> None:
     )
     missing_nodes = [n for n in all_expected if n not in glb_node_set]
 
-    glb_mat_names = [m.get("name", "") for m in gltf.get("materials", [])]
+    gltf_mats = gltf.get("materials", [])
+    glb_mat_names = [m.get("name", "") for m in gltf_mats]
+    occlusion_mat_count = sum(1 for m in gltf_mats if "occlusionTexture" in m)
+    anisotropy_mat_count = sum(1 for m in gltf_mats if "KHR_materials_anisotropy" in m.get("extensions", {}))
+    clearcoat_mat_count = sum(1 for m in gltf_mats if "KHR_materials_clearcoat" in m.get("extensions", {}))
     expected_leds = [
         "SM_LED_Power_Green",
         "SM_LED_UID_Blue",
@@ -428,7 +432,7 @@ def export_glb() -> None:
         warnings.append(f"Expected >= 15 animation channels, got {anim_channels}")
 
     status = {
-        "stage": "M15_UASTC_KTX2_Meshopt_GLB_Export",
+        "stage": "M18_v2_UASTC_KTX2_Meshopt_GLB_Export",
         "status": "ok" if not warnings else "err",
         "duration_sec": round(time.time() - t0, 2),
         "raw_glb_mb": raw_mb,
@@ -443,6 +447,11 @@ def export_glb() -> None:
         "max_ktx2_px": img_audit["max_ktx2_px"],
         "uastc_ktx2_image_count": img_audit["ktx2_count"],
         "total_image_count": img_audit["total_images"],
+        "v2_pbr_audit": {
+            "occlusion_materials_count": occlusion_mat_count,
+            "anisotropy_materials_count": anisotropy_mat_count,
+            "clearcoat_materials_count": clearcoat_mat_count,
+        },
         "expected_canonical_nodes": len(expected_canonical),
         "expected_total_verified_nodes": len(all_expected),
         "glb_nodes_count": len(glb_node_names),

@@ -174,15 +174,51 @@ export function createModelController({ renderer, scene, requestRender }) {
     return gearAlignmentPromise;
   }
 
+  function upgradeToPhysicalMaterial(srcMat) {
+    if (srcMat.isMeshPhysicalMaterial) return srcMat;
+    const phys = new THREE.MeshPhysicalMaterial({
+      name: srcMat.name,
+      color: srcMat.color ? srcMat.color.clone() : new THREE.Color(0xffffff),
+      metalness: srcMat.metalness ?? 0,
+      roughness: srcMat.roughness ?? 1,
+      map: srcMat.map || null,
+      normalMap: srcMat.normalMap || null,
+      normalScale: srcMat.normalScale ? srcMat.normalScale.clone() : new THREE.Vector2(1, 1),
+      roughnessMap: srcMat.roughnessMap || null,
+      metalnessMap: srcMat.metalnessMap || null,
+      aoMap: srcMat.aoMap || null,
+      aoMapIntensity: srcMat.aoMapIntensity ?? 1,
+      emissive: srcMat.emissive ? srcMat.emissive.clone() : new THREE.Color(0x000000),
+      emissiveMap: srcMat.emissiveMap || null,
+      emissiveIntensity: srcMat.emissiveIntensity ?? 1,
+      alphaMap: srcMat.alphaMap || null,
+      transparent: Boolean(srcMat.transparent),
+      opacity: srcMat.opacity ?? 1,
+      alphaTest: srcMat.alphaTest ?? 0,
+      side: srcMat.side ?? THREE.FrontSide,
+      depthWrite: srcMat.depthWrite ?? true,
+      depthTest: srcMat.depthTest ?? true,
+      polygonOffset: Boolean(srcMat.polygonOffset),
+      polygonOffsetFactor: srcMat.polygonOffsetFactor ?? 0,
+      polygonOffsetUnits: srcMat.polygonOffsetUnits ?? 0,
+      envMapIntensity: srcMat.envMapIntensity ?? 1,
+      vertexColors: Boolean(srcMat.vertexColors),
+    });
+    srcMat.dispose();
+    return phys;
+  }
+
   function prepareTexturesAndMaterials(obj, registerLeds = false) {
     if (!obj.isMesh) return;
     obj.castShadow = true;
     obj.receiveShadow = true;
 
+    const objNameLower = (obj.name || "").toLowerCase();
+
     const cloneAndRegister = (mat) => {
       if (!mat) return mat;
       const origName = mat.name || "";
-      const cloned = mat.clone();
+      let cloned = mat.clone();
 
       for (const slot of TEXTURE_SLOTS) {
         const tex = cloned[slot];
@@ -196,7 +232,15 @@ export function createModelController({ renderer, scene, requestRender }) {
         }
       }
 
-      if (registerLeds && ledMaterials.has(origName)) {
+      if (cloned.aoMap) {
+        cloned.aoMapIntensity = 1.15;
+        if (obj.geometry && obj.geometry.attributes.uv && !obj.geometry.attributes.uv1) {
+          obj.geometry.setAttribute("uv1", obj.geometry.attributes.uv);
+        }
+      }
+
+      const isLed = registerLeds && ledMaterials.has(origName);
+      if (isLed) {
         ledMaterials.get(origName).push(cloned);
         ledMatSet.add(cloned);
       }
@@ -219,6 +263,50 @@ export function createModelController({ renderer, scene, requestRender }) {
         cloned.polygonOffsetFactor = -3;
         cloned.polygonOffsetUnits = -6;
       }
+
+      // v2 Physical Material Enrichment (skip dedicated LED materials)
+      if (!isLed && (cloned.isMeshStandardMaterial || cloned.isMeshPhysicalMaterial)) {
+        const hint = `${nLower} ${objNameLower}`;
+        if (hint.includes("platter")) {
+          cloned = upgradeToPhysicalMaterial(cloned);
+          cloned.metalness = 1.0;
+          cloned.roughness = Math.min(cloned.roughness, 0.04);
+          cloned.anisotropy = cloned.anisotropy || 0.85;
+          cloned.clearcoat = 0.35;
+          cloned.clearcoatRoughness = 0.04;
+          cloned.envMapIntensity = 1.55;
+        } else if (
+          hint.includes("aluminum") ||
+          hint.includes("heatsink") ||
+          hint.includes("top_cover") ||
+          hint.includes("sn861_top") ||
+          hint.includes("ihs")
+        ) {
+          cloned = upgradeToPhysicalMaterial(cloned);
+          cloned.anisotropy = cloned.anisotropy || 0.55;
+          cloned.envMapIntensity = 1.25;
+        } else if (
+          hint.includes("pcb") ||
+          hint.includes("h13ssw") ||
+          hint.includes("motherboard") ||
+          hint.includes("backplane")
+        ) {
+          cloned = upgradeToPhysicalMaterial(cloned);
+          cloned.clearcoat = Math.max(cloned.clearcoat || 0, 0.38);
+          cloned.clearcoatRoughness = 0.22;
+          cloned.envMapIntensity = 1.15;
+        } else if (
+          hint.includes("copper") ||
+          hint.includes("gold") ||
+          hint.includes("coil") ||
+          hint.includes("stator")
+        ) {
+          cloned.metalness = Math.max(cloned.metalness, 0.96);
+          cloned.roughness = Math.min(cloned.roughness, 0.2);
+          cloned.envMapIntensity = 1.42;
+        }
+      }
+
       return cloned;
     };
 

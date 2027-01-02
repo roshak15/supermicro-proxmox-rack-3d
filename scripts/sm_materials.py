@@ -124,12 +124,27 @@ def _load_packed_image(image_path: str, colorspace: str = "sRGB"):
     return img
 
 
+def _get_gltf_output_group():
+    """Return or create Blender 4.5 LTS 'glTF Material Output' node group with 'Occlusion' input
+    so io_scene_gltf2 exports real glTF 2.0 occlusionTexture (aoMap) from ORM Red channel.
+    """
+    ng = bpy.data.node_groups.get("glTF Material Output")
+    if ng is None:
+        ng = bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree")
+        if hasattr(ng, "interface"):
+            ng.interface.new_socket(name="Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
+    return ng
+
+
 def _make_pbr(
     name: str,
     base_color=(0.5, 0.5, 0.5, 1.0),
     metallic: float = 0.0,
     roughness: float = 0.5,
     coat_weight: float = 0.0,
+    coat_roughness: float = 0.12,
+    anisotropic: float = 0.0,
+    anisotropic_rotation: float = 0.0,
     emission_color=None,
     emission_strength: float = 0.0,
     alpha: float = 1.0,
@@ -138,6 +153,7 @@ def _make_pbr(
     rm_path: str = "",
     normal_path: str = "",
     normal_strength: float = 0.6,
+    use_occlusion: bool = True,
 ):
     if name in bpy.data.materials:
         return bpy.data.materials[name]
@@ -152,6 +168,12 @@ def _make_pbr(
     bsdf.inputs["Metallic"].default_value = float(metallic)
     bsdf.inputs["Roughness"].default_value = float(roughness)
     bsdf.inputs["Coat Weight"].default_value = float(coat_weight)
+    if "Coat Roughness" in bsdf.inputs:
+        bsdf.inputs["Coat Roughness"].default_value = float(coat_roughness)
+    if anisotropic > 0.0 and "Anisotropic" in bsdf.inputs:
+        bsdf.inputs["Anisotropic"].default_value = float(anisotropic)
+    if anisotropic_rotation != 0.0 and "Anisotropic Rotation" in bsdf.inputs:
+        bsdf.inputs["Anisotropic Rotation"].default_value = float(anisotropic_rotation)
     bsdf.inputs["Alpha"].default_value = float(alpha)
     if "Transmission Weight" in bsdf.inputs:
         bsdf.inputs["Transmission Weight"].default_value = 0.0
@@ -178,7 +200,7 @@ def _make_pbr(
         if emission_strength > 0.0 and emission_color is None:
             nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
 
-    # Packed RM map (G=Roughness, B=Metallic — glTF 2.0 native convention!)
+    # Packed ORM map (R=Occlusion, G=Roughness, B=Metallic — native glTF 2.0 ORM convention!)
     img_rm = _load_packed_image(rm_path, "Non-Color")
     if img_rm is not None:
         tex_rm = nt.nodes.new("ShaderNodeTexImage")
@@ -189,6 +211,12 @@ def _make_pbr(
         nt.links.new(tex_rm.outputs["Color"], sep.inputs["Color"])
         nt.links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
         nt.links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
+        if use_occlusion:
+            gltf_grp = nt.nodes.new("ShaderNodeGroup")
+            gltf_grp.node_tree = _get_gltf_output_group()
+            gltf_grp.location = (80, -240)
+            if "Occlusion" in gltf_grp.inputs:
+                nt.links.new(sep.outputs["Red"], gltf_grp.inputs["Occlusion"])
     else:
         img_rgh = _load_packed_image(roughness_path, "Non-Color")
         if img_rgh is not None:
@@ -218,33 +246,36 @@ def build_materials(glb_safe: bool = True) -> dict:
     tex = _generate_procedural_textures()
     m = {}
 
-    # Rack & Chassis powder-coated steel, brushed SECC aluminum, perforated honeycomb
+    # Rack & Chassis powder-coated steel (ORM + micro orange-peel normal), brushed aluminum (anisotropic),
+    # authentic Supermicro SECC galvanized zinc-spangle interior steel, and perforated honeycomb
     m["rack_frame"] = _make_pbr(
         "Mat_Rack_Frame", (0.022, 0.026, 0.034, 1.0), metallic=0.32, roughness=0.56,
         image_path=tex.get("powder_albedo", ""),
-        roughness_path=tex.get("powder_roughness", ""),
+        rm_path=tex.get("powder_orm", ""),
         normal_path=tex.get("powder_normal", ""),
-        normal_strength=0.45,
+        normal_strength=0.52,
     )
     m["rack_rail"] = _make_pbr(
         "Mat_Rack_Rail", (0.54, 0.57, 0.61, 1.0), metallic=0.88, roughness=0.32,
-        roughness_path=tex.get("brushed_roughness", ""),
+        anisotropic=0.55, anisotropic_rotation=0.25,
+        rm_path=tex.get("brushed_orm", ""),
         normal_path=tex.get("brushed_normal", ""),
-        normal_strength=0.30,
+        normal_strength=0.32,
     )
     m["rack_eia_rail"] = _make_pbr(
         "Mat_Rack_EIA_Rail", (0.58, 0.61, 0.65, 1.0), metallic=0.78, roughness=0.34,
+        anisotropic=0.45,
         image_path=tex.get("rack_eia_rail", ""),
         roughness_path=tex.get("brushed_roughness", ""),
         normal_path=tex.get("rack_eia_rail_normal", ""),
-        normal_strength=0.75,
+        normal_strength=0.80,
     )
     m["hex_perf"] = _make_pbr(
         "Mat_Hex_Perforation", (0.08, 0.09, 0.11, 1.0), metallic=0.55, roughness=0.50,
         image_path=tex.get("hex_albedo", ""),
         rm_path=tex.get("hex_rm", ""),
         normal_path=tex.get("hex_normal", ""),
-        normal_strength=0.85,
+        normal_strength=0.88,
     )
     # Smoked rack side inspection accent (Alpha + BLEND ONLY, zero KHR_materials_transmission)
     m["rack_glass"] = _make_pbr(
@@ -253,31 +284,36 @@ def build_materials(glb_safe: bool = True) -> dict:
     )
     m["chassis_steel"] = _make_pbr(
         "Mat_Chassis_Steel", (0.64, 0.67, 0.71, 1.0), metallic=0.88, roughness=0.28,
+        anisotropic=0.65, anisotropic_rotation=0.25,
         image_path=tex.get("brushed_albedo", ""),
-        roughness_path=tex.get("brushed_roughness", ""),
+        rm_path=tex.get("brushed_orm", ""),
         normal_path=tex.get("brushed_normal", ""),
-        normal_strength=0.36,
+        normal_strength=0.38,
     )
     m["chassis_dark"] = _make_pbr(
         "Mat_Chassis_Dark", (0.032, 0.037, 0.046, 1.0), metallic=0.42, roughness=0.52,
         image_path=tex.get("powder_albedo", ""),
-        roughness_path=tex.get("powder_roughness", ""),
+        rm_path=tex.get("powder_orm", ""),
         normal_path=tex.get("powder_normal", ""),
-        normal_strength=0.34,
+        normal_strength=0.40,
     )
+    # Authentic Supermicro SECC galvanized zinc-spangle interior chassis steel
     m["chassis_inner"] = _make_pbr(
-        "Mat_Chassis_Inner", (0.48, 0.51, 0.55, 1.0), metallic=0.86, roughness=0.34,
-        roughness_path=tex.get("brushed_roughness", ""),
-        normal_path=tex.get("brushed_normal", ""),
-        normal_strength=0.28,
+        "Mat_Chassis_Inner", (0.56, 0.59, 0.64, 1.0), metallic=0.88, roughness=0.36,
+        anisotropic=0.35, anisotropic_rotation=0.0,
+        image_path=tex.get("secc_albedo", ""),
+        rm_path=tex.get("secc_orm", ""),
+        normal_path=tex.get("secc_normal", ""),
+        normal_strength=0.42,
     )
+    m["secc_galvanized"] = m["chassis_inner"]
     m["top_cover_decal"] = _make_pbr(
         "Mat_Top_Cover_Decal", (0.64, 0.67, 0.70, 1.0), metallic=0.42, roughness=0.34,
-        coat_weight=0.12,
+        coat_weight=0.14, anisotropic=0.58, anisotropic_rotation=0.25,
         image_path=tex.get("top_cover_decal", ""),
         roughness_path=tex.get("top_cover_roughness", ""),
         normal_path=tex.get("brushed_normal", ""),
-        normal_strength=0.18,
+        normal_strength=0.20,
     )
 
     # Supermicro hardware accents & plastics
@@ -286,7 +322,7 @@ def build_materials(glb_safe: bool = True) -> dict:
     m["psu_green_latch"] = _make_pbr("Mat_PSU_Green_Latch", (0.04, 0.46, 0.16, 1.0), metallic=0.04, roughness=0.34)
     m["plastic_black"] = _make_pbr(
         "Mat_Plastic_Black", (0.026, 0.029, 0.035, 1.0), metallic=0.02, roughness=0.48,
-        normal_path=tex.get("powder_normal", ""), normal_strength=0.18,
+        normal_path=tex.get("powder_normal", ""), normal_strength=0.22,
     )
     m["plastic_white"] = _make_pbr("Mat_Plastic_White", (0.78, 0.80, 0.84, 1.0), metallic=0.0, roughness=0.40)
     m["rubber_black"] = _make_pbr("Mat_Rubber_Black", (0.018, 0.020, 0.024, 1.0), metallic=0.0, roughness=0.76)
@@ -296,38 +332,57 @@ def build_materials(glb_safe: bool = True) -> dict:
         "Mat_Air_Shroud", (0.03, 0.048, 0.078, 1.0), metallic=0.02, roughness=0.20, coat_weight=0.38, alpha=0.44
     )
 
-    # Electronics, PCBs, Metals
+    # Electronics, PCBs (with conformal clearcoat & full ORM contact AO), Metals & Laser-Etched ICs
     m["pcb_h13ssw"] = _make_pbr(
         "Mat_PCB_H13SSW", (0.025, 0.18, 0.085, 1.0), metallic=0.10, roughness=0.36,
-        coat_weight=0.26,
+        coat_weight=0.35, coat_roughness=0.14,
         image_path=tex.get("h13ssw_pcb_albedo", ""),
         rm_path=tex.get("h13ssw_pcb_rm", ""),
         normal_path=tex.get("h13ssw_pcb_normal", ""),
-        normal_strength=0.62,
+        normal_strength=0.72,
     )
-    m["pcb_green"] = _make_pbr("Mat_PCB_Green", (0.022, 0.18, 0.085, 1.0), metallic=0.08, roughness=0.38, coat_weight=0.22)
-    m["pcb_black"] = _make_pbr("Mat_PCB_Black", (0.024, 0.028, 0.036, 1.0), metallic=0.08, roughness=0.34, coat_weight=0.20)
-    m["gold"] = _make_pbr("Mat_Gold_Contact", (0.86, 0.62, 0.16, 1.0), metallic=0.98, roughness=0.18)
+    m["pcb_green"] = _make_pbr("Mat_PCB_Green", (0.022, 0.18, 0.085, 1.0), metallic=0.08, roughness=0.36, coat_weight=0.35, coat_roughness=0.14)
+    m["pcb_black"] = _make_pbr("Mat_PCB_Black", (0.024, 0.028, 0.036, 1.0), metallic=0.08, roughness=0.34, coat_weight=0.28, coat_roughness=0.16)
+    m["gold"] = _make_pbr("Mat_Gold_Contact", (0.86, 0.62, 0.16, 1.0), metallic=0.98, roughness=0.16)
+    m["emi_copper_finger"] = _make_pbr("Mat_EMI_Beryllium_Copper", (0.82, 0.46, 0.20, 1.0), metallic=0.96, roughness=0.22, anisotropic=0.45)
+    m["ceramic_mlcc"] = _make_pbr("Mat_SMD_Ceramic_MLCC", (0.58, 0.36, 0.18, 1.0), metallic=0.04, roughness=0.28, coat_weight=0.25)
+    m["ferrule_white"] = _make_pbr("Mat_Fiber_Ceramic_Ferrule", (0.94, 0.95, 0.96, 1.0), metallic=0.0, roughness=0.14, coat_weight=0.40)
     m["copper"] = _make_pbr(
         "Mat_Copper_Heatpipe", (0.84, 0.36, 0.17, 1.0), metallic=0.96, roughness=0.22,
-        roughness_path=tex.get("brushed_roughness", ""),
-        normal_path=tex.get("brushed_normal", ""),
-        normal_strength=0.22,
-    )
-    m["aluminum"] = _make_pbr(
-        "Mat_Aluminum_Fin", (0.74, 0.77, 0.81, 1.0), metallic=0.94, roughness=0.24,
+        anisotropic=0.55, anisotropic_rotation=0.25,
         roughness_path=tex.get("brushed_roughness", ""),
         normal_path=tex.get("brushed_normal", ""),
         normal_strength=0.24,
     )
+    m["aluminum"] = _make_pbr(
+        "Mat_Aluminum_Fin", (0.74, 0.77, 0.81, 1.0), metallic=0.94, roughness=0.24,
+        anisotropic=0.68, anisotropic_rotation=0.25,
+        rm_path=tex.get("brushed_orm", ""),
+        normal_path=tex.get("brushed_normal", ""),
+        normal_strength=0.28,
+    )
     m["epyc_ihs"] = _make_pbr(
         "Mat_EPYC_IHS", (0.72, 0.75, 0.79, 1.0), metallic=0.90, roughness=0.24,
+        anisotropic=0.55,
         image_path=tex.get("epyc_ihs", ""),
         roughness_path=tex.get("brushed_roughness", ""),
         normal_path=tex.get("brushed_normal", ""),
-        normal_strength=0.18,
+        normal_strength=0.20,
     )
     m["silicon_ic"] = _make_pbr("Mat_Silicon_IC", (0.036, 0.039, 0.046, 1.0), metallic=0.08, roughness=0.42)
+    m["ic_laser_atlas"] = _make_pbr(
+        "Mat_IC_Laser_Atlas", (0.14, 0.15, 0.17, 1.0), metallic=0.08, roughness=0.46,
+        image_path=tex.get("ic_atlas_albedo", ""),
+        rm_path=tex.get("ic_atlas_orm", ""),
+        normal_path=tex.get("ic_atlas_normal", ""),
+        normal_strength=0.65,
+    )
+    m["vrm_choke_r22"] = _make_pbr(
+        "Mat_VRM_Choke_R22", (0.14, 0.15, 0.17, 1.0), metallic=0.22, roughness=0.44,
+        image_path=tex.get("vrm_choke_r22", ""),
+        normal_path=tex.get("powder_normal", ""),
+        normal_strength=0.28,
+    )
     m["nvme_caddy_front"] = _make_pbr(
         "Mat_NVMe_Caddy_Front", (0.14, 0.16, 0.19, 1.0), metallic=0.22, roughness=0.42,
         image_path=tex.get("nvme_caddy_front", ""),
@@ -376,24 +431,24 @@ def build_materials(glb_safe: bool = True) -> dict:
     )
     m["wd_sn861_pcb"] = _make_pbr(
         "Mat_WD_SN861_PCB", (0.024, 0.16, 0.10, 1.0), metallic=0.12, roughness=0.36,
-        coat_weight=0.24,
+        coat_weight=0.35, coat_roughness=0.14,
         image_path=tex.get("wd_sn861_pcb", ""),
         normal_path=tex.get("wd_sn861_pcb_normal", ""),
-        normal_strength=0.60,
+        normal_strength=0.65,
     )
     m["wd_hc590_label"] = _make_pbr(
         "Mat_WD_HC590_Label", (0.76, 0.79, 0.83, 1.0), metallic=0.32, roughness=0.30,
-        coat_weight=0.12,
+        coat_weight=0.14, anisotropic=0.45,
         image_path=tex.get("wd_hc590_label", ""),
         normal_path=tex.get("brushed_normal", ""),
         normal_strength=0.16,
     )
     m["wd_hc590_pcb"] = _make_pbr(
         "Mat_WD_HC590_PCB", (0.022, 0.17, 0.14, 1.0), metallic=0.12, roughness=0.36,
-        coat_weight=0.24,
+        coat_weight=0.35, coat_roughness=0.14,
         image_path=tex.get("wd_hc590_pcb", ""),
         normal_path=tex.get("wd_hc590_pcb_normal", ""),
-        normal_strength=0.60,
+        normal_strength=0.65,
     )
     m["jbod_lff_front"] = _make_pbr(
         "Mat_JBOD_LFF_Front", (0.14, 0.16, 0.19, 1.0), metallic=0.22, roughness=0.42,
@@ -402,7 +457,8 @@ def build_materials(glb_safe: bool = True) -> dict:
         normal_strength=0.68,
     )
     m["mirror_platter"] = _make_pbr(
-        "Mat_Mirror_Platter", (0.94, 0.96, 0.99, 1.0), metallic=1.0, roughness=0.04, coat_weight=0.28,
+        "Mat_Mirror_Platter", (0.94, 0.96, 0.99, 1.0), metallic=1.0, roughness=0.04,
+        coat_weight=0.28, anisotropic=0.85, anisotropic_rotation=0.0,
     )
     m["tim_pad_pink"] = _make_pbr("Mat_TIM_Pad_Pink", (0.88, 0.40, 0.56, 1.0), metallic=0.0, roughness=0.68)
     m["tim_pad_blue"] = _make_pbr("Mat_TIM_Pad_Blue", (0.20, 0.56, 0.86, 1.0), metallic=0.0, roughness=0.68)
@@ -423,21 +479,40 @@ def build_materials(glb_safe: bool = True) -> dict:
         image_path=tex.get("oob_switch_front", ""),
     )
 
-    # Ports & structured rack cables
+    # Ports & structured rack cables (with braided nylon sleeve normal + ORM on SAS4 & 2N Power)
     m["vga_blue"] = _make_pbr("Mat_VGA_Blue", (0.04, 0.22, 0.68, 1.0), metallic=0.04, roughness=0.36)
     m["usb3_blue"] = _make_pbr("Mat_USB3_Blue", (0.02, 0.28, 0.80, 1.0), metallic=0.04, roughness=0.30)
     m["cable_mcio"] = _make_pbr("Mat_Cable_MCIO", (0.045, 0.08, 0.13, 1.0), metallic=0.04, roughness=0.46)
     m["cable_dac"] = _make_pbr("Mat_Cable_DAC_Cyan", (0.02, 0.56, 0.86, 1.0), metallic=0.06, roughness=0.36, coat_weight=0.15)
     m["cable_dac_amber"] = _make_pbr("Mat_Cable_DAC_Amber", (0.90, 0.38, 0.02, 1.0), metallic=0.06, roughness=0.36, coat_weight=0.15)
-    m["cable_sas_violet"] = _make_pbr("Mat_Cable_SAS4_Violet", (0.36, 0.12, 0.72, 1.0), metallic=0.08, roughness=0.40, coat_weight=0.12)
+    m["cable_sas_violet"] = _make_pbr(
+        "Mat_Cable_SAS4_Violet", (0.34, 0.11, 0.68, 1.0), metallic=0.08, roughness=0.42, coat_weight=0.12,
+        rm_path=tex.get("cable_braid_orm", ""),
+        normal_path=tex.get("cable_braid_normal", ""),
+        normal_strength=0.78,
+    )
     m["cable_ipmi_yellow"] = _make_pbr("Mat_Cable_IPMI_Yellow", (0.92, 0.72, 0.04, 1.0), metallic=0.02, roughness=0.42)
     m["cable_fiber_aqua"] = _make_pbr("Mat_Cable_Fiber_OM4_Aqua", (0.04, 0.78, 0.86, 1.0), metallic=0.02, roughness=0.30, coat_weight=0.20)
     m["cable_patch_blue"] = _make_pbr("Mat_Cable_Patch_Blue", (0.05, 0.34, 0.84, 1.0), metallic=0.02, roughness=0.42)
-    m["cable_power"] = _make_pbr("Mat_Cable_Power_Black", (0.022, 0.024, 0.028, 1.0), metallic=0.02, roughness=0.58)
-    m["cable_power_blue"] = _make_pbr("Mat_Cable_Power_Blue", (0.03, 0.20, 0.56, 1.0), metallic=0.02, roughness=0.52)
+    m["cable_power"] = _make_pbr(
+        "Mat_Cable_Power_Black", (0.022, 0.024, 0.028, 1.0), metallic=0.04, roughness=0.52,
+        rm_path=tex.get("cable_braid_orm", ""),
+        normal_path=tex.get("cable_braid_normal", ""),
+        normal_strength=0.55,
+    )
+    m["cable_power_blue"] = _make_pbr(
+        "Mat_Cable_Power_Blue", (0.03, 0.20, 0.56, 1.0), metallic=0.04, roughness=0.48,
+        rm_path=tex.get("cable_braid_orm", ""),
+        normal_path=tex.get("cable_braid_normal", ""),
+        normal_strength=0.55,
+    )
     m["cable_pe_ground"] = _make_pbr(
         "Mat_Cable_PE_Ground", (0.55, 0.72, 0.12, 1.0), metallic=0.02, roughness=0.44,
         image_path=tex.get("cable_pe_ground", ""),
+    )
+    m["cable_label_sleeve"] = _make_pbr(
+        "Mat_Cable_Label_Sleeve", (0.92, 0.82, 0.14, 1.0), metallic=0.02, roughness=0.44,
+        image_path=tex.get("cable_labels", ""),
     )
 
     # 6 Dedicated Emissive Status LED Materials (exact names for Three.js runtime animation!)
@@ -483,11 +558,15 @@ _TILED_UV_SCALE_M = {
     "chassis_dark": 0.14,
     "plastic_black": 0.12,
     "chassis_steel": 0.18,
-    "chassis_inner": 0.18,
+    "chassis_inner": 0.16,
+    "secc_galvanized": 0.16,
     "rack_rail": 0.18,
     "aluminum": 0.15,
     "copper": 0.14,
     "hex_perf": 0.15,
+    "cable_sas_violet": 0.045,
+    "cable_power": 0.055,
+    "cable_power_blue": 0.055,
 }
 
 
@@ -515,7 +594,7 @@ class MeshBuilder:
     def _to_local_m(self, pt_mm) -> Vector:
         return (Vector(pt_mm) - self.origin) * MM
 
-    def _assign_box_uvs(self, faces, min_v: Vector, size_v: Vector, top_planar: bool = False, front_planar: bool = False):
+    def _assign_box_uvs(self, faces, min_v: Vector, size_v: Vector, top_planar: bool = False, front_planar: bool = False, top_uv_rect=None):
         sx = max(size_v.x, 1e-6)
         sy = max(size_v.y, 1e-6)
         sz = max(size_v.z, 1e-6)
@@ -542,7 +621,11 @@ class MeshBuilder:
                     u_y = (co.y - min_v.y) / sy
                     u_z = (co.z - min_v.z) / sz
                     if top_planar and abs(n.z) > 0.6:
-                        loop[self.uv_layer].uv = (u_x, u_y)
+                        if top_uv_rect is not None:
+                            ru0, rv0, ru1, rv1 = top_uv_rect
+                            loop[self.uv_layer].uv = (ru0 + u_x * (ru1 - ru0), rv0 + u_y * (rv1 - rv0))
+                        else:
+                            loop[self.uv_layer].uv = (u_x, u_y)
                     elif front_planar and abs(n.y) > 0.6:
                         loop[self.uv_layer].uv = (u_x, u_z)
                     elif abs(n.z) >= abs(n.x) and abs(n.z) >= abs(n.y):
@@ -562,6 +645,7 @@ class MeshBuilder:
         front_mat: str = "",
         rear_mat: str = "",
         rot_euler=(0.0, 0.0, 0.0),
+        top_uv_rect=None,
     ):
         """Add an exact box (optionally beveled) centered at center_mm with size_mm [W, D, H]."""
         c_m = self._to_local_m(center_mm)
@@ -624,7 +708,11 @@ class MeshBuilder:
                     if front_mat and abs(nl.y) > 0.6:
                         loop[self.uv_layer].uv = (u_x, u_z)
                     elif top_mat and abs(nl.z) > 0.6:
-                        loop[self.uv_layer].uv = (u_x, u_y)
+                        if top_uv_rect is not None:
+                            ru0, rv0, ru1, rv1 = top_uv_rect
+                            loop[self.uv_layer].uv = (ru0 + u_x * (ru1 - ru0), rv0 + u_y * (rv1 - rv0))
+                        else:
+                            loop[self.uv_layer].uv = (u_x, u_y)
                     elif abs(nl.z) >= abs(nl.x) and abs(nl.z) >= abs(nl.y):
                         loop[self.uv_layer].uv = (u_x, u_y)
                     elif abs(nl.y) >= abs(nl.x):
@@ -632,7 +720,12 @@ class MeshBuilder:
                     else:
                         loop[self.uv_layer].uv = (u_y, u_z)
         else:
-            self._assign_box_uvs(faces, min_v, s_m, top_planar=bool(top_mat), front_planar=bool(front_mat or rear_mat))
+            self._assign_box_uvs(
+                faces, min_v, s_m,
+                top_planar=bool(top_mat),
+                front_planar=bool(front_mat or rear_mat),
+                top_uv_rect=top_uv_rect,
+            )
 
     def add_cylinder(
         self,

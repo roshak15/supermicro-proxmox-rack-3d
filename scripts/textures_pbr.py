@@ -141,7 +141,7 @@ def _draw_barcode(dr, x0: int, y0: int, x1: int, y1: int, seed: int = 7):
 
 
 # ---------------------------------------------------------------------------
-# 1. Brushed Aluminum / SECC Galvanized Steel (1024x1024)
+# 1. Brushed Aluminum / Anodized Chassis Metal (1024x1024 Albedo + ORM + Normal)
 # ---------------------------------------------------------------------------
 def _gen_brushed_aluminum(tex_dir: Path, Image) -> dict[str, str]:
     W, H = 1024, 1024
@@ -157,78 +157,181 @@ def _gen_brushed_aluminum(tex_dir: Path, Image) -> dict[str, str]:
         (64, 32, 0.15),
     ])
     rng = np.random.default_rng(103)
-    micro = rng.normal(0.0, 0.035, (H, W)).astype(np.float32)
+    micro = rng.normal(0.0, 0.032, (H, W)).astype(np.float32)
 
     height = np.clip(fine_streaks * 0.65 + broad * 0.25 + micro + 0.05, 0.0, 1.0)
 
-    # Subtle metallic silver-steel albedo (194..220 sRGB) with cool SECC tint
-    val = np.clip(192.0 + (height - 0.5) * 42.0, 165.0, 234.0)
+    # Subtle metallic silver-steel albedo (192..224 sRGB) with cool brushed tint
+    val = np.clip(194.0 + (height - 0.5) * 44.0, 166.0, 236.0)
     albedo = np.stack([
         np.clip(val * 0.97, 0, 255),
         np.clip(val * 0.99, 0, 255),
         np.clip(val * 1.02, 0, 255),
     ], axis=-1).astype(np.uint8)
 
-    # Roughness strictly in 0.20..0.42 (linear 51..107)
-    rough = np.clip(0.20 + (1.0 - fine_streaks) * 0.15 + broad * 0.07, 0.20, 0.42)
+    # Full 3-channel ORM: R=micro-groove cavity AO, G=roughness (0.18..0.40), B=metallic (0.90..0.96)
+    ao = np.clip(0.87 + fine_streaks * 0.13, 0.84, 1.0)
+    rough = np.clip(0.18 + (1.0 - fine_streaks) * 0.15 + broad * 0.07, 0.18, 0.40)
+    metal = np.clip(0.90 + fine_streaks * 0.06, 0.88, 0.96)
     rough_u8 = np.clip(rough * 255.0, 0, 255).astype(np.uint8)
+    orm = np.stack([
+        np.clip(ao * 255.0, 0, 255).astype(np.uint8),
+        rough_u8,
+        np.clip(metal * 255.0, 0, 255).astype(np.uint8),
+    ], axis=-1)
 
-    # Crisp directional micro-scratch normal map
-    normal = _height_to_normal_rgb(height, strength=1.45)
+    normal = _height_to_normal_rgb(height, strength=1.55)
 
     p_alb = tex_dir / "brushed_aluminum_albedo.png"
     p_rgh = tex_dir / "brushed_aluminum_roughness.png"
+    p_orm = tex_dir / "brushed_aluminum_orm.png"
     p_nrm = tex_dir / "brushed_aluminum_normal.png"
     Image.fromarray(albedo, mode="RGB").save(p_alb, optimize=True)
     Image.fromarray(rough_u8, mode="L").save(p_rgh, optimize=True)
+    Image.fromarray(orm, mode="RGB").save(p_orm, optimize=True)
     Image.fromarray(normal, mode="RGB").save(p_nrm, optimize=True)
     return {
         "brushed_albedo": str(p_alb),
         "brushed_roughness": str(p_rgh),
+        "brushed_orm": str(p_orm),
         "brushed_normal": str(p_nrm),
     }
 
 
 # ---------------------------------------------------------------------------
-# 2. Powder-Coated Black Steel (1024x1024)
+# 1b. SECC Galvanized Zinc-Spangle Chassis Steel (1024x1024 Albedo + ORM + Normal)
+# ---------------------------------------------------------------------------
+def _gen_secc_galvanized(tex_dir: Path, Image) -> dict[str, str]:
+    W, H = 1024, 1024
+    # Fast vectorized tileable Voronoi crystalline zinc-spangle facets (authentic Supermicro interior SECC!)
+    rng = np.random.default_rng(142)
+    n_cells = 140
+    pts_y = rng.random(n_cells).astype(np.float32)
+    pts_x = rng.random(n_cells).astype(np.float32)
+    cell_tone = rng.uniform(0.32, 0.94, n_cells).astype(np.float32)
+    cell_rgh = rng.uniform(0.28, 0.44, n_cells).astype(np.float32)
+    cell_ang = rng.uniform(0.0, math.tau, n_cells).astype(np.float32)
+
+    # Compute nearest-cell map on a 256x256 tileable lattice then bilinearly crisp-upsample & sharpen
+    S = 256
+    gy, gx = np.mgrid[0:S, 0:S].astype(np.float32) / S
+    best_d1 = np.full((S, S), 1e9, dtype=np.float32)
+    best_d2 = np.full((S, S), 1e9, dtype=np.float32)
+    best_id = np.zeros((S, S), dtype=np.int32)
+    for idx in range(n_cells):
+        dx = np.abs(gx - pts_x[idx])
+        dx = np.minimum(dx, 1.0 - dx)
+        dy = np.abs(gy - pts_y[idx])
+        dy = np.minimum(dy, 1.0 - dy)
+        d = dx * dx + dy * dy
+        m1 = d < best_d1
+        m2 = (~m1) & (d < best_d2)
+        best_d2 = np.where(m1, best_d1, np.where(m2, d, best_d2))
+        best_d1 = np.where(m1, d, best_d1)
+        best_id = np.where(m1, idx, best_id)
+
+    # Upsample nearest cell IDs and smooth border crevice cleanly to 1024x1024
+    id_hi = np.repeat(np.repeat(best_id, 4, axis=0), 4, axis=1)
+    edge_dist = np.sqrt(np.maximum(best_d2, 0.0)) - np.sqrt(np.maximum(best_d1, 0.0))
+    edge_hi = np.asarray(Image.fromarray(np.clip(edge_dist * 28.0, 0.0, 1.0) * 255.0).resize((W, H), Image.BILINEAR), dtype=np.float32) / 255.0
+
+    # Directional cold-rolling streaks + subtle stamping oil smudges
+    roll_streaks = _tileable_fbm(H, W, seed=143, octaves=[(192, 12, 0.55), (384, 24, 0.45)])
+    oil_smudge = _tileable_fbm(H, W, seed=144, octaves=[(6, 6, 0.65), (16, 16, 0.35)])
+
+    spangle_v = cell_tone[id_hi]
+    spangle_r = cell_rgh[id_hi]
+    # Anisotropic directional facet tilt per crystal grain
+    fy, fx = np.mgrid[0:H, 0:W].astype(np.float32) / H
+    ang_hi = cell_ang[id_hi]
+    grain_sheen = 0.5 + 0.5 * np.sin((fx * np.cos(ang_hi) + fy * np.sin(ang_hi)) * 18.0)
+
+    # Cool galvanized zinc-steel albedo (156..218 sRGB)
+    base_v = 170.0 + (spangle_v - 0.5) * 34.0 + (roll_streaks - 0.5) * 18.0 + (grain_sheen - 0.5) * 10.0
+    base_v *= (0.93 + 0.07 * np.clip(edge_hi, 0.0, 1.0))
+    albedo = np.stack([
+        np.clip(base_v * 0.96, 128, 232),
+        np.clip(base_v * 0.99, 132, 236),
+        np.clip(base_v * 1.03, 138, 244),
+    ], axis=-1).astype(np.uint8)
+
+    # ORM: R=spangle boundary cavity AO, G=roughness (0.28..0.46), B=zinc-steel metallic (0.84..0.93)
+    ao = np.clip(0.84 + 0.16 * np.clip(edge_hi, 0.0, 1.0), 0.80, 1.0)
+    rough = np.clip(spangle_r * 0.65 + (0.28 + oil_smudge * 0.18) * 0.35, 0.28, 0.46)
+    metal = np.clip(0.85 + spangle_v * 0.08 - oil_smudge * 0.04, 0.80, 0.94)
+    orm = np.stack([
+        np.clip(ao * 255.0, 0, 255).astype(np.uint8),
+        np.clip(rough * 255.0, 0, 255).astype(np.uint8),
+        np.clip(metal * 255.0, 0, 255).astype(np.uint8),
+    ], axis=-1)
+
+    height = np.clip(spangle_v * 0.35 + roll_streaks * 0.45 + edge_hi * 0.20, 0.0, 1.0)
+    normal = _height_to_normal_rgb(height, strength=1.6)
+
+    p_alb = tex_dir / "secc_galvanized_albedo.png"
+    p_orm = tex_dir / "secc_galvanized_orm.png"
+    p_nrm = tex_dir / "secc_galvanized_normal.png"
+    Image.fromarray(albedo, mode="RGB").save(p_alb, optimize=True)
+    Image.fromarray(orm, mode="RGB").save(p_orm, optimize=True)
+    Image.fromarray(normal, mode="RGB").save(p_nrm, optimize=True)
+    return {
+        "secc_albedo": str(p_alb),
+        "secc_orm": str(p_orm),
+        "secc_normal": str(p_nrm),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 2. Micro Orange-Peel Powder-Coated Black Steel (1024x1024 Albedo + ORM + Normal)
 # ---------------------------------------------------------------------------
 def _gen_powder_coat_black(tex_dir: Path, Image) -> dict[str, str]:
     W, H = 1024, 1024
-    # Fine matte micro-pebble powder coat texture (Rittal / Supermicro rack finish)
+    # Fine electrostatic orange-peel powder-coat stipple (Rittal / Supermicro rack finish)
     pebble = _tileable_fbm(H, W, seed=201, octaves=[
-        (128, 128, 0.35),
-        (256, 256, 0.40),
-        (512, 512, 0.25),
+        (96, 96, 0.28),
+        (192, 192, 0.36),
+        (384, 384, 0.24),
+        (512, 512, 0.12),
     ])
     broad = _tileable_fbm(H, W, seed=202, octaves=[
         (8, 8, 0.6),
         (24, 24, 0.4),
     ])
-    height = np.clip(pebble * 0.80 + broad * 0.20, 0.0, 1.0)
+    height = np.clip(pebble * 0.82 + broad * 0.18, 0.0, 1.0)
 
-    # Charcoal datacenter black-slate (never dead zero black; preserves depth & form)
-    base = 24.0 + (height - 0.5) * 14.0 + (broad - 0.5) * 6.0
+    # Charcoal datacenter black-slate (preserves form & specular highlights under AgX)
+    base = 24.0 + (height - 0.5) * 15.0 + (broad - 0.5) * 6.0
     albedo = np.stack([
         np.clip(base * 0.94, 12, 56),
         np.clip(base * 1.00, 14, 60),
         np.clip(base * 1.12, 16, 68),
     ], axis=-1).astype(np.uint8)
 
-    # Roughness strictly in 0.48..0.68
-    rough = np.clip(0.48 + (1.0 - pebble) * 0.14 + broad * 0.06, 0.48, 0.68)
+    # ORM: R=orange-peel valley cavity AO, G=roughness (0.46..0.66), B=metallic sheen (0.28..0.38)
+    ao = np.clip(0.80 + pebble * 0.20, 0.78, 1.0)
+    rough = np.clip(0.46 + (1.0 - pebble) * 0.14 + broad * 0.06, 0.46, 0.66)
+    metal = np.clip(0.28 + pebble * 0.10, 0.26, 0.40)
     rough_u8 = np.clip(rough * 255.0, 0, 255).astype(np.uint8)
+    orm = np.stack([
+        np.clip(ao * 255.0, 0, 255).astype(np.uint8),
+        rough_u8,
+        np.clip(metal * 255.0, 0, 255).astype(np.uint8),
+    ], axis=-1)
 
-    normal = _height_to_normal_rgb(height, strength=2.6)
+    normal = _height_to_normal_rgb(height, strength=3.1)
 
     p_alb = tex_dir / "powder_coat_black_albedo.png"
     p_rgh = tex_dir / "powder_coat_black_roughness.png"
+    p_orm = tex_dir / "powder_coat_black_orm.png"
     p_nrm = tex_dir / "powder_coat_black_normal.png"
     Image.fromarray(albedo, mode="RGB").save(p_alb, optimize=True)
     Image.fromarray(rough_u8, mode="L").save(p_rgh, optimize=True)
+    Image.fromarray(orm, mode="RGB").save(p_orm, optimize=True)
     Image.fromarray(normal, mode="RGB").save(p_nrm, optimize=True)
     return {
         "powder_albedo": str(p_alb),
         "powder_roughness": str(p_rgh),
+        "powder_orm": str(p_orm),
         "powder_normal": str(p_nrm),
     }
 
@@ -523,14 +626,45 @@ def _gen_h13ssw_pcb(tex_dir: Path, Image, ImageDraw, ImageFilter, ImageFont) -> 
         silk_text((fx, 1938), fn, font=f_md)
         silk_box([fx - 8, 1974, fx + 72, 2016], w=2)
 
-    # Smooth heightfield slightly before normal conversion for crisp anti-aliased bevels
-    img_hgt_blur = img_hgt.filter(ImageFilter.GaussianBlur(radius=0.8))
+    # Smooth heightfield slightly before normal conversion for crisp anti-aliased copper traces & ENIG rings
+    img_hgt_blur = img_hgt.filter(ImageFilter.GaussianBlur(radius=0.7))
     h_arr = np.asarray(img_hgt_blur, dtype=np.float32) / 255.0
-    normal = _height_to_normal_rgb(h_arr, strength=2.4)
+    normal = _height_to_normal_rgb(h_arr, strength=2.9)
 
-    # Pack RM map (R=AO, G=Roughness, B=Metallic)
+    # v2 High-Precision Contact AO + Trace Cavity Map (R channel of ORM -> glTF occlusionTexture!)
+    img_ao = Image.new("L", (W, H), 248)
+    dao = ImageDraw.Draw(img_ao)
+    # Contact shadows under Socket SP5, 12x DDR5 banks, 16+2 VRM arrays, risers, AIOMs, AST2600, BT1, fans & MCIO
+    ao_boxes = [
+        ([680, 960, 1360, 1520], 92),    # Socket SP5 LGA-6096 retention frame
+        ([290, 860, 645, 1680], 112),    # 6x Left DDR5 DIMM bank (A1-F1)
+        ([1400, 860, 1755, 1680], 112),  # 6x Right DDR5 DIMM bank (G1-L1)
+        ([645, 760, 1390, 935], 122),    # Rear VRM power phases + polymer caps
+        ([645, 1535, 1390, 1720], 122),  # Front VRM power phases + polymer caps
+        ([640, 110, 745, 760], 118),     # LWIO PCIe 5.0 x16 riser slot
+        ([1280, 110, 1385, 760], 118),   # RWIO PCIe 5.0 x16 riser slot
+        ([120, 480, 560, 640], 130),     # AIOM1 OCP 3.0 cage shadow
+        ([1420, 480, 1860, 640], 130),   # AIOM2 OCP 3.0 cage shadow
+        ([830, 200, 1200, 680], 128),    # AST2600 BMC & Rear I/O tower
+        ([1485, 750, 1665, 930], 132),   # CR2032 BT1 holder
+        ([68, 1080, 212, 1690], 148),    # M.2-C1 boot SSD
+        ([462, 168, 562, 668], 148),     # M.2-C2 boot SSD
+        ([48, 1680, 260, 1920], 136),    # Left MCIO PCIe 5.0 cages
+        ([1770, 1360, 1990, 1910], 136), # Right MCIO + JPWR2/JPWR3 headers
+        ([200, 1920, 1940, 2036], 142),  # Front FAN1-FAN6 PWM headers
+    ]
+    for rect, val in ao_boxes:
+        dao.rectangle(rect, fill=val)
+    # Soft multi-scale blur for physically realistic ambient occlusion penumbra
+    ao_soft = img_ao.filter(ImageFilter.GaussianBlur(radius=24))
+    ao_arr = np.asarray(ao_soft, dtype=np.float32)
+    # Add fine copper trace-groove cavity occlusion so raised differential pairs pop under IBL
+    trace_cav = np.clip(1.0 - np.abs(h_arr - 0.50) * 0.22, 0.86, 1.0)
+    ao_final = np.clip(ao_arr * trace_cav, 72.0, 255.0).astype(np.uint8)
+
+    # Pack full 3-channel ORM map (R=Contact+Cavity AO, G=Roughness, B=Metallic)
     rm = np.zeros((H, W, 3), dtype=np.uint8)
-    rm[..., 0] = 245
+    rm[..., 0] = ao_final
     rm[..., 1] = np.asarray(img_rgh, dtype=np.uint8)
     rm[..., 2] = np.asarray(img_met, dtype=np.uint8)
 
@@ -789,12 +923,15 @@ def _gen_decals(tex_dir: Path, Image, ImageDraw, ImageFont) -> dict[str, str]:
         # Crisp dark etched 1U boundary line
         dr_r.line([(4, y_top), (RW - 4, y_top)], fill=(44, 52, 62), width=3)
         dh_r.line([(4, y_top), (RW - 4, y_top)], fill=120, width=2)
-        # 3 EIA-310-D square cage-nut cutouts per U (centered horizontally)
+        # 3 EIA-310-D square cage-nut cutouts per U with realistic metallic edge-wear bevel highlights
         for frac in (0.20, 0.50, 0.80):
             cy = int(round(y_top + u_h * frac))
             sq = 10
-            dr_r.rectangle([108 - sq, cy - sq, 108 + sq, cy + sq], fill=(12, 16, 22), outline=(88, 96, 108), width=2)
-            dh_r.rectangle([108 - sq, cy - sq, 108 + sq, cy + sq], fill=24)
+            # Subtle bright zinc/steel edge-wear ring around cage-nut punch
+            dr_r.rectangle([108 - sq - 3, cy - sq - 3, 108 + sq + 3, cy + sq + 3], outline=(218, 224, 232), width=2)
+            dr_r.rectangle([108 - sq, cy - sq, 108 + sq, cy + sq], fill=(10, 14, 20), outline=(88, 96, 108), width=2)
+            dh_r.rectangle([108 - sq - 2, cy - sq - 2, 108 + sq + 2, cy + sq + 2], outline=228, width=2)
+            dh_r.rectangle([108 - sq, cy - sq, 108 + sq, cy + sq], fill=20)
         # High-contrast silkscreen U-number label (U01..U18) on right side of rail
         dr_r.rectangle([138, y_top + 10, 244, y_bot - 10], fill=(28, 34, 44))
         dr_r.text((152, y_top + int(u_h * 0.28)), f"U{u_num:02d}", fill=(238, 244, 250), font=f_u)
@@ -1081,11 +1218,131 @@ def _gen_decals(tex_dir: Path, Image, ImageDraw, ImageFont) -> dict[str, str]:
     img_pe.save(p_pe, optimize=True)
     paths["cable_pe_ground"] = str(p_pe)
 
+    # 5u. Laser-Etched IC Package Atlas (1024x1024 Albedo + ORM + Normal, 2x2 quadrants)
+    #   Q0 (top-left,    u=[0.0,0.5], v=[0.5,1.0]): WD BiCS8 3D TLC NAND (SanDisk/WD BiCS8 2Tb QDP)
+    #   Q1 (top-right,   u=[0.5,1.0], v=[0.5,1.0]): WD PCIe Gen5 x4 NVMe Enterprise Controller (WD-G5-CTRL)
+    #   Q2 (bottom-left, u=[0.0,0.5], v=[0.0,0.5]): ASPEED AST2600A3-GP BMC
+    #   Q3 (bottom-right,u=[0.5,1.0], v=[0.0,0.5]): Broadcom BCM57414 / OCP 3.0 25GbE & Renesas DrMOS
+    AW, AH = 1024, 1024
+    ic_grain = _tileable_fbm(AH, AW, seed=801, octaves=[(128, 128, 0.5), (256, 256, 0.5)])
+    ic_base = np.clip(28.0 + (ic_grain - 0.5) * 14.0, 18, 44)
+    img_ic = Image.fromarray(np.stack([ic_base * 0.96, ic_base, ic_base * 1.06], axis=-1).astype(np.uint8), mode="RGB")
+    img_ic_rgh = Image.fromarray(np.clip((0.52 - (ic_grain - 0.5) * 0.10) * 255.0, 90, 170).astype(np.uint8), mode="L")
+    img_ic_met = Image.new("L", (AW, AH), 14)
+    img_ic_hgt = Image.fromarray(np.clip((0.50 + (ic_grain - 0.5) * 0.12) * 255.0, 0, 255).astype(np.uint8), mode="L")
+    dic = ImageDraw.Draw(img_ic)
+    dic_r = ImageDraw.Draw(img_ic_rgh)
+    dic_m = ImageDraw.Draw(img_ic_met)
+    dic_h = ImageDraw.Draw(img_ic_hgt)
+
+    def _draw_ic_quad(qx: int, qy: int, vendor: str, part: str, sub1: str, sub2: str, metallic_lid: bool = False, qr_seed: int = 1):
+        pad = 26
+        x0, y0, x1, y1 = qx + pad, qy + pad, qx + 512 - pad, qy + 512 - pad
+        if metallic_lid:
+            dic.rectangle([qx + 8, qy + 8, qx + 504, qy + 504], fill=(162, 170, 180), outline=(92, 98, 108), width=6)
+            dic_r.rectangle([qx + 8, qy + 8, qx + 504, qy + 504], fill=68)
+            dic_m.rectangle([qx + 8, qy + 8, qx + 504, qy + 504], fill=232)
+            ink = (36, 42, 50)
+            ink_hi = (16, 22, 30)
+        else:
+            dic.rectangle([qx + 8, qy + 8, qx + 504, qy + 504], outline=(52, 58, 66), width=6)
+            ink = (176, 184, 194)
+            ink_hi = (214, 222, 232)
+        dic_h.rectangle([qx + 12, qy + 12, qx + 500, qy + 500], outline=175, width=4)
+        # Molded Pin-1 recessed dimple at bottom-left corner of IC package
+        dic.ellipse([x0 + 6, y1 - 54, x0 + 48, y1 - 12], fill=(14, 18, 22) if not metallic_lid else (112, 118, 126), outline=ink, width=3)
+        dic_h.ellipse([x0 + 6, y1 - 54, x0 + 48, y1 - 12], fill=42)
+        # Laser-etched vendor & part typography (shallow etched groove in height + matte roughness)
+        dic.text((x0 + 14, y0 + 24), vendor, fill=ink_hi, font=_get_font(ImageFont, 40))
+        dic.text((x0 + 14, y0 + 92), part, fill=ink_hi, font=_get_font(ImageFont, 42, mono=True))
+        dic.text((x0 + 14, y0 + 164), sub1, fill=ink, font=_get_font(ImageFont, 27, mono=True))
+        dic.text((x0 + 14, y0 + 214), sub2, fill=ink, font=_get_font(ImageFont, 24, mono=True))
+        dic_r.rectangle([x0 + 10, y0 + 20, x1 - 16, y0 + 260], fill=162 if not metallic_lid else 120)
+        dic_h.rectangle([x0 + 12, y0 + 24, x1 - 18, y0 + 145], outline=108, width=2)
+        # Laser-etched 2D DataMatrix QR square at bottom-right
+        rng_q = np.random.default_rng(qr_seed)
+        qr_x0, qr_y0 = x1 - 128, y1 - 128
+        for rr in range(10):
+            for cc in range(10):
+                if rr == 0 or cc == 0 or rng_q.random() > 0.44:
+                    dic.rectangle([qr_x0 + cc * 11, qr_y0 + rr * 11, qr_x0 + cc * 11 + 8, qr_y0 + rr * 11 + 8], fill=ink_hi)
+                    dic_h.rectangle([qr_x0 + cc * 11, qr_y0 + rr * 11, qr_x0 + cc * 11 + 8, qr_y0 + rr * 11 + 8], fill=104)
+
+    _draw_ic_quad(0, 0,     "SanDisk / WD", "BiCS8 2Tb QDP", "3D TLC NAND FLASH", "06035-256G  TW 2614", metallic_lid=False, qr_seed=811)
+    _draw_ic_quad(512, 0,   "Western Digital", "WD-G5-CTRL", "PCIe 5.0 x4 NVMe 2.0", "16-CH LDPC  REV B2", metallic_lid=True,  qr_seed=812)
+    _draw_ic_quad(0, 512,   "ASPEED", "AST2600A3-GP", "ARM Cortex-A7 Dual", "BMC / IPMI 2.0  2608", metallic_lid=False, qr_seed=813)
+    _draw_ic_quad(512, 512, "BROADCOM", "BCM57414-OCP3", "2x25GbE SFP28 / DrMOS", "B0-P21  Renesas SPS", metallic_lid=False, qr_seed=814)
+
+    ic_orm = np.stack([
+        np.full((AH, AW), 238, dtype=np.uint8),
+        np.asarray(img_ic_rgh, dtype=np.uint8),
+        np.asarray(img_ic_met, dtype=np.uint8),
+    ], axis=-1)
+    ic_nrm = _height_to_normal_rgb(np.asarray(img_ic_hgt, dtype=np.float32) / 255.0, strength=2.4)
+    p_ic_a = tex_dir / "ic_laser_atlas_albedo.png"
+    p_ic_o = tex_dir / "ic_laser_atlas_orm.png"
+    p_ic_n = tex_dir / "ic_laser_atlas_normal.png"
+    img_ic.save(p_ic_a, optimize=True)
+    Image.fromarray(ic_orm, mode="RGB").save(p_ic_o, optimize=True)
+    Image.fromarray(ic_nrm, mode="RGB").save(p_ic_n, optimize=True)
+    paths["ic_atlas_albedo"] = str(p_ic_a)
+    paths["ic_atlas_orm"] = str(p_ic_o)
+    paths["ic_atlas_normal"] = str(p_ic_n)
+
+    # 5v. Molded Ferrite VRM Choke Decal ("R22", 256x256)
+    img_r22 = Image.new("RGB", (256, 256), (40, 44, 50))
+    dr22 = ImageDraw.Draw(img_r22)
+    dr22.rectangle([10, 10, 246, 246], outline=(78, 84, 94), width=6)
+    dr22.rectangle([16, 16, 240, 38], fill=(170, 178, 188))
+    dr22.text((42, 74), "R22", fill=(216, 222, 232), font=_get_font(ImageFont, 84, mono=True))
+    dr22.text((52, 184), "2614  MPS", fill=(154, 162, 174), font=_get_font(ImageFont, 26, mono=True))
+    p_r22 = tex_dir / "vrm_choke_r22.png"
+    img_r22.save(p_r22, optimize=True)
+    paths["vrm_choke_r22"] = str(p_r22)
+
+    # 5w. Woven Nylon/PET Braided Cable Sleeve Normal + ORM (512x512)
+    BW, BH = 512, 512
+    by, bx = np.mgrid[0:BH, 0:BW].astype(np.float32) / BW
+    # Crisp 2-over-2 diagonal basketweave nylon tech-mesh
+    u_d = (bx + by) * 28.0 * math.pi
+    v_d = (bx - by) * 28.0 * math.pi
+    strand_a = 0.5 + 0.5 * np.cos(u_d)
+    strand_b = 0.5 + 0.5 * np.cos(v_d)
+    checker = np.sin((bx + by) * 14.0 * math.pi) * np.sin((bx - by) * 14.0 * math.pi)
+    braid_h = np.where(checker >= 0.0, 0.30 + 0.70 * strand_a, 0.30 + 0.70 * strand_b).astype(np.float32)
+    braid_ao = np.clip(0.62 + 0.38 * braid_h, 0.58, 1.0)
+    braid_rgh = np.clip(0.58 - 0.24 * braid_h, 0.32, 0.62)
+    braid_met = np.full((BH, BW), 0.06, dtype=np.float32)
+    braid_orm = np.stack([
+        np.clip(braid_ao * 255.0, 0, 255).astype(np.uint8),
+        np.clip(braid_rgh * 255.0, 0, 255).astype(np.uint8),
+        np.clip(braid_met * 255.0, 0, 255).astype(np.uint8),
+    ], axis=-1)
+    braid_nrm = _height_to_normal_rgb(braid_h, strength=3.4)
+    p_bo = tex_dir / "cable_braid_orm.png"
+    p_bn = tex_dir / "cable_braid_normal.png"
+    Image.fromarray(braid_orm, mode="RGB").save(p_bo, optimize=True)
+    Image.fromarray(braid_nrm, mode="RGB").save(p_bn, optimize=True)
+    paths["cable_braid_orm"] = str(p_bo)
+    paths["cable_braid_normal"] = str(p_bn)
+
+    # 5x. Printed Heat-Shrink Cable ID Sleeve Label (512x256)
+    img_cl = Image.new("RGB", (512, 256), (242, 212, 34))
+    dcl = ImageDraw.Draw(img_cl)
+    dcl.rectangle([0, 0, 512, 26], fill=(22, 26, 32))
+    dcl.rectangle([0, 230, 512, 256], fill=(22, 26, 32))
+    dcl.text((22, 46), "SAS4-MP  JBOD <-> PVE1/2", fill=(16, 18, 22), font=_get_font(ImageFont, 32, mono=True))
+    dcl.text((22, 108), "TRUE 2N  FEED-A / FEED-B", fill=(142, 18, 22), font=_get_font(ImageFont, 30, mono=True))
+    dcl.text((22, 168), "25GbE SFP28  •  OOB IPMI", fill=(14, 52, 118), font=_get_font(ImageFont, 28, mono=True))
+    p_cl = tex_dir / "cable_labels.png"
+    img_cl.save(p_cl, optimize=True)
+    paths["cable_labels"] = str(p_cl)
+
     return paths
 
 
 def generate_all_pbr_textures(tex_dir: Path | str = "/content/sm_build/textures") -> dict[str, str]:
-    """Generate the full photorealistic PBR texture suite and return {key: filepath}."""
+    """Generate the full v2 photorealistic PBR texture suite (ORM + Normal + Albedo <=2048px) and return {key: filepath}."""
     tex_dir = Path(tex_dir)
     tex_dir.mkdir(parents=True, exist_ok=True)
     Image, ImageDraw, ImageFilter, ImageFont = _ensure_pil()
@@ -1094,6 +1351,7 @@ def generate_all_pbr_textures(tex_dir: Path | str = "/content/sm_build/textures"
 
     out: dict[str, str] = {}
     out.update(_gen_brushed_aluminum(tex_dir, Image))
+    out.update(_gen_secc_galvanized(tex_dir, Image))
     out.update(_gen_powder_coat_black(tex_dir, Image))
     out.update(_gen_hex_perforation(tex_dir, Image))
     out.update(_gen_h13ssw_pcb(tex_dir, Image, ImageDraw, ImageFilter, ImageFont))

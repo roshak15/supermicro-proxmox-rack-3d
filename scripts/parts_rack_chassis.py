@@ -437,35 +437,58 @@ def build_rack_cabling(spec: dict, mats: dict):
         obj.location = Vector((0.0, 0.0, 0.0))
         return obj
 
+    def _add_rj45_plug(mb_l: sm.MeshBuilder, pos_xyz, y_dir: float, boot_mat: str):
+        """Sculpted RJ45 plug: metallic/clear nose, top locking latch tab, and tapered strain-relief boot."""
+        px, py, pz = pos_xyz
+        mb_l.add_box([px, py, pz], [9.4, 8.0, 7.6], "aluminum", bevel_mm=0.35)
+        mb_l.add_box([px, py + y_dir * 0.6, pz + 4.4], [4.2, 6.2, 1.4], "plastic_white", bevel_mm=0.2)  # locking latch tab
+        mb_l.add_box([px, py + y_dir * 6.5, pz], [8.2, 6.0, 7.2], boot_mat, bevel_mm=0.6)               # molded boot
+        mb_l.add_box([px, py + y_dir * 10.2, pz], [5.8, 3.2, 5.4], boot_mat, bevel_mm=0.5)              # strain-relief step
+
+    def _add_lc_duplex_plug(mb_l: sm.MeshBuilder, pos_xyz, y_dir: float):
+        """Sculpted Aqua OM4 LC-Duplex optical connector with dual white ceramic ferrules & duplex clip."""
+        px, py, pz = pos_xyz
+        mb_l.add_box([px, py, pz], [10.4, 9.5, 7.6], "cable_fiber_aqua", bevel_mm=0.35)
+        mb_l.add_box([px, py + y_dir * 5.8, pz], [9.0, 4.0, 6.2], "plastic_white", bevel_mm=0.3)        # duplex clip
+        # Dual protruding white ceramic optical ferrules at nose
+        for dx_f in (-2.6, 2.6):
+            mb_l.add_cylinder([px + dx_f, py - y_dir * 4.8, pz], 0.9, 2.6, "ferrule_white", axis="Y", segments=8)
+
+    def _add_sfp_transceiver(mb_l: sm.MeshBuilder, pos_xyz, y_dir: float, w: float, d: float, h: float, tab_mat: str):
+        """Sculpted metallic SFP28/QSFP28 backshell with colored pull-tab bail & strain-relief collar."""
+        px, py, pz = pos_xyz
+        mb_l.add_box([px, py, pz], [w, d, h], "aluminum", bevel_mm=0.4)
+        mb_l.add_box([px, py + y_dir * (d * 0.5 + 1.8), pz], [w * 0.72, 4.2, h * 0.80], "chassis_dark", bevel_mm=0.35)
+        mb_l.add_box([px, py + y_dir * (d * 0.5 + 1.0), pz - h * 0.52], [w * 0.84, 5.5, 1.4], tab_mat, bevel_mm=0.25)
+
     # --- Layer 1: Cables_Patchcords_Front ---
     mb1 = _new_layer("Cables_Patchcords_Front")
-    # 8 short neat curved yellow/blue RJ45 patchcords from U15 Patch Panel (Z=742.5) -> U14 OOB Switch (Z=708/691)
     for i in range(8):
         x_pp = -200.0 + i * 17.4
         x_ob = -102.0 + (i // 2) * 20.5
         z_ob = 708.1 if (i % 2 == 0) else 691.1
         cmat = "cable_ipmi_yellow" if i < 6 else "cable_patch_blue"
-        mb1.add_box([x_pp, -385.0, 742.5], [9.0, 10.0, 8.0], cmat, bevel_mm=0.4)
-        mb1.add_box([x_ob, -385.0, z_ob], [9.0, 10.0, 8.0], cmat, bevel_mm=0.4)
+        _add_rj45_plug(mb1, [x_pp, -382.5, 742.5], -1.0, cmat)
+        _add_rj45_plug(mb1, [x_ob, -382.5, z_ob], -1.0, cmat)
         arc_y = -396.0 - (i % 3) * 3.5
         pts = [
-            [x_pp, -389.0, 742.5],
+            [x_pp, -391.5, 742.5],
             [x_pp, arc_y, 734.0],
             [(x_pp + x_ob) * 0.5, arc_y - 3.0, (734.0 + z_ob) * 0.5],
             [x_ob, arc_y, z_ob + 4.0],
-            [x_ob, -389.0, z_ob],
+            [x_ob, -391.5, z_ob],
         ]
         mb1.add_smooth_cable(pts, radius_mm=2.2, mat_key=cmat, subdivs_per_seg=4, segments=8)
-    # 2x Aqua OM4 LC-Duplex Fiber Patchcords from U15 Fiber Cassette (ports 23-24: X=+183,+200) -> U18 CCR2216 WAN SFP28!
+    # 2x Aqua OM4 LC-Duplex Fiber Patchcords (ports 23-24 -> U18 CCR2216 WAN SFP28) with ceramic ferrules!
     for f_idx, (fx_pp, fx_ccr) in enumerate([(182.8, 158.0), (200.2, 180.0)]):
-        mb1.add_box([fx_pp, -386.0, 742.5], [9.5, 12.0, 8.0], "cable_fiber_aqua", bevel_mm=0.3)
-        mb1.add_box([fx_ccr, -388.0, 877.6], [11.0, 12.0, 8.0], "cable_fiber_aqua", bevel_mm=0.3)
+        _add_lc_duplex_plug(mb1, [fx_pp, -384.0, 742.5], -1.0)
+        _add_lc_duplex_plug(mb1, [fx_ccr, -386.5, 877.6], -1.0)
         pts_f = [
-            [fx_pp, -391.0, 742.5],
+            [fx_pp, -391.5, 742.5],
             [224.0 + f_idx * 6.0, -398.0, 748.0],
             [226.0 + f_idx * 6.0, -398.0, 872.0],
             [fx_ccr + 8.0, -398.0, 877.6],
-            [fx_ccr, -392.0, 877.6],
+            [fx_ccr, -393.0, 877.6],
         ]
         mb1.add_smooth_cable(pts_f, radius_mm=1.8, mat_key="cable_fiber_aqua", subdivs_per_seg=4, segments=8)
     _finish_layer(mb1)
@@ -473,51 +496,47 @@ def build_rack_cabling(spec: dict, mats: dict):
     # --- Layer 2: Cables_Var_MikroTik (Variant 1 ONLY: Direct 2x 100GbE QSFP28 DAC U18 CCR2216 <-> U16 CRS518) ---
     mb2 = _new_layer("Cables_Var_MikroTik")
     for idx, qx in enumerate([-152.0, -124.0]):
-        mb2.add_box([qx, -388.0, 877.6], [16.5, 16.0, 10.5], "aluminum", bevel_mm=0.4)
-        mb2.add_box([qx, -394.0, 788.7], [16.5, 16.0, 10.5], "aluminum", bevel_mm=0.4)
+        _add_sfp_transceiver(mb2, [qx, -387.0, 877.6], -1.0, 16.5, 13.0, 10.2, "cable_dac")
+        _add_sfp_transceiver(mb2, [qx, -392.0, 788.7], -1.0, 16.5, 13.0, 10.2, "cable_dac")
         arc_y = -401.0 - idx * 3.0
         pts_q = [
-            [qx, -394.0, 877.6],
+            [qx, -395.5, 877.6],
             [qx - 4.0, arc_y, 862.0],
             [qx - 6.0, arc_y - 1.5, 833.0],
             [qx - 4.0, arc_y, 804.0],
-            [qx, -398.0, 788.7],
+            [qx, -399.5, 788.7],
         ]
         mb2.add_smooth_cable(pts_q, radius_mm=3.6, mat_key="cable_dac", subdivs_per_seg=5, segments=10)
     _finish_layer(mb2)
 
     # --- Layer 3: Cables_Var_NGFW (Variant 2/3 Cascade: U18->U17 Orange + U17->U16 Cyan + U17 Mgmt Yellow->U15) ---
     mb3 = _new_layer("Cables_Var_NGFW")
-    # 2x Orange 25G/10G Transit Jumpers U18 CCR2216 (Z=877.6) -> U17 NGFW (Z=833.0)
     for idx, tx in enumerate([58.0, 84.0]):
-        mb3.add_box([tx, -388.0, 877.6], [13.0, 12.0, 8.5], "aluminum", bevel_mm=0.3)
-        mb3.add_box([tx, -390.0, 833.0], [13.0, 12.0, 8.5], "aluminum", bevel_mm=0.3)
+        _add_sfp_transceiver(mb3, [tx, -387.0, 877.6], -1.0, 13.0, 10.5, 8.4, "cable_dac_amber")
+        _add_sfp_transceiver(mb3, [tx, -389.0, 833.0], -1.0, 13.0, 10.5, 8.4, "cable_dac_amber")
         ay = -400.0 - idx * 3.5
         mb3.add_smooth_cable(
-            [[tx, -393.0, 877.6], [tx, ay, 865.0], [tx, ay, 845.0], [tx, -394.0, 833.0]],
+            [[tx, -393.5, 877.6], [tx, ay, 865.0], [tx, ay, 845.0], [tx, -395.0, 833.0]],
             radius_mm=2.8, mat_key="cable_dac_amber", subdivs_per_seg=4, segments=8,
         )
-    # 2x Cyan 25G/10G LAN Trunk Jumpers U17 NGFW (Z=833.0) -> U16 CRS518 (Z=788.7)
     for idx, lx in enumerate([112.0, 138.0]):
-        mb3.add_box([lx, -390.0, 833.0], [13.0, 12.0, 8.5], "aluminum", bevel_mm=0.3)
-        mb3.add_box([lx, -394.0, 788.7], [13.0, 12.0, 8.5], "aluminum", bevel_mm=0.3)
+        _add_sfp_transceiver(mb3, [lx, -389.0, 833.0], -1.0, 13.0, 10.5, 8.4, "cable_dac")
+        _add_sfp_transceiver(mb3, [lx, -392.0, 788.7], -1.0, 13.0, 10.5, 8.4, "cable_dac")
         ay = -401.0 - idx * 3.5
         mb3.add_smooth_cable(
-            [[lx, -394.0, 833.0], [lx, ay, 821.0], [lx, ay, 801.0], [lx, -396.0, 788.7]],
+            [[lx, -395.0, 833.0], [lx, ay, 821.0], [lx, ay, 801.0], [lx, -398.0, 788.7]],
             radius_mm=2.8, mat_key="cable_dac", subdivs_per_seg=4, segments=8,
         )
-    # 1x Yellow OOB Mgmt Jumper U17 NGFW Mgmt (-175, Z=833) -> U15 Patch Panel Port 10 (-43.4, Z=742.5)
-    mb3.add_box([-175.0, -388.0, 833.0], [10.0, 11.0, 8.5], "cable_ipmi_yellow", bevel_mm=0.4)
-    mb3.add_box([-43.4, -385.0, 742.5], [10.0, 11.0, 8.5], "cable_ipmi_yellow", bevel_mm=0.4)
+    _add_rj45_plug(mb3, [-175.0, -385.5, 833.0], -1.0, "cable_ipmi_yellow")
+    _add_rj45_plug(mb3, [-43.4, -382.5, 742.5], -1.0, "cable_ipmi_yellow")
     mb3.add_smooth_cable(
-        [[-175.0, -393.0, 833.0], [-212.0, -399.0, 826.0], [-214.0, -399.0, 748.0], [-43.4, -396.0, 742.5], [-43.4, -389.0, 742.5]],
+        [[-175.0, -394.5, 833.0], [-212.0, -399.0, 826.0], [-214.0, -399.0, 748.0], [-43.4, -396.0, 742.5], [-43.4, -391.5, 742.5]],
         radius_mm=2.4, mat_key="cable_ipmi_yellow", subdivs_per_seg=4, segments=8,
     )
     _finish_layer(mb3)
 
     # --- Layer 4: Cables_DAC_25G_100G (ALL 6x 25GbE SFP28 DACs from pve1 U11, pve2 U9, pve3 U7 -> U16 CRS518!) ---
     mb4 = _new_layer("Cables_DAC_25G_100G")
-    # Each node: (node_z_aiom, dst_x_cyan, dst_x_amber, duct_x_c, duct_x_a, rear_y_c, rear_y_a)
     server_dacs = [
         (558.8, -86.0, -65.0, -256.0, -264.0, 248.0, 260.0),  # pve1 (U11)
         (469.9, -44.0, -23.0, -258.0, -266.0, 250.0, 262.0),  # pve2 (U9)
@@ -528,19 +547,18 @@ def build_rack_cabling(spec: dict, mats: dict):
             (-190.0, dx_c, 795.5, dux_c, ry_c, "cable_dac"),
             (29.0,   dx_a, 781.5, dux_a, ry_a, "cable_dac_amber"),
         ]:
-            mb4.add_box([src_x, 226.0, z_aiom], [13.0, 18.0, 8.4], "aluminum", bevel_mm=0.4)
-            mb4.add_box([src_x, 238.0, z_aiom], [9.2, 9.0, 7.2], cmat, bevel_mm=0.4)
-            mb4.add_box([dst_x, -392.0, dst_z], [13.0, 11.0, 8.2], "aluminum", bevel_mm=0.3)
+            _add_sfp_transceiver(mb4, [src_x, 226.0, z_aiom], +1.0, 13.0, 16.0, 8.4, cmat)
+            _add_sfp_transceiver(mb4, [dst_x, -390.5, dst_z], -1.0, 13.0, 10.0, 8.2, cmat)
             pts = [
-                [src_x, 241.0, z_aiom],
+                [src_x, 238.0, z_aiom],
                 [src_x, rear_y, z_aiom],
                 [duct_x + 22.0, rear_y, z_aiom],
                 [duct_x, rear_y - 12.0, z_aiom + 24.0],
                 [duct_x, rear_y - 24.0, dst_z - 16.0],
                 [duct_x, 60.0, dst_z],
                 [duct_x, -335.0, dst_z],
-                [duct_x + 12.0, -398.0, dst_z],
-                [dst_x, -398.0, dst_z],
+                [duct_x + 12.0, -397.5, dst_z],
+                [dst_x, -397.5, dst_z],
             ]
             mb4.add_smooth_cable(pts, radius_mm=2.9, mat_key=cmat, subdivs_per_seg=3, segments=8)
     for tz in (440.0, 560.0, 680.0, 760.0):
@@ -549,9 +567,8 @@ def build_rack_cabling(spec: dict, mats: dict):
         mb4.add_box([-262.0, ty, 788.0], [18.0, 8.0, 28.0], "plastic_black", bevel_mm=0.4)
     _finish_layer(mb4)
 
-    # --- Layer 5: Cables_OOB_IPMI_Rear (Yellow CAT6A rear OOB/IPMI harness -> rear U15 Patch Panel!) ---
+    # --- Layer 5: Cables_OOB_IPMI_Rear (Yellow CAT6A rear OOB/IPMI harness with sculpted RJ45 boots -> U15 Patch Panel!) ---
     mb5 = _new_layer("Cables_OOB_IPMI_Rear")
-    # Sources: (port_xyz, patch_port_x) for pve1, pve2, pve3, JBOD, UPS, PDU-A, PDU-B, CCR2216, CRS518
     oob_sources = [
         ([-56.0, 218.0, 572.2], -200.0),   # pve1 IPMI
         ([-56.0, 218.0, 482.0], -182.6),   # pve2 IPMI
@@ -564,56 +581,58 @@ def build_rack_cabling(spec: dict, mats: dict):
         ([-60.0, -106.5, 788.7], -60.8),   # CRS518 Mgmt
     ]
     for src, pp_x in oob_sources:
-        mb5.add_box([src[0], src[1] + 6.0, src[2]], [10.0, 12.0, 8.5], "cable_ipmi_yellow", bevel_mm=0.4)
-        mb5.add_box([pp_x, -238.0, 744.0], [10.0, 12.0, 8.5], "cable_ipmi_yellow", bevel_mm=0.4)
+        _add_rj45_plug(mb5, [src[0], src[1] + 4.5, src[2]], +1.0, "cable_ipmi_yellow")
+        _add_rj45_plug(mb5, [pp_x, -236.0, 744.0], +1.0, "cable_ipmi_yellow")
         if src[1] < 0.0:
-            # Upper gear (CCR2216 / CRS518) drops directly to rear of U15 Patch Panel (Y = -232)
             pts = [
-                [src[0], src[1] + 10.0, src[2]],
+                [src[0], src[1] + 13.0, src[2]],
                 [-234.0, src[1] + 24.0, src[2]],
                 [-234.0, -210.0, 744.0],
                 [pp_x, -222.0, 744.0],
-                [pp_x, -234.0, 744.0],
+                [pp_x, -227.0, 744.0],
             ]
         else:
-            # Lower/rear gear routes via rear-left vertical OOB spine (-238, 224) up to U15 rear (-232, 744)
             pts = [
-                [src[0], src[1] + 10.0, src[2]],
+                [src[0], src[1] + 13.0, src[2]],
                 [src[0], min(src[1] + 26.0, 355.0), src[2]],
                 [-238.0, 228.0, src[2]],
                 [-238.0, 224.0, 744.0],
                 [-238.0, -212.0, 744.0],
                 [pp_x, -224.0, 744.0],
-                [pp_x, -234.0, 744.0],
+                [pp_x, -227.0, 744.0],
             ]
         mb5.add_smooth_cable(pts, radius_mm=2.3, mat_key="cable_ipmi_yellow", subdivs_per_seg=3, segments=7)
     _finish_layer(mb5)
 
-    # --- Layer 6: Cables_SAS4_Multipath (4x External Mini-SAS HD / SAS4 SFF-8644 Braided Violet JBOD -> pve1 & pve2!) ---
+    # --- Layer 6: Cables_SAS4_Multipath (4x Braided Violet SFF-8644 Mini-SAS HD + Blue Pull-Ribbons + Heat-Shrink ID Sleeves!) ---
     mb6 = _new_layer("Cables_SAS4_Multipath")
     sas_routes = [
-        # (jbod_x, dst_x, dst_y, dst_z, lane_y)
         (-126.0, 25.0, 216.0, 574.5, 280.0),  # JBOD Exp A -> pve1 RWIO Port 1
         (-86.0,  59.0, 216.0, 574.5, 290.0),  # JBOD Exp B -> pve1 RWIO Port 2
         (-46.0,  25.0, 220.0, 485.0, 300.0),  # JBOD Exp A -> pve2 HBA Port 1
         (-6.0,   59.0, 220.0, 485.0, 308.0),  # JBOD Exp B -> pve2 HBA Port 2
     ]
     for src_x, dst_x, dst_y, dst_z, lane_y in sas_routes:
-        mb6.add_box([src_x, 267.0, 289.35], [15.0, 22.0, 9.8], "aluminum", bevel_mm=0.5)
-        mb6.add_box([dst_x, dst_y + 11.0, dst_z], [15.0, 22.0, 9.8], "aluminum", bevel_mm=0.5)
+        # Metallic SFF-8644 Mini-SAS HD housings + blue release pull-ribbons + yellow/white printed ID sleeves!
+        for hx, hy, hz in [(src_x, 267.0, 289.35), (dst_x, dst_y + 11.0, dst_z)]:
+            mb6.add_box([hx, hy, hz], [15.0, 20.0, 9.8], "aluminum", bevel_mm=0.5)
+            mb6.add_box([hx, hy + 11.5, hz], [11.0, 4.5, 8.2], "plastic_black", bevel_mm=0.4)       # strain boot
+            mb6.add_box([hx, hy + 7.5, hz + 5.4], [11.5, 14.0, 1.4], "sm_blue", bevel_mm=0.2)       # blue SFF-8644 pull ribbon
+        # Printed yellow heat-shrink ID label sleeves along cable midpoint
+        mb6.add_cylinder([src_x, lane_y, 326.0], 5.1, 16.0, "cable_label_sleeve", axis="Z", segments=10)
+        mb6.add_cylinder([dst_x, lane_y, dst_z - 26.0], 5.1, 16.0, "cable_label_sleeve", axis="Z", segments=10)
         pts_sas = [
-            [src_x, 278.0, 289.35],
+            [src_x, 279.0, 289.35],
             [src_x, lane_y, 314.0],
             [(src_x + dst_x) * 0.5, lane_y + 4.0, (289.35 + dst_z) * 0.5],
             [dst_x, lane_y, dst_z - 16.0],
-            [dst_x, dst_y + 22.0, dst_z],
+            [dst_x, dst_y + 23.0, dst_z],
         ]
         mb6.add_smooth_cable(pts_sas, radius_mm=4.2, mat_key="cable_sas_violet", subdivs_per_seg=4, segments=8)
     _finish_layer(mb6)
 
-    # --- Layer 7: Cables_Power_2N_PE (True 2N A+B for all 8 devices + UPS C19/C20 + Wall CEE 16A + Green-Yellow PE Ground!) ---
+    # --- Layer 7: Cables_Power_2N_PE (True 2N A+B with Locking IEC Plugs, Red/Blue Collars, CEE 16A Wall & PE Ground!) ---
     mb7 = _new_layer("Cables_Power_2N_PE")
-    # (psu1_xyz, psu2_xyz, pdu_a_z, pdu_b_z, cross_y) — exact rear anchors from docs/gear_alignment.json & spec.json!
     power_devices = [
         ([145.0, -14.1, 877.7],  [-145.0, -14.1, 877.7],  745.0, 745.0, 320.0),  # U18 CCR2216
         ([145.0,  27.5, 833.0],  [-145.0,  27.5, 833.0],  700.0, 700.0, 322.0),  # U17 NGFW (PA-3410 / FG-200G)
@@ -625,58 +644,65 @@ def build_rack_cabling(spec: dict, mats: dict):
         ([124.0, 256.0, 263.35], [182.0, 256.0, 263.35],  295.0, 295.0, 340.0),  # U4-U5 2U JBOD
     ]
     for p1, p2, za, zb, cross_y in power_devices:
-        # Feed A (Black -> PDU-A on +X right)
-        mb7.add_box([p1[0], p1[1] + 13.0, p1[2]], [18.0, 24.0, 13.5], "plastic_black", bevel_mm=0.8)
-        mb7.add_box([210.0, 385.0, za], [20.0, 15.0, 13.5], "plastic_black", bevel_mm=0.8)
+        # Feed A (Black Locking IEC C13/C14 with Red Marker Collar -> PDU-A on +X right)
+        mb7.add_box([p1[0], p1[1] + 12.0, p1[2]], [18.0, 22.0, 13.5], "plastic_black", bevel_mm=0.8)
+        mb7.add_box([p1[0], p1[1] + 24.5, p1[2]], [11.5, 4.5, 10.5], "pdu_red_accent", bevel_mm=0.4)  # Feed-A red collar
+        mb7.add_box([210.0, 385.0, za], [18.0, 15.0, 13.5], "plastic_black", bevel_mm=0.8)
+        mb7.add_box([199.0, 385.0, za], [4.5, 11.5, 10.5], "pdu_red_accent", bevel_mm=0.4)
         if p1[1] < 100.0:
             pts_a = [
-                [p1[0], p1[1] + 24.0, p1[2]],
+                [p1[0], p1[1] + 26.0, p1[2]],
                 [202.0, max(p1[1] + 75.0, 60.0), p1[2]],
                 [204.0, 340.0, (p1[2] + za) * 0.5],
-                [198.0, 385.0, za],
+                [197.0, 385.0, za],
             ]
         else:
             pts_a = [
-                [p1[0], p1[1] + 24.0, p1[2]],
+                [p1[0], p1[1] + 26.0, p1[2]],
                 [p1[0] + 18.0, 310.0, p1[2]],
                 [182.0, 362.0, (p1[2] + za) * 0.5],
-                [198.0, 385.0, za],
+                [197.0, 385.0, za],
             ]
         mb7.add_smooth_cable(pts_a, radius_mm=4.0, mat_key="cable_power", subdivs_per_seg=3, segments=8)
 
-        # Feed B (Blue -> PDU-B on -X left)
+        # Feed B (Blue Locking IEC C13/C14 with Blue Marker Collar -> PDU-B on -X left)
         if p2 is not None and zb is not None:
-            mb7.add_box([p2[0], p2[1] + 13.0, p2[2]], [18.0, 24.0, 13.5], "sm_blue", bevel_mm=0.8)
-            mb7.add_box([-210.0, 385.0, zb], [20.0, 15.0, 13.5], "sm_blue", bevel_mm=0.8)
+            mb7.add_box([p2[0], p2[1] + 12.0, p2[2]], [18.0, 22.0, 13.5], "plastic_black", bevel_mm=0.8)
+            mb7.add_box([p2[0], p2[1] + 24.5, p2[2]], [11.5, 4.5, 10.5], "pdu_blue_accent", bevel_mm=0.4)
+            mb7.add_box([-210.0, 385.0, zb], [18.0, 15.0, 13.5], "plastic_black", bevel_mm=0.8)
+            mb7.add_box([-199.0, 385.0, zb], [4.5, 11.5, 10.5], "pdu_blue_accent", bevel_mm=0.4)
             if p2[1] < 100.0:
                 pts_b = [
-                    [p2[0], p2[1] + 24.0, p2[2]],
+                    [p2[0], p2[1] + 26.0, p2[2]],
                     [-202.0, max(p2[1] + 75.0, 60.0), p2[2]],
                     [-204.0, 340.0, (p2[2] + zb) * 0.5],
-                    [-198.0, 385.0, zb],
+                    [-197.0, 385.0, zb],
                 ]
             else:
                 pts_b = [
-                    [p2[0], p2[1] + 24.0, p2[2]],
+                    [p2[0], p2[1] + 26.0, p2[2]],
                     [p2[0] - 8.0, cross_y, p2[2]],
                     [0.0, cross_y + 4.0, (p2[2] + zb) * 0.5],
                     [-176.0, cross_y + 8.0, zb],
-                    [-198.0, 385.0, zb],
+                    [-197.0, 385.0, zb],
                 ]
             mb7.add_smooth_cable(pts_b, radius_mm=4.0, mat_key="cable_power_blue", subdivs_per_seg=3, segments=8)
 
-    # Heavy IEC C19/C20 UPS -> PDU-A feeder
-    mb7.add_box([126.0, 214.0, 159.75], [24.0, 28.0, 18.0], "pdu_red_accent", bevel_mm=1.0)
-    mb7.add_box([208.0, 385.0, 155.0], [24.0, 18.0, 18.0], "pdu_red_accent", bevel_mm=1.0)
+    # Heavy Locking IEC C19/C20 UPS -> PDU-A feeder with red lock collars + yellow printed ID sleeve
+    mb7.add_box([126.0, 214.0, 159.75], [24.0, 26.0, 18.0], "pdu_red_accent", bevel_mm=1.0)
+    mb7.add_box([126.0, 228.5, 159.75], [15.0, 5.0, 13.5], "plastic_black", bevel_mm=0.5)
+    mb7.add_box([208.0, 385.0, 155.0], [22.0, 18.0, 18.0], "pdu_red_accent", bevel_mm=1.0)
+    mb7.add_cylinder([136.0, 305.0, 158.0], 7.2, 16.0, "cable_label_sleeve", axis="Y", segments=10)
     mb7.add_smooth_cable(
-        [[126.0, 228.0, 159.75], [136.0, 305.0, 158.0], [182.0, 365.0, 156.0], [196.0, 385.0, 155.0]],
+        [[126.0, 230.0, 159.75], [136.0, 305.0, 158.0], [182.0, 365.0, 156.0], [196.0, 385.0, 155.0]],
         radius_mm=6.2, mat_key="cable_power", subdivs_per_seg=4, segments=8,
     )
     # Wall Utility CEE 16A -> IEC C20 Mains Input Cord into Rack_UPS_2U (+176, +200, 153.75 -> rear exit +445, Z=68)
-    mb7.add_box([176.0, 214.0, 153.75], [26.0, 28.0, 20.0], "plastic_black", bevel_mm=0.9)
-    mb7.add_cylinder([176.0, 442.0, 68.0], 18.0, 36.0, "pdu_blue_accent", axis="Y", segments=14)  # Industrial CEE 16A blue plug
+    mb7.add_box([176.0, 214.0, 153.75], [26.0, 26.0, 20.0], "plastic_black", bevel_mm=0.9)
+    mb7.add_cylinder([176.0, 442.0, 68.0], 18.0, 36.0, "pdu_blue_accent", axis="Y", segments=16)
+    mb7.add_cylinder([176.0, 422.0, 68.0], 12.5, 10.0, "plastic_white", axis="Y", segments=14)  # CEE collar ring
     mb7.add_smooth_cable(
-        [[176.0, 228.0, 153.75], [176.0, 330.0, 128.0], [176.0, 390.0, 82.0], [176.0, 428.0, 68.0]],
+        [[176.0, 228.0, 153.75], [176.0, 330.0, 128.0], [176.0, 390.0, 82.0], [176.0, 426.0, 68.0]],
         radius_mm=6.8, mat_key="cable_power", subdivs_per_seg=4, segments=8,
     )
     # Striped Green-Yellow Protective Earth (PE) Grounding Wire + Copper Ground Busbar bonded to Rack Frame, PDU-A, PDU-B & UPS!
@@ -709,25 +735,34 @@ def build_sm_chassis_base(spec: dict, mats: dict, parent=None):
 
     mb = sm.MeshBuilder("SM_Chassis_Base", origin, mats)
 
-    # 1. Bottom steel pan (Z = 0 .. 1.6) with crisp beveled edges
-    mb.add_box([0.0, D * 0.5, 0.8], [W, D, 1.6], "chassis_steel", bevel_mm=0.4)
+    # 1. Bottom SECC galvanized steel pan (Z = 0 .. 1.6) + stamped interior stiffening ribs (strictly inside Z <= 3.0)
+    mb.add_box([0.0, D * 0.5, 0.8], [W, D, 1.6], "secc_galvanized", bevel_mm=0.4)
+    for rx_rib in (-150.0, -58.0, 34.0, 145.0):
+        mb.add_box([rx_rib, 340.0, 2.0], [8.0, 420.0, 0.9], "secc_galvanized", bevel_mm=0.25)
 
-    # 2. Left & right outer sidewalls (X = +-218.5) + flush inner telescopic slide rail MCP-290-00063-0N
+    # 2. Left & right outer sidewalls (X = +-218.5) + flush inner telescopic slide rail + interior rivets + EMI fingers
     for sx in (-1.0, 1.0):
         mb.add_box([sx * (hw - wall_t * 0.5), D * 0.5, H * 0.5], [wall_t, D, H], "chassis_steel", bevel_mm=0.4)
         mb.add_box([sx * (hw - 0.6), 310.0, 21.0], [1.2, 540.0, 20.0], "aluminum", bevel_mm=0.3)
         mb.add_box([sx * (hw - 0.5), 110.0, 21.0], [1.0, 24.0, 14.0], "sm_blue", bevel_mm=0.2)
+        # Flush stamped chassis rivets along interior sidewall (strictly inside X in [-217, +217])
+        for ry_r in range(80, 580, 60):
+            mb.add_cylinder([sx * (hw - 2.0), float(ry_r), 10.0], 1.6, 0.9, "aluminum", axis="X", segments=8)
+            mb.add_cylinder([sx * (hw - 2.0), float(ry_r), 32.0], 1.6, 0.9, "aluminum", axis="X", segments=8)
+        # Row of beryllium-copper EMI spring fingers along upper lid-contact rim (Z = 39.8..41.0)
+        for ry_e in range(56, 588, 28):
+            mb.add_box([sx * (hw - 2.6), float(ry_e), 40.3], [2.0, 12.0, 1.2], "emi_copper_finger", bevel_mm=0.2)
 
     # 3. Front drive bay top bridge strip (Y = 0..40, Z = 39.5..41.5) & cage dividers (Y = 0..125)
     mb.add_box([0.0, 20.0, 40.5], [W - 3.2, 40.0, 2.0], "chassis_steel", bevel_mm=0.4)
     for dx in (-136.5, -57.5, 21.5, 100.5, 180.5):
-        mb.add_box([dx, 62.5, 20.5], [1.4, 124.0, 38.0], "chassis_inner")
-    mb.add_box([-18.0, 62.5, 21.0], [395.0, 122.0, 1.0], "chassis_inner")
+        mb.add_box([dx, 62.5, 20.5], [1.4, 124.0, 38.0], "secc_galvanized")
+    mb.add_box([-18.0, 62.5, 21.0], [395.0, 122.0, 1.0], "secc_galvanized")
 
     # 4. Internal PSU bay divider wall at X = +100.0 + front PSU silver cable duct/baffle
-    mb.add_box([100.0, 424.0, 20.8], [1.8, 352.0, 39.0], "chassis_inner")
+    mb.add_box([100.0, 424.0, 20.8], [1.8, 352.0, 39.0], "secc_galvanized")
     mb.add_box([158.0, 209.0, 21.0], [114.0, 82.0, 38.0], "chassis_steel", bevel_mm=0.8)
-    mb.add_box([158.0, 439.0, 20.8], [1.6, 322.0, 39.0], "chassis_inner")
+    mb.add_box([158.0, 439.0, 20.8], [1.6, 322.0, 39.0], "secc_galvanized")
 
     # 5. Fan wall mounting channel floor/side flanges (Y = 166..226)
     mb.add_box([-59.0, 166.5, 20.5], [310.0, 2.0, 38.0], "chassis_dark", bevel_mm=0.3)
@@ -745,7 +780,7 @@ def build_sm_chassis_base(spec: dict, mats: dict, parent=None):
     # 7. Brass standoffs under H13SSW (Z = 1.6..6.2)
     for sx in (-204.0, -58.0, 88.0):
         for sy in (268.0, 426.0, 584.0):
-            mb.add_cylinder([sx, sy, 3.9], 3.2, 4.6, "gold", axis="Z", segments=10)
+            mb.add_cylinder([sx, sy, 3.9], 3.2, 4.6, "gold", axis="Z", segments=12)
 
     return mb.finalize(parent=parent)
 
@@ -760,12 +795,15 @@ def build_sm_top_cover(spec: dict, mats: dict, parent=None):
 
     # Main brushed steel top lid (Z = 41.5..43.0) with service schematic decal & subtle bevel
     mb.add_box([ox, oy, 42.25], [W, D, 1.5], "chassis_steel", bevel_mm=0.5, top_mat="top_cover_decal")
-    # Folded side hem lips (Z = 40.0..41.5)
+    # Folded side hem lips (Z = 40.0..41.5) + underside EMI contact dimples
     for sx in (-1.0, 1.0):
         mb.add_box([sx * (W * 0.5 - 1.5), oy, 40.75], [3.0, D, 1.5], "chassis_steel", bevel_mm=0.3)
-    # Front and rear stiffening lips
-    mb.add_box([ox, y0 + 4.0, 40.75], [W - 6.0, 8.0, 1.5], "chassis_inner")
-    mb.add_box([ox, oy + D * 0.5 - 4.0, 40.75], [W - 6.0, 8.0, 1.5], "chassis_inner")
+        for ey in range(72, 576, 48):
+            mb.add_box([sx * (W * 0.5 - 4.2), float(ey), 40.9], [2.4, 10.0, 0.9], "emi_copper_finger")
+    # Front, mid, and rear underside SECC stiffening ribs (strictly inside Z = 40.0..41.5)
+    mb.add_box([ox, y0 + 4.0, 40.75], [W - 6.0, 8.0, 1.5], "secc_galvanized")
+    mb.add_box([ox, oy, 41.0], [W - 14.0, 6.0, 1.0], "secc_galvanized")
+    mb.add_box([ox, oy + D * 0.5 - 4.0, 40.75], [W - 6.0, 8.0, 1.5], "secc_galvanized")
     # Signature Supermicro blue tool-less release thumb buttons recessed near front of cover
     for sx in (-148.0, 148.0):
         mb.add_box([sx, y0 + 36.0, 42.6], [28.0, 16.0, 0.8], "sm_blue", bevel_mm=0.3)
